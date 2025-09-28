@@ -1,0 +1,70 @@
+table 'Selector Rec Tur_M'
+	excludeFromModelRefresh
+	lineageTag: 2172242d-fac8-46e3-add6-934ba1d8da97
+
+	column Campo
+		dataType: string
+		lineageTag: 7e9a87a0-e32f-4734-824f-f662e5687e2c
+		summarizeBy: none
+		sourceColumn: Campo
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Formato
+		dataType: string
+		lineageTag: 4f69b4e5-6c7d-4b4b-9ec0-952b7886b830
+		summarizeBy: none
+		sourceColumn: Formato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: string
+		lineageTag: 574a0474-d460-442d-882e-013d3938a8f6
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo datos'
+		dataType: string
+		lineageTag: 57a3aa39-cff6-4b5b-a8e5-9f4e10d320a1
+		summarizeBy: none
+		sourceColumn: Grupo datos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Formato Abr'
+		dataType: string
+		lineageTag: 5d28725e-37dd-47a1-bcff-9c97ba7c1b03
+		summarizeBy: none
+		sourceColumn: Formato Abr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Selector Rec Tur_M-1d3d81f5-865f-4e33-84d0-5dec26f0a0fa' = m
+		mode: import
+		source =
+				let
+				    Origen = #"Recursos turisticos",
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"ADD_M_Formato_RecTur_name", "ADD_M_Formato_RecTur_grupo actividad", "ADD_M_Formato_RecTur_actividad", "ADD_M_Formato_RecTur_programas de producto prioritario", "ADD_M_Formato_RecTur_emailaddress", "ADD_M_Formato_RecTur_telephone", "ADD_M_Formato_RecTur_programas de producto", "ADD_M_Formato_RecTur_Asociado"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Otras columnas quitadas",{{"ADD_M_Formato_RecTur_name", "Nombre comercial"}, {"ADD_M_Formato_RecTur_grupo actividad", "Grupo actividad"}, {"ADD_M_Formato_RecTur_actividad", "Actividad"}, {"ADD_M_Formato_RecTur_programas de producto prioritario", "Programas de producto prioritario"}, {"ADD_M_Formato_RecTur_emailaddress", "Email"}, {"ADD_M_Formato_RecTur_telephone", "Teléfono"}, {"ADD_M_Formato_RecTur_programas de producto", "Programas de producto"}, {"ADD_M_Formato_RecTur_Asociado", "Asociado"}}),
+				    #"Columna de anulación de dinamización" = Table.UnpivotOtherColumns(#"Columnas con nombre cambiado", {}, "Atributo", "Valor"),
+				    #"Personalizada agregada" = Table.AddColumn(#"Columna de anulación de dinamización", "Personalizado", each [Atributo]&[Valor]),
+				    #"Duplicados quitados" = Table.Distinct(#"Personalizada agregada", {"Personalizado"}),
+				    #"Columnas quitadas1" = Table.RemoveColumns(#"Duplicados quitados",{"Personalizado"}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columnas quitadas1",{{"Atributo", "Campo"}, {"Valor", "Formato"}}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Columnas con nombre cambiado1", "Orden", each if [Campo] = "Nombre comercial" then 1 else if [Campo] = "Grupo actividad" then 2 else if [Campo] = "Actividad" then 3 else if [Campo] = "Programas de producto prioritario" then 6 else if [Campo] = "Teléfono" then 7 else if [Campo] = "Email" then 8 else if [Campo] = "Asociado" then 4 else if [Campo] = "Programas de producto" then 5 else 0),
+				    Personalizado1 = Table.AddColumn(#"Columna condicional agregada", "Grupo datos", each if [Campo] = "Nombre comercial" then "Datos generales" else if [Campo] = "Grupo actividad" then "Datos generales" else if [Campo] = "Actividad" then "Datos generales" else if [Campo] = "Programas de producto prioritario" then "Datos generales" else if [Campo] = "Teléfono" then "Contacto " else if [Campo] = "Email" then "Contacto" else if [Campo] = "Asociado" then "Datos generales" else if [Campo] = "Programas de producto" then "Datos generales" else 0),
+				    #"Texto insertado antes del delimitador" = Table.AddColumn(Personalizado1, "Texto antes del delimitador", each Text.BeforeDelimiter([Formato], "."), type text),
+				    #"Columnas con nombre cambiado2" = Table.RenameColumns(#"Texto insertado antes del delimitador",{{"Texto antes del delimitador", "Formato Abr"}}),
+				    #"Replaced Value Sí" = Table.ReplaceValue(#"Columnas con nombre cambiado2","Sí","Formato corecto",Replacer.ReplaceText,{"Formato Abr"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Replaced Value Sí","No","Formato correcto",Replacer.ReplaceText,{"Formato Abr"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_ResultType = Table
+

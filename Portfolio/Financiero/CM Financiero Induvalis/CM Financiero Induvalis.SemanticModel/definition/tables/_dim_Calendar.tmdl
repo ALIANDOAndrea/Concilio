@@ -1,0 +1,197 @@
+table _dim_Calendar
+	lineageTag: 57ef9243-bd9f-49ab-a9ce-28c9dfa106d7
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 25c046cf-0239-406a-9a0f-b6cf6e0126e0
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c9fd4f9e-4329-4a04-8e5d-704f5a8850bf
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: ee478334-2eb6-45e3-937e-1f972d645bc4
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: c7e95a96-4469-4252-bade-a01c84fa3115
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: b1e0d29e-29ed-474a-b347-d26f60ea0974
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 66fdea28-3819-472b-961e-8406584f4703
+		summarizeBy: sum
+		sourceColumn: Day of Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 084df498-0f68-4236-b4ea-fdf4734e4696
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month short'
+		dataType: string
+		lineageTag: 8603c4c7-a5ae-4019-86aa-23e657d8bd6f
+		summarizeBy: none
+		sourceColumn: Month short
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		dataType: string
+		lineageTag: 4803bab3-1ebb-4b70-a1c0-bcd42da523ef
+		summarizeBy: none
+		sourceColumn: Month Year
+		sortByColumn: 'Month year order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month year order'
+		dataType: int64
+		formatString: 0
+		lineageTag: cc18ed75-8a46-487c-8e59-6bc8060c8396
+		summarizeBy: sum
+		sourceColumn: Month year order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 05acaaac-60d5-4e47-b733-f3652e455ca1
+		summarizeBy: sum
+		sourceColumn: Week of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _dim_Calendar = m
+		mode: import
+		queryGroup: DIM
+		source =
+				let
+				  // Configuración inicial
+				  FechaActual = Date.From(DateTime.LocalNow()),
+				  AñoInicio = 2008,
+				  AñoFin = Date.Year(DateTime.LocalNow()) + 5,
+				  MesInicioFiscal = 7,
+				  PrimerDíaSemana = Day.Monday,
+				  // Crear rango de fechas
+				  FechaDesde = #date(AñoInicio, 1, 1),
+				  FechaHasta = #date(AñoFin, 12, 31),
+				  ListaFechas = List.Dates(
+				    FechaDesde,
+				    Duration.Days(FechaHasta - FechaDesde) + 1,
+				    #duration(1, 0, 0, 0)
+				  ),
+				  // Convertir lista a tabla
+				  TablaFechas = Table.FromList(
+				    ListaFechas,
+				    Splitter.SplitByNothing(),
+				    null,
+				    null,
+				    ExtraValues.Error
+				  ),
+				  RenombrarColumnaFecha = Table.RenameColumns(TablaFechas, {{"Column1", "Date"}}),
+				  CambiarTipoFecha = Table.TransformColumnTypes(RenombrarColumnaFecha, {{"Date", type date}}),
+				  // Agregar columnas de fecha
+				  AgregarAño = Table.AddColumn(CambiarTipoFecha, "Year", each Date.Year([Date]), Int64.Type),
+				  AgregarMes = Table.AddColumn(AgregarAño, "Month", each Date.Month([Date]), Int64.Type),
+				  AgregarDía = Table.AddColumn(AgregarMes, "Day", each Date.Day([Date]), Int64.Type),
+				  AgregarNombreDía = Table.AddColumn(
+				    AgregarDía,
+				    "Day Name",
+				    each Date.DayOfWeekName([Date]),
+				    type text
+				  ),
+				  AgregarOrdenDíaSemana = Table.AddColumn(
+				    AgregarNombreDía,
+				    "Day of Week",
+				    each Date.DayOfWeek([Date]),
+				    Int64.Type
+				  ),
+				  AgregarNombreMes = Table.AddColumn(
+				    AgregarOrdenDíaSemana,
+				    "Month Name",
+				    each Date.MonthName([Date]),
+				    type text
+				  ),
+				  AgregarMesCorto = Table.AddColumn(
+				    AgregarNombreMes,
+				    "Month short",
+				    each Date.ToText([Date], "MMM", "es-es"),
+				    type text
+				  ),
+				  AgregarMesAñoTexto = Table.AddColumn(
+				    AgregarMesCorto,
+				    "Month Year",
+				    each [Month short] & " " & Number.ToText([Year]),
+				    type text
+				  ),
+				  AgregarOrdenMesAño = Table.AddColumn(
+				    AgregarMesAñoTexto,
+				    "Month year order",
+				    each [Year] * 10000 + [Month] * 100,
+				    Int64.Type
+				  ),
+				  AgregarSemanaAño = Table.AddColumn(
+				    AgregarOrdenMesAño,
+				    "Week of Year",
+				    each Date.WeekOfYear([Date], PrimerDíaSemana),
+				    Int64.Type
+				  ),
+				  // Capitalizar nombres
+				  CapitalizarTexto = Table.TransformColumns(
+				    AgregarSemanaAño,
+				    {
+				      {"Month short", Text.Proper, type text},
+				      {"Month Year", Text.Proper, type text},
+				      {"Month Name", Text.Proper, type text},
+				      {"Day Name", Text.Proper, type text}
+				    }
+				  )
+				in
+				    CapitalizarTexto
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

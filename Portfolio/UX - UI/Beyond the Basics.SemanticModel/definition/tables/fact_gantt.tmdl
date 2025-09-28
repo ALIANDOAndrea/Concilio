@@ -1,0 +1,107 @@
+table fact_gantt
+	lineageTag: c98bc390-580c-4adc-b61f-731ee23ad509
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f5b15a4-9ebc-4638-b4bf-35deea93e09e
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase
+		dataType: string
+		lineageTag: 55f3734e-a28d-4da2-a459-83e604722ced
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column task
+		dataType: string
+		lineageTag: 4d216380-9e51-4669-88d1-2aa8ae4bab2b
+		summarizeBy: none
+		sourceColumn: task
+
+		annotation SummarizationSetBy = Automatic
+
+	column milestone
+		dataType: string
+		lineageTag: 5d633737-58bd-47da-93e7-67fbd6cc28da
+		summarizeBy: none
+		sourceColumn: milestone
+
+		annotation SummarizationSetBy = Automatic
+
+	column start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 72e26a4e-f4ef-4e00-8192-7bc1c710e090
+		summarizeBy: none
+		sourceColumn: start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f10cd4d8-94bd-4b85-a307-c3bc504c19e7
+		summarizeBy: none
+		sourceColumn: end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column completion
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c604482-d070-407c-b659-07cafc347c0f
+		summarizeBy: sum
+		sourceColumn: completion
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependencies
+		dataType: double
+		lineageTag: f9920e77-4edd-43d8-8126-845b31d7471b
+		summarizeBy: sum
+		sourceColumn: dependencies
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column priority
+		dataType: string
+		lineageTag: 4676d0ec-6f95-4a77-8bea-9793a34a5cc1
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column prio
+		dataType: string
+		lineageTag: faf00119-8779-474d-8b3a-19bbbf1b7453
+		summarizeBy: none
+		sourceColumn: prio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_gantt = m
+		mode: import
+		queryGroup: HECHOS
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("pZXPjtowEMZfZUSPzSEJEODYQrtF6lYV7W13D8aZgreOHdlOVjxSn6Mv1nEIEP5kmzYSkpEmcX7zzTczDw+DQeB/SyWcYE6UCG8igA9qyxRHYJyjtcC1ckZLC49FGMYJvONcF8rBPVNsgxkqR1dk4vcvw7VEG0AEKQIqNNr/icN4TA/IQh1jbG2ErGMjig2HgT8ij5LlsrqTcLSC5V30to7MDUFyJgdPwS3u+MRdFpI+ztZCCreDrImZ6kyoja45LOZOYLY22IB5DTQZBok/4z6kw5PA1qJrAB4UTrEUFN4yk6Ii3guqK+wO+k6n/uyDPYIFlih1DgzcVpgUcmZIXyPsT8i1FHx34Pd5kXEsmiqP3OhSpGhsF590qFAYRBM6Rq3Z+PJ8EpttSybjYwFS5tgN/QnYIfc3emLK8kj7XEjRTpsKfgM28eKO/xc2OcIK9UObbP+uRV4Y7272wgxJSGozlYIzTHjDUM+W1AEb7IT4mnVmwdhrnbTie0/da6ouc9iSwgQWmheVwAyk3jQVPzcO1qkuV2Aw18btzf9ckPMOhBnbdZ0r8TiY+mcmfXw/PRbg2+LznLzByBk0GC++fSnsJVvTObWJvXTTPmgzmO/W1FcHM9z5qquK1ZdE9q7+MAqqRGZ9KKPwAnPB7Hatabj9o4RX03gWjKq9EfZxZxTB8ju8L6yo2mhO206ownN+lUx1QDwbEE1GH/RoUfti68IXw8qP2LN125+pfYV1YRoCfMEX+ChUSvaysKJrUsHqkfnXZXW1BRpNXTXudD92ovaNdRqbT38A", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [milestone = _t, dependencies = _t, task = _t, end = _t, start = _t, completion = _t, id = _t, phase = _t, priority = _t, prio = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"start", type date}, {"end", type date}, {"completion", Int64.Type}, {"dependencies", type number}, {"id", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

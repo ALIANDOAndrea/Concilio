@@ -1,0 +1,66 @@
+table fact_Textos_descriptivos
+	lineageTag: 771c4637-4669-4eed-a018-bb881325649f
+
+	column Término
+		dataType: string
+		lineageTag: 38865b87-3f52-4389-b5d7-6a81d9be5484
+		summarizeBy: none
+		sourceColumn: Término
+
+		annotation SummarizationSetBy = Automatic
+
+	column Traducción
+		dataType: string
+		lineageTag: f27180b6-4a9c-4f3f-8a9e-6500f71ad589
+		summarizeBy: none
+		sourceColumn: Traducción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c2a0851-8827-4b9a-ab6b-9686cc508eae
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Idioma'
+		dataType: string
+		lineageTag: ee5565de-6925-4f42-87ff-6fc7a172f1e8
+		summarizeBy: none
+		sourceColumn: ID Idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUB
+		dataType: string
+		lineageTag: 6e773312-fe21-4c16-857a-c913f82f0667
+		summarizeBy: none
+		sourceColumn: SUB
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEXT
+		dataType: string
+		lineageTag: fa7ffdd0-f10c-4ab9-85fb-45e9632a08e6
+		summarizeBy: none
+		sourceColumn: TEXT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Textos_descriptivos = m
+		mode: import
+		queryGroup: HECHOS
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Término = _t, #"ID Idioma" = _t, Traducción = _t, Orden = _t, SUB = _t, TEXT = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Orden", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

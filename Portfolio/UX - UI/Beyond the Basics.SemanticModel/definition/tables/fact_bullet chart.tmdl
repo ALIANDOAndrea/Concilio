@@ -1,0 +1,55 @@
+table 'fact_bullet chart'
+	lineageTag: 8b0eb159-db3c-4623-9526-2608de9b7493
+
+	column Clinic
+		dataType: string
+		lineageTag: 711d7f89-60bc-41bb-8eb5-8564cff9aab8
+		summarizeBy: none
+		sourceColumn: Clinic
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alarm
+		dataType: double
+		lineageTag: ecd146e1-d133-47b5-be4b-7ce2669e75bb
+		summarizeBy: sum
+		sourceColumn: Alarm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Objetive
+		dataType: double
+		lineageTag: 2fc9ff5c-52a0-411f-9411-30f11f3a66fa
+		summarizeBy: sum
+		sourceColumn: Objetive
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		dataType: double
+		lineageTag: c183174c-56b4-4f92-9707-c49dcc787cb3
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'fact_bullet chart' = m
+		mode: import
+		queryGroup: HECHOS
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSs1JzU3NK8lXSFTSUTLQMQWT5hDKTClWB0lFEljQBCoFVoeqIBksaAzRbAHhoKpIAQsaQY03xWZIKlQf2Ay4wthYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Clinic = _t, Alarm = _t, Objetive = _t, Value = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Alarm", type number}, {"Objetive", type number}, {"Value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

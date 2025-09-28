@@ -1,0 +1,59 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup SRC
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup VIZ
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup MEDIDAS
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup PARÁMETROS
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup DIMENSIONES
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup HECHOS
+
+	annotation PBI_QueryGroupOrder = 3
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Medidas","Medidas Formato","Medidas Visuales","src_local_json_tema","viz_Tema","aux_Tema","Raiz","fact_ejemplo","src_manual_ejemplo","src_manual_Clasificación IMC","dim_Clasificación IMC","fact_lineas y barras","fact_gantt","fact_Valoración","fact_Textos_descriptivos","fact_bullet chart","viz_desglose","src_json_Theme_aliando","dim_Idioma"]
+
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
+
+ref table Medidas
+ref table 'Medidas Formato'
+ref table 'Medidas Visuales'
+ref table viz_Tema
+ref table fact_ejemplo
+ref table 'dim_Clasificación IMC'
+ref table 'fact_lineas y barras'
+ref table fact_gantt
+ref table fact_Valoración
+ref table dim_Calendario
+ref table 'fact_bullet chart'
+ref table viz_desglose
+ref table fact_Textos_descriptivos
+ref table dim_Idioma
+
+ref cultureInfo es-ES
+

@@ -1,0 +1,105 @@
+expression src_OData_Contactos =
+		let
+		    Origen = OData.Feed("https://visitvalencia.api.crm4.dynamics.com/api/data/v9.2/", null, [Implementation="2.0"]),
+		    contacts_table = Origen{[Name="contacts",Signature="table"]}[Data]
+		in
+		    contacts_table
+	lineageTag: 334e32a1-8e50-48ef-bf68-63a091a21649
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression src_OData_Cuentas =
+		let
+		    Origen = OData.Feed("https://visitvalencia.api.crm4.dynamics.com/api/data/v9.2/", null, [Implementation="2.0"]),
+		    accounts_table = Origen{[Name="accounts",Signature="table"]}[Data]
+		in
+		    accounts_table
+	lineageTag: f88b4250-31f0-449a-9741-6c637294c075
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression std_Contactos =
+		let
+		    Origen = Table.Profile(src_OData_Contactos as table) as table
+		in
+		    Origen
+	lineageTag: c39831c1-52bb-4626-98d0-eaa77368ac8b
+	queryGroup: Estadísticas
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression std_Cuentas =
+		let
+		    Origen = Table.Profile(src_OData_Cuentas as table) as table
+		in
+		    Origen
+	lineageTag: e0547ca2-3691-40de-a32a-2186e47c0d09
+	queryGroup: Estadísticas
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression aux_estadoAsociadoCuentas =
+		let
+		    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCs7MUyhKzUlMzszPSyxS0lEyVoqNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [accountid = _t, AUX_dc_asociado = _t]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"accountid", type text}, {"AUX_dc_asociado", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 1eb698f5-cafd-4887-8452-96adaa09ca7c
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Orden Cuentas_M' =
+		let
+		    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dZG/TsMwEMZfxfJcCQLl31hFCuoSMbBFHS6OSw8lvuridOdxOjCxMZIX4+wDqUVisv397nT3fW4aW9PQsjeOBs8OobcLW9jNorGPPO3JdN6Ai3jADjpBVxmtTpTrrDz7fj5uKZAoy6yUxOzJ+N67yPNHQJfYjTKctPk2P5+YDhhkuCh3qsD8Psrr/pe/MAwwpm32TN3kIskFiTGCHFL58H9lcnSpc9fVRb2ukqAef8xvcXTqXP2VE0UwMJLs1OV+dVl5t4McSf+HL895C6/nXH3XX5+mnHyQ5haCk9WT5UJTWJ2Uawrz29BizH+AIXqejymTQkLZfAM=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Campo = _t, Orden = _t]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Campo", type text}, {"Orden", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 872b30bb-9f97-4d59-a931-a13951d7edd6
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_sharepint_Gr_APromocion =
+		let
+		    Origen = SharePoint.Files("https://turismovalencia.sharepoint.com/sites/Utilidades", [ApiVersion = 15]),
+		    #"Se expandió Attributes" = Table.ExpandRecordColumn(Origen, "Attributes", {"Size", "Content Type", "Kind"}, {"Attributes.Size", "Attributes.Content Type", "Attributes.Kind"}),
+		    Gr_APromocion = Table.SelectRows(#"Se expandió Attributes", each [Name] = "JSON_Gr_APromocion.json"),
+		    JSON_Gr_APromocion.json = Gr_APromocion{[Name="JSON_Gr_APromocion.json",#"Folder Path"="https://turismovalencia.sharepoint.com/sites/Utilidades/Documentos compartidos/Calidad del dato/"]}[Content],
+		    #"JSON importado" = Json.Document(JSON_Gr_APromocion.json,65001),
+		    #"Convertida en tabla" = Table.FromList(#"JSON importado", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    #"Se expandió Column1" = Table.ExpandRecordColumn(#"Convertida en tabla", "Column1", {"usuarioName", "usuarioMail"}, {"Column1.usuarioName", "Column1.usuarioMail"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Se expandió Column1",{{"Column1.usuarioName", "usuarioName"}, {"Column1.usuarioMail", "usuarioMail"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 4a87645f-4951-4495-9fed-737968a49d8b
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_sharepint_Gr_BrandManagement =
+		let
+		    Origen = SharePoint.Files("https://turismovalencia.sharepoint.com/sites/Utilidades", [ApiVersion = 15]),
+		    #"Se expandió Attributes" = Table.ExpandRecordColumn(Origen, "Attributes", {"Size", "Content Type", "Kind"}, {"Attributes.Size", "Attributes.Content Type", "Attributes.Kind"}),
+		    BrandManagement = Table.SelectRows(#"Se expandió Attributes", each [Name] = "JSON_Gr_BrandManagement.json"),
+		    JSON_Gr_BrandManagement.json = BrandManagement{[Name="JSON_Gr_BrandManagement.json",#"Folder Path"="https://turismovalencia.sharepoint.com/sites/Utilidades/Documentos compartidos/Calidad del dato/"]}[Content],
+		    #"JSON importado" = Json.Document(JSON_Gr_BrandManagement.json,65001),
+		    #"Convertida en tabla" = Table.FromList(#"JSON importado", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    #"Se expandió Column1" = Table.ExpandRecordColumn(#"Convertida en tabla", "Column1", {"usuarioName", "usuarioMail"}, {"Column1.usuarioName", "Column1.usuarioMail"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Se expandió Column1",{{"Column1.usuarioName", "usuarioName"}, {"Column1.usuarioMail", "usuarioMail"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 9b8dd1de-071b-406d-bb08-b343a6be6597
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

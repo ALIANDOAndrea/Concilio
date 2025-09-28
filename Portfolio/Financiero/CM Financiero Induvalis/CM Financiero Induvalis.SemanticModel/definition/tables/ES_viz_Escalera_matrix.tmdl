@@ -1,0 +1,37 @@
+table ES_viz_Escalera_matrix
+	lineageTag: b3fe75e1-003f-4928-957f-4f3b120d3677
+
+	column Filas
+		dataType: int64
+		formatString: 0
+		lineageTag: 656346b5-f9ab-4f09-a8ca-b3113c8b8877
+		summarizeBy: sum
+		sourceColumn: Filas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Columnas
+		dataType: int64
+		formatString: 0
+		lineageTag: 025798d6-82d7-49f0-b397-1063aaf4205a
+		summarizeBy: none
+		sourceColumn: Columnas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ES_viz_Escalera_matrix = m
+		mode: import
+		queryGroup: VIZ
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("TdS7bSAwDATRXhw78EqiPrUY7r8NH2DcDAMBG4kvmu/vj6+Pz3/v5/NvhTVYk7VYxdqsw7qs58/tiFfimfzdCZ7gCZ7gCZ7gCZ7gCZ7giZ7oiZ7oGXgGnoFn4Bl4Bp6BZ+AZeAaeoWfoGXqGnoln4pl4Jp6JZ+KZeCaeiWfimXqmnqln6ll4Fp6FZ+FZeBaehWfhWXgWnqVn6Vl6lp7CU3gKT+EpPIWn8BSewlN4Sk/pKT2lZ+PZeDaejWfj2Xg2no1n49l4tp6tZ+vZeg6eg+fgOXgOnoPn4Dl4Dp6D5+g5eo6eo+fiuXgunovn4rl4Lp6L5+K5eK6eq+fquXoenofn4Xl4Hp6H5+F5eB6eh+fpeXqentd6aKBjoWOiY6NjpGOlY6Zjp2OoY6nTUp3W6rRYp9e65br1ugW7FbsluzW7RbtVu2W7dbuHu5e7p7u1O8Y71jvmO/Y7BjwWPCY8NjxGPFY8LeNpHU8LeVrJY8pjy2PMY81jzmPPY9Bj0WPSY9PTop5W9bSs53/Xf34B", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Filas = _t, Columnas = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Filas", Int64.Type}, {"Columnas", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

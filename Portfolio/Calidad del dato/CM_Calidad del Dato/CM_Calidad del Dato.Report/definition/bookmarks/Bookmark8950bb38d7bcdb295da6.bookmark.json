@@ -1,0 +1,975 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Sin filtros General",
+  "name": "Bookmark8950bb38d7bcdb295da6",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection6ed165d6934e71e3631f",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filterb4b78f809374e0eedf4f",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Propietarios"
+                }
+              },
+              "Property": "Data.fullname"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "ReportSection6ed165d6934e71e3631f": {
+        "visualContainers": {
+          "8c1567cb9ac4938ebb33": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "feb31054085eae03ea50": {
+            "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {}
+            }
+          },
+          "130455d01a3445bd6ed9": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "b88dfd09d970c336db08": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "90d507240381dcbc009a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Contactos_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "dbd12d2782c2c09c19d3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "68fbba54c9b0e0d33022": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2df66d813abc14830ee4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0941d5e5a5d9a894e079",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Contactos_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5d3b50e7e46681a48171",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Contactos_%_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "5a024e650045d4d2964d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "539d3cd2e022cba9a600",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Cuentas_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7ba67b470550e02700bb",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b4ebff74e31125c7720e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b49ca352b97122029e50",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4aee09b4b9c430e5ac7a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "RecTur_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8bb259112d23b2e278e6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e361b8e19a0b8126b097",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Propietarios"
+                        }
+                      },
+                      "Property": "Data.fullname"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Propietarios"
+                        }
+                      },
+                      "Property": "Data.fullname"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c5d3c99d7b907d670a00": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6121f283202e0be604d2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "57022542071da79c8260",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Cuentas_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "aae44570dec0bddb2536",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Cuentas_%_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Cuentas_%_Nº Filas"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "415f1188ae2707923a05": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7f57187c15a91708020a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f99333e04e23427722cc",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "RecTur_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "323078dd7648416e3240",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "RecTur_%_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "340895f28271a6d850b0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter7f4c60d107e056a75655",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "e",
+                        "Entity": "EstadoDiagnostico",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "e"
+                                        }
+                                      },
+                                      "Property": "Diagnostico"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "feb781ab93ae06725d79": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "15b117e37ebd8e37a40d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5960014078e90aa290a2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "419f0a712e3a2079900d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Contactos_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "89ecc07b906cb037d2e1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Cuentas_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "844726612188e0aa09ea",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "RecTur_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "areaChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EstadoDiagnostico"
+                        }
+                      },
+                      "Property": "Diagnostico"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "f65f53433f97211d60b5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7fa00ea3d8c4cb361369",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Contactos_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "e7508b68d54d0a9a7113": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a9b2db78110d744b8b02",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Cuentas_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "9e2a2f334154b8a9d009": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1c35a07ce4857904c9d0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "RecTur_Nº Filas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "094032a5679e903c592e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter8e8f2ada8c3be51b1024",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "e",
+                        "Entity": "estadoAsociado",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "e"
+                                        }
+                                      },
+                                      "Property": "estadoAsociado"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "estadoAsociado"
+                        }
+                      },
+                      "Property": "estadoAsociado"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "estadoAsociado"
+                        }
+                      },
+                      "Property": "estadoAsociado"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "0d453dc18273d707a11b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter0cf9e7910a37a4e3466e",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "e",
+                        "Entity": "estadoActivoInactivo",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "e"
+                                        }
+                                      },
+                                      "Property": "activo/inactivo"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "estadoActivoInactivo"
+                        }
+                      },
+                      "Property": "activo/inactivo"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "e",
+                                "Entity": "estadoActivoInactivo",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "e"
+                                            }
+                                          },
+                                          "Property": "activo/inactivo"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Activo'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "estadoActivoInactivo"
+                        }
+                      },
+                      "Property": "activo/inactivo"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

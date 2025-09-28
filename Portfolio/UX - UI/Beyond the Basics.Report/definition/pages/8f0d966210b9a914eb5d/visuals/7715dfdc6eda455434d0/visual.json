@@ -1,0 +1,303 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "7715dfdc6eda455434d0",
+  "position": {
+    "x": 0,
+    "y": 85.398018678918731,
+    "z": 1000,
+    "height": 405,
+    "width": 514.3679534313726,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Calendario"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "dim_Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_Valoración"
+                        }
+                      },
+                      "Property": "Valor"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_Valoración.Valor)",
+              "nativeQueryRef": "Sum of Valor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Calendario"
+                    }
+                  },
+                  "Property": "Dia"
+                }
+              },
+              "queryRef": "dim_Calendario.Dia",
+              "nativeQueryRef": "Dia"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Calendario"
+                    }
+                  },
+                  "Property": "Mes"
+                }
+              },
+              "queryRef": "dim_Calendario.Mes",
+              "nativeQueryRef": "Mes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Calendario"
+                    }
+                  },
+                  "Property": "Semana"
+                }
+              },
+              "queryRef": "dim_Calendario.Semana",
+              "nativeQueryRef": "Semana"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_Calendario"
+                  }
+                },
+                "Property": "Fecha"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "403D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "492.3679534313726D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"A radar chart example, showing multiple dimensions in a radial layout.\",\n  \"width\": 500,\n  \"height\": 400,\n  \"padding\": 40,\n  \"autosize\": {\"type\": \"none\", \"contains\": \"padding\"},\n\n  \"signals\": [\n    {\"name\": \"radius\", \"update\": \"width / 2 - 50\"}\n  ],\n\n  \"data\": [\n    {\n      \"name\": \"table\",\n      \"values\": [\n        {\"key\": \"Flexibilidad\", \"value\": 19, \"category\": 0},\n        {\"key\": \"Comunicación\", \"value\": 22, \"category\": 0},\n        {\"key\": \"Liderazgo\", \"value\": 14, \"category\": 0},\n        {\"key\": \"Negociación\", \"value\": 38, \"category\": 0},\n        {\"key\": \"Empatía\", \"value\": 23, \"category\": 0},\n        {\"key\": \"Resolución de conflictos\", \"value\": 5, \"category\": 0},\n        {\"key\": \"Actitud\", \"value\": 27, \"category\": 0},\n        {\"key\": \"Flexibilidad\", \"value\": 13, \"category\": 1},\n        {\"key\": \"Comunicación\", \"value\": 12, \"category\": 1},\n        {\"key\": \"Liderazgo\", \"value\": 42, \"category\": 1},\n        {\"key\": \"Negociación\", \"value\": 13, \"category\": 1},\n        {\"key\": \"Empatía\", \"value\": 6, \"category\": 1},\n        {\"key\": \"Resolución de conflictos\", \"value\": 15, \"category\": 1},\n        {\"key\": \"Actitud\", \"value\": 8, \"category\": 1}\n      ]\n    },\n    {\n      \"name\": \"keys\",\n      \"source\": \"table\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\"key\"]\n        }\n      ]\n    }\n  ],\n\n  \"scales\": [\n    {\n      \"name\": \"angular\",\n      \"type\": \"point\",\n      \"range\": {\"signal\": \"[-PI, PI]\"},\n      \"padding\": 0.5,\n      \"domain\": {\"data\": \"table\", \"field\": \"key\"}\n    },\n    {\n      \"name\": \"radial\",\n      \"type\": \"linear\",\n      \"range\": {\"signal\": \"[0, radius]\"},\n      \"zero\": true,\n      \"nice\": false,\n      \"domain\": {\"data\": \"table\", \"field\": \"value\"},\n      \"domainMin\": 0\n    },\n    {\n      \"name\": \"color\",\n      \"type\": \"ordinal\",\n      \"domain\": {\"data\": \"table\", \"field\": \"category\"},\n      \"range\": {\"scheme\": \"category10\"}\n    }\n  ],\n\n  \"encode\": {\n    \"enter\": {\n      \"x\": {\"signal\": \"radius + 50\"},\n      \"y\": {\"signal\": \"radius\"}\n    }\n  },\n\n  \"marks\": [\n    {\n      \"type\": \"group\",\n      \"name\": \"categories\",\n      \"zindex\": 1,\n      \"from\": {\n        \"facet\": {\"data\": \"table\", \"name\": \"facet\", \"groupby\": [\"category\"]}\n      },\n      \"marks\": [\n        {\n          \"type\": \"line\",\n          \"name\": \"category-line\",\n          \"from\": {\"data\": \"facet\"},\n          \"encode\": {\n            \"enter\": {\n              \"interpolate\": {\"value\": \"linear-closed\"},\n              \"x\": {\"signal\": \"scale(''radial'', datum.value) * cos(scale(''angular'', datum.key))\"},\n              \"y\": {\"signal\": \"scale(''radial'', datum.value) * sin(scale(''angular'', datum.key))\"},\n              \"stroke\": {\"scale\": \"color\", \"field\": \"category\"},\n              \"strokeWidth\": {\"value\": 2},\n              \"strokeJoin\": {\"value\": \"bevel\"},\n              \"fill\": {\"scale\": \"color\", \"field\": \"category\"},\n              \"fillOpacity\": {\"value\": 0.1}\n            }\n          }\n        },\n        {\n          \"type\": \"symbol\",\n          \"name\": \"symbol\",\n          \"from\": {\"data\": \"category-line\"},\n          \"encode\": {\n            \"enter\": {\n              \"x\": {\"signal\": \"datum.x\"},\n              \"y\": {\"signal\": \"datum.y \"},\n              \"align\": {\"value\": \"center\"},\n              \"baseline\": {\"value\": \"middle\"},\n              \"fill\": {\"value\": \"white\"},\n              \"stroke\": {\"value\": \"dimgray\"},\n              \"size\": {\"value\": 400}\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"value-text\",\n          \"from\": {\"data\": \"category-line\"},\n          \"encode\": {\n            \"enter\": {\n              \"x\": {\"signal\": \"datum.x\"},\n              \"y\": {\"signal\": \"datum.y\"},\n              \"text\": {\"signal\": \"datum.datum.value\"},\n              \"align\": {\"value\": \"center\"},\n              \"baseline\": {\"value\": \"middle\"},\n              \"fill\": {\"value\": \"black\"},\n              \"fontSize\": {\"value\": 12},\n              \"fontWeight\": {\"value\": \"bold\"}\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"rule\",\n      \"name\": \"radial-grid\",\n      \"from\": {\"data\": \"keys\"},\n      \"zindex\": 0,\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\"value\": 0},\n          \"y\": {\"value\": 0},\n          \"x2\": {\"signal\": \"radius * cos(scale(''angular'', datum.key))\"},\n          \"y2\": {\"signal\": \"radius * sin(scale(''angular'', datum.key))\"},\n          \"stroke\": {\"value\": \"lightgray\"},\n          \"strokeWidth\": {\"value\": 1},\n          \"strokeDash\":{\"value\":[2,3]}\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"name\": \"key-label\",\n      \"from\": {\"data\": \"keys\"},\n      \"zindex\": 1,\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\"signal\": \"(radius + 5) * cos(scale(''angular'', datum.key))\"},\n          \"y\": {\"signal\": \"(radius + 5) * sin(scale(''angular'', datum.key))\"},\n          \"text\": {\"field\": \"key\"},\n          \"align\": [\n            {\n              \"test\": \"abs(scale(''angular'', datum.key)) > PI / 2\",\n              \"value\": \"right\"\n            },\n            {\n              \"value\": \"left\"\n            }\n          ],\n          \"baseline\": [\n            {\n              \"test\": \"scale(''angular'', datum.key) > 0\", \"value\": \"top\"\n            },\n            {\n              \"test\": \"scale(''angular'', datum.key) == 0\", \"value\": \"middle\"\n            },\n            {\n              \"value\": \"bottom\"\n            }\n          ],\n          \"fill\": {\"value\": \"dimgray\"},\n          \"fontSize\": {\"value\": 12}\n        }\n      }\n    },\n    {\n      \"type\": \"line\",\n      \"name\": \"outer-line\",\n      \"from\": {\"data\": \"radial-grid\"},\n      \"encode\": {\n        \"enter\": {\n          \"interpolate\": {\"value\": \"linear-closed\"},\n          \"x\": {\"field\": \"x2\"},\n          \"y\": {\"field\": \"y2\"},\n          \"stroke\": {\"value\": \"lightgray\"},\n          \"strokeWidth\": {\"value\": 1},\n          \"strokeDash\":{\"value\":[2,3]}\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"contains\": \"padding\",\n    \"type\": \"fit\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.2'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Deneb red'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "6513f66e9e5c4d03aedc"
+}

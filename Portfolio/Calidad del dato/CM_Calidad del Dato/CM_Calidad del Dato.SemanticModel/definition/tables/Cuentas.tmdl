@@ -1,0 +1,624 @@
+table Cuentas
+	lineageTag: e9034571-dcdc-4320-81ce-906c65bb5ba5
+
+	column dc_nombrefiscal
+		dataType: string
+		lineageTag: 6603eb12-18e1-481e-8a1e-8094abfecd3a
+		summarizeBy: none
+		sourceColumn: dc_nombrefiscal
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_asociado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 08f2a5dc-f3bd-4012-b595-7945432ca63f
+		summarizeBy: none
+		sourceColumn: dc_asociado
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_sigit_moncuotaanual_base
+		dataType: double
+		lineageTag: 4b2ae97e-3b6a-4097-bfdc-fd4e2265e6ff
+		summarizeBy: sum
+		sourceColumn: dc_sigit_moncuotaanual_base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dc_programaproductoprioritario
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e413ffa-6726-47c0-9c43-2de25beeb864
+		summarizeBy: none
+		sourceColumn: dc_programaproductoprioritario
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_periodofacturacionasociado
+		dataType: int64
+		formatString: 0
+		lineageTag: 11ba167a-9775-41e3-aa3a-a520483c2b26
+		summarizeBy: sum
+		sourceColumn: dc_periodofacturacionasociado
+
+		annotation SummarizationSetBy = Automatic
+
+	column _dc_grupoactividad_value
+		dataType: string
+		lineageTag: 882dddc0-7eb8-4e82-81c0-c95ca4308759
+		summarizeBy: none
+		sourceColumn: _dc_grupoactividad_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_datosbancarios
+		dataType: string
+		lineageTag: 5ca6f33e-f3f7-4bb6-9346-c486e906c5e6
+		summarizeBy: none
+		sourceColumn: dc_datosbancarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_fechaalta
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 23c498fe-e6b1-4114-8cd4-4a22f16c1977
+		summarizeBy: none
+		sourceColumn: dc_fechaalta
+
+		variation Variación
+			isDefault
+			relationship: 8e8dda45-09db-47f3-9279-2dd188aae8ed
+			defaultHierarchy: LocalDateTable_0a18be72-d51d-474a-a474-a9d9affe2123.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 227ab42b-ff91-412e-a19c-726d3a8f9611
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_cuota_base
+		dataType: double
+		lineageTag: 647ec69d-ca75-4e76-b2e8-ae9dad01a9dc
+		summarizeBy: sum
+		sourceColumn: dc_cuota_base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column address1_city
+		dataType: string
+		lineageTag: 300379fd-a289-4b4e-b27e-13c82d0cd318
+		summarizeBy: none
+		sourceColumn: address1_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column address1_country
+		dataType: string
+		lineageTag: e97f87b3-ca1e-409e-bcda-a3cf074187a7
+		summarizeBy: none
+		sourceColumn: address1_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_programaproductosecundario
+		dataType: string
+		lineageTag: 90376ced-0bf9-4e9f-a52f-6f3416ff9966
+		summarizeBy: none
+		sourceColumn: dc_programaproductosecundario
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_tipoactividad
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e4e5c52-8285-4cf1-9947-c5fa61e595de
+		summarizeBy: sum
+		sourceColumn: dc_tipoactividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_sigit_moncuotaanual
+		dataType: double
+		lineageTag: 0eb94acb-92fa-400f-9f34-29c77b11b01c
+		summarizeBy: sum
+		sourceColumn: dc_sigit_moncuotaanual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dc_fechabaja
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 629303ac-1549-472f-a265-549c422911ee
+		summarizeBy: none
+		sourceColumn: dc_fechabaja
+
+		variation Variación
+			isDefault
+			relationship: be190eaa-79d1-463b-bff0-7379903fc377
+			defaultHierarchy: LocalDateTable_8b75bbcd-8522-494e-8ef2-c049fee89e48.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column _dc_actividadempresa_value
+		dataType: string
+		lineageTag: ea958f5f-a148-43f1-bda3-efef5f030557
+		summarizeBy: none
+		sourceColumn: _dc_actividadempresa_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_cifdni
+		dataType: string
+		lineageTag: 44e00b33-e14d-4da3-8a1d-ac684e00036e
+		summarizeBy: none
+		sourceColumn: dc_cifdni
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_cuota
+		dataType: double
+		lineageTag: a1ae9fdf-50d0-48bf-8d41-58d3239ab88c
+		summarizeBy: sum
+		sourceColumn: dc_cuota
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dc_actividad
+		dataType: string
+		lineageTag: 69e77951-beeb-4609-b996-bac28445eb95
+		summarizeBy: none
+		sourceColumn: dc_actividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountid
+		dataType: string
+		lineageTag: 262324b8-c470-4cf3-ae4c-5a736572e1ac
+		summarizeBy: none
+		sourceColumn: accountid
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_name
+		dataType: string
+		lineageTag: 49c4c2f5-ffd3-4822-b9ca-b5d015e95be2
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column telephone1
+		dataType: string
+		lineageTag: 875eb698-51a6-43c1-b4c0-335c8c3e22a6
+		summarizeBy: none
+		sourceColumn: telephone1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column emailaddress1
+		dataType: string
+		lineageTag: 3b741b46-116e-4fe1-a542-84d66cd84cbb
+		summarizeBy: none
+		sourceColumn: emailaddress1
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_telephone
+		dataType: string
+		lineageTag: 88decb37-5eb0-4a18-b325-8e362a509945
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_telephone
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ADD_M_Formato_Cuenta_nombre fiscal'
+		dataType: string
+		lineageTag: 60032703-f0b9-4750-8b05-1abf4c197858
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_nombre fiscal
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_DNI/NIF
+		dataType: string
+		lineageTag: 9c021f00-b331-4edd-94c3-043268a06694
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_DNI/NIF
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: fbccc919-94a6-4142-86c9-a4bf97017ffe
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column address1_stateorprovince
+		dataType: string
+		lineageTag: 166fc469-3ebd-49e0-95b3-c38e229d6a2c
+		summarizeBy: none
+		sourceColumn: address1_stateorprovince
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dc_ActividadEmpresa.dc_name'
+		dataType: string
+		lineageTag: 5e9dca41-5572-473c-8000-afce5b644750
+		summarizeBy: none
+		sourceColumn: dc_ActividadEmpresa.dc_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dc_Grupoactividad.dc_name'
+		dataType: string
+		lineageTag: 84dc7679-69f1-497f-ba0d-051d0b7fd0da
+		summarizeBy: none
+		sourceColumn: dc_Grupoactividad.dc_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_emailaddress1
+		dataType: string
+		lineageTag: 0cef730a-3e60-4ab1-95ed-507a078a0c9c
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_emailaddress1
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_city
+		dataType: string
+		lineageTag: 88c5bf18-370f-4f82-9db8-0c60bac7c991
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_country
+		dataType: string
+		lineageTag: 686fbad3-061f-4898-9409-bc2b3fbbafa1
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_provincia
+		dataType: string
+		lineageTag: bc57cd8a-e9a7-4f3f-a995-e1714c66d107
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_provincia
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_cuota
+		dataType: string
+		lineageTag: 0f4e7df2-d749-4ced-8f49-013940b29d56
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_cuota
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_fechaalta
+		dataType: string
+		lineageTag: eff763e5-9d6e-4db0-8b64-c441f96ee318
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_fechaalta
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_fechabaja
+		dataType: string
+		lineageTag: f53d4f51-1f13-40f5-9845-b21f56fc6dfb
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_fechabaja
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_IBAN
+		dataType: string
+		lineageTag: d680c921-35b0-4b36-89e0-d611b02844c8
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_IBAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_actividad
+		dataType: string
+		lineageTag: 1d87ecaf-dc92-47b1-b81f-d870e5c16582
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_actividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ADD_M_Formato_Cuenta_grupo actividad'
+		dataType: string
+		lineageTag: 8c6e1de1-48d4-452c-abe6-f7b5bce218d6
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_grupo actividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: d01d403e-ed58-413a-b58a-9caa24d02cc5
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndexName = Cuentas[Índice] & ") " & Cuentas[name]
+		lineageTag: 9ea77bb1-852c-4696-8100-2661c468d0d1
+		summarizeBy: none
+		sortByColumn: Índice
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_Duplicados
+		dataType: string
+		lineageTag: 52185b20-7c10-4355-9344-52d9f22526a1
+		summarizeBy: none
+		sourceColumn: ADD_Duplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ownerid_value
+		dataType: string
+		lineageTag: ad604856-76d1-49ef-b6f0-806fc5db76f1
+		summarizeBy: none
+		sourceColumn: _ownerid_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_asociado
+		dataType: string
+		lineageTag: 84e66616-d13f-40b9-898e-d6f7d0d06355
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_asociado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductoPrioritario_Name = RELATED('Producto prioritario_Cuentas'[Data.dc_programaproductoprioritarioname])
+		lineageTag: 0fb702f9-d8cf-4a19-8c61-1856cea92821
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_Cuentas_Diagnostico = ```
+			
+			
+			SWITCH (
+			    TRUE (),
+			    --CUENTAS ASOCIADAS--
+			    Cuentas[dc_asociado] = TRUE()
+			        && [ADD_M_Formato_Cuenta_name] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_telephone] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_emailaddress1] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_city] = "Formato correcto"
+			        --&& [ADD_M_Formato_provincia] = "Formato correcto"--
+			        && [ADD_M_Formato_Cuenta_country] = "Formato correcto"
+			        && [ADD_M_Formato_cuenta_programas de producto prioritario] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_nombre fiscal] = "Formato correcto"
+			        && (LEFT ([ADD_M_Formato_Cuenta_DNI/NIF], SEARCH ( ".", [ADD_M_Formato_Cuenta_DNI/NIF],, BLANK () )) = "Formato correcto." || [ADD_M_Formato_Cuenta_DNI/NIF] = "Formato correcto")
+			        && [ADD_M_Formato_Cuenta_cuota] = "Formato correcto"
+			        && ([ADD_M_Formato_Cuenta_fechaalta] = "Formato correcto" || [ADD_M_Formato_Cuenta_fechabaja] = "Formato correcto")
+			        && (LEFT ([ADD_M_Formato_Cuenta_IBAN], SEARCH ( ".", [ADD_M_Formato_Cuenta_IBAN],, BLANK () )) = "Formato correcto." || [ADD_M_Formato_Cuenta_IBAN] = "Formato correcto"), "Excelente",
+			
+			    Cuentas[dc_asociado] = TRUE()
+			        && [ADD_M_Formato_Cuenta_name] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_telephone] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_emailaddress1] = "Formato correcto"
+			        && ([ADD_M_Formato_Cuenta_city] = "Formato correcto" || [ADD_M_Formato_Cuenta_country] = "Formato correcto")
+			        && [ADD_M_Formato_cuenta_programas de producto prioritario] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_nombre fiscal] = "Formato correcto"
+			        && (LEFT ([ADD_M_Formato_Cuenta_DNI/NIF], SEARCH ( ".", [ADD_M_Formato_Cuenta_DNI/NIF],, BLANK () )) = "Formato correcto." || [ADD_M_Formato_Cuenta_DNI/NIF] = "Formato correcto"), "Bueno",
+			
+			    Cuentas[dc_asociado] = TRUE()
+			        && [ADD_M_Formato_Cuenta_name] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_emailaddress1] = "Formato correcto"
+			        && ([ADD_M_Formato_Cuenta_city] = "Formato correcto" || [ADD_M_Formato_Cuenta_country] = "Formato correcto")
+			        && (LEFT ([ADD_M_Formato_Cuenta_DNI/NIF], SEARCH ( ".", [ADD_M_Formato_Cuenta_DNI/NIF],, BLANK () )) = "Formato correcto." || [ADD_M_Formato_Cuenta_DNI/NIF] = "Formato correcto"), "Suficiente",
+			
+			    Cuentas[dc_asociado] = TRUE()   
+			        && ( [ADD_M_Formato_Cuenta_name] = "Formato correcto" || [ADD_M_Formato_Cuenta_name] = "Formato incorrecto" || [ADD_M_Formato_Cuenta_name] = "En blanco")
+			        && [ADD_M_Formato_Cuenta_grupo actividad] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_actividad] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_telephone] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_emailaddress1] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_city] = "En blanco"
+			        && [ADD_M_Formato_provincia] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_country] = "En blanco"
+			        && [ADD_M_Formato_cuenta_programas de producto prioritario] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_nombre fiscal] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_DNI/NIF] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_cuota] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_fechaalta] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_fechabaja] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_IBAN]= "En blanco", "Vacío",
+			
+			    --CUENTAS NO ASOCIADAS--
+			    Cuentas[dc_asociado] = FALSE()
+			        && [ADD_M_Formato_Cuenta_name] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_telephone] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_emailaddress1] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_city] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_country] = "Formato correcto"
+			        --&& [ADD_M_Formato_Cuenta_AmbitoInteres] = "Formato correcto"-- 
+			        , "Excelente",
+			
+			    Cuentas[dc_asociado] = FALSE()
+			        && [ADD_M_Formato_Cuenta_name] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_telephone] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_emailaddress1] = "Formato correcto"
+			        && ([ADD_M_Formato_Cuenta_city] = "Formato correcto" || [ADD_M_Formato_Cuenta_country] = "Formato correcto"), "Bueno",
+			
+			    Cuentas[dc_asociado] = FALSE()
+			        && [ADD_M_Formato_Cuenta_name] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_Cuenta_emailaddress1] = "Formato correcto"
+			        && ([ADD_M_Formato_Cuenta_city] = "Formato correcto" || [ADD_M_Formato_Cuenta_country] = "Formato correcto"), "Suficiente",
+			
+			    Cuentas[dc_asociado] = FALSE()   
+			        && ( [ADD_M_Formato_Cuenta_name] = "Formato correcto" || [ADD_M_Formato_Cuenta_name] = "Formato incorrecto" || [ADD_M_Formato_Cuenta_name] = "En blanco")
+			        && [ADD_M_Formato_Cuenta_grupo actividad] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_actividad] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_telephone] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_emailaddress1] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_city] = "En blanco"
+			        && [ADD_M_Formato_provincia] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_country] = "En blanco"
+			        && [ADD_M_Formato_cuenta_programas de producto prioritario] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_nombre fiscal] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_DNI/NIF] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_cuota] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_fechaalta] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_fechabaja] = "En blanco"
+			        && [ADD_M_Formato_Cuenta_IBAN]= "En blanco", "Vacío",
+			
+			
+			"Deficiente"
+			
+			)
+			```
+		lineageTag: e99f2123-53df-4b57-a8f3-7b9c6cacce5d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column statecode
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f505f32-cb18-457f-a2da-20b853d7defd
+		summarizeBy: none
+		sourceColumn: statecode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ADD_M_Formato_cuenta_programas de producto prioritario'
+		dataType: string
+		lineageTag: 71ef55e6-1a32-435e-99e2-88f9c506bdde
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_cuenta_programas de producto prioritario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ADD_M_Formato_cuenta_programas de producto'
+		dataType: string
+		lineageTag: 5f5cbac6-ca5b-4048-adc8-0fc2c03d733d
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_cuenta_programas de producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_ambitosinteres
+		dataType: string
+		lineageTag: 97fa02c0-c877-49a0-9198-c71948a7b5f0
+		summarizeBy: none
+		sourceColumn: dc_ambitosinteres
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_Cuenta_AmbitoInteres
+		dataType: string
+		lineageTag: 7f179abe-98db-4800-90d9-e2014adfb7d0
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_Cuenta_AmbitoInteres
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_ambitointeres
+		dataType: string
+		lineageTag: f2664699-5152-443e-87a8-21d279c4c8ee
+		summarizeBy: none
+		sourceColumn: ADD_ambitointeres
+
+		annotation SummarizationSetBy = Automatic
+
+	column AUX_dc_asociado
+		dataType: int64
+		formatString: 0
+		lineageTag: 59485a24-a01d-4f9b-b6f3-9d661635efd0
+		summarizeBy: none
+		sourceColumn: AUX_dc_asociado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cuentas-7bf5afc5-3a0a-451d-a81e-b35969a83d60 = m
+		mode: import
+		queryGroup: Hechos
+		source =
+				let
+				    Origen = src_OData_Cuentas,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"dc_nombrefiscal", "dc_asociado", "dc_sigit_moncuotaanual_base", "dc_programaproductoprioritario", "dc_programaproductosecundario", "accountid", "dc_cuota", "_dc_grupoactividad_value", "dc_datosbancarios", "dc_fechaalta", "name", "emailaddress1", "dc_cuota_base", "address1_country", "dc_tipoactividad", "dc_periodofacturacionasociado", "dc_sigit_moncuotaanual", "address1_city", "dc_fechabaja", "_dc_actividadempresa_value", "dc_cifdni", "_ownerid_value", "dc_actividad", "address1_stateorprovince", "telephone1", "dc_ActividadEmpresa", "dc_Grupoactividad", "statecode", "dc_ambitosinteres"}),
+				    #"Se expandió dc_ActividadEmpresa" = Table.ExpandRecordColumn(#"Otras columnas quitadas", "dc_ActividadEmpresa", {"dc_name"}, {"dc_ActividadEmpresa.dc_name"}),
+				    #"Se expandió dc_Grupoactividad" = Table.ExpandRecordColumn(#"Se expandió dc_ActividadEmpresa", "dc_Grupoactividad", {"dc_name"}, {"dc_Grupoactividad.dc_name"}),
+				    #"Formato name" = Table.AddColumn(#"Se expandió dc_Grupoactividad", "ADD_M_Formato_Cuenta_name", each if [name] = null then "En blanco" else if Value.FromText([name]) = null then "En blanco" else if Text.Start([name], 1) = " " then "Formato incorrecto. Primer caracter blanco" else if Text.Contains([name], "@") = true then "Formato incorrecto. Mail" else if [name] = Text.Upper([name]) then "Formato incorrecto. Mayúscula" else if [name] = Text.Lower([name]) then "Formato incorrecto. Minúscula" else if Text.Start([name], 1) <> Text.Upper(Text.Start([name], 1)) then "Formato incorrecto. Primera letra minúscula" else "Formato correcto", type text),
+				    #"Formato telephone" = Table.AddColumn(#"Formato name", "ADD_M_Formato_Cuenta_telephone", each if [telephone1] = null then "En blanco" else if Value.FromText([telephone1]) = null then "En blanco" else if Text.Select([telephone1], {"0".."9"}) = "" then "Formato incorrecto. Texto" else  "Formato correcto", type text),
+				    #"Formato nombre fiscal" = Table.AddColumn(#"Formato telephone", "ADD_M_Formato_Cuenta_nombre fiscal", each if [dc_nombrefiscal] = null then "En blanco" else if Value.FromText([dc_nombrefiscal]) = null then "En blanco" else if Text.Start([dc_nombrefiscal], 1) = " " then "Formato incorrecto. Primer caracter blanco" else if Text.Contains([dc_nombrefiscal], "@") = true then "Formato incorrecto. Mail" else if [dc_nombrefiscal] = Text.Upper([dc_nombrefiscal]) then "Formato incorrecto. Mayúscula" else if [dc_nombrefiscal] = Text.Lower([dc_nombrefiscal]) then "Formato incorrecto. Minúscula" else if Text.Start([dc_nombrefiscal], 1) <> Text.Upper(Text.Start([dc_nombrefiscal], 1)) then "Formato incorrecto. Primera letra minúscula" else "Formato correcto", type text),
+				    #"Formato DNI/NIF" = Table.AddColumn(#"Formato nombre fiscal", "ADD_M_Formato_Cuenta_DNI/NIF", each if [dc_cifdni] = null then "En blanco" else if Value.FromText([dc_cifdni]) = null then "En blanco" else if Text.Select([dc_cifdni], {"-","_",".","/","*","+","'","(",")"}) <> "" then "Formato incorrecto. Caracteres especiales" else if Text.Select([dc_cifdni], {"0".."9"}) = "" then "Formato incorrecto. Texto" else if Text.Select([dc_cifdni], {"a".."z"}) = "" and Text.Select([dc_cifdni], {"A".."Z"}) = "" then "Formato incorrecto. Números" else if Text.Length(Text.Upper(Text.Select([dc_cifdni], {"A".."Z"}))) = 1 and Text.Select(Text.Upper(Text.Start([dc_cifdni], 1)), {"A","B","C","D","E","F","G","H","P","Q","S","K","L", "M"}) <> "" and Text.Length(Text.Select([dc_cifdni], {"0".."9"})) = 8 then "Formato correcto. CIF Nacional" else if Text.Length(Text.Upper(Text.Select([dc_cifdni], {"A".."Z"}))) = 2 and Text.Select(Text.Upper(Text.Start([dc_cifdni], 1)), {"X","Y","Z"}) <> "" and Text.Length(Text.Select([dc_cifdni], {"0".."9"})) = 7 then "Formato correcto. NIE Nacional" else if Text.Select(Text.Start([dc_cifdni], 1), {"0".."9"}) <> "" and Text.Length(Text.Select([dc_cifdni], {"0".."9"})) = 8 and Text.Length(Text.Upper(Text.Select([dc_cifdni], {"A".."Z"}))) = 1 then "Formato correcto. DNI Nacional" else "Formato correcto", type text),
+				    #"Formato mail" = Table.AddColumn(#"Formato DNI/NIF", "ADD_M_Formato_Cuenta_emailaddress1", each if [emailaddress1] = null then "En blanco" else if Value.FromText([emailaddress1]) = null then "En blanco" else if Text.Contains([emailaddress1], "@") = false  then "Formato incorrecto. Sin @" else if Text.Contains([emailaddress1], "@") = true and Text.Contains((Text.AfterDelimiter([emailaddress1], "@")), ".") = false then "Formato incorrecto. Sin punto"  else if [emailaddress1] = Text.Upper([emailaddress1]) then "Formato incorrecto. Mayúscula" else if Text.Contains([emailaddress1], "@") = true and Text.Contains((Text.AfterDelimiter([emailaddress1], "@")), ".") = true then "Formato correcto" else "Desconocido", type text),
+				    #"Formato address1_city" = Table.AddColumn(#"Formato mail", "ADD_M_Formato_Cuenta_city", each if [address1_city] = null then "En blanco" else if Value.FromText([address1_city]) = null then "En blanco" else if Text.Start([address1_city], 1) = " " then "Formato incorrecto. Primer caracter blanco" else if Text.Contains([address1_city], "@") = true then "Formato incorrecto. Mail" else if [address1_city] = Text.Upper([address1_city]) then "Formato incorrecto. Mayúscula" else if [address1_city] = Text.Lower([address1_city]) then "Formato incorrecto. Minúscula" else if Text.Start([address1_city], 1) <> Text.Upper(Text.Start([address1_city], 1)) then "Formato incorrecto. Primera letra minúscula" else "Formato correcto", type text),
+				    #"Formato address1_country" = Table.AddColumn(#"Formato address1_city", "ADD_M_Formato_Cuenta_country", each if [address1_country] = null then "En blanco" else if Value.FromText([address1_country]) = null then "En blanco" else if Text.Start([address1_country], 1) = " " then "Formato incorrecto. Primer caracter blanco" else if Text.Contains([address1_country], "@") = true then "Formato incorrecto. Mail" else if [address1_country] = Text.Upper([address1_country]) then "Formato incorrecto. Mayúscula" else if [address1_country] = Text.Lower([address1_country]) then "Formato incorrecto. Minúscula" else if Text.Start([address1_country], 1) <> Text.Upper(Text.Start([address1_country], 1)) then "Formato incorrecto. Primera letra minúscula" else "Formato correcto", type text),
+				    #"Formato address1_provincia" = Table.AddColumn(#"Formato address1_country", "ADD_M_Formato_provincia", each if [address1_stateorprovince] = null then "En blanco" else if Value.FromText([address1_stateorprovince]) = null then "En blanco" else if Text.Start([address1_stateorprovince], 1) = " " then "Formato incorrecto. Primer caracter blanco" else if Text.Contains([address1_stateorprovince], "@") = true then "Formato incorrecto. Mail" else if [address1_stateorprovince] = Text.Upper([address1_stateorprovince]) then "Formato incorrecto. Mayúscula" else if [address1_stateorprovince] = Text.Lower([address1_stateorprovince]) then "Formato incorrecto. Minúscula" else if Text.Start([address1_stateorprovince], 1) <> Text.Upper(Text.Start([address1_stateorprovince], 1)) then "Formato incorrecto. Primera letra minúscula" else "Formato correcto", type text),
+				    #"Formato cuota" = Table.AddColumn(#"Formato address1_provincia", "ADD_M_Formato_Cuenta_cuota", each if [dc_cuota] = null then "En blanco" else if [dc_cuota] >= 0 then "Formato correcto" else  "Formato incorrecto", type text),
+				    #"Formato fechaalta" = Table.AddColumn(#"Formato cuota" , "ADD_M_Formato_Cuenta_fechaalta", each if [dc_fechaalta] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato fechabaja" = Table.AddColumn(#"Formato fechaalta" , "ADD_M_Formato_Cuenta_fechabaja", each if [dc_fechabaja] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato IBAN" = Table.AddColumn(#"Formato fechabaja", "ADD_M_Formato_Cuenta_IBAN", each if [dc_datosbancarios] = null then "En blanco" else if Value.FromText([dc_datosbancarios]) = null then "En blanco" else if Text.Select([dc_datosbancarios], {"-","_",".","/","*","+","'","(",")"}) <> "" then "Formato incorrecto. Caracteres especiales" else if Text.Select([dc_datosbancarios], {"0".."9"}) = "" then "Formato incorrecto. Sin digitos" else if Text.Select([dc_datosbancarios], {"a".."z"}) = "" and Text.Select([dc_datosbancarios], {"A".."Z"}) = "" then "Formato incorrecto. Sin texto" else if Text.Length(Text.Upper(Text.Select([dc_datosbancarios], {"A".."Z"}))) = 2 and Text.Length(Text.Select([dc_datosbancarios], {"0".."9"})) = 22 then "Formato correcto. IBAN Nacional" else "Formato incorrecto", type text),
+				    #"Formato actividad" = Table.AddColumn(#"Formato IBAN" , "ADD_M_Formato_Cuenta_actividad", each if [dc_ActividadEmpresa.dc_name] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato grupoactividad" = Table.AddColumn(#"Formato actividad" , "ADD_M_Formato_Cuenta_grupo actividad", each if [dc_Grupoactividad.dc_name] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato asociado" = Table.AddColumn(#"Formato grupoactividad" , "ADD_M_Formato_Cuenta_asociado", each if [dc_asociado] = null then "En blanco" else if [dc_asociado] = true then "Sí" else if [dc_asociado] = false then "No" else "Formato incorrecto", type text),
+				    #"Formato programa prod prio" = Table.AddColumn(#"Formato asociado", "ADD_M_Formato_cuenta_programas de producto prioritario", each if [dc_programaproductoprioritario] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato programa prod" = Table.AddColumn(#"Formato programa prod prio", "ADD_M_Formato_cuenta_programas de producto", each if [dc_programaproductosecundario] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato ambito interes" = Table.AddColumn(#"Formato programa prod", "ADD_M_Formato_Cuenta_AmbitoInteres", each if [dc_ambitosinteres] = null then "En blanco" else "Formato correcto"),
+				    #"ambitointeres si no" = Table.AddColumn(#"Formato ambito interes", "ADD_ambitointeres", each if [dc_ambitosinteres] = null then "No" else "Sí"),
+				    URL = Table.AddColumn(#"ambitointeres si no", "URL", each "https://visitvalencia.crm4.dynamics.com/main.aspx?appid=623e44ab-77dc-e811-a962-000d3a2cb88d&pagetype=entityrecord&etn=account&id="&[accountid], type text),
+				    #"Filas ordenadas por name" = Table.Sort(URL,{{"name", Order.Ascending}}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Filas ordenadas por name", "Índice", 1, 1, Int64.Type),
+				    Duplicados = Table.AddColumn(#"Índice agregado", "ADD_Duplicados", each [emailaddress1]&[name]),
+				    #"Replaced Value" = Table.ReplaceValue(Duplicados,"948170000","València Convention Bureau",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","948170001","Gastronomía",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","948170002","Shopping",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","948170003","Cultura y Ocio",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","948170004","València Sports",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","948170005","València Medical Destination",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","948170006","FILM OFFICE",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","948170007","Naturaleza",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","948170008","Idiomático / Estudios",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Replaced Value8",",",", ",Replacer.ReplaceText,{"dc_programaproductosecundario"}),
+				    AUX_dc_asociado = Table.AddColumn(#"Valor reemplazado", "AUX_dc_asociado", each if [dc_asociado] = true then 1 else if [dc_asociado] = false then 2 else 3,  Int64.Type)
+				in
+				    AUX_dc_asociado
+
+	annotation PBI_ResultType = Exception
+

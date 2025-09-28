@@ -1,0 +1,59 @@
+table ES_facts
+	lineageTag: e541e3cf-1a6f-4bdc-a262-37079cd5cf72
+
+	column Importe
+		dataType: int64
+		formatString: 0
+		lineageTag: 236eb6c2-71d7-4d9f-b66e-1aecf1e98c4d
+		summarizeBy: sum
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cuenta
+		dataType: int64
+		formatString: 0
+		lineageTag: 259559c7-5ec4-4e2a-9344-bb314dd831ba
+		summarizeBy: none
+		sourceColumn: Cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c42d22b2-bf80-4c81-92ec-57782deb8ff7
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 91e23d38-3bde-47f7-965d-907fe00ffd75
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ES_facts = m
+		mode: import
+		queryGroup: FACT
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\InésBenachesMartínez\Documents\Induvalis\fact_finanzas.xlsx"), null, true),
+				    #"dats finanzas_Sheet" = Source{[Item="dats finanzas",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"dats finanzas_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Cuenta", Int64.Type}, {"Importe", Int64.Type}, {"Company", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

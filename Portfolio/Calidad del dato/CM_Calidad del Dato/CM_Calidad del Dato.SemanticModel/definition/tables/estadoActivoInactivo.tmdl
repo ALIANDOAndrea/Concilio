@@ -1,0 +1,32 @@
+table estadoActivoInactivo
+	lineageTag: 7526bb5d-ff21-4eb8-8d93-36752ef6029d
+
+	column statecode
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c90bf83-f341-480c-a6e1-31ab17c6316c
+		summarizeBy: none
+		sourceColumn: statecode
+
+		annotation SummarizationSetBy = Automatic
+
+	column activo/inactivo
+		dataType: string
+		lineageTag: 435cd4d1-b338-4ade-9195-b0d5e7c3f7c9
+		summarizeBy: none
+		sourceColumn: activo/inactivo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition estadoActivoInactivo-f77cea78-18e4-4860-ac66-479c45ba7f81 = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfLMS0wuySzLV4rViVYyAAo4QrmxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [statecode = _t, #"activo/inactivo" = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"statecode", Int64.Type}, {"activo/inactivo", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

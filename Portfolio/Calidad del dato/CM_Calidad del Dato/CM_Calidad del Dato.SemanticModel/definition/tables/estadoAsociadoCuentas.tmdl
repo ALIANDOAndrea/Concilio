@@ -1,0 +1,37 @@
+table estadoAsociadoCuentas
+	lineageTag: 551af667-79f2-4882-87ff-868beb0d7189
+
+	column accountid
+		dataType: string
+		lineageTag: 5bd51e1e-4b70-4434-a946-f95269ac92ee
+		summarizeBy: none
+		sourceColumn: accountid
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_asociado
+		dataType: int64
+		formatString: 0
+		lineageTag: 851b6160-ef06-4397-99ef-6b5996dd33f8
+		summarizeBy: none
+		sourceColumn: dc_asociado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition estadoAsociadoCuentas-dbf25507-46f8-4a64-865d-26955ddbb2f0 = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = src_OData_Cuentas,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"accountid", "dc_asociado"}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Otras columnas quitadas", "AUX_dc_asociado", each if [dc_asociado] = true then 1 else 2, Int64.Type),
+				    #"Otras columnas quitadas1" = Table.SelectColumns(#"Columna condicional agregada",{"accountid", "AUX_dc_asociado"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Otras columnas quitadas1",{{"AUX_dc_asociado", "AUX_dc_asociado"}}),
+				    #"Consulta anexada" = Table.Combine({#"Columnas con nombre cambiado", aux_estadoAsociadoCuentas}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Consulta anexada",{{"AUX_dc_asociado", "dc_asociado"}})
+				in
+				    #"Columnas con nombre cambiado1"
+
+	annotation PBI_ResultType = Table
+

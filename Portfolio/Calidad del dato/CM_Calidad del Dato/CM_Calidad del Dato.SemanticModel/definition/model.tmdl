@@ -1,0 +1,80 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Hechos
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup Dimensiones
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup SRC
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Estadísticas
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup MEDIDAS
+
+	annotation PBI_QueryGroupOrder = 5
+
+annotation PBI_QueryOrder = ["Contactos","Cuentas","Recursos turisticos","Selector Contactos_M","Selector Cuentas_M","Selector Rec Tur_M","Propietarios","EstadoDiagnostico","Gr_BrandManagement","Producto prioritario_Cuentas","tipoContacto","estadoActivoInactivo","estadoAsociado","src_OData_Contactos","src_OData_Cuentas","src_sharepint_Gr_APromocion","std_Contactos","std_Cuentas","estadoAsociadoCuentas","aux_estadoAsociadoCuentas","Orden Cuentas_M","src_sharepint_Gr_BrandManagement","Medidas","Medidas Formato","Medidas Visuales"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["CalcGroup","DevMode"]
+
+ref table Cuentas
+ref table DateTableTemplate_b52f32b7-b832-49cf-b88e-101674c652da
+ref table LocalDateTable_0a18be72-d51d-474a-a474-a9d9affe2123
+ref table LocalDateTable_8b75bbcd-8522-494e-8ef2-c049fee89e48
+ref table Contactos
+ref table 'Recursos turisticos'
+ref table 'Selector Contactos_M'
+ref table 'Selector Cuentas_M'
+ref table 'Selector Rec Tur_M'
+ref table Propietarios
+ref table 'Producto prioritario_Cuentas'
+ref table EstadoDiagnostico
+ref table Gr_BrandManagement
+ref table estadoActivoInactivo
+ref table tipoContacto
+ref table estadoAsociado
+ref table estadoAsociadoCuentas
+ref table Medidas
+ref table 'Medidas Formato'
+ref table 'Medidas Visuales'
+ref table 'Grupo de cálculo'
+
+ref role 'Laura Llopis'
+ref role 'Miriam Mascarós'
+ref role 'Eva Fernández'
+ref role 'Leticia Colomer'
+ref role 'Máximo Caletrio'
+ref role 'Manuel Ferris'
+ref role 'María Terrén'
+ref role 'Amaya Ráez'
+ref role 'David Gómez'
+ref role 'David Arlandis'
+ref role 'Desirée Stenderup'
+ref role 'Admin.'
+ref role 'Marta Suárez'
+ref role 'Lola Giner'
+ref role 'María Gómez'
+ref role Gr_APromocion
+
+ref cultureInfo es-ES
+

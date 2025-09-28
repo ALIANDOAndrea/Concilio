@@ -1,0 +1,39 @@
+table viz_Tema
+	lineageTag: 8908bd13-ed3e-4a99-aef7-0b0b3d656b66
+
+	column Color
+		dataType: string
+		lineageTag: 18e04150-119b-4869-bde4-31ac07d53ba6
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atributo
+		dataType: string
+		lineageTag: 5ee85d0c-6227-4aa8-963d-78e853086234
+		summarizeBy: none
+		sourceColumn: Atributo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Tema = m
+		mode: import
+		queryGroup: VIZ
+		source =
+				let
+				    Origen = src_json_Theme_aliando,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"dataColors"}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Otras columnas quitadas", "Índice", 1, 1, Int64.Type),
+				    #"Personalizada agregada" = Table.AddColumn(#"Índice agregado", "Atributo", each "Color " & Text.From([Índice]), type text),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Personalizada agregada",{"Índice"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"dataColors", "Color"}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Color", type text}}),
+				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", aux_Tema})
+				in
+				    #"Consulta anexada"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

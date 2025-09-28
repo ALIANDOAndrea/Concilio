@@ -1,0 +1,84 @@
+expression src_local_json_tema =
+		let
+		    ruta = Raiz & "\Plantilla Informe PBI.Report\MEDIA\Tema.json",
+		    Origen = Json.Document(File.Contents(ruta)),
+		    #"Convertida en tabla" = Table.FromRecords({Origen})
+		in
+		    #"Convertida en tabla"
+	lineageTag: 541cdfce-64cf-4e0a-aea4-779426f6ac47
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_Tema =
+		let
+		    Origen = src_json_Theme_aliando,
+		    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"bad", "neutral", "good", "minimum", "center", "maximum"}),
+		    #"Encabezados con nivel disminuido" = Table.DemoteHeaders(#"Otras columnas quitadas"),
+		    #"Tabla transpuesta" = Table.Transpose(#"Encabezados con nivel disminuido"),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tabla transpuesta",{{"Column2", "Color"}, {"Column1", "Atributo"}}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Atributo", type text}, {"Color", type text}}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Tipo cambiado",{"Atributo", "Color"})
+		in
+		    #"Removed Other Columns"
+	lineageTag: 4b0fbb6e-d377-407f-a5b8-237cf5897278
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+/// Cambiar por el lugar donde vas a guardar tu informe
+expression Raiz = "C:\Users\InésBenachesMartínez\ejemplos e ideas\PLANTILLA INICIO PBI" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ed892b77-eab7-41b1-8826-056ace0fa835
+	queryGroup: PARÁMETROS
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
+expression src_manual_ejemplo =
+		let
+		    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dZPLboMwEEV/BXnVSlnExthkmT7S9JG0aRddAAtXsgiKw4JCmvx9sV3wVBpYmZGP5/recZaRrTpqMiOR/XLyoc85sb85WZZ6WK51Ve7b6Kqqr4fS51/JfH3bWjHLyNLo83CSPWvj90YRp6Es+bimcu64G920OMdCWaSBE8Jxt6oxKBcDru8xckniuDt10ji3ABwD/aTj7o25QG41cnOgUwSOccetGlXjXIxz1Ot8+NE4xwTggJ+MOm6t6gN+P6BTUuBL6rjH03+dI5fEuC/S63xShwk/YX7BW8pjxz2rVqP34xLn+nws99JN9eMT+fl+m0ujcD9hDkDzwvuy1dXEnIEcei9CPz/Xr0fV4FwKODCf3Pv5pkrclxi8IyGBL57bdRWeH4NzDXKX/h29d+0e9wXoFOB+vY6i+AU=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t, Column2 = _t, Column3 = _t, Column4 = _t, Column5 = _t])
+		in
+		    Origen
+	lineageTag: 69a9e041-883f-41fa-af64-2054e9a138de
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'src_manual_Clasificación IMC' =
+		let
+		    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bY8xDsIwDEWvEmVOJRO3Elnp1KEwMJYOaRukoNKgVkjciyNwMewkYxf/2H56crpO1rPd/N2PdvS/7yKVbNqaams/XP0ie9XJk30E8XJboNntDYDj4agqaihKQwkRO4f1aec0rgpdKl5xmDyL1DUMq8syXSkotEmgSaBO2GVwm5/sJPhCJxraICgQBSYvZi/CLh55tmOyY7bjvj3y8WuuBL4WuNKz7/8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"(en blanco)" = _t, #"(en blanco).1" = _t, Columna1 = _t, Columna2 = _t])
+		in
+		    Origen
+	lineageTag: 49f8e6b5-243a-4fa7-9722-1c44be07e9b2
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_json_Theme_aliando =
+		let
+		    Source = Json.Document(File.Contents("C:\Users\InésBenachesMartínez\myCloudDoor\mSI - BizzApps - BI Docs - Documentos\BI Docs\Plantillas\Theme_aliando.json")),
+		    #"Converted to Table" = Table.FromRecords({Source}),
+		    #"Expanded dataColors" = Table.ExpandListColumn(#"Converted to Table", "dataColors"),
+		    #"Expanded textClasses" = Table.ExpandRecordColumn(#"Expanded dataColors", "textClasses", {"label", "callout", "title", "header"}, {"textClasses.label", "textClasses.callout", "textClasses.title", "textClasses.header"}),
+		    #"Expanded textClasses.label" = Table.ExpandRecordColumn(#"Expanded textClasses", "textClasses.label", {"fontFace"}, {"textClasses.label.fontFace"}),
+		    #"Expanded textClasses.callout" = Table.ExpandRecordColumn(#"Expanded textClasses.label", "textClasses.callout", {"fontFace"}, {"textClasses.callout.fontFace"}),
+		    #"Expanded textClasses.title" = Table.ExpandRecordColumn(#"Expanded textClasses.callout", "textClasses.title", {"fontFace"}, {"textClasses.title.fontFace"}),
+		    #"Expanded textClasses.header" = Table.ExpandRecordColumn(#"Expanded textClasses.title", "textClasses.header", {"fontFace"}, {"textClasses.header.fontFace"})
+		in
+		    #"Expanded textClasses.header"
+	lineageTag: ed89b5f0-c358-4444-b9b7-e8be0d1455e7
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

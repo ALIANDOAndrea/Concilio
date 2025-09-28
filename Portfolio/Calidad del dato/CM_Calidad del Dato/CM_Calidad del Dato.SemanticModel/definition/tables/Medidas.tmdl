@@ -1,0 +1,2190 @@
+table Medidas
+	lineageTag: 0d36561c-4e04-456c-82a6-162d1d8b9676
+
+	measure 'txt_Ancho columna' = REPT("|", 35)
+		lineageTag: dbf8160e-3378-47a6-bbc9-65c26be148f2
+
+	measure 'RecTur_%_Nº Filas' =
+			
+			[RecTur_Nº Filas] / [RecTur_Nº Filas_ALL]
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Recursos Turísticos
+		lineageTag: b55d4608-0dfd-4730-b79c-4a97a27731b8
+
+		changedProperty = FormatString
+
+	measure 'RecTur_Nº Filas' =
+			
+			VAR REC = COUNTROWS ( 'Recursos turisticos' )
+			RETURN
+			IF(REC = BLANK(), 0, REC)
+		formatString: 0
+		displayFolder: Recursos Turísticos
+		lineageTag: 3c71602c-8133-4022-a1c0-31603fda71a9
+
+	measure 'RecTur_Nº Filas_ALL' =
+			
+			COUNTROWS ( ALL('Recursos turisticos') )
+		formatString: 0
+		displayFolder: Recursos Turísticos
+		lineageTag: 818fc572-bec3-4710-8019-04fc3c58cc29
+
+	measure 'RecTur_Run to BC' =
+			
+			IF(ISCROSSFILTERED('Recursos turisticos'), "Ir a " & SELECTEDVALUE('Recursos turisticos'[IndexName]), "Dynamics 365")
+		displayFolder: Recursos Turísticos
+		lineageTag: a3f07ef2-efff-49c7-be61-885ca306599c
+
+	measure 'SWITCH Campo' =
+			
+			IF( [SWITCH Formato] = BLANK(), BLANK(),
+			SWITCH (
+			    SELECTEDVALUE ( 'Selector Contactos_M'[Campo] ),
+			    "Nombre",
+			        SELECTEDVALUE(Contactos[firstname]),
+			    "Apellidos",
+			        SELECTEDVALUE(Contactos[lastname]),
+			    "Email",
+			        SELECTEDVALUE(Contactos[emailaddress1]),
+			    "Tipo de contacto",
+			        SELECTEDVALUE(Contactos[sth_tipodecontactoname]),
+			    "Cargo",
+			        SELECTEDVALUE(Contactos[jobtitle]),
+			    "Nombre de la compañía",
+			        SELECTEDVALUE(Contactos[sth_NombredelaCompania]),
+			    "Teléfono fijo",
+			        SELECTEDVALUE(Contactos[telephone1]),
+			    "Móvil",
+			        SELECTEDVALUE(Contactos[mobilephone]),
+			    "Ciudad",
+			        SELECTEDVALUE(Contactos[address1_city]),
+			    "País",
+			        SELECTEDVALUE(Contactos[address1_country]),
+			    BLANK()
+			))
+		displayFolder: SWITCH
+		lineageTag: 9730cb0a-ec14-4b91-b805-6eb447b8270a
+
+	measure 'SWITCH Count Formato' = ```
+			
+			VAR Seleccionado =
+			    SELECTEDVALUE ( 'Selector Contactos_M'[Campo] )
+			VAR Formatos =
+			    CALCULATETABLE (
+			        VALUES ( 'Selector Contactos_M'[Formato] ),
+			        'Selector Contactos_M'[Campo] = Seleccionado
+			    )
+			RETURN
+			    SWITCH (
+			        Seleccionado,
+			        "Nombre",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_firstname] IN Formatos
+			            ),
+			        "Apellidos",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_lastname] IN Formatos
+			            ),
+			        "Email",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_emailaddress1] IN Formatos
+			            ),
+			        "Tipo de contacto",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_Tipo de contacto] IN Formatos
+			            ),
+			        "Cargo",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_Cargo] IN Formatos
+			            ),
+			        "Nombre de la compañía",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_NombreCompania] IN Formatos
+			            ),
+			        "Teléfono fijo",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_telephone] IN Formatos
+			            ),
+			        "Móvil",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_mobilephone] IN Formatos
+			            ),
+			        "Ciudad",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_city] IN Formatos
+			            ),
+			        "País",
+			            CALCULATE (
+			                [Contactos_Nº Filas],
+			                Contactos[ADD_M_Formato_country] IN Formatos
+			            ),
+			        "Seleccionar campo"
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: SWITCH
+		lineageTag: 730325cd-e0fa-4486-904b-dfc906dcc1b6
+
+		changedProperty = FormatString
+
+	measure 'SWITCH Count_%_Formato' = ```
+			
+			VAR Seleccionado =
+			    SELECTEDVALUE ( 'Selector Contactos_M'[Campo] )
+			VAR Formatos =
+			    CALCULATETABLE (
+			        VALUES ( 'Selector Contactos_M'[Formato] ),
+			        'Selector Contactos_M'[Campo] = Seleccionado
+			    )
+			RETURN
+			    SWITCH (
+			        Seleccionado,
+			        "Nombre",
+			            CALCULATE (
+			                [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_firstname] IN Formatos
+			            ),
+			        "Apellidos",
+			            CALCULATE (
+			               [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_lastname] IN Formatos
+			            ),
+			        "Email",
+			            CALCULATE (
+			               [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_emailaddress1] IN Formatos
+			            ),
+			        "Tipo de contacto",
+			            CALCULATE (
+			               [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_Tipo de contacto] IN Formatos
+			            ),
+			        "Cargo",
+			            CALCULATE (
+			               [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_Cargo] IN Formatos
+			            ),
+			        "Nombre de la compañía",
+			            CALCULATE (
+			               [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_NombreCompania] IN Formatos
+			            ),
+			        "Teléfono fijo",
+			            CALCULATE (
+			                [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_telephone] IN Formatos
+			            ),
+			        "Móvil",
+			            CALCULATE (
+			                [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_mobilephone] IN Formatos
+			            ),
+			        "Ciudad",
+			            CALCULATE (
+			               [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_city] IN Formatos
+			            ),
+			        "País",
+			            CALCULATE (
+			               [Contactos_%_Nº Filas],
+			                Contactos[ADD_M_Formato_country] IN Formatos
+			            ),
+			        "Seleccionar campo"
+			    )
+			
+			```
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: SWITCH
+		lineageTag: f69b6d68-8a8a-4733-8b31-5cc17c4b379e
+
+		changedProperty = FormatString
+
+	measure 'SWITCH Formato' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Selector Contactos_M'[Campo] ),
+			    "Nombre",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_firstname] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_firstname] ),
+			            BLANK ()
+			        ),
+			    "Apellidos",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_lastname] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_lastname] ),
+			            BLANK ()
+			        ),
+			    "Email",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_emailaddress1] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_emailaddress1] ),
+			            BLANK ()
+			        ),
+			    "Tipo de contacto",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_Tipo de contacto] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_Tipo de contacto] ),
+			            BLANK ()
+			        ),
+			    "Cargo",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_Cargo] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_Cargo] ),
+			            BLANK ()
+			        ),
+			    "Nombre de la compañía",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_NombreCompania] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_NombreCompania] ),
+			            BLANK ()
+			        ),
+			    "Teléfono fijo",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_telephone] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_telephone] ),
+			            BLANK ()
+			        ),
+			    "Móvil",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_mobilephone] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_mobilephone] ),
+			            BLANK ()
+			        ),
+			    "Ciudad",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_city] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_city] ),
+			            BLANK ()
+			        ),
+			    "País",
+			        IF (
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_country] )
+			                IN VALUES ( 'Selector Contactos_M'[Formato] ),
+			            SELECTEDVALUE ( Contactos[ADD_M_Formato_country] ),
+			            BLANK ()
+			        ),
+			    BLANK()
+			)
+		displayFolder: SWITCH
+		lineageTag: 17a96790-2504-46ef-a86b-8c32a0ceb1d0
+
+	measure SWITCH_Contactos_Blank_% =
+			
+			VAR SelectCampo =
+			    VALUES ( 'Selector Contactos_M'[Campo] )
+			VAR NumCampos =
+			    IF (
+			        ISCROSSFILTERED ( 'Selector Contactos_M'[Campo] )
+			            || ISCROSSFILTERED ( 'Selector Contactos_M'[Formato] ),
+			        SWITCH (
+			            TRUE (),
+			            SelectCampo = "Nombre", [Contactos_firstname_Blank_%],
+			            SelectCampo = "Apellidos", [Contactos_lastname_Blank_%],
+			            SelectCampo = "Email", [Contactos_mail1_Blank_%],
+			            SelectCampo = "Teléfono fijo", [Contactos_Telephone1_Blank_%],
+			            SelectCampo = "Móvil", [Contactos_mobilephone_Blank_%],
+			            SelectCampo = "Ciudad", [Contactos_city_Blank_%],
+			            SelectCampo = "País", [Contactos_country_Blank_%],
+			            BLANK ()
+			        ),
+			        "Seleccionar campo"
+			    )
+			RETURN
+			    IF (
+			        HASONEFILTER ( 'Selector Contactos_M'[Campo] ),
+			        NumCampos,
+			        "Seleccionar"
+			    )
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		displayFolder: SWITCH
+		lineageTag: a0a456b4-5736-4b64-a865-2eac1b9d41d3
+
+		changedProperty = FormatString
+
+	measure 'SWITCH_Contactos_Formato correcto_%' =
+			
+			VAR SelectCampo =
+			    VALUES ( 'Selector Contactos_M'[Campo] )
+			VAR NumCampos =
+			    IF (
+			        ISCROSSFILTERED ( 'Selector Contactos_M'[Campo] )
+			            || ISCROSSFILTERED ( 'Selector Contactos_M'[Formato] ),
+			        SWITCH (
+			            TRUE (),
+			            SelectCampo = "Nombre", [Contactos_firstname_Formato correcto_%],
+			            SelectCampo = "Apellidos", [Contactos_lastname_Formato correcto_%],
+			            SelectCampo = "Email", [Contactos_mail1_Formato correcto_%],
+			            SelectCampo = "Teléfono fijo", [Contactos_Telephone1_Formato correcto_%],
+			            SelectCampo = "Móvil", [Contactos_mobilephone_Formato correcto_%],
+			            SelectCampo = "Ciudad", [Contactos_city_Formato correcto_%],
+			            SelectCampo = "País", [Contactos_country_Formato correcto_%],
+			            BLANK ()
+			        ),
+			        "Seleccionar campo"
+			    )
+			RETURN
+			    IF (
+			        HASONEFILTER ( 'Selector Contactos_M'[Campo] ),
+			        NumCampos,
+			        "Seleccionar"
+			    )
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		displayFolder: SWITCH
+		lineageTag: a861d28c-777d-470c-8386-31cd3e0ccf9b
+
+		changedProperty = FormatString
+
+	measure 'SWITCH_Contactos_Formato incorrecto' =
+			
+			VAR SelectCampo =
+			    VALUES ( 'Selector Contactos_M'[Campo] )
+			VAR NumCampos =
+			    IF (
+			        ISCROSSFILTERED ( 'Selector Contactos_M'[Campo] )
+			            || ISCROSSFILTERED ( 'Selector Contactos_M'[Formato] ),
+			        SWITCH (
+			            TRUE (),
+			            SelectCampo = "Nombre", [Contactos_firstname_Formato incorrecto],
+			            SelectCampo = "Apellidos", [Contactos_lastname_Formato incorrecto],
+			            SelectCampo = "Email", [Contactos_mail1_Formato incorrecto],
+			            SelectCampo = "Teléfono fijo", [Contactos_Telephone1_Formato incorrecto],
+			            SelectCampo = "Móvil", [Contactos_mobilephone_Formato incorrecto],
+			            SelectCampo = "Ciudad", [Contactos_city_Formato incorrecto],
+			            SelectCampo = "País", [Contactos_country_Formato incorrecto],
+			            BLANK ()
+			        ),
+			        "Seleccionar campo"
+			    )
+			RETURN
+			    IF (
+			        HASONEFILTER ( 'Selector Contactos_M'[Campo] ),
+			        NumCampos,
+			        "Seleccionar campos"
+			    )
+		formatString: #,0
+		displayFolder: SWITCH
+		lineageTag: 6fe98258-8cfe-4f39-a1c8-ea738b46799a
+
+		changedProperty = FormatString
+
+	measure 'SWITCH_Contactos_Formato incorrecto_%' =
+			
+			VAR SelectCampo =
+			    VALUES ( 'Selector Contactos_M'[Campo] )
+			VAR NumCampos =
+			    IF (
+			        ISCROSSFILTERED ( 'Selector Contactos_M'[Campo] )
+			            || ISCROSSFILTERED ( 'Selector Contactos_M'[Formato] ),
+			        SWITCH (
+			            TRUE (),
+			            SelectCampo = "Nombre", [Contactos_firstname_Formato incorrecto_%],
+			            SelectCampo = "Apellidos", [Contactos_lastname_Formato incorrecto_%],
+			            SelectCampo = "Email", [Contactos_mail1_Formato incorrecto_%],
+			            SelectCampo = "Teléfono fijo", [Contactos_Telephone1_Formato incorrecto_%],
+			            SelectCampo = "Móvil", [Contactos_mobilephone_Formato incorrecto_%],
+			            SelectCampo = "Ciudad", [Contactos_city_Formato incorrecto_%],
+			            SelectCampo = "País", [Contactos_country_Formato incorrecto_%],
+			            BLANK ()
+			        ),
+			        "Seleccionar campo"
+			    )
+			RETURN
+			    IF (
+			        HASONEFILTER ( 'Selector Contactos_M'[Campo] ),
+			        NumCampos,
+			        "Seleccionar"
+			    )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: SWITCH
+		lineageTag: 9a8588dd-b0da-45b6-aac8-688e2941b52a
+
+		changedProperty = FormatString
+
+	measure 'SWITCH_Cuentas_%_Count Formato_Asociado' = ```
+			
+			VAR Seleccionado =
+			    SELECTEDVALUE ( 'Selector Cuentas_M'[Campo] )
+			VAR Formatos =
+			    CALCULATETABLE (
+			        VALUES ( 'Selector Cuentas_M'[Formato] ),
+			        'Selector Cuentas_M'[Campo] = Seleccionado
+			    )
+			
+			RETURN
+			    SWITCH (
+			        Seleccionado,
+			        "Nombre comercial",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_name] IN Formatos
+			            ),
+			        "CIF/NIF",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_DNI/NIF] IN Formatos
+			            ),
+			        "Cuota asociado",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_cuota] IN Formatos
+			            ),
+			        "Fecha de alta asociado",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_fechaalta] IN Formatos
+			            ),
+			        "Fecha de baja asociado",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_fechabaja] IN Formatos
+			            ),
+			        "Nº Cuenta bancaria",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_IBAN] IN Formatos
+			            ),
+			        "Grupo de actividad",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_grupo actividad] IN Formatos
+			            ),
+			        "Actividad",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_actividad] IN Formatos
+			            ),
+			        "Teléfono",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_telephone] IN Formatos
+			            ),
+			        "Correo electrónico",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_emailaddress1] IN Formatos
+			            ),
+			        "Ciudad",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_city] IN Formatos
+			            ),
+			        "Provincia",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_provincia] IN Formatos
+			            ),
+			        "País",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_country] IN Formatos
+			            ),
+			        "Nombre fiscal",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_nombre fiscal] IN Formatos
+			            ),
+			        "Asociado",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_asociado] IN Formatos
+			            ),
+			        "Programas de producto prioritario",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_cuenta_programas de producto prioritario] IN Formatos
+			            ),
+			        "Programas de producto",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_cuenta_programas de producto] IN Formatos
+			            ),
+			        "Ámbito de interés",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_Asociado],
+			                Cuentas[ADD_M_Formato_Cuenta_AmbitoInteres] IN Formatos
+			            ),
+			        "Seleccionar campos"
+			    )
+			
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: SWITCH
+		lineageTag: 4dacf32f-8de7-4a9b-9743-a6122362ca57
+
+		changedProperty = FormatString
+
+	measure 'SWITCH_Cuentas_%_Count Formato_NoAsociado' = ```
+			
+			VAR Seleccionado =
+			    SELECTEDVALUE ( 'Selector Cuentas_M'[Campo] )
+			VAR Formatos =
+			    CALCULATETABLE (
+			        VALUES ( 'Selector Cuentas_M'[Formato] ),
+			        'Selector Cuentas_M'[Campo] = Seleccionado
+			    )
+			
+			RETURN
+			    SWITCH (
+			        Seleccionado,
+			        "Nombre comercial",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_name] IN Formatos
+			            ),
+			        "CIF/NIF",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_DNI/NIF] IN Formatos
+			            ),
+			        "Cuota asociado",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_cuota] IN Formatos
+			            ),
+			        "Fecha de alta asociado",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_fechaalta] IN Formatos
+			            ),
+			        "Fecha de baja asociado",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_fechabaja] IN Formatos
+			            ),
+			        "Nº Cuenta bancaria",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_IBAN] IN Formatos
+			            ),
+			        "Grupo de actividad",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_grupo actividad] IN Formatos
+			            ),
+			        "Actividad",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_actividad] IN Formatos
+			            ),
+			        "Teléfono",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_telephone] IN Formatos
+			            ),
+			        "Correo electrónico",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_emailaddress1] IN Formatos
+			            ),
+			        "Ciudad",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_city] IN Formatos
+			            ),
+			        "Provincia",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_provincia] IN Formatos
+			            ),
+			        "País",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_country] IN Formatos
+			            ),
+			        "Nombre fiscal",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_nombre fiscal] IN Formatos
+			            ),
+			        "Asociado",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_asociado] IN Formatos
+			            ),
+			        "Programas de producto prioritario",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_cuenta_programas de producto prioritario] IN Formatos
+			            ),
+			        "Programas de producto",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_cuenta_programas de producto] IN Formatos
+			            ),
+			        "Ámbito de interés",
+			            CALCULATE (
+			                [Cuentas_%_Nº Filas_NoAsociado],
+			                Cuentas[ADD_M_Formato_Cuenta_AmbitoInteres] IN Formatos
+			            ),
+			        "Seleccionar campos"
+			    )
+			
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: SWITCH
+		lineageTag: 609447af-dc62-4082-9f9a-e437756c0639
+
+		changedProperty = FormatString
+
+	measure SWITCH_Cuentas_Campo_Asociado = ```
+			
+			VAR __resultado = 
+			IF(
+			    [SWITCH_Cuentas_Formato_Asociado] = BLANK(), 
+			    BLANK(), 
+			    SWITCH (
+			        SELECTEDVALUE ( 'Selector Cuentas_M'[Campo] ),
+			        "Nombre comercial",
+			            SELECTEDVALUE(Cuentas[name]),
+			        "Grupo de actividad",
+			            SELECTEDVALUE(Cuentas[dc_Grupoactividad.dc_name]),
+			        "Actividad",
+			            SELECTEDVALUE(Cuentas[dc_ActividadEmpresa.dc_name]),
+			        "Teléfono",
+			            SELECTEDVALUE(Cuentas[telephone1]),
+			        "Correo electrónico",
+			            SELECTEDVALUE(Cuentas[emailaddress1]),
+			        "Ciudad",
+			            SELECTEDVALUE(Cuentas[address1_city]),
+			        "Provincia",
+			            SELECTEDVALUE(Cuentas[address1_stateorprovince]),
+			        "País",
+			            SELECTEDVALUE(Cuentas[address1_country]),
+			        "Nombre fiscal",
+			            SELECTEDVALUE(Cuentas[dc_nombrefiscal]),
+			        "CIF/NIF",
+			            SELECTEDVALUE(Cuentas[dc_cifdni]),
+			        "Cuota asociado",
+			            SELECTEDVALUE(Cuentas[dc_cuota]),
+			        "Fecha de alta asociado",
+			            SELECTEDVALUE(Cuentas[dc_fechaalta]),
+			        "Fecha de baja asociado",
+			            SELECTEDVALUE(Cuentas[dc_fechabaja]),
+			        "Nº Cuenta bancaria",
+			            SELECTEDVALUE(Cuentas[dc_datosbancarios]),
+			        "Programas de producto prioritario",
+			            SELECTEDVALUE(Cuentas[ProductoPrioritario_Name]),
+			        "Programas de producto",
+			            SELECTEDVALUE(Cuentas[dc_programaproductosecundario]),
+			        BLANK()
+			    )
+			)
+			RETURN
+			__resultado
+			```
+		displayFolder: SWITCH
+		lineageTag: 019be2c3-dec5-428c-960e-9afacacb4f6b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SWITCH_Cuentas_Campo_NoAsociado = ```
+			
+			IF([SWITCH_Cuentas_Formato_Asociado] = BLANK(), BLANK(), 
+			SWITCH (
+			    SELECTEDVALUE ( 'Selector Cuentas_M'[Campo] ),
+			    "Nombre comercial",
+			        SELECTEDVALUE(Cuentas[name]),
+			    "Grupo de actividad",
+			        SELECTEDVALUE(Cuentas[dc_Grupoactividad.dc_name]),
+			    "Actividad",
+			        SELECTEDVALUE(Cuentas[dc_ActividadEmpresa.dc_name]),
+			    "Teléfono",
+			        SELECTEDVALUE(Cuentas[telephone1]),
+			    "Correo electrónico",
+			        SELECTEDVALUE(Cuentas[emailaddress1]),
+			    "Ciudad",
+			        SELECTEDVALUE(Cuentas[address1_city]),
+			    "País",
+			        SELECTEDVALUE(Cuentas[address1_country]),
+			    "Ámbito de interés",
+			        SELECTEDVALUE(Cuentas[ADD_ambitointeres]),
+			    BLANK()
+			))
+			```
+		displayFolder: SWITCH
+		lineageTag: ce4ee23d-452b-4b78-bdb0-3e18acdc0dbb
+
+	measure 'SWITCH_Cuentas_Count Formato' = ```
+			
+			VAR Seleccionado =
+			    SELECTEDVALUE ( 'Selector Cuentas_M'[Campo] )
+			VAR Formatos =
+			    CALCULATETABLE (
+			        VALUES ( 'Selector Cuentas_M'[Formato] ),
+			        'Selector Cuentas_M'[Campo] = Seleccionado
+			    )
+			RETURN
+			    SWITCH (
+			        Seleccionado,
+			        "Nombre comercial",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_name] IN Formatos
+			            ),
+			        "CIF/NIF",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_DNI/NIF] IN Formatos
+			            ),
+			        "Cuota asociado",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_cuota] IN Formatos
+			            ),
+			        "Fecha de alta asociado",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_fechaalta] IN Formatos
+			            ),
+			        "Fecha de baja asociado",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_fechabaja] IN Formatos
+			            ),
+			        "Nº Cuenta bancaria",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_IBAN] IN Formatos
+			            ),
+			        "Grupo de actividad",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_grupo actividad] IN Formatos
+			            ),
+			        "Actividad",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_actividad] IN Formatos
+			            ),
+			        "Teléfono",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_telephone] IN Formatos
+			            ),
+			        "Correo electrónico",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_emailaddress1] IN Formatos
+			            ),
+			        "Ciudad",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_city] IN Formatos
+			            ),
+			        "Provincia",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_provincia] IN Formatos
+			            ),
+			        "País",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_country] IN Formatos
+			            ),
+			        "Nombre fiscal",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_nombre fiscal] IN Formatos
+			            ),
+			        "Asociado",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_asociado] IN Formatos
+			            ),
+			        "Programas de producto",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_cuenta_programas de producto] IN Formatos
+			            ),
+			        "Programas de producto prioritario",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_cuenta_programas de producto prioritario] IN Formatos
+			            ),
+			        "Ámbito de interés",
+			            CALCULATE (
+			                [Cuentas_Nº Filas],
+			                Cuentas[ADD_M_Formato_Cuenta_AmbitoInteres] IN Formatos
+			            ),
+			        "Seleccionar campos"
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: SWITCH
+		lineageTag: 2754def7-4110-4f97-a82b-f3d0430e64b3
+
+		changedProperty = FormatString
+
+	measure SWITCH_Cuentas_Formato_Asociado =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Selector Cuentas_M'[Campo] ),
+			    "Nombre comercial",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_name] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_name] ),
+			            BLANK ()
+			        ),
+			    "Grupo de actividad",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_grupo actividad] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_grupo actividad] ),
+			            BLANK ()
+			        ),
+			    "Actividad",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_actividad] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_actividad] ),
+			            BLANK ()
+			        ),
+			    "Teléfono",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_telephone] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_telephone] ),
+			            BLANK ()
+			        ),
+			    "Correo electrónico",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_emailaddress1] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_emailaddress1] ),
+			            BLANK ()
+			        ),
+			    "Ciudad",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_city] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_city] ),
+			            BLANK ()
+			        ),
+			    "Provincia",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_provincia] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_provincia] ),
+			            BLANK ()
+			        ),
+			   "País",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_country] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_country] ),
+			            BLANK ()
+			        ),
+			    "Programas de producto prioritario",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_cuenta_programas de producto prioritario] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_cuenta_programas de producto prioritario] ),
+			            BLANK ()
+			        ),
+			
+			    "Programas de producto",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_cuenta_programas de producto] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_cuenta_programas de producto] ),
+			            BLANK ()
+			        ),
+			
+			    "Nombre fiscal",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_nombre fiscal] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_nombre fiscal] ),
+			            BLANK ()
+			        ),
+			    "CIF/NIF",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_DNI/NIF] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_DNI/NIF] ),
+			            BLANK ()
+			        ),
+			    "Cuota asociado",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_cuota] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_cuota] ),
+			            BLANK ()
+			        ),
+			    "Fecha de alta asociado",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_fechaalta] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_fechaalta] ),
+			            BLANK ()
+			        ),
+			    "Fecha de baja asociado",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_fechabaja] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_fechabaja] ),
+			            BLANK ()
+			        ),
+			    "Nº Cuenta bancaria",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_IBAN] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_IBAN] ),
+			            BLANK ()
+			        ),
+			
+			    BLANK()
+			)
+		displayFolder: SWITCH
+		lineageTag: cac3eef9-a128-4752-b096-d145cc50174b
+
+	measure SWITCH_Cuentas_Formato_NoAsociado =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Selector Cuentas_M'[Campo] ),
+			    "Nombre comercial",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_name] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_name] ),
+			            BLANK ()
+			        ),
+			    "Grupo de actividad",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_grupo actividad] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_grupo actividad] ),
+			            BLANK ()
+			        ),
+			    "Actividad",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_actividad] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_actividad] ),
+			            BLANK ()
+			        ),
+			    "Teléfono",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_telephone] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_telephone] ),
+			            BLANK ()
+			        ),
+			    "Correo electrónico",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_emailaddress1] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_emailaddress1] ),
+			            BLANK ()
+			        ),
+			    "Ciudad",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_city] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_city] ),
+			            BLANK ()
+			        ),
+			    "País",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_country] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_country] ),
+			            BLANK ()
+			        ),
+			    "Ámbito de interés",
+			        IF (
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_AmbitoInteres] )
+			                IN VALUES ( 'Selector Cuentas_M'[Formato] ),
+			            SELECTEDVALUE ( Cuentas[ADD_M_Formato_Cuenta_AmbitoInteres] ),
+			            BLANK ()
+			        ),
+			    BLANK()
+			)
+		displayFolder: SWITCH
+		lineageTag: 9b46565a-0848-4d64-a19d-41ebabc346a8
+
+	measure 'SWITCH_RecTur_%_Count Formato' = ```
+			
+			VAR Seleccionado =
+			    SELECTEDVALUE ( 'Selector Rec Tur_M'[Campo] )
+			VAR Formatos =
+			    CALCULATETABLE (
+			        VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			        'Selector Rec Tur_M'[Campo] = Seleccionado
+			    )
+			RETURN
+			    SWITCH (
+			        Seleccionado,
+			        "Nombre comercial",
+			            CALCULATE (
+			                [RecTur_%_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_name] IN Formatos
+			            ),
+			        "Grupo actividad",
+			            CALCULATE (
+			                [RecTur_%_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_grupo actividad] IN Formatos
+			            ),
+			        "Actividad",
+			            CALCULATE (
+			                [RecTur_%_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_actividad] IN Formatos
+			            ),
+			        "Programas de producto prioritario",
+			            CALCULATE (
+			                [RecTur_%_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_programas de producto prioritario] IN Formatos
+			            ),
+			        "Email",
+			            CALCULATE (
+			                [RecTur_%_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_emailaddress] IN Formatos
+			            ),
+			        "Teléfono",
+			            CALCULATE (
+			                [RecTur_%_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_telephone] IN Formatos
+			            ),
+			        "Programas de producto",
+			            CALCULATE (
+			                [RecTur_%_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_programas de producto] IN Formatos
+			            ),
+			        "Asociado",
+			            CALCULATE (
+			                [RecTur_%_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_Asociado] IN Formatos
+			            ),
+			       
+			        "Seleccionar campos"
+			    )
+			
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: SWITCH
+		lineageTag: 6ab45ade-21d4-4477-b92a-039c4339b577
+
+		changedProperty = FormatString
+
+	measure SWITCH_RecTur_Campo = ```
+			
+			IF([SWITCH_RecTur_Formato] = BLANK(), BLANK(), 
+			SWITCH (
+			    SELECTEDVALUE ( 'Selector Rec Tur_M'[Campo] ),
+			    "Nombre comercial",
+			        SELECTEDVALUE('Recursos turisticos'[Nombre comercial]),
+			    "Grupo actividad",
+			        SELECTEDVALUE('Recursos turisticos'[Grupo de actividad]),
+			    "Actividad",
+			        SELECTEDVALUE('Recursos turisticos'[Actividad]),
+			    "Teléfono",
+			        SELECTEDVALUE('Recursos turisticos'[Telefono]),
+			    "Email",
+			        SELECTEDVALUE('Recursos turisticos'[Correo electrónico]),
+			    "Programas de producto prioritario",
+			        SELECTEDVALUE('Recursos turisticos'[Programa de producto prioritario]),
+			    "Programas de producto",
+			        SELECTEDVALUE('Recursos turisticos'[Programas de producto]),
+			    "Asociado",
+			        SELECTEDVALUE('Recursos turisticos'[Asociado]),
+			    BLANK()
+			))
+			```
+		displayFolder: SWITCH
+		lineageTag: 025c355a-3e17-4010-bebf-94b5d0a54238
+
+	measure 'SWITCH_RecTur_Count Formato' = ```
+			
+			VAR Seleccionado =
+			    SELECTEDVALUE ( 'Selector Rec Tur_M'[Campo] )
+			VAR Formatos =
+			    CALCULATETABLE (
+			        VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			        'Selector Rec Tur_M'[Campo] = Seleccionado
+			    )
+			RETURN
+			    SWITCH (
+			        Seleccionado,
+			        "Nombre comercial",
+			            CALCULATE (
+			                [RecTur_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_name] IN Formatos
+			            ),
+			        "Grupo actividad",
+			            CALCULATE (
+			                [RecTur_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_grupo actividad] IN Formatos
+			            ),
+			        "Actividad",
+			            CALCULATE (
+			                [RecTur_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_actividad] IN Formatos
+			            ),
+			        "Programas de producto prioritario",
+			            CALCULATE (
+			                [RecTur_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_programas de producto prioritario] IN Formatos
+			            ),
+			        "Email",
+			            CALCULATE (
+			                [RecTur_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_emailaddress] IN Formatos
+			            ),
+			        "Teléfono",
+			            CALCULATE (
+			                [RecTur_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_telephone] IN Formatos
+			            ),
+			        "Programas de producto",
+			            CALCULATE (
+			                [RecTur_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_programas de producto] IN Formatos
+			            ),
+			        "Asociado",
+			            CALCULATE (
+			                [RecTur_Nº Filas],
+			                'Recursos turisticos'[ADD_M_Formato_RecTur_Asociado] IN Formatos
+			            ),
+			       
+			        "Seleccionar campos"
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: SWITCH
+		lineageTag: 0338149e-0156-4d7d-afe5-780f6abc3e84
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure SWITCH_RecTur_Formato =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Selector Rec Tur_M'[Campo] ),
+			    "Nombre comercial",
+			        IF (
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_name] )
+			                IN VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_name] ),
+			            BLANK ()
+			        ),
+			    "Grupo actividad",
+			        IF (
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_grupo actividad] )
+			                IN VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_grupo actividad] ),
+			            BLANK ()
+			        ),
+			    "Actividad",
+			        IF (
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_actividad] )
+			                IN VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_actividad] ),
+			            BLANK ()
+			        ),
+			    "Teléfono",
+			        IF (
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_telephone] )
+			                IN VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_telephone] ),
+			            BLANK ()
+			        ),
+			    "Email",
+			        IF (
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_emailaddress] )
+			                IN VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_emailaddress] ),
+			            BLANK ()
+			        ),
+			    "Programas de producto prioritario",
+			        IF (
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_programas de producto prioritario] )
+			                IN VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_programas de producto prioritario] ),
+			            BLANK ()
+			        ),
+			    "Programas de producto",
+			        IF (
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_programas de producto] )
+			                IN VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_programas de producto] ),
+			            BLANK ()
+			        ),
+			    "Asociado",
+			        IF (
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_Asociado] )
+			                IN VALUES ( 'Selector Rec Tur_M'[Formato] ),
+			            SELECTEDVALUE ( 'Recursos turisticos'[ADD_M_Formato_RecTur_Asociado] ),
+			            BLANK ()
+			        ),
+			    BLANK()
+			)
+		displayFolder: SWITCH
+		lineageTag: 6fbe61f0-a553-4d64-b2e1-af3f4adc2c57
+
+	measure 'FORMATO PRUEBA NOMBRE' = VALUES(Contactos[ADD_M_Formato_firstname])
+		displayFolder: AUX
+		lineageTag: ab68f4cc-56ea-4562-8fd6-840af04708eb
+
+	measure Hoy = format(TODAY(), "dd/mm/yyyy")
+		displayFolder: AUX
+		lineageTag: 9708a84e-845e-4881-a61c-055a5d969d20
+
+		changedProperty = FormatString
+
+	measure 'RecTur_Nº Filas_TXT' = "Recursos Turísticos: " & FORMAT([RecTur_Nº Filas], "#,##0")
+		displayFolder: AUX
+		lineageTag: 5d732464-209f-40e7-88e5-4bd9467c3b6a
+
+	measure 'URL CONTACTOS' = IF(ISCROSSFILTERED(Contactos), SELECTEDVALUE(Contactos[URL]), "Seleccionar valor")
+		displayFolder: AUX
+		lineageTag: c53f82ca-ab34-4db7-8621-1e0ba9d9128a
+
+	measure 'URL CUENTAS' = IF(ISCROSSFILTERED(Cuentas), SELECTEDVALUE(Cuentas[URL]), "Seleccionar valor")
+		displayFolder: AUX
+		lineageTag: b9b18291-9ed3-49fa-b7c6-58426b90f648
+
+	measure Username = USERNAME()
+		displayFolder: AUX
+		lineageTag: 40cd8442-5a63-41cf-b36a-09dc27420932
+
+	measure Userprincipalname = USERPRINCIPALNAME()
+		displayFolder: AUX
+		lineageTag: 116fd1d3-ba74-4d21-8474-943a4d487092
+
+	measure 'Contactos_%_Nº Filas' = [Contactos_Nº Filas]/[Contactos_Nº Filas_ALL]
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: a4bd01e1-22f3-4945-8a71-57c7a79cd3e5
+
+		changedProperty = FormatString
+
+	measure Contactos_city_Blank =
+			
+			COUNTBLANK (Contactos[address1_city])
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 61aa5301-4062-4d99-9c9c-8bb9284999ad
+
+		changedProperty = FormatString
+
+	measure Contactos_city_Blank_% =
+			
+			DIVIDE([Contactos_city_Blank], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: c6424f2a-818d-4a2c-b666-ac2389713cab
+
+		changedProperty = FormatString
+
+	measure 'Contactos_city_Formato correcto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_city] ),
+			    Contactos[ADD_M_Formato_city] = "Formato correcto"
+			)
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 64511d32-8abc-4235-b828-21bb2093b3bc
+
+		changedProperty = FormatString
+
+	measure 'Contactos_city_Formato correcto_%' =
+			
+			DIVIDE([Contactos_city_Formato correcto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 8bd4f56c-557d-4606-974a-6df4a0d85382
+
+		changedProperty = FormatString
+
+	measure 'Contactos_city_Formato incorrecto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_city] ),
+			    LEFT (
+			        Contactos[ADD_M_Formato_city],
+			        SEARCH ( ".", Contactos[ADD_M_Formato_city],, BLANK () )
+			    ) = "Formato incorrecto."
+			)
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 0ca70ab1-fa14-46cd-a5ab-776467c1d9e0
+
+		changedProperty = FormatString
+
+	measure 'Contactos_city_Formato incorrecto_%' =
+			
+			DIVIDE([Contactos_city_Formato incorrecto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 7c009311-d6c6-4098-b96e-f3c067d2af2c
+
+		changedProperty = FormatString
+
+	measure Contactos_country_Blank =
+			
+			COUNTBLANK (Contactos[address1_country])
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: ad854c36-1cf3-49fe-a521-7411e35d74a3
+
+		changedProperty = FormatString
+
+	measure Contactos_country_Blank_% =
+			
+			DIVIDE([Contactos_country_Blank], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: e6194cb7-0f8e-43e0-a760-a24294041fce
+
+		changedProperty = FormatString
+
+	measure 'Contactos_country_Formato correcto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_country] ),
+			    Contactos[ADD_M_Formato_country] = "Formato correcto"
+			)
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 2ae8c1ef-e91d-4112-af97-fd510ea81eea
+
+		changedProperty = FormatString
+
+	measure 'Contactos_country_Formato correcto_%' =
+			
+			DIVIDE([Contactos_country_Formato correcto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 9cf175c1-d3c0-4a66-9487-d8156829cad5
+
+		changedProperty = FormatString
+
+	measure 'Contactos_country_Formato incorrecto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_country] ),
+			    LEFT (
+			        Contactos[ADD_M_Formato_country],
+			        SEARCH ( ".", Contactos[ADD_M_Formato_country],, BLANK () )
+			    ) = "Formato incorrecto."
+			)
+		formatString: 0
+		displayFolder: Contactos
+		lineageTag: 6208a641-e9ee-45d5-99e0-c8b58023d469
+
+	measure 'Contactos_country_Formato incorrecto_%' =
+			
+			DIVIDE([Contactos_country_Formato incorrecto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 3314bacf-1bfd-414b-8854-0c43667d29a9
+
+		changedProperty = FormatString
+
+	measure Contactos_firstname_Blank =
+			
+			COUNTBLANK (Contactos[firstname])
+		formatString: 0
+		displayFolder: Contactos
+		lineageTag: bab5e108-24bc-47ce-8cad-112a7a2ce506
+
+	measure Contactos_firstname_Blank_% =
+			
+			DIVIDE([Contactos_firstname_Blank], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 7baf945a-df06-4691-9014-32af041b541e
+
+		changedProperty = FormatString
+
+	measure 'Contactos_firstname_Formato correcto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_firstname] ),
+			    Contactos[ADD_M_Formato_firstname] = "Formato correcto"
+			)
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 4a3a4b8b-91ff-4778-99a0-3886e710e1e5
+
+		changedProperty = FormatString
+
+	measure 'Contactos_firstname_Formato correcto_%' =
+			
+			DIVIDE([Contactos_firstname_Formato correcto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: cbc701ca-b72d-4d40-bcdd-a2fc25a540f7
+
+		changedProperty = FormatString
+
+	measure 'Contactos_firstname_Formato incorrecto' = ```
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_firstname] ),
+			    LEFT (
+			        Contactos[ADD_M_Formato_firstname],
+			        SEARCH ( ".", Contactos[ADD_M_Formato_firstname],, BLANK () )
+			    ) = "Formato incorrecto."
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 13e71f38-b00e-486e-ae7b-3b7b99f7310f
+
+		changedProperty = FormatString
+
+	measure 'Contactos_firstname_Formato incorrecto_%' =
+			
+			DIVIDE([Contactos_firstname_Formato incorrecto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 23678a41-6cd3-4ae6-b521-2833bbe58f6d
+
+		changedProperty = FormatString
+
+	measure Contactos_fullname_Blank =
+			
+			COUNTBLANK (Contactos[fullname])
+		formatString: 0
+		displayFolder: Contactos
+		lineageTag: e220ae79-1279-4ea2-9a26-e564b1aa9914
+
+	measure Contactos_fullname_Blank_% =
+			
+			DIVIDE([Contactos_fullname_Blank], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: bf4b47be-5287-4582-a20b-a0c46aa0ff7f
+
+		changedProperty = FormatString
+
+	measure Contactos_lastname_Blank =
+			
+			COUNTBLANK (Contactos[lastname])
+		formatString: 0
+		displayFolder: Contactos
+		lineageTag: ae93d798-dc51-45b4-85c3-77214d664d7e
+
+	measure Contactos_lastname_Blank_% =
+			
+			DIVIDE([Contactos_lastname_Blank], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 6b713204-6739-4c3c-a6ac-4834f60018c2
+
+		changedProperty = FormatString
+
+	measure 'Contactos_lastname_Formato correcto' =
+			
+			CALCULATE (COUNT(Contactos[ADD_M_Formato_lastname]), Contactos[ADD_M_Formato_lastname] = "Formato correcto")
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 539763ec-bbdf-4358-8535-adf08e810fbd
+
+		changedProperty = FormatString
+
+	measure 'Contactos_lastname_Formato correcto_%' =
+			
+			DIVIDE([Contactos_lastname_Formato correcto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 4d5659dc-09ec-4a41-a06b-a779fed8f801
+
+		changedProperty = FormatString
+
+	measure 'Contactos_lastname_Formato incorrecto' = ```
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_lastname] ),
+			    LEFT (
+			        Contactos[ADD_M_Formato_lastname],
+			        SEARCH ( ".", Contactos[ADD_M_Formato_lastname],, BLANK () )
+			    ) = "Formato incorrecto."
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: c8b79ecb-e529-45cd-b7fb-7a20790f4f9c
+
+		changedProperty = FormatString
+
+	measure 'Contactos_lastname_Formato incorrecto_%' =
+			
+			DIVIDE([Contactos_lastname_Formato incorrecto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 13ddd00b-2b40-4546-8b79-4fb1edbf89be
+
+		changedProperty = FormatString
+
+	measure Contactos_mail1_Blank =
+			
+			COUNTBLANK (Contactos[emailaddress1])
+		formatString: 0
+		displayFolder: Contactos
+		lineageTag: bbad779e-5d16-42b6-a72c-a1f104a2eec7
+
+	measure Contactos_mail1_Blank_% =
+			
+			DIVIDE([Contactos_mail1_Blank], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: ebdb1cc5-5d3c-42b0-868c-557d6d0a6e48
+
+		changedProperty = FormatString
+
+	measure 'Contactos_mail1_Formato correcto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_emailaddress1] ),
+			    Contactos[ADD_M_Formato_emailaddress1] = "Formato correcto"
+			)
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 730ca144-f564-4f86-8252-518ef0409215
+
+		changedProperty = FormatString
+
+	measure 'Contactos_mail1_Formato correcto_%' =
+			
+			DIVIDE([Contactos_mail1_Formato correcto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 664c1df8-8e3e-4b30-b0a4-15af74ecab90
+
+		changedProperty = FormatString
+
+	measure 'Contactos_mail1_Formato incorrecto' = ```
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_emailaddress1] ),
+			    LEFT (
+			        Contactos[ADD_M_Formato_emailaddress1],
+			        SEARCH ( ".", Contactos[ADD_M_Formato_emailaddress1],, BLANK () )
+			    ) = "Formato incorrecto."
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 9fc0c272-975d-4364-b4df-28b35db9d6de
+
+		changedProperty = FormatString
+
+	measure 'Contactos_mail1_Formato incorrecto_%' =
+			
+			DIVIDE([Contactos_mail1_Formato incorrecto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 0cf97e3e-81b1-4ef1-acd7-3a5d5356e2bb
+
+		changedProperty = FormatString
+
+	measure Contactos_mobilephone_Blank =
+			
+			COUNTBLANK (Contactos[mobilephone])
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 22409953-4050-4f66-a2a5-1ee77c339015
+
+		changedProperty = FormatString
+
+	measure Contactos_mobilephone_Blank_% =
+			
+			DIVIDE([Contactos_mobilephone_Blank], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 224b1b36-4faf-4eb8-b8d3-9dc7d4ffd5f0
+
+		changedProperty = FormatString
+
+	measure 'Contactos_mobilephone_Formato correcto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_mobilephone] ),
+			    Contactos[ADD_M_Formato_mobilephone] = "Formato correcto"
+			)
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: f62cc2a7-a2e2-4455-9768-22b0c0361ce9
+
+		changedProperty = FormatString
+
+	measure 'Contactos_mobilephone_Formato correcto_%' =
+			
+			DIVIDE([Contactos_mobilephone_Formato correcto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 6939630a-9bcd-46a4-94d2-53105bde93a1
+
+		changedProperty = FormatString
+
+	measure 'Contactos_mobilephone_Formato incorrecto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_mobilephone] ),
+			    LEFT (
+			        Contactos[ADD_M_Formato_mobilephone],
+			        SEARCH ( ".", Contactos[ADD_M_Formato_mobilephone],, BLANK () )
+			    ) = "Formato incorrecto."
+			)
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 61b01340-88c8-405b-9e4c-3bbe7bcd83ad
+
+		changedProperty = FormatString
+
+	measure 'Contactos_mobilephone_Formato incorrecto_%' =
+			
+			DIVIDE([Contactos_mobilephone_Formato incorrecto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 7ca0696d-59ae-4589-9581-b05f3d4d4dac
+
+		changedProperty = FormatString
+
+	measure 'Contactos_Nº Filas' = ```
+			
+			VAR CONT = COUNTROWS (Contactos)
+			RETURN 
+			IF(CONT = BLANK(), 0, CONT)
+			```
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 48f7d836-a810-464e-a5f4-e9517a094867
+
+		changedProperty = FormatString
+
+	measure 'Contactos_Nº Filas_ALL' = ```
+			
+			COUNTROWS ( ALL(Contactos) ) 
+			```
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 6273f47f-8230-44fe-9ac8-d2e8bff00e32
+
+		changedProperty = FormatString
+
+	measure 'Contactos_Nº Filas_TXT' = "Contactos: " & FORMAT([Contactos_Nº Filas], "#,##0")
+		displayFolder: Contactos
+		lineageTag: 7f453eb1-c2c8-445b-841f-24fcadb62fac
+
+	measure 'Contactos_Run to BC' =
+			
+			IF(ISCROSSFILTERED(Contactos), "Ir a " & SELECTEDVALUE(Contactos[IndexName]), "Dynamics 365")
+		displayFolder: Contactos
+		lineageTag: e6df64ef-c3ba-4065-bfbb-a5fa43d6479e
+
+	measure Contactos_Telephone1 =
+			
+			COUNT(Contactos[telephone1])
+		formatString: 0
+		displayFolder: Contactos
+		lineageTag: 898f5f67-8025-44fa-a645-ef7c7fb92e74
+
+	measure Contactos_Telephone1_Blank =
+			
+			COUNTBLANK (Contactos[telephone1])
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: c39b208f-0eef-47d3-a12b-c9488652b869
+
+		changedProperty = FormatString
+
+	measure Contactos_Telephone1_Blank_% =
+			
+			DIVIDE([Contactos_Telephone1_Blank], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 1bfd9dd0-224d-4f05-962c-a4402b45a647
+
+		changedProperty = FormatString
+
+	measure 'Contactos_Telephone1_Formato correcto' =
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_telephone] ),
+			    Contactos[ADD_M_Formato_telephone] = "Formato correcto"
+			)
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 705a0f91-cfa8-400e-9d1e-b9789fa003ee
+
+		changedProperty = FormatString
+
+	measure 'Contactos_Telephone1_Formato correcto_%' =
+			
+			DIVIDE([Contactos_Telephone1_Formato correcto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 61905876-6fc7-4b75-bfc1-1a42fa3f99b3
+
+		changedProperty = FormatString
+
+	measure 'Contactos_Telephone1_Formato incorrecto' = ```
+			
+			CALCULATE (
+			    COUNT ( Contactos[ADD_M_Formato_telephone] ),
+			    LEFT (
+			        Contactos[ADD_M_Formato_telephone],
+			        SEARCH ( ".", Contactos[ADD_M_Formato_telephone],, BLANK () )
+			    ) = "Formato incorrecto."
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: Contactos
+		lineageTag: 984cfd64-163f-4208-b64b-e30464797a08
+
+		changedProperty = FormatString
+
+	measure 'Contactos_Telephone1_Formato incorrecto_%' =
+			
+			DIVIDE([Contactos_Telephone1_Formato incorrecto], [Contactos_Nº Filas_ALL], "Sin resultado")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Contactos
+		lineageTag: 0722e37b-41be-456c-b3de-10515fe52699
+
+		changedProperty = FormatString
+
+	measure 'Cuentas_%_Nº Filas' =
+			
+			[Cuentas_Nº Filas] / [Cuentas_Nº Filas_ALL]
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Cuentas
+		lineageTag: 7a779e6e-fc4f-4a2a-8ebe-c01d3747fc52
+
+		changedProperty = FormatString
+
+	measure 'Cuentas_%_Nº Filas_Asociado' =
+			
+			[Cuentas_Nº Filas] / [Cuentas_Nº Filas_ALL_Asociado]
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Cuentas
+		lineageTag: 783eb7c7-bd6e-4cab-94f3-3a9640d9a45b
+
+		changedProperty = FormatString
+
+	measure 'Cuentas_%_Nº Filas_NoAsociado' =
+			
+			[Cuentas_Nº Filas] / [Cuentas_Nº Filas_ALL_NoAsociado]
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Cuentas
+		lineageTag: 867b214f-e9cd-4ba8-b838-32f1ff498da0
+
+		changedProperty = FormatString
+
+	measure Cuentas_Actividad_Blank =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_actividad] ),
+			    Cuentas[ADD_M_Formato_Cuenta_actividad] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 412b3b05-6429-4b6a-93df-45ca022ddbcd
+
+	measure Cuentas_Actividad_Blank_% =
+			
+			DIVIDE([Cuentas_Actividad_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: b082b6ec-50cd-42de-b937-253e21809eb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cuentas_CIF/NIF_Blank =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_DNI/NIF] ),
+			    Cuentas[ADD_M_Formato_Cuenta_DNI/NIF] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 3e1fac08-102a-436e-934f-735213207b7a
+
+	measure Cuentas_CIF/NIF_Blank_% =
+			
+			DIVIDE([Cuentas_CIF/NIF_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: b82220ac-a5b2-4901-9825-b230805853f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cuentas_Ciudad_Blank =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_city] ),
+			    Cuentas[ADD_M_Formato_Cuenta_city] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 7efcedc0-dd60-4cfd-875a-4ae61e64e943
+
+	measure Cuentas_Ciudad_Blank_% =
+			
+			DIVIDE([Cuentas_Ciudad_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: d85c523b-0164-40a6-859e-4543e3a70fcc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cuentas_Correo electrónico_Blank' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_emailaddress1] ),
+			    Cuentas[ADD_M_Formato_Cuenta_emailaddress1] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 51f64980-d811-43aa-94a5-f8b144d31677
+
+	measure 'Cuentas_Correo electrónico_Blank_%' =
+			
+			DIVIDE([Cuentas_Correo electrónico_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: 6baa6590-6787-41a3-8863-919d2d995141
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cuentas_Cuota asociado_Blank' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_cuota] ),
+			    Cuentas[ADD_M_Formato_Cuenta_cuota] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 0c389746-0aa9-40fb-87af-1b139048bea6
+
+	measure 'Cuentas_Cuota asociado_Blank_%' =
+			
+			DIVIDE([Cuentas_Cuota asociado_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: e2c80aea-df21-49f1-96ab-1ca1df96acd3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cuentas_DNI/CIF_Blank =
+			
+			COUNTBLANK (Cuentas[dc_cifdni])
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: c6bc75ac-9f6a-4150-8c07-96a8cce4bca2
+
+	measure 'Cuentas_Fecha de alta asociado_Blank' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_fechaalta] ),
+			    Cuentas[ADD_M_Formato_Cuenta_fechaalta] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 92ff6509-2d94-404e-9f59-eabe63ce6cb5
+
+	measure 'Cuentas_Fecha de alta asociado_Blank_%' =
+			
+			DIVIDE([Cuentas_Fecha de alta asociado_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: c97d9873-2982-4cb3-ac65-3d5b842858b5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cuentas_Fecha de baja asociado_Blank' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_fechabaja] ),
+			    Cuentas[ADD_M_Formato_Cuenta_fechabaja] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 7bb145f4-ad69-4f3e-865d-0c2d054c33f4
+
+	measure 'Cuentas_Fecha de baja asociado_Blank_%' =
+			
+			DIVIDE([Cuentas_Fecha de baja asociado_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: fe044704-6c2b-40b7-806c-05ee82be9bf0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cuentas_Grupo de actividad_Blank' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_grupo actividad] ),
+			    Cuentas[ADD_M_Formato_Cuenta_grupo actividad] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 6e04a647-4cc6-4a1f-a719-40104153ba3f
+
+	measure 'Cuentas_Grupo de actividad_Blank_%' =
+			
+			DIVIDE([Cuentas_Grupo de actividad_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: 20550f5a-b3b4-4602-aef3-4bab305f9486
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cuentas_Nº Cuenta bancaria_Blank' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_IBAN] ),
+			    Cuentas[ADD_M_Formato_Cuenta_IBAN] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: de08343a-4e7d-4e7e-b7f8-e3b0d808cfdd
+
+	measure 'Cuentas_Nº Cuenta bancaria_Blank_%' =
+			
+			DIVIDE([Cuentas_Nº Cuenta bancaria_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: 929865f0-0769-408e-a261-14b218266604
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cuentas_Nº Filas' =
+			
+			VAR CONT = COUNTROWS ( Cuentas )
+			RETURN
+			IF(CONT = BLANK(), 0, CONT)
+		formatString: #,0
+		displayFolder: Cuentas
+		lineageTag: ecc8488c-2a06-421f-af1f-8f0f363647cd
+
+		changedProperty = FormatString
+
+	measure 'Cuentas_Nº Filas_ALL' =
+			
+			COUNTROWS ( ALL(Cuentas) ) - 1
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 21555918-b2c3-4a3d-a18e-e8fbf5be2f29
+
+	measure 'Cuentas_Nº Filas_ALL_Asociado' =
+			
+			CALCULATE(COUNT(Cuentas[IndexName]),ALL(Cuentas),Cuentas[dc_asociado]=TRUE())
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 29da94f7-677d-4b3b-beee-b54098498bed
+
+	measure 'Cuentas_Nº Filas_ALL_NoAsociado' =
+			
+			CALCULATE(COUNT(Cuentas[IndexName]),ALL(Cuentas),Cuentas[dc_asociado]=FALSE())
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: f1c28752-9a04-4762-966a-493061a85f3a
+
+	measure 'Cuentas_Nº Filas_TXT' = "Cuentas: " & FORMAT([Cuentas_Nº Filas], "#,##0")
+		displayFolder: Cuentas
+		lineageTag: e80057b7-5286-4277-a3a9-c61c33b7934e
+
+	measure 'Cuentas_Nombre comercial_Blank' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_name] ),
+			    Cuentas[ADD_M_Formato_Cuenta_name] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: fd2799c4-535f-4a95-80cd-34af96842d04
+
+	measure 'Cuentas_Nombre comercial_Blank_%' =
+			
+			DIVIDE([Cuentas_Nombre comercial_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: a3639041-b287-4f5f-a11f-3410d508e2a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cuentas_Nombre comercial_Formato incorrecto' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_name] ),
+			    LEFT (
+			        Cuentas[ADD_M_Formato_Cuenta_name],
+			        SEARCH ( ".", Cuentas[ADD_M_Formato_Cuenta_name],, BLANK () )
+			    ) = "Formato incorrecto."
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 6c8c7217-05c3-444f-a217-e4a483d7f6f1
+
+	measure 'Cuentas_Nombre fiscal_Blank' =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_nombre fiscal] ),
+			    Cuentas[ADD_M_Formato_Cuenta_nombre fiscal] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: f1929f64-965c-47ea-abe0-f177393827f2
+
+	measure 'Cuentas_Nombre fiscal_Blank_%' =
+			
+			DIVIDE([Cuentas_Nombre fiscal_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: c49ccfe7-efb2-4664-bc4d-385fd5c504d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cuentas_NombreFiscal_Blank =
+			
+			COUNTBLANK (Cuentas[dc_nombrefiscal])
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 125fffc4-a051-4f84-96fe-9c159e63dffd
+
+	measure Cuentas_País_Blank =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_country] ),
+			    Cuentas[ADD_M_Formato_Cuenta_country] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 8796ed3c-5542-4994-8dee-6b172f7f7419
+
+	measure Cuentas_País_Blank_% =
+			
+			DIVIDE([Cuentas_País_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: 79c0a1b1-8b22-4bd3-8621-53f108caf9c3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cuentas_Provincia_Blank =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_provincia] ),
+			    Cuentas[ADD_M_Formato_provincia] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: 9943dfba-0388-4b1a-a55c-15591aa0ce3b
+
+	measure Cuentas_Provincia_Blank_% =
+			
+			DIVIDE([Cuentas_Provincia_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: 2a60f8ab-09ea-474a-881d-c87111676315
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cuentas_Run to BC' =
+			
+			IF(ISCROSSFILTERED(Cuentas), "Ir a " & SELECTEDVALUE(Cuentas[IndexName]), "Dynamics 365")
+		displayFolder: Cuentas
+		lineageTag: 3643db6f-8240-4a96-9f59-5da3a89cf500
+
+	measure Cuentas_Teléfono_Blank =
+			
+			CALCULATE (
+			    COUNT ( Cuentas[ADD_M_Formato_Cuenta_telephone] ),
+			    Cuentas[ADD_M_Formato_Cuenta_telephone] = "En blanco"
+			)
+		formatString: 0
+		displayFolder: Cuentas
+		lineageTag: bf4962d6-a2bb-453d-b992-50a48dd7b144
+
+	measure Cuentas_Teléfono_Blank_% =
+			
+			DIVIDE([Cuentas_Teléfono_Blank], [Cuentas_Nº Filas_ALL], "Sin resultado")
+		displayFolder: Cuentas
+		lineageTag: 88c4036d-7473-4286-92f9-b1375856de95
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SWITCH_Cuentas_Campo_Asociado Mostrar' = ```
+			
+			VAR __resultado = 
+			IF(
+			    [SWITCH_Cuentas_Formato_Asociado] = BLANK(), 
+			    BLANK(), 
+			    SWITCH (
+			        SELECTEDVALUE ( 'Selector Cuentas_M'[Campo] ),
+			        "Nombre comercial",
+			            SELECTEDVALUE(Cuentas[name]),
+			        "Grupo de actividad",
+			            SELECTEDVALUE(Cuentas[dc_Grupoactividad.dc_name]),
+			        "Actividad",
+			            SELECTEDVALUE(Cuentas[dc_ActividadEmpresa.dc_name]),
+			        "Teléfono",
+			            SELECTEDVALUE(Cuentas[telephone1]),
+			        "Correo electrónico",
+			            SELECTEDVALUE(Cuentas[emailaddress1]),
+			        "Ciudad",
+			            SELECTEDVALUE(Cuentas[address1_city]),
+			        "Provincia",
+			            SELECTEDVALUE(Cuentas[address1_stateorprovince]),
+			        "País",
+			            SELECTEDVALUE(Cuentas[address1_country]),
+			        "Nombre fiscal",
+			            SELECTEDVALUE(Cuentas[dc_nombrefiscal]),
+			        "CIF/NIF",
+			            SELECTEDVALUE(Cuentas[dc_cifdni]),
+			        "Cuota asociado",
+			            SELECTEDVALUE(Cuentas[dc_cuota]),
+			        "Fecha de alta asociado",
+			            SELECTEDVALUE(Cuentas[dc_fechaalta]),
+			        "Fecha de baja asociado",
+			            SELECTEDVALUE(Cuentas[dc_fechabaja]),
+			        "Nº Cuenta bancaria",
+			            SELECTEDVALUE(Cuentas[dc_datosbancarios]),
+			        "Programas de producto prioritario",
+			            SELECTEDVALUE(Cuentas[ProductoPrioritario_Name]),
+			        "Programas de producto",
+			            SELECTEDVALUE(Cuentas[dc_programaproductosecundario]),
+			        BLANK()
+			    )
+			)
+			RETURN
+			LEFT(__resultado, 2) & REPT("*", 6)
+			```
+		displayFolder: SWITCH
+		lineageTag: 93cd0865-aa3f-4e56-9517-7c55dc4b30c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		queryGroup: MEDIDAS
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Columna1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,37 @@
+table viz_desglose
+	lineageTag: 989a15a3-f6f0-469c-9305-ba44f077b2f6
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e59d965-16e4-4cee-87ba-12aaa4a913a9
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desglose
+		dataType: string
+		lineageTag: 1bd15fab-c893-465d-9daa-e19f9b8fcc33
+		summarizeBy: none
+		sourceColumn: Desglose
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_desglose = m
+		mode: import
+		queryGroup: VIZ
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Vc7NCsIwEATgVyk599D6f9ceelGR3kIPIQw2oJuySaSP75oi1uu3M8torSpVqs5H8yhueIESVF9qVYteE9vBBIQsK5GWIhghZlgLnDAyrDPRecq4WaSKZhpB3/5WLsfEDIpFZ6ZsO7HGMDm6z6H9st6S9c95zkH8Egfw/8+6+qw/45ft3w==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Orden = _t, Desglose = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Orden", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

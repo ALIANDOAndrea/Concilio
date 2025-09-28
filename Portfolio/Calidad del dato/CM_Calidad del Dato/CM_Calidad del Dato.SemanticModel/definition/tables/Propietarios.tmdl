@@ -1,0 +1,119 @@
+table Propietarios
+	lineageTag: cb5d3d30-e76d-4039-8281-67b4481f3051
+
+	column 'Data.ownerid'
+		dataType: string
+		lineageTag: 39fbf898-7895-448a-898f-52badf43cdc3
+		summarizeBy: none
+		sourceColumn: Data.ownerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data.fullname'
+		dataType: string
+		lineageTag: a50b67a3-5136-4e81-a564-2571b79b69a8
+		summarizeBy: none
+		sourceColumn: Data.fullname
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Propietarios","TableItemName":"Grupos","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Grupos =
+			SWITCH(
+			  TRUE,
+			  ISBLANK('Propietarios'[Data.fullname]),
+			  "(En blanco)",
+			  'Propietarios'[Data.fullname] IN {"Eva Fernández",
+			    "Eva Fernández Bravo",
+			    "Laura Llopis",
+			    "Laura Llopis Guijarro",
+			    "Leticia Colomer",
+			    "Leticia Colomer Marret",
+			    "Lola Giner Bosch",
+			    "Máximo Caletrío",
+			    "Máximo Caletrio Garcerá",
+			    "Miriam Mascarós",
+			    "Miriam Mascarós Gimenez"},
+			  "Mercados",
+			  'Propietarios'[Data.fullname] IN {"Amaya Ráez",
+			    "Amaya Ráez Palacios",
+			    "Maria Gomez",
+			    "David Arlandis",
+			    "David Arlandis Ivars",
+			    "David Gómez",
+			    "David Gómez Gil",
+			    "Desirée Stenderup",
+			    "Desirée Stenderup Moyano",
+			    "Lola Giner",
+			    "Manuel Ferris",
+			    "Manuel Ferrís Gallego",
+			    "María Terrén",
+			    "María Terrén Tomás"},
+			  "Productos",
+			  "Otros"
+			)
+		lineageTag: 4c9f9efe-9aae-49d6-bdfe-e82be7f6cd63
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Propietarios"
+				          }
+				        },
+				        "Property": "Data.fullname"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"p","Entity":"Propietarios"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Data.fullname"}}],"GroupItems":[{"DisplayName":"(En blanco)","BlankDefaultPlaceholder":true},{"DisplayName":"Mercados","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Data.fullname"}}],"Values":[[{"Literal":{"Value":"'Eva Fernández'"}}],[{"Literal":{"Value":"'Eva Fernández Bravo'"}}],[{"Literal":{"Value":"'Laura Llopis'"}}],[{"Literal":{"Value":"'Laura Llopis Guijarro'"}}],[{"Literal":{"Value":"'Leticia Colomer'"}}],[{"Literal":{"Value":"'Leticia Colomer Marret'"}}],[{"Literal":{"Value":"'Lola Giner Bosch'"}}],[{"Literal":{"Value":"'Máximo Caletrío'"}}],[{"Literal":{"Value":"'Máximo Caletrio Garcerá'"}}],[{"Literal":{"Value":"'Miriam Mascarós'"}}],[{"Literal":{"Value":"'Miriam Mascarós Gimenez'"}}]]}}},{"DisplayName":"Productos","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Data.fullname"}}],"Values":[[{"Literal":{"Value":"'Amaya Ráez'"}}],[{"Literal":{"Value":"'Amaya Ráez Palacios'"}}],[{"Literal":{"Value":"'Maria Gomez'"}}],[{"Literal":{"Value":"'David Arlandis'"}}],[{"Literal":{"Value":"'David Arlandis Ivars'"}}],[{"Literal":{"Value":"'David Gómez'"}}],[{"Literal":{"Value":"'David Gómez Gil'"}}],[{"Literal":{"Value":"'Desirée Stenderup'"}}],[{"Literal":{"Value":"'Desirée Stenderup Moyano'"}}],[{"Literal":{"Value":"'Lola Giner'"}}],[{"Literal":{"Value":"'Manuel Ferris'"}}],[{"Literal":{"Value":"'Manuel Ferrís Gallego'"}}],[{"Literal":{"Value":"'María Terrén'"}}],[{"Literal":{"Value":"'María Terrén Tomás'"}}]]}}},{"DisplayName":"Otros"}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gr_BrandManagement =
+			
+			IF(Propietarios[Data.fullname] IN VALUES(Gr_BrandManagement[usuarioName]), "Sí", "No" )
+		lineageTag: 05f5c3d7-1965-440d-898a-1a99d36a6c30
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Propiertarios = "Propiertario " & Propietarios[orden]
+		lineageTag: 6dbe9dbf-bf9d-4fdb-96d4-b398376541aa
+		summarizeBy: none
+		sortByColumn: orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden = RANKX(ALL('Propietarios'), 'Propietarios'[Data.ownerid],, ASC, Dense)
+		formatString: 0
+		lineageTag: 02937864-2fd7-4620-8571-a4219b2f8a90
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Propietarios-2159a309-688c-4a0f-bb92-d80f58f962e9 = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = OData.Feed("https://visitvalencia.api.crm4.dynamics.com/api/data/v9.2/", null, [Implementation="2.0"]),
+				    #"Filas filtradas" = Table.SelectRows(Origen, each ([Name] = "systemusers")),
+				    #"Se expandió Data" = Table.ExpandTableColumn(#"Filas filtradas", "Data", {"ownerid", "fullname"}, {"Data.ownerid", "Data.fullname"}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Se expandió Data",{"Name", "Signature"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas quitadas",{{"Data.fullname", type text}}),
+				    #"Filas filtradas1" = Table.SelectRows(#"Tipo cambiado", each not Text.StartsWith([Data.fullname], "#"))
+				in
+				    #"Filas filtradas1"
+
+	annotation PBI_ResultType = Table
+

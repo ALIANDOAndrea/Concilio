@@ -1,0 +1,374 @@
+table 'Medidas Visuales'
+	lineageTag: 96b3a48f-d33c-4700-ad2a-087f78e68693
+
+	measure 'SVG Bullet' = ```
+			
+			VAR _colorFondo = "#E6E6E6"
+			VAR _colorAlarma = "#D64550"
+			VAR _colorObjetivo = "#AFB1B5"
+			
+			VAR _ancho = 140
+			VAR _cabecera = "data:image/svg+xml;utf8,"
+			VAR _valor = AVERAGE('fact_bullet chart'[Value])*(_ancho)
+			VAR _alarma =AVERAGE('fact_bullet chart'[Alarm])* _ancho
+			VAR _objetivo = AVERAGE('fact_bullet chart'[Objetive])* _ancho
+			VAR _colorValor = 
+			IF(
+			    AVERAGE('fact_bullet chart'[Value])* _ancho > _objetivo, 
+			    "#1CA0FB", 
+			    IF( 
+			        AVERAGE('fact_bullet chart'[Value])* _ancho  > _alarma,
+			        "#FEC846",
+			        "#D64550"
+			    )
+			)
+			VAR _front =
+			"<svg width='140' xmlns='http://www.w3.org/2000/svg' height='20' viewBox='0 0 140 20' xmlns:xlink='http://www.w3.org/1999/xlink' fill='none' version='1.1'>
+			    <g id='Fondo'>
+			        <rect rx='5' ry='5' x='0' y='0' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='140' height='20' style='fill:"&_colorFondo & ";fill-opacity:0.5'>
+			        </rect>
+			    </g>
+			    <g id='Valor'>
+			        <path d='M0,6 h"&_valor &" a3.5,3.5 0 0 1 3.5,3.5 v0 a3.5,3.5 0 0 1 -3.5,3.5 h-"&_valor &" a0,0 0 0 1 0,0 v-7 a0,0 0 0 1 0,0 z' x='0' y='6.5' transform='matrix(1.00000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='140' height='7' style='fill:"&_colorValor& ";fill-opacity:1'>
+			        </path>
+			    </g>
+			    <g id='Objetivo'>
+			        <rect rx='0' ry='0' x='"&_objetivo &"' y='0' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='1.5' height='20' style='fill:"&_colorObjetivo & ";fill-opacity:1'>
+			        </rect>
+			    </g>
+			    <g id='Alarma'>
+			        <rect rx='0' ry='0' x='"&_alarma &"' y='0' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='1.5' height='20' style='fill:"&_colorAlarma & ";fill-opacity:1'>
+			        </rect>
+			    </g>
+			</svg>
+			"
+			
+			RETURN  
+			_cabecera & _front
+			
+			```
+		displayFolder: Bullet
+		lineageTag: 9ac518b1-0f11-4861-8513-7c47d9fc4e1e
+		dataCategory: ImageUrl
+
+	measure 'SVG Valoración' = ```
+			
+			VAR _colorPasivo = "'#ffffff'"
+			VAR _colorActivo = "'#FEC846'"
+			VAR _colorFondo = "'#AFB1B5'"
+			VAR _ancho = 500
+			VAR _random = RANDBETWEEN(0,_ancho-4)
+			VAR _cabecera = 
+			"data:image/svg+xml;utf8,"
+			VAR _front =
+			"<svg xmlns='http://www.w3.org/2000/svg' width='" & _ancho & "' height='80' viewBox='0 0 " & _ancho & "80' fill='none' version='1.1'>
+			    <defs>
+			        <clipPath id='clip0'>
+			            <rect x='0' y='0' width='" & _ancho & "' height='80'/>
+			        </clipPath>
+			    </defs>
+			    <g clip-path='url(#clip0)'>
+			        <rect x='2' y='2' width='" & _ancho-4 & "' height='76' fill= " & _colorFondo & "/>
+			        <rect x='2' y='2' width='" & _random & "' height='76' fill= " & _colorActivo & "/>
+			        <path d='M0 0 226 0 226 45 0 45 0 0ZM23.0231 5.90172 19.0854 18.5818 6.34222 18.5817 16.6517 26.4184 12.7138 39.0984 23.0231 31.2616 33.3325 39.0984 29.3946 26.4184 39.7041 18.5817 26.9609 18.5818 23.0231 5.90172ZM68.0115 5.90172 64.0737 18.5818 51.3306 18.5817 61.6401 26.4184 57.7022 39.0984 68.0115 31.2616 78.3209 39.0984 74.3829 26.4184 84.6925 18.5817 71.9493 18.5818 68.0115 5.90172ZM113 5.90172 109.062 18.5818 96.319 18.5817 106.629 26.4184 102.691 39.0984 113 31.2616 123.309 39.0984 119.371 26.4184 129.681 18.5817 116.938 18.5818 113 5.90172ZM157.988 5.90172 154.051 18.5818 141.307 18.5817 151.617 26.4184 147.679 39.0984 157.988 31.2616 168.298 39.0984 164.36 26.4184 174.669 18.5817 161.926 18.5818 157.988 5.90172ZM202.977 5.90172 199.039 18.5818 186.296 18.5817 196.605 26.4184 192.667 39.0984 202.977 31.2616 213.286 39.0984 209.348 26.4184 219.658 18.5817 206.915 18.5818 202.977 5.90172Z' x='0' y='0' transform='matrix(2.21, 0, 0, 2, 0, 0)' width='" & _ancho & "' height='80' fill=" & _colorPasivo & " fill-rule='evenodd'/>
+			    </g>
+			</svg>"
+			RETURN  
+			_cabecera & 
+			 _front
+			
+			```
+		displayFolder: Valoracion
+		lineageTag: f3323b38-d358-4f70-9689-a122ffeea873
+		dataCategory: ImageUrl
+
+	measure colorFin = [Color 3]
+		displayFolder: Waterfall
+		lineageTag: 2f17294d-c009-4f6b-923a-95884f5430e9
+
+	measure colorIni = [Color 3]
+		displayFolder: Waterfall
+		lineageTag: 6e769c51-7cd7-4433-9710-60cf63d17984
+
+	measure colorNeg = [Color 6]
+		displayFolder: Waterfall
+		lineageTag: 4241ed99-b501-49c5-8cbb-29e0dfe21fff
+
+	measure colorPos = [Color 7]
+		displayFolder: Waterfall
+		lineageTag: cf3e6498-c282-4ec5-9f8e-76a8d76c0420
+
+	measure 'Current Tax' = -1980000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: 1aa3448f-0510-47d6-82e1-0a10d823be76
+
+	measure Depreciation = -865000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: 66572a19-e780-40f4-b85e-b88a7ff56fbe
+
+	measure Earnings = 540000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: 74defdd4-a042-4695-a2ad-a7faa3d09f72
+
+	measure Interest = -760000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: 4f6bd562-a400-49cf-b013-2c9ce7772ad4
+
+	measure 'Interest Expenses' = -925000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: 34070c04-6c00-4e0a-a9a5-9a96d69c52d2
+
+	measure 'Interest Income' = 630000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: 42fe3b89-4716-4629-8b7b-7233c69fc46f
+
+	measure 'Net Income' = [Total Revenue] + [Purchases]+ [Interest] + [Depreciation] + [Interest Expenses] + [Current Tax] + [Earnings] + [Interest Income] + [Other Expenses]
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: d317ffd4-aa08-4969-8462-a8bafc917a65
+
+	measure 'Other Expenses' = -60000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: a9afd196-607e-4413-a54d-a39f5f10016e
+
+	measure Purchases = -1845000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: 7dd8118f-3916-4ec0-88a8-b8b3295bcea0
+
+	measure 'Total Revenue' = 5500000
+		formatString: 0
+		displayFolder: Waterfall\Values
+		lineageTag: 47a8f1c8-d92e-4b5c-9e73-077f1a0a255f
+
+	measure Waterfall =
+			
+			//como resultado el valor inical en donde epieza la barra
+			SWITCH(
+			    SELECTEDVALUE(viz_Desglose[Orden]),
+			    0, [Total Revenue],
+			    1, [Purchases],
+			    2, [Interest],
+			    3, [Depreciation],
+			    4, [Interest Expenses],
+			    5, [Current Tax],
+			    6, [Earnings],
+			    7, [Interest Income],
+			    8, [Other Expenses],
+			    100, [Net Income],
+			    BLANK()
+			)
+		displayFolder: Waterfall
+		lineageTag: 9143cc82-6906-4c9c-82ae-18c486496e22
+
+	measure 'Waterfall Value fin' =
+			
+			//como resultado el valor inical en donde epieza la barra
+			SWITCH(
+			    SELECTEDVALUE(viz_Desglose[Orden]),
+			    0, [Total Revenue],
+			    1, [Total Revenue] + [Purchases],
+			    2, [Total Revenue] + [Purchases] + [Interest],
+			    3, [Total Revenue] + [Purchases] + [Interest] + [Depreciation],
+			    4, [Total Revenue] + [Purchases] + [Interest] + [Depreciation] + [Interest Expenses],
+			    5, [Total Revenue] + [Purchases] + [Interest] + [Depreciation] + [Interest Expenses] + [Current Tax],
+			    6, [Total Revenue] + [Purchases] + [Interest] + [Depreciation] + [Interest Expenses] + [Current Tax] + [Earnings],
+			    7, [Total Revenue] + [Purchases] + [Interest] + [Depreciation] + [Interest Expenses] + [Current Tax] + [Earnings] + [Interest Income],
+			    8, [Total Revenue] + [Purchases] + [Interest] + [Depreciation] + [Interest Expenses] + [Current Tax] + [Earnings] + [Interest Income] + [Other Expenses],
+			    100,  0,
+			    BLANK()
+			)
+		formatString: 0
+		displayFolder: Waterfall
+		lineageTag: e9c1ab70-b748-498a-b0bc-d6c3f9f0e089
+
+	measure 'Waterfall Value ini' =
+			
+			//como resultado el valor inical en donde epieza la barra
+			SWITCH(
+			    SELECTEDVALUE(viz_Desglose[Orden]),
+			    0, 0,
+			    1, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 0),
+			    2, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 1),
+			    3, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 2),
+			    4, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 3),
+			    5, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 4),
+			    6, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 5),
+			    7, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 6),
+			    8, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 7),
+			    100, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 8),
+			    BLANK()
+			)
+		formatString: 0
+		displayFolder: Waterfall
+		lineageTag: dcca4a5c-cc5b-4c3b-a603-a0aec7b7791e
+
+	measure 'Waterfall var' = ```
+			
+			VAR _ini = [Waterfall Value ini] //IF([Waterfall Value ini] = 0, 1, [Waterfall Value ini])
+			VAR _fin = [Waterfall Value fin] //IF([Waterfall Value fin] = 0, 1, [Waterfall Value fin])
+			RETURN
+			IF(
+			    SELECTEDVALUE(viz_Desglose[Orden]) = 0, 
+			    BLANK(), 
+			    DIVIDE(_fin- _ini, ABS(_ini)))
+			```
+		displayFolder: Waterfall
+		lineageTag: 4fa3c93f-130a-490b-9249-5b5d0206ddd0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SVG Índice de Dependencia por Armador' = ```
+			
+			VAR __header = "data:image/svg+xml;utf8,"
+			VAR __color1 = "#0E3C65"
+			VAR __color2 = "#1CA0FB"
+			VAR __color3 = "#FEC846"
+			VAR __colorwhite = "#000000"
+			VAR __indice = ROUND([Medida ejemplo IMC], 0)
+			
+			VAR __descripcionTexto =
+			    SWITCH(
+			        TRUE(),
+			        __indice <= 19, "Muy diversificado",
+			        __indice <= 34, "Dependencia moderada",
+			        __indice > 34, "Dependencia elevada"
+			    )
+			
+			VAR __xVariable = 95 + ROUND(DIVIDE(__indice * 440, 100, 0), 0)
+			VAR __xVariable2 = 10 + ROUND(DIVIDE(__indice * 440, 100, 0), 0)
+			VAR __alineacionTexto =
+			    IF(__indice > 65, "end", "start")
+			    
+			VAR __imagen = 
+			"<svg width='580' xmlns='http://www.w3.org/2000/svg' height='120' viewBox='70 68 490 50' fill='none'>
+			  <defs>
+			    <linearGradient id='gradient' x1='1' y1='0.5' x2='0' y2='0.5'>
+			      <stop offset='0' stop-color='" & __color3 & "' />
+			      <stop offset='0.5' stop-color='" & __color2 & "' />
+			      <stop offset='1' stop-color='" & __color1 & "' />
+			    </linearGradient>
+			  </defs>
+			  <rect rx='14' ry='14' x='70' y='68' width='488.6' height='28.2' fill='url(#gradient)' />
+			  <text x='528' y='88' font-family='Segoe UI' font-size='14' fill='" & __colorwhite & "' fill-opacity='0.8'>100</text>
+			  <text x='78' y='88' font-family='Segoe UI' font-size='14' fill='" & __colorwhite & "' fill-opacity='0.8'>0</text>
+			  <text x='" & __xVariable & "' y='125' text-anchor='middle' font-family='Segoe UI' font-size='30' fill='" & __colorwhite & "' fill-opacity='1'>" & __indice & "</text>" &
+			
+			  IF(
+			      NOT ISBLANK(__descripcionTexto),
+			      "<text x='" & __xVariable + 25 & "' y='125' text-anchor='" & __alineacionTexto & "' font-family='Segoe UI' font-size='16' fill='" & __colorwhite & "' fill-opacity='0.8'>" & __descripcionTexto & "</text>",
+			      ""
+			  ) &
+			  "<path d='M" & 70 + __xVariable2 & ",96.3L" & 85 + __xVariable2 & ",82.3L" & 100 + __xVariable2 & ",96.3Z' fill='" & __colorwhite & "' fill-opacity='1' />
+			</svg>"
+			
+			RETURN
+			__header & __imagen
+			```
+		displayFolder: Indice
+		lineageTag: 81db23bf-cc7a-4496-aa81-4578204e2588
+		dataCategory: ImageUrl
+
+	measure TIT_Índice = "Índice de dependencia"
+		displayFolder: Indice
+		lineageTag: 14350d92-84de-4f29-b135-f34fb8a66d41
+
+	measure 'HTML KPI REGION2' = ```
+			
+			VAR Titulo = SELECTEDVALUE('dim_Clasificación IMC'[Clasificación])   
+			VAR Ventas = SUM('dim_Clasificación IMC'[Índice])
+			VAR Meta = SUM('dim_Clasificación IMC'[Max])
+			VAR ProgresoDecimal = DIVIDE(Ventas, Meta)
+			VAR ProgresoTexto = FORMAT(ProgresoDecimal * 100, "0.0", "en-US") & "%"
+			VAR ProgresoPorcentaje = FORMAT(ProgresoDecimal, "0.##%")
+			
+			RETURN
+			"<div style='
+			    font-family: sans-serif;
+			    border: 1px solid #ddd;
+			    border-radius: 10px;
+			    padding: 10px;
+			    width: 230px;
+			    box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+			    background: white;
+			    color: black;
+			    transition: all 0.3s ease;
+			    display: inline-block;
+			    margin: 10px;'
+			    onmouseover=""this.style.background='#0E3C65';
+			                this.style.color='white';
+			                this.querySelector('.venta').style.color='orange';
+			                this.querySelector('.meta').style.color='white';""
+			    onmouseout=""this.style.background='white';
+			                this.style.color='black';
+			                this.querySelector('.venta').style.color='green';
+			                this.querySelector('.meta').style.color='inherit';"">
+			    <strong>" & Titulo & "</strong><br/>
+			    <span class='venta' style='color: green;'>Índice: " & Ventas & "</span><br/>
+			    <span class='meta'>Max: " & Meta & "</span><br/>
+			    <div style='
+			        position: relative;
+			        height: 10px;
+			        background: linear-gradient(to right, #7AEE68, #D64550);
+			        border-radius: 5px;
+			        margin-top: 8px;
+			        margin-bottom: 4px;
+			        width: 100%;'>
+			        
+			        <div style='
+			            position: absolute;
+			            top: -4px;
+			            left: " & ProgresoTexto & ";
+			            width: 2px;
+			            height: 18px;
+			            background: black;
+			            border-radius: 1px;'>
+			        </div>
+			    </div>
+			    <small>" & ProgresoTexto & " del objetivo</small>
+			</div>"
+			
+			```
+		lineageTag: 63644ea7-31b0-437e-9d70-79812d2f3ce4
+
+	measure 'Etiqueta Slicer Nombre' =
+			
+			SWITCH(
+			    SELECTEDVALUE(dim_Idioma[ID Idioma]),
+			    "ES", "Nombre",
+			    "EN", "Name",
+			    ""
+			)
+		lineageTag: 84522b6c-9b6c-421a-b0d6-143fcd962405
+
+	measure 'Etiqueta Satisfaccion' =
+			
+			SWITCH(
+			    SELECTEDVALUE(dim_Idioma[ID Idioma]),
+			    "ES", "Satisfacción del cliente",
+			    "EN", "Customer satisfaction",
+			    ""
+			)
+		lineageTag: da5277de-0431-4b5d-a7e6-7a6b84dd826a
+
+	partition 'Medidas Visuales' = m
+		mode: import
+		queryGroup: MEDIDAS
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

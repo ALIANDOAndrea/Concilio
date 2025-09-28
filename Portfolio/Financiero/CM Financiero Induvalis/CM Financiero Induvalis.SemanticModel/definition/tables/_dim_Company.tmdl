@@ -1,0 +1,35 @@
+table _dim_Company
+	lineageTag: a248bb2a-6f6d-4986-bda0-b32ed5bf77d2
+
+	column Company
+		dataType: string
+		lineageTag: b9ec6123-ed0d-49dc-92b7-daff4707576f
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 89ce86eb-fbed-4a7e-9a8f-2fde6d9491fc
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _dim_Company = m
+		mode: import
+		queryGroup: DIM
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfLMSyktS8zJLFZwTs0rKUrMUYrViVYyQpFxLS3KL0gESxijSBxuTCvKTIbImKDI+CenJuYdXguRMkWRCi5NScw9vBKu0QxF1i+/qCQVIR8LAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Company = _t, Name = _t]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Company] <> "4"))
+				in
+				    #"Filtered Rows"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

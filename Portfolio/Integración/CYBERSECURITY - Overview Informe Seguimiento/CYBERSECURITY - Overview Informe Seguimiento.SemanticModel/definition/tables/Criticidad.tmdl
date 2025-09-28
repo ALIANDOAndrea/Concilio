@@ -1,0 +1,44 @@
+table Criticidad
+	lineageTag: 8b71d2f6-e7f0-4138-b3cc-fae0116d1f87
+
+	column Criticidad
+		dataType: string
+		lineageTag: 37031bad-3a27-4a48-9129-9906651996be
+		summarizeBy: none
+		sourceColumn: Criticidad
+		sortByColumn: 'Criticidad orden'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Criticidad orden'
+		dataType: int64
+		formatString: 0
+		lineageTag: 08603ec5-f14e-4b0e-b2e6-773076a4b683
+		summarizeBy: sum
+		sourceColumn: Criticidad orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Criticidad grupos'
+		dataType: string
+		lineageTag: b71a7310-59aa-44ae-bae8-0ae44bb96a20
+		summarizeBy: none
+		sourceColumn: Criticidad grupos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Criticidad-cf788011-e5a8-4b6d-a5e6-8f43be5b0de3 = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = #"Control de politicas",
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Criticidad", "Criticidad orden", "Criticidad grupos"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas")
+				in
+				    #"Duplicados quitados"
+
+	annotation PBI_ResultType = Table
+

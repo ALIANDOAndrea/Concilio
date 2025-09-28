@@ -1,0 +1,53 @@
+table 'Histórico incumplimiento controles'
+	lineageTag: 0ce46b3c-85fc-4bc8-ae49-c7b87f5ea68b
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f839253-0ba9-409b-8d97-223ea59de960
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tipo Activo'
+		dataType: string
+		lineageTag: 66a418af-ce55-4687-ad3f-dd836fd40c27
+		summarizeBy: none
+		sourceColumn: Tipo Activo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticidad
+		dataType: string
+		lineageTag: b61e3ff3-4d41-443a-8a09-5a30f9beb3e8
+		summarizeBy: none
+		sourceColumn: Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 90668d80-d5c8-4d93-8273-b0cbc4beb923
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Histórico incumplimiento controles-8d127f25-3fb1-4b5b-bb67-a2311a946388' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = src_excel_historicoBaseline,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Valor", type number}, {"Fecha", type date}, {"Tipo Activo", type text}, {"Criticidad", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

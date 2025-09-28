@@ -1,0 +1,58 @@
+relationship 27102e4e-a88b-4976-b91d-6cbff9c9e6b7
+	fromColumn: 'Cumplimiento controles'.skPolicy
+	toColumn: 'Control de politicas'.skPolicy
+
+relationship db742012-6a43-4e9f-bf7e-5e2241f02fec
+	fromColumn: 'Cumplimiento controles'.skControlStatus
+	toColumn: 'Estado control'.skControlStatus
+
+relationship 6327a847-c395-412c-a2d4-48d72ca96383
+	fromColumn: 'Cumplimiento controles'.host_id
+	toColumn: Activo.idActivo
+
+relationship 4ac0b58e-b5a0-47ab-b85a-09b0c0bbede7
+	fromColumn: 'Cumplimiento controles'.tecnology_id
+	toColumn: Tecnologia.tecnology_id
+
+relationship dec103ce-e6cd-4eba-9841-c985f4da3ea6
+	fromColumn: 'Histórico incumplimiento controles'.Fecha
+	toColumn: Calendario.Date
+
+relationship cdd28e6f-72c3-4764-91d6-9f0fa64df235
+	toCardinality: many
+	fromColumn: 'Histórico incumplimiento controles'.'Tipo Activo'
+	toColumn: Activo.'Tipo activo'
+
+relationship 952ef1a4-dddc-44c5-8520-35daa86ff510
+	fromColumn: 'Control de politicas'.Criticidad
+	toColumn: orden.criticidad
+
+relationship bb8c3073-d1da-42b7-8160-7cdd67db85a4
+	fromColumn: 'Controles Fallidos Bastionado'.tecnology_id
+	toColumn: Tecnologia.tecnology_id
+
+relationship f07ad699-3d89-4b3c-a545-a83fee1e8db1
+	fromColumn: 'Controles Fallidos Bastionado'.idActivo
+	toColumn: Activo.idActivo
+
+relationship 5fc66977-4d7a-4a11-8b61-5cef03a638fa
+	fromColumn: 'Controles Fallidos Bastionado'.Criticidad
+	toColumn: Criticidad.Criticidad
+
+relationship d9fa20c4-697c-4c51-83b1-8fbf2fc0b752
+	fromColumn: 'Controles Fallidos Bastionado'.skEstadoControl
+	toColumn: 'Estado control'.skControlStatus
+
+relationship ce73b055-f175-41dd-9226-089ccda9e156
+	fromColumn: 'Control de politicas'.Criticidad
+	toColumn: Criticidad.Criticidad
+
+relationship 08aeb065-f97f-4a82-9a43-56505ec44348
+	toCardinality: many
+	fromColumn: 'Histórico incumplimiento controles'.Criticidad
+	toColumn: Criticidad.'Criticidad grupos'
+
+relationship 0e6ceaa2-267d-4aa4-645c-a80ccfbd318b
+	fromColumn: viz_Textos.'ID Idioma'
+	toColumn: viz_Idioma.'ID Idioma'
+

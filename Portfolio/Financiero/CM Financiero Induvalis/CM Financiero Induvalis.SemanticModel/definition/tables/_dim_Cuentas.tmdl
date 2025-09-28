@@ -1,0 +1,36 @@
+table _dim_Cuentas
+	lineageTag: 762deaf2-e1b5-4a2d-9234-d9e63ea893c0
+
+	column Cuentas
+		dataType: int64
+		formatString: 0
+		lineageTag: 68d9859a-ada1-4bb9-ab0a-23900fd23b79
+		summarizeBy: none
+		sourceColumn: Cuentas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Epígrafe
+		dataType: string
+		lineageTag: 817e961a-0b06-4ee3-b738-88d31b9e80a5
+		summarizeBy: none
+		sourceColumn: Epígrafe
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _dim_Cuentas = m
+		mode: import
+		queryGroup: DIM
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQpLzStJLFaK1YlWMgJyfROL0lPzFJyKSkvywYLGQEFXJ88QF0cw1wTIdXL0VIqNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Cuentas = _t, Epígrafe = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Cuentas", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

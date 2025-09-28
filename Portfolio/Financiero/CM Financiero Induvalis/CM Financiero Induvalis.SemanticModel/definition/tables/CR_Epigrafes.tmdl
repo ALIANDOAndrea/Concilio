@@ -1,0 +1,89 @@
+table CR_Epigrafes
+	lineageTag: b9548fd0-53c2-4b72-a320-1f7604cb0f69
+
+	column Termino
+		dataType: string
+		lineageTag: 45229db9-cf3c-449d-ba84-5467ce5253f3
+		summarizeBy: none
+		sourceColumn: Termino
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ES
+		dataType: string
+		lineageTag: 52f64546-2237-4af6-a173-7b7276c35cf1
+		summarizeBy: none
+		sourceColumn: ES
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column EN
+		dataType: string
+		lineageTag: fefba8fd-4723-47c1-a4d7-a90de71586fa
+		summarizeBy: none
+		sourceColumn: EN
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column IT
+		dataType: string
+		lineageTag: 1795a79b-53c4-445f-aa05-b7a8d9fc3df0
+		summarizeBy: none
+		sourceColumn: IT
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FR
+		dataType: string
+		lineageTag: b63d4156-25e9-44b6-9f07-bfdc349b4f38
+		summarizeBy: none
+		sourceColumn: FR
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 819379d3-7458-453f-ab1c-c6a67db99443
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel Visual'
+		dataType: int64
+		formatString: 0
+		lineageTag: 95d57b8f-11d7-4eb8-a6c8-3dde4751fca3
+		summarizeBy: none
+		sourceColumn: Nivel Visual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CR_Epigrafes = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hVbNbuM2EH4VIkCAFti6Sfave3ScZBGgaALHbQ/pHmhp5HBXIgVSUr1+os25vfXoF+vMUCJFW8ECQRLNDGc+fvPHx8eTy/ntyauTS9BQqEwZIXUDTuQgVFW34BrjUH1vTaEacQmFsSBWcit+uL9c/Yia3xtVgqitqiQeKks+Z1wDqFvun11bNrIRskO3pNn/25C/i9f46/zk06vHk1Oh9Aa/ToUza3SOXxYcRz0VphBL6EC34C1aJazKZKf4M0egltXs883IZ+pLNKaRJbiJMIkKw63oMwmKtxKFbJrWysb05l7RiuxJFQV6y/9qz84u3suikArdeiuCcx4wLXMzE2vboo+fxfXl7epqThQBM5SbY9VHa5wT3iA5ojypRpTG5qm3QDh5G2vOzwKQ2+ObT4gOeVgy7d5AMXDmnQXtFgVvQ4CFKiwVg9CwMVhS5G5KtmqtNh1Y/Pdm4JdMpzll95jlSCZs6xKjZ2r/j06oxDAHursa0DvmvOczodF4ZWcSBvvw7EihQBlydP4uXPOuwQTFOvIRZxQsVUygaZ7AiojpVmemIpLnZWOHCg+wiO1521BZ1dbkrWrcC+AuAj9/SKt8OIytsBt1piRROFIwrrFu8ST1hjoDAWFyG2O/Did2GAD6/qZW16B3MCgpOvciDovsCyfqQ0CysnItPyMNtcQCcK2QWU910FjAktph4noj7LdgdPe3Fn8a+0UsZK2o9HaQo/hX2RlkChkSmUGkxAzOoN5thxUpatNaUfY1hO4K1L2JsLi8MxpU49Ql4uPEeXVM3AINmTn8O0pY7JKF2f83na7YOB9CRc3xFp1yqJWVogSQ70nhQ1vXpQKvJ4NObdgCDVQQ8ikNJCTLd+H2HyXNdbogQnZ4jmbVpPCe/9WYkuttDdpxyIcaHFsJVQZj8BVkNzDygQdR/D4E9q2x8ZEOO2YTAHynX0ZQfMdkKf+xYbIB0GS//BJwzStjG6xB3xlKV6YjXKmYFgGrlC9XNLiC2kLWtwBujxu1hVzMnQNmfF6RA86Kwe1XmTUd3XE7qeAfrcmCW2gwcuySeyl2tWvX3Qybk9AJbUShtNQzLod1R22MTepX9whlMMwUWML8m9E/3XgBFjNjFejAqdwX1ANWE7Y3QfQ5Psbt4zHCgdoD4BhVD2H33/rx/Trc5Hqb8WwMVcoGg5TKJ1HcD1+8kKyTJZtnGeQ0iESucGJk+MQYtcASU6McpN4YRpwC11p+Bi174kLaU/EBn5R15fCJg+QdZ3wBzjFzCGmCuF79EmuE7m1AF7ZyTF+yrFNxTGlYJ0QbseEtdwqHtZf6JRLOc9zYpLxck5KJqzURx5ATWzXGTPdq8EDxLsLs66dPeqdJYYw6mgN3GuzBPYdhdFiFsetxe1E7uca21XDj2dGSVN6AR+8BlLgxx+wP5mHf+u05iA9gpis0BjvIT+ydK1WA9Uub4GWyWitfldNy7CoPcykbEGjlzZiM4cv30NhVsX/2VuyLHRCCswgDGnyCYafMGPSYP1RhNow14itbcC99n83bqsaXHo9CqXORdtk0vUOkfsQiUt9gL7J9tX+u7f55GNk4+voToSNfSsBFfH1e60yuoR8G45/+kf3pfw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Termino = _t, ES = _t, EN = _t, IT = _t, FR = _t, Orden = _t, #"Nivel Visual" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Orden", Int64.Type}, {"Nivel Visual", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,965 @@
+table Medidas
+	lineageTag: ef5fbf28-41d0-4518-a114-1b5c8cb33654
+
+	measure Valor = DIVIDE(SUM(ES_facts[Importe]), SUM(_dim_Unidades[divisor]))
+		formatString: 0
+		displayFolder: Escaleras\Base
+		lineageTag: 99b574ad-6d37-4f20-b339-a71e98a58775
+
+	measure 'Aux Matrix Escalera' = ```
+			
+			
+			VAR __fechaMax = [Hoy]
+			VAR __mesMax = MONTH([Hoy])
+			VAR __anno = YEAR([Hoy])
+			VAR __realYTDMostrar =
+			CALCULATE(
+			    [Valor], 
+			    REMOVEFILTERS('_dim_Calendar'),
+			    _dim_Calendar[Year] = __anno,
+			    DATESBETWEEN(
+			        '_dim_Calendar'[Date],
+			        DATE(__anno, 1, 1), 
+			        __fechaMax
+			    ),
+			    __mesMax  >= ES_viz_Escalera_matrix[Columnas]
+			)
+			VAR __planYTDMostrar =
+			CALCULATE(
+			    [ESC_Plan], 
+			    REMOVEFILTERS('_dim_Calendar'),
+			    _dim_Calendar[Year] = __anno,
+			    DATESBETWEEN(
+			        '_dim_Calendar'[Date],
+			        __fechaMax,
+			        DATE(__anno, 12, 31)
+			    ),
+			    __mesMax < ES_viz_Escalera_matrix[Columnas]
+			)
+			
+			VAR __TotalMostrar = __realYTDMostrar + __planYTDMostrar
+			VAR __resultado =
+			SWITCH( // el orden de ejeccución importa!!!
+			    TRUE,
+			    // fila 0 columna 0 : mostrar como título el año seleccionado más "PG"
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 0 && MAX('ES_viz_Escalera_matrix'[Columnas]) = 0, 
+			        __anno & " PG",
+			    // fila 0 : mostrar nombre de mes segun idioma (mes segun filas)
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 0, 
+			        CALCULATE(
+			            UPPER(FORMAT(MAX('_dim_Calendar'[Date]), "mmm", MAX(viz_Idioma[Cultura]))), 
+			            REMOVEFILTERS(_dim_Calendar)
+			        ),
+			    // fila 13 columna 0 : dato del PLAN general anual
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 13 && MAX('ES_viz_Escalera_matrix'[Columnas]) = 0, 
+			        CALCULATE(
+			            TOTALYTD([ESC_Plan], '_dim_Calendar'[Date]),
+			            REMOVEFILTERS('_dim_Calendar'),
+			            REMOVEFILTERS('ES_viz_Escalera_matrix'),
+			            _dim_Calendar[Year] = __anno
+			        ),
+			    // fila 13 : dato del total general anual actualizado sobre el REAL mes a mes (mes segun columnas)
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 13, 
+			        CALCULATE(
+			            [Valor], 
+			            DATESBETWEEN(
+			                '_dim_Calendar'[Date],
+			                DATE(__anno, 1, 1), 
+			                DATE(__anno, MAX(ES_viz_Escalera_matrix[Columnas]), 1)
+			            ),
+			            __mesMax  >= ES_viz_Escalera_matrix[Columnas]
+			        ) + CALCULATE(
+			            [ESC_Plan], 
+			            DATESBETWEEN(
+			                '_dim_Calendar'[Date],
+			                DATE(__anno, MAX(ES_viz_Escalera_matrix[Columnas]), 1),
+			                DATE(__anno, 12, 31)
+			            ),
+			            __mesMax < ES_viz_Escalera_matrix[Columnas]
+			        )
+			,
+			    // columna 0 : dato del PLAN general del (mes segun filas)
+			    MAX('ES_viz_Escalera_matrix'[Columnas]) = 0, 
+			        CALCULATE(
+			            [ESC_Plan], 
+			            REMOVEFILTERS('_dim_Calendar'),
+			            _dim_Calendar[Year] = __anno,
+			            USERELATIONSHIP(_dim_Calendar[Month], ES_viz_Escalera_matrix[Filas])
+			        ),
+			    
+			    // columna = fila (DIAGONAL): mostrar REAL o PLAN (mes segun filas y columnas)
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = MAX('ES_viz_Escalera_matrix'[Columnas]), 
+			        IF(
+			            CALCULATE(
+			                MAX('ES_viz_Escalera_matrix'[Filas]), 
+			                ALL(_dim_Calendar[Month]), 
+			                REMOVEFILTERS(ES_viz_Escalera_matrix[Columnas])
+			            ) <= __mesMax, 
+			            CALCULATE(
+			                [Valor], 
+			                REMOVEFILTERS('_dim_Calendar'),
+			                _dim_Calendar[Year] = __anno
+			            ),
+			            CALCULATE(
+			                [ESC_Plan], 
+			                REMOVEFILTERS('_dim_Calendar'),
+			                _dim_Calendar[Year] = __anno
+			            )
+			        ),
+			    // columna < fila (triángulo inferior): PLAN (mes segun columnas)
+			    MAX('ES_viz_Escalera_matrix'[Filas]) > MAX('ES_viz_Escalera_matrix'[Columnas]), 
+			        CALCULATE(
+			            [ESC_Plan], 
+			            REMOVEFILTERS('_dim_Calendar'), 
+			            _dim_Calendar[Year] = __anno,
+			            USERELATIONSHIP('_dim_Calendar'[Month], 'ES_viz_Escalera_matrix'[Filas])
+			        ), 
+			    // (triángulo superior)
+			    " "
+			)
+			RETURN 
+			IF(ISBLANK(__resultado), 0, __resultado)
+			```
+		displayFolder: Escaleras
+		lineageTag: 7ecf74d0-eca9-47b0-999a-23adca9d68f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ESC_Plan = DIVIDE(SUM(ES_facts_Plan[Importe]), SUM(_dim_Unidades[divisor]))
+		formatString: 0
+		displayFolder: Escaleras\Base
+		lineageTag: 8391dc2b-501d-4667-8ad3-2012956da994
+
+	measure 'Aux Matrix Planes' = ```
+			
+			VAR __annosRestar = 
+			SWITCH(
+			    SELECTEDVALUE(ES_viz_Escalera_periodos[Columnas]),
+			    1, 4,
+			    2, 3, 
+			    3, 2,
+			    4, 1,
+			    BLANK()
+			)
+			VAR __fechaMax = 
+			CALCULATE(
+			    MAX(_dim_Calendar[Date]), 
+			    REMOVEFILTERS(ES_viz_Escalera_periodos)
+			)
+			VAR __anno = YEAR(__fechaMax)
+			VAR __resultado =
+			SWITCH(
+			    TRUE,
+			    // primer hueco vacio
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 0 && MAX('ES_viz_Escalera_periodos'[Columnas]) = 0, 
+			        " ",
+			    // Texto de total
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 13 && MAX('ES_viz_Escalera_periodos'[Columnas]) = 0, 
+			        "TOTAL",
+			    // Texto del mes, cambia de idioma
+			    MAX('ES_viz_Escalera_periodos'[Columnas]) = 0, 
+			        CALCULATE(
+			            UPPER(FORMAT(MAX('_dim_Calendar'[Date]), "mmm", MAX(viz_Idioma[Cultura]))), 
+			            REMOVEFILTERS(_dim_Calendar)
+			        ), 
+			    // Año a respesentar
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 0, 
+			        FORMAT(__anno - __annosRestar, "#"),
+			    // Total del año
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 13,  
+			        CALCULATE(
+			            [Valor],
+			            DATESBETWEEN(_dim_Calendar[Date], DATE(__anno - __annosRestar, 1, 1), DATE(__anno - __annosRestar, 12,31)),
+			            REMOVEFILTERS(ES_viz_Escalera_periodos), 
+			            REMOVEFILTERS(_dim_Calendar)
+			        ),
+			    // Valor mensual
+			    CALCULATE(
+			            [Valor], 
+			            REMOVEFILTERS('_dim_Calendar'),
+			            _dim_Calendar[Year] = __anno - __annosRestar,
+			            USERELATIONSHIP(_dim_Calendar[Month], ES_viz_Escalera_matrix[Filas])
+			        )
+			)
+			RETURN 
+			IF(ISBLANK(__resultado), 0, __resultado)
+			```
+		displayFolder: Escaleras
+		lineageTag: 3207cf2e-0c17-4a65-95ac-3b33e04d17a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Vacio = BLANK()
+		formatString: 0
+		displayFolder: AUX
+		lineageTag: 48d2aa44-3333-49c5-953d-58de0291079c
+
+	measure 'ACUMULADO AÑO ACTUAL REAL' = ```
+			
+			VAR __fechaMax = CALCULATE(MAX(_dim_Calendar[Date]), REMOVEFILTERS(ES_viz_Escalera_matrix))
+			RETURN
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			    CALCULATE(
+			        [Valor], 
+			        ALL('_dim_Calendar'[Date]), 
+			        ALL(ES_viz_Escalera_matrix[Columnas]), 
+			        DATESBETWEEN(
+			            '_dim_Calendar'[Date],
+			            DATE(YEAR(__fechaMax), 1, 1), 
+			            __fechaMax
+			        ),
+			        '_dim_Calendar'[Month] <= MAX(ES_viz_Escalera_matrix[Columnas])
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: Escaleras\Bottom
+		lineageTag: 160ed327-d2f4-4e3a-9e44-6614a2bf9846
+
+	measure 'ACUMULADO AÑO ANTERIOR REAL' = ```
+			
+			VAR __fechaMax = CALCULATE(MAX(_dim_Calendar[Date]), REMOVEFILTERS(ES_viz_Escalera_matrix))
+			RETURN
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			    CALCULATE(
+			        [Valor], 
+			        ALL('_dim_Calendar'[Date]), 
+			        ALL(ES_viz_Escalera_matrix[Columnas]), 
+			        DATESBETWEEN(
+			            '_dim_Calendar'[Date],
+			            DATE(YEAR(__fechaMax)-1, 1, 1), 
+			            DATE(YEAR(__fechaMax)-1, 12, 31)
+			        ),
+			        '_dim_Calendar'[Month] <= MAX(ES_viz_Escalera_matrix[Columnas])
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: Escaleras\Bottom
+		lineageTag: c9fd00c4-b6bb-4375-9046-c3d8d0d9b85c
+
+	measure 'ACUMULADO AÑO PG REAL' = ```
+			
+			VAR __fechaMax = CALCULATE(MAX(_dim_Calendar[Date]), REMOVEFILTERS(ES_viz_Escalera_matrix))
+			RETURN
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			    CALCULATE(
+			        [ESC_Plan], 
+			        ALL('_dim_Calendar'[Date]), 
+			        ALL(ES_viz_Escalera_matrix[Columnas]), 
+			        DATESBETWEEN(
+			            '_dim_Calendar'[Date],
+			            DATE(YEAR(__fechaMax)-1, 1, 1), 
+			            __fechaMax
+			        ),
+			        '_dim_Calendar'[Month] <= MAX(ES_viz_Escalera_matrix[Columnas])
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: Escaleras\Bottom
+		lineageTag: 70c07099-4c22-4800-81f9-9650496c22e6
+
+	measure 'Acumulado (s/año anterior)' = ```
+			
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			    DIVIDE(
+			        [ACUMULADO AÑO ACTUAL REAL] - [ACUMULADO AÑO ANTERIOR REAL], 
+			        ABS([ACUMULADO AÑO ANTERIOR REAL]), 
+			        0
+			    )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Escaleras\Bottom
+		lineageTag: 3a145811-653b-45ab-9bff-0a08966e54e3
+
+	measure 'Acumulado (s/PG)' = ```
+			
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			    DIVIDE(
+			        [ACUMULADO AÑO ACTUAL REAL] - [ACUMULADO AÑO PG REAL], 
+			        ABS([ACUMULADO AÑO PG REAL]), 
+			        0
+			    )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Escaleras\Bottom
+		lineageTag: abfdeb15-fcd3-46f3-9922-6bcc1669df2b
+
+	measure 'Cuatrimestre (s/año anterior)' = ```
+			//afinar
+			VAR __t = TOTALQTD([Mostrar LY], _dim_Calendar[Date])
+			RETURN
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			        IF(
+			            MAX(ES_viz_Escalera_matrix[Columnas]) IN {4, 8, 12}, 
+			            DIVIDE(
+			                TOTALQTD([Mostrar], _dim_Calendar[Date]) - __t, 
+			                ABS(__t),
+			                0
+			            ), 
+			            BLANK()
+			        )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Escaleras\Bottom
+		lineageTag: f93457eb-c6c3-4ba5-a8ee-9ef7b46eede9
+
+	measure 'Mes (s/año anterior)' = ```
+			
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			    DIVIDE(
+			        [Mostrar] - [Mostrar LY], 
+			        ABS([Mostrar LY]), 
+			        0
+			    )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Escaleras\Bottom
+		lineageTag: 5e2719c4-1f92-431d-b95d-edb70192cebe
+
+	measure Mostrar = ```
+			
+			IF(
+			    CALCULATE(MONTH(MAX('_dim_Calendar'[Date])), REMOVEFILTERS(_dim_Calendar[Month])) <= MONTH([Hoy]), 
+			    [Valor], 
+			    [ESC_Plan]
+			)
+			
+			```
+		displayFolder: Escaleras\Bottom
+		lineageTag: d50ee3ac-c775-4e0a-9fef-d6f69ad3743c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Hoy = TODAY()
+		formatString: General Date
+		displayFolder: AUX
+		lineageTag: 7e1272e2-4c16-4efb-a14a-309d627ff059
+
+	measure 'Mes (s/PG)' = ```
+			
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			        DIVIDE([Mostrar] - [ESC_Plan], ABS([ESC_Plan]), 0)
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Escaleras\Bottom
+		lineageTag: 0088060f-ad25-4e75-8111-1823e15630bf
+
+	measure 'Previsión año (s/año anterior)' = ```
+			
+			VAR __p = CALCULATE([ESC_Plan], DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			        DIVIDE(
+			            [ESC_Plan] - __p, 
+			            ABS(__p), 
+			            0
+			        )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Escaleras\Bottom
+		lineageTag: d8f2abab-8d49-40b8-bc17-b546811c10c2
+
+	measure 'Previsión año (s/PG)' = ```
+			
+			IF(
+			    SELECTEDVALUE(ES_viz_Escalera_matrix[Columnas]) = 0, 
+			    CALCULATE([TITULO], viz_Glosario[Término] = SELECTEDMEASURENAME()), 
+			        DIVIDE(
+			            [Mostrar] - [ESC_Plan], 
+			            ABS([ESC_Plan]), 
+			            BLANK()
+			        )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Escaleras\Bottom
+		lineageTag: 0a52ed0c-37a9-4171-a8c9-ce34192a1407
+
+	measure 'Mostrar LY' = ```
+			
+			CALCULATE(
+			    [Mostrar], 
+			    DATEADD(_dim_Calendar[Date], -1, YEAR)
+			)
+			```
+		displayFolder: Escaleras\Base
+		lineageTag: 3abd41c8-43ad-45d2-9730-f9cc28ffd52e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CR_Valor = ```
+			
+			DIVIDE(
+			    IF(
+			        SELECTEDVALUE(CR_viz_calculo[Calculo]) = "Mensual",
+			        SUM(CR_fact_fbs[Balance mens.]), 
+			        TOTALYTD(SUM(CR_fact_fbs[Balance mens.]), _dim_Calendar[Date])
+			    ),
+			    SUM(_dim_Unidades[divisor])
+			)
+			
+			
+			```
+		displayFolder: Cuenta Resultados
+		lineageTag: ebfff57c-3015-4e73-a754-b5fffd31a451
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CR_Real = ```
+			
+			IF(
+			    LEFT(SELECTEDVALUE(CR_Epigrafes[Termino]), 1) = "%",
+			        IF(
+			            SELECTEDVALUE(CR_Epigrafes[Termino]) = "% ing", 
+			            FORMAT([CR_ing], "percent"),
+			            FORMAT([CR_tot], "percent")
+			        ),
+			        IF(
+			            SELECTEDVALUE(CR_Epigrafes[Termino]) = "Encabezado",
+			            CALCULATE([TITULO], REMOVEFILTERS(viz_Glosario[Término]), viz_Glosario[Término] = "Real"),
+			            [CR_Valor]
+			        )
+			)
+			```
+		formatString: #,0
+		displayFolder: Cuenta Resultados
+		lineageTag: 90df6c06-0650-429b-97a9-d3a38fb1b8e4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure CR_AAnt = ```
+			
+			VAR __result = 
+			IF(
+			    SELECTEDVALUE(CR_Epigrafes[Termino]) = "Encabezado",
+			    CALCULATE([TITULO], REMOVEFILTERS(viz_Glosario[Término]), viz_Glosario[Término] = "Real Año anterior"),
+			    CALCULATE([CR_Real], DATEADD(_dim_Calendar[Date], -1, YEAR))
+			)
+			
+			RETURN IF(__result = 0, BLANK(), __result)
+			```
+		displayFolder: Cuenta Resultados
+		lineageTag: 33e16b0c-1f92-4446-b8c5-5e18e3268183
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CR_% Desv AAnt.' = ```
+			
+			IFERROR(
+			    DIVIDE(
+			        [CR_Real] - [CR_AAnt], 
+			        ABS([CR_AAnt]), 
+			        BLANK()
+			    ), 
+			    IF(
+			        SELECTEDVALUE(CR_Epigrafes[Termino]) = "Encabezado", 
+			        CALCULATE([TITULO], REMOVEFILTERS(viz_Glosario[Término]), viz_Glosario[Término] = "% Desv AAnt."),
+			        IF(
+			            SELECTEDVALUE(CR_Epigrafes[Termino]) = "% ing", 
+			            [CR_ing] - CALCULATE([CR_ing], DATEADD(_dim_Calendar[Date], -1, YEAR)),
+			            [CR_tot] - CALCULATE([CR_tot], DATEADD(_dim_Calendar[Date], -1, YEAR))
+			        )
+			    )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Cuenta Resultados
+		lineageTag: c98774f5-e27f-4b10-a3f3-666781eb9e0e
+
+	measure CR_ing =
+			
+			VAR __ing = CALCULATE([CR_Valor], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000INGTOTAL")
+			VAR __BAI = CALCULATE([CR_Valor], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000RDOANTIMP")
+			VAR __ingLY = CALCULATE([CR_Valor], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000INGTOTAL", DATEADD(_dim_Calendar[Date], -1, YEAR))
+			VAR __BAILY = CALCULATE([CR_Valor], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000RDOANTIMP", DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN(
+			    DIVIDE(__BAI, __ing, BLANK())) - DIVIDE(__BAILY, __ingLY, BLANK())
+		displayFolder: Cuenta Resultados
+		lineageTag: bb7c7028-1f59-4d4c-8b17-41af88231693
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CR_tot =
+			
+			VAR __ing = CALCULATE([CR_Valor], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000INGTOTAL")
+			VAR __EBITDA = CALCULATE([CR_Valor], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000EBITDAPYG")
+			VAR __ingLY = CALCULATE([CR_Valor], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000INGTOTAL", DATEADD(_dim_Calendar[Date], -1, YEAR))
+			VAR __EBITDALY = CALCULATE([CR_Valor], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000EBITDAPYG", DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN(
+			    DIVIDE(__EBITDA, __ing, BLANK())) - DIVIDE(__EBITDALY, __ingLY, BLANK())
+		displayFolder: Cuenta Resultados
+		lineageTag: 137b99fb-5f80-41c7-a0b2-e4239ac5bd57
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Epigrafe =
+			
+			SWITCH(
+			    SELECTEDVALUE(viz_Idioma[Idioma]),
+			    "ES", MAX(CR_Epigrafes[ES]),
+			    "EN", MAX(CR_Epigrafes[EN]),
+			    "IT", MAX(CR_Epigrafes[IT]),
+			    "FR", MAX(CR_Epigrafes[FR]),
+			    BLANK()
+			)
+		displayFolder: Cuenta Resultados
+		lineageTag: 6c3695e6-483a-4f34-bebb-3156e5a600c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CR_Plan = ```
+			
+			IF(
+			    LEFT(SELECTEDVALUE(CR_Epigrafes[Termino]), 1) = "%",
+			        IF(
+			            SELECTEDVALUE(CR_Epigrafes[Termino]) = "% ing", 
+			            FORMAT([CR_ingPLAN], "percent"),
+			            FORMAT([CR_totPLAN], "percent")
+			        ),
+			        IF(
+			            SELECTEDVALUE(CR_Epigrafes[Termino]) = "Encabezado",
+			            CALCULATE([TITULO], REMOVEFILTERS(viz_Glosario[Término]), viz_Glosario[Término] = "Plan"),
+			            [CR_Plann]
+			        )
+			)
+			```
+		formatString: #,0
+		displayFolder: Cuenta Resultados
+		lineageTag: eacb32f6-431c-4e17-adee-ffbaf11aea38
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'CR_% Desv Plan' = ```
+			
+			IFERROR(
+			    DIVIDE(
+			        [CR_Real] - [CR_Plan], 
+			        ABS([CR_Plan]), 
+			        BLANK()
+			    ), 
+			    IF(
+			        SELECTEDVALUE(CR_Epigrafes[Termino]) = "Encabezado", 
+			        CALCULATE([TITULO], REMOVEFILTERS(viz_Glosario[Término]), viz_Glosario[Término] = "% Desv Plan"),
+			        IF(
+			            SELECTEDVALUE(CR_Epigrafes[Termino]) = "% ing", 
+			            [CR_ing] - [CR_ingPLAN],
+			            [CR_tot] - [CR_totPLAN]
+			        )
+			    )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Cuenta Resultados
+		lineageTag: 20974146-6910-441e-8d9c-14a7853a57fa
+
+	measure CR_Plann = DIVIDE(SUM(CR_fact_fbs[Plan]), SUM(_dim_Unidades[divisor]))
+		displayFolder: Cuenta Resultados
+		lineageTag: 4401787b-16d5-406c-aef5-71dec3470b40
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CR_ingPLAN =
+			
+			VAR __ing = CALCULATE([CR_Plann], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000INGTOTAL")
+			VAR __BAI = CALCULATE([CR_Plann], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000RDOANTIMP")
+			VAR __ingLY = CALCULATE([CR_Plann], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000INGTOTAL", DATEADD(_dim_Calendar[Date], -1, YEAR))
+			VAR __BAILY = CALCULATE([CR_Plann], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000RDOANTIMP", DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN(
+			    DIVIDE(__BAI, __ing, BLANK())) - DIVIDE(__BAILY, __ingLY, BLANK())
+		displayFolder: Cuenta Resultados
+		lineageTag: 0d10ac4d-eb81-488f-8e18-f1d2da469c91
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CR_totPLAN =
+			
+			VAR __ing = CALCULATE([CR_Plann], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000INGTOTAL")
+			VAR __EBITDA = CALCULATE([CR_Plann], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000EBITDAPYG")
+			VAR __ingLY = CALCULATE([CR_Plann], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000INGTOTAL", DATEADD(_dim_Calendar[Date], -1, YEAR))
+			VAR __EBITDALY = CALCULATE([CR_Plann], REMOVEFILTERS(CR_Cuentas), CR_Cuentas[Clave PyG] = "1000EBITDAPYG", DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN(
+			    DIVIDE(__EBITDA, __ing, BLANK())) - DIVIDE(__EBITDALY, __ingLY, BLANK())
+		displayFolder: Cuenta Resultados
+		lineageTag: 63cc923a-765c-4309-9fdd-9b8d71698dd7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CR_YTD = IFERROR(TOTALYTD([CR_Real],_dim_Calendar[Date]), 2)
+		displayFolder: Cuenta Resultados
+		lineageTag: 1927ce6e-ed5d-4c08-9a05-6cb269361b7d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Waterfall var' = ```
+			
+			VAR _ini = [Waterfall Value ini] //IF([Waterfall Value ini] = 0, 1, [Waterfall Value ini])
+			VAR _fin = [Waterfall Value fin] //IF([Waterfall Value fin] = 0, 1, [Waterfall Value fin])
+			RETURN
+			IF(
+			    SELECTEDVALUE(viz_Desglose[Orden]) = 0, 
+			    BLANK(), 
+			    DIVIDE(_fin- _ini, ABS(_ini),0))
+			```
+		displayFolder: CashFlow
+		lineageTag: 966f4dfa-89a3-4ea5-9c81-94f71431eafd
+
+	measure 'Waterfall Value ini' =
+			
+			//como resultado el valor inical en donde epieza la barra
+			SWITCH(
+			    SELECTEDVALUE(viz_Desglose[Orden]),
+			    0, 0,
+			    1, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 0),
+			    2, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 1),
+			    3, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 2),
+			    4, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 3),
+			    5, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 4),
+			    6, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 5),
+			    7, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 6),
+			    100, CALCULATE([Waterfall Value fin], ALL(viz_Desglose), viz_Desglose[Orden] = 7),
+			    BLANK()
+			)
+		displayFolder: CashFlow
+		lineageTag: 52350244-a5bb-4956-9e9b-0742145deaee
+
+	measure 'Waterfall Value fin' =
+			
+			//como resultado el valor inical en donde epieza la barra
+			SWITCH(
+			    SELECTEDVALUE(viz_Desglose[Orden]),
+			    0,  [BAI],
+			    1,  [BAI] + [Impuestos],
+			    2,  [BAI] + [Impuestos] + [Amortizaciones],
+			    3,  [BAI] + [Impuestos] + [Amortizaciones] + [Subvenciones],
+			    4,  [BAI] + [Impuestos] + [Amortizaciones] + [Subvenciones] + [Working Capital],
+			    5,  [BAI] + [Impuestos] + [Amortizaciones] + [Subvenciones] + [Working Capital] + [Capex],
+			    6,  [BAI] + [Impuestos] + [Amortizaciones] + [Subvenciones] + [Working Capital] + [Capex] + [Dividendos],
+			    7,  [BAI] + [Impuestos] + [Amortizaciones] + [Subvenciones] + [Working Capital] + [Capex] + [Dividendos]+[Free Cash Flow],
+			    100,  0,
+			    BLANK()
+			)
+		displayFolder: CashFlow
+		lineageTag: ecd0e484-d30d-454d-9b30-b4a3f56aa8b0
+
+	measure Waterfall =
+			
+			//como resultado el valor inical en donde epieza la barra
+			SWITCH(
+			    SELECTEDVALUE(viz_Desglose[Orden]),
+			    0, [BAI],
+			    1, [Impuestos],
+			    2, [Amortizaciones],
+			    3, [Subvenciones],
+			    4, [Working Capital],
+			    5, [Capex],
+			    6, [Dividendos],
+			    7,[Free Cash Flow],
+			    100, [Total],
+			    BLANK()
+			)
+		displayFolder: CashFlow
+		lineageTag: 2bc63d59-848d-4434-8f0e-99db4d2df76d
+
+	measure BAI =
+			
+			DIVIDE(
+			    24085152,
+			    SUM(_dim_Unidades[divisor])
+			) // CALCULATE([CR_Valor],CR_Cuentas[Clave PyG] = "1000RDOANTIMP")
+		displayFolder: CashFlow
+		lineageTag: 9252effc-df80-4376-aca8-f207cb0080c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Impuestos =
+			
+			DIVIDE(
+			    6021845,
+			    SUM(_dim_Unidades[divisor])
+			) //CALCULATE([CR_Valor], CR_Cuentas[Clave PyG] = "1000EXPLOTAC")
+		displayFolder: CashFlow
+		lineageTag: 26ea4c0d-ee04-46bb-b009-4864af7e8f8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Amortizaciones =
+			
+			DIVIDE(
+			    4535524,
+			    SUM(_dim_Unidades[divisor])
+			) // CALCULATE([CR_Valor],CR_Cuentas[Clave PyG] = "1000AMORT.")
+		displayFolder: CashFlow
+		lineageTag: 635eb199-781b-419d-89de-3005f39d2714
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Subvenciones =
+			
+			DIVIDE(
+			    1005,
+			    SUM(_dim_Unidades[divisor])
+			) //CALCULATE([CR_Valor], CR_Cuentas[Clave PyG] = "1000SUBV.")
+		displayFolder: CashFlow
+		lineageTag: 9d55ddf2-e49b-4108-8bdd-f90424931ca6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Working Capital' =
+			
+			DIVIDE(
+			    20510040,
+			    SUM(_dim_Unidades[divisor])
+			) // CALCULATE([CR_Valor], CR_Cuentas[Clave PyG] = "1000RDOFINANC")
+		displayFolder: CashFlow
+		lineageTag: 02319ae6-1a7a-4898-ae44-30c9eb63460b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Capex =
+			
+			DIVIDE(
+			    3422100,
+			    SUM(_dim_Unidades[divisor])
+			) // CALCULATE([CR_Valor], CR_Cuentas[Clave PyG] = "1000INGFINANC.")
+		displayFolder: CashFlow
+		lineageTag: 446b35a9-8bc7-4d1e-ba85-8085d1e48561
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total = [Amortizaciones] + [Capex]+[Dividendos]+[Free Cash Flow]+[Subvenciones]+[Working Capital] //CALCULATE([CR_Valor], CR_Cuentas[Clave PyG] = "1000INGTOTAL")
+		displayFolder: CashFlow
+		lineageTag: 28c9d6fa-8f1c-410f-87d1-444029db4619
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Dividendos =
+			
+			DIVIDE(
+			    1250,
+			    SUM(_dim_Unidades[divisor])
+			) // CALCULATE([CR_Valor], CR_Cuentas[Clave PyG] = "1000PERSON.")
+		displayFolder: CashFlow
+		lineageTag: 59e8f1f7-05fc-4946-99f3-63728d8ab21c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Free Cash Flow' =
+			
+			DIVIDE(
+			    1336500,
+			    SUM(_dim_Unidades[divisor])
+			) //CALCULATE([CR_Valor], CR_Cuentas[Clave PyG] = "1000RDOEXPLOT")
+		displayFolder: CashFlow
+		lineageTag: eae2afce-b2f0-40b8-9faf-07282f1a2514
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ROE = ```
+			
+			// DIVIDE(([BAI] - [Impuestos]), [Patrimonio Neto])
+			VAR __resultado = 
+			DIVIDE(
+			    CALCULATE([CR_Real], CR_Cuentas[Clave PyG] = "1000RDOANTIMP"),
+			    CALCULATE([CR_Real], CR_Cuentas[Clave PyG] = "1000INGTOTAL"),
+			    354200
+			)
+			
+			RETURN
+			DIVIDE(
+			    __resultado,
+			    SUM(_dim_Unidades[divisor])
+			)
+			```
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: bac4233c-376e-475b-b7cf-12187c6cd9f8
+
+	measure ROA = ```
+			
+			VAR __resultado = 
+			DIVIDE(
+			    CALCULATE([CR_Real], CR_Cuentas[Clave PyG] = "1000OGEPYG"),
+			    CALCULATE([CR_Real], CR_Cuentas[Clave PyG] = "1000INGTOTAL"),
+			    354200
+			)
+			
+			RETURN
+			DIVIDE(
+			    __resultado,
+			    SUM(_dim_Unidades[divisor])
+			)
+			```
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: 3aae46b2-568e-4b35-b60c-881c03b3134a
+
+	measure 'Margen Neto' =
+			
+			DIVIDE(
+			    CALCULATE([CR_Real], CR_Cuentas[Clave PyG] = "1000RDOANTIMP")*0.75,
+			    SUM(_dim_Unidades[divisor])
+			)
+		formatString: #,0
+		lineageTag: 3145246f-d2ec-42aa-addc-47a38788f8cd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Cash Conversion cycle' =
+			
+			DIVIDE(
+			    5000,
+			    SUM(_dim_Unidades[divisor])
+			)
+		formatString: #,0
+		lineageTag: eb92f5cc-0a56-49b2-8a4b-81d6c71729dc
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Margen EBITDA' =
+			
+			DIVIDE(
+			    CALCULATE([CR_Real], CR_Cuentas[Clave PyG] IN {"1000RDOEXPLOT", "1000AMORT.", "1000APROVIS."}),
+			    SUM(_dim_Unidades[divisor])
+			)
+		formatString: #,0
+		lineageTag: ac920d4d-92a2-4502-a418-d2f51dedfecc
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Margen EBIT' =
+			
+			DIVIDE(
+			    CALCULATE([CR_Real], CR_Cuentas[Clave PyG] = "1000RDOEXPLOT"),
+			    SUM(_dim_Unidades[divisor])
+			)
+		formatString: #,0
+		lineageTag: 75a01283-892c-42d4-a35e-98b091d9f85b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Margen BAI' =
+			
+			DIVIDE(
+			    CALCULATE([CR_Real], CR_Cuentas[Clave PyG] = "1000RDOANTIMP"),
+			    SUM(_dim_Unidades[divisor])
+			)
+		formatString: #,0
+		lineageTag: c3909e3c-919b-4306-b0b8-34c5203e459e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Ratio endeduamiento' = ```
+			
+			DIVIDE(
+			    [Dividendos], 
+			    [Margen Neto]
+			)
+			```
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: b49369ed-20ac-4362-8940-27f7c4d96269
+
+	measure 'Ratio Liquidez' = ```
+			
+			DIVIDE(
+			    [Dividendos], 
+			    [Margen Neto]
+			)
+			```
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: 60e68fa3-5e9a-4428-8536-7d5180cb37a3
+
+	measure 'Ratio de payout' = ```
+			
+			DIVIDE(
+			    [Dividendos], 
+			    [Margen Neto]
+			)
+			```
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: 3cafb384-2c50-4f48-bbfd-e5a74e40fec2
+
+	measure 'Margen BAI % vs LY' = ```
+			
+			VAR __TY = [Margen BAI]
+			VAR __LY = 
+			CALCULATE([Margen BAI], DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN 
+			DIVIDE([Margen BAI] - __LY, ABS(__LY), BLANK())
+			
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 33a937b7-de26-430c-96c1-451cd6442fbb
+
+	measure 'Margen EBITDA % vs LY' = ```
+			
+			VAR __LY = 
+			CALCULATE([Margen EBITDA], DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN 
+			DIVIDE([Margen EBITDA] - __LY, ABS(__LY), BLANK())
+			
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 41951fdb-9684-482d-9c65-ed810b3ee674
+
+	measure 'Margen EBIT % vs LY' = ```
+			
+			VAR __LY = 
+			CALCULATE([Margen EBIT], DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN 
+			DIVIDE([Margen EBIT] - __LY, ABS(__LY), BLANK())
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: f4341633-b574-42a4-8b51-354b6c84d2b0
+
+	measure 'Margen Neto % vs LY' = ```
+			
+			VAR __LY = 
+			CALCULATE([Margen Neto], DATEADD(_dim_Calendar[Date], -1, YEAR))
+			RETURN 
+			DIVIDE([Margen Neto] - __LY, ABS(__LY), BLANK())
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: c82e987c-0135-4b8d-bb82-7803a6a46465
+
+	measure 'Filtro Registros CR' = IF(ISEMPTY(CR_fact_fbs), 0, 1)
+		lineageTag: ee7124f9-85d6-4bf3-bc6a-963ec32e82a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

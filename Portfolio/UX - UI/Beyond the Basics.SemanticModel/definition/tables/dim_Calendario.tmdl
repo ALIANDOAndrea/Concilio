@@ -1,0 +1,76 @@
+table dim_Calendario
+	lineageTag: e76fb41d-0249-4c0e-9e55-caea6390a0be
+
+	column Fecha
+		formatString: Short Date
+		lineageTag: 94bd1d4e-9fc8-4ed6-8152-b768436f9568
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Semana = WEEKNUM(dim_Calendario[Fecha])
+		formatString: 0
+		lineageTag: c041d4db-5902-4ec5-955d-ff05a134491e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes = MONTH(dim_Calendario[Fecha])
+		formatString: 0
+		lineageTag: 85eba228-8d94-47fc-b6bf-709057a0fcc2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia = DAY(dim_Calendario[Fecha])
+		formatString: 0
+		lineageTag: 21970014-61a0-452c-89ba-d9dc118e2625
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column VistaAnualCol =
+			
+			VAR PrimerDiaMes = DATE(YEAR(dim_Calendario[Fecha]), MONTH(dim_Calendario[Fecha]), 1)
+			VAR NumeroSemanaFecha = WEEKNUM(dim_Calendario[Fecha], 2) -- 2 = semana comienza en lunes
+			VAR NumeroSemanaPrimerDiaMes = WEEKNUM(PrimerDiaMes, 2)
+			RETURN NumeroSemanaFecha - NumeroSemanaPrimerDiaMes + ROUNDUP(DIVIDE(dim_Calendario[Mes],3), 0)*8
+		lineageTag: 3f13167a-e1c9-453b-a11f-8e641e8e8e7b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VistaAnualFil =
+			
+			VAR __mod = MOD(dim_Calendario[Mes], 3)
+			VAR __weekday = WEEKDAY(dim_Calendario[Fecha], 2)
+			RETURN
+			SWITCH(
+			    __mod,
+			    1, __weekday,
+			    2, __weekday + 8,
+			    __weekday + 16
+			)
+		formatString: 0
+		lineageTag: 1d8c684f-c0de-4737-a6bf-bfb93e3bf1f3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes texto' = FORMAT(dim_Calendario[Fecha], "mmmm", "es-ES")
+		lineageTag: 05cf3950-4f88-420e-9750-02510ae9c0c5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Calendario = calculated
+		mode: import
+		source = CALENDAR(DATE(2024,1,1), DATE(2024,12,31))
+
+	annotation PBI_Id = 78cebc46bee844729d596be66b140d22
+

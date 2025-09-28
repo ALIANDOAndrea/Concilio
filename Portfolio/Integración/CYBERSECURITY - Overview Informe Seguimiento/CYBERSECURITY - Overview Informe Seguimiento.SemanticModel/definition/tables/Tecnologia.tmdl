@@ -1,0 +1,87 @@
+table Tecnologia
+	lineageTag: b8bbeb3e-10de-4386-9460-38e552f79cca
+
+	column tecnology_id
+		dataType: double
+		formatString: 0
+		lineageTag: 51949c8b-0253-4ec4-9f4b-d30bbecc5b15
+		summarizeBy: none
+		sourceColumn: tecnology_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tecnologia
+		dataType: string
+		lineageTag: 8563aff3-07e4-4526-a43d-0dafebf71c5d
+		summarizeBy: none
+		sourceColumn: Tecnologia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden tecnología'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fcdbeb9-fe9e-4b51-929a-8606c2650928
+		summarizeBy: sum
+		sourceColumn: Orden tecnología
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total activos' =
+			
+			CALCULATE(
+			    [Activos con controles],
+			    Activo[Tipo activo] in {"CPD", "Endpoint"},
+			    Activo[Dias último escaneo] <= 30
+			)
+		formatString: #,0
+		lineageTag: 1aa5b5ab-75ff-422b-9565-d4edbad36cf5
+		summarizeBy: sum
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total instancias' =
+			
+			CALCULATE(
+			    [Instancias en activos con controles],
+			    Activo[Tipo activo] in {"CPD", "Endpoint"},
+			    Activo[Dias último escaneo] <= 30
+			)
+		formatString: #,0
+		lineageTag: 3eec4eca-bbc8-4af5-ace1-14687c491f92
+		summarizeBy: sum
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Familia Tecnologica'
+		dataType: string
+		lineageTag: 89559c7e-241a-41ab-ba31-651e9b387b9c
+		summarizeBy: none
+		sourceColumn: Familia Tecnologica
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tecnologia-89ea57e8-bd62-4a36-9d9c-fad36a5f764e = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = src_sqlqualys_tecnology,
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"id", "tecnology_id"}, {"name", "Tecnologia"}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas con nombre cambiado",".x","",Replacer.ReplaceText,{"Tecnologia"}),
+				    #"Filas ordenadas" = Table.Sort(#"Valor reemplazado",{{"Tecnologia", Order.Ascending}}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Filas ordenadas", {"Tecnologia"}, scr_csv_data, {"Tecnologia"}, "scr_csv_data", JoinKind.LeftOuter),
+				    #"Se expandió scr_csv_data" = Table.ExpandTableColumn(#"Consultas combinadas", "scr_csv_data", {"Familia tech"}, {"scr_csv_data.Familia tech"}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Se expandió scr_csv_data",{{"scr_csv_data.Familia tech", "Familia Tecnologica"}}),
+				    #"Consulta anexada" = Table.Combine({#"Columnas con nombre cambiado1", aux_TecnologiasControlesFallidosBastionado}),
+				    #"blacos por null" = Table.ReplaceValue(#"Consulta anexada","",null,Replacer.ReplaceValue,{"Familia Tecnologica"}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"blacos por null", "Orden tecnología", 1, 1, Int64.Type)
+				in
+				    #"Índice agregado"
+
+	annotation PBI_ResultType = Table
+

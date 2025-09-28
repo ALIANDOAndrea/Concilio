@@ -1,0 +1,95 @@
+relationship 99c02078-7bdb-2968-b78e-770c8880e3a5
+	toCardinality: many
+	fromColumn: _dim_Calendar.Month
+	toColumn: ES_viz_Escalera_matrix.Columnas
+
+relationship afde4aca-a183-defa-804e-1a437d7f8ff3
+	isActive: false
+	toCardinality: many
+	fromColumn: _dim_Calendar.Month
+	toColumn: ES_viz_Escalera_matrix.Filas
+
+relationship de21893f-8895-a9fd-de50-56318bc2cee1
+	fromColumn: ES_facts.Date
+	toColumn: _dim_Calendar.Date
+
+relationship 7d4ba5c5-e476-d097-6869-c5aa1b27b451
+	fromColumn: ES_facts.Cuenta
+	toColumn: _dim_Cuentas.Cuentas
+
+relationship 5e035fd3-a399-12bc-2f32-9445c1ce662d
+	fromColumn: ES_facts.Company
+	toColumn: _dim_Company.Company
+
+relationship 7cf72d25-c18d-0ec2-7f6d-bf404b8e2c73
+	fromColumn: ES_facts_Plan.Cuenta
+	toColumn: _dim_Cuentas.Cuentas
+
+relationship 02ba5922-a9dd-f975-1cf7-d642005dfcd6
+	fromColumn: ES_facts_Plan.Company
+	toColumn: _dim_Company.Company
+
+relationship 6b268ba6-0022-16c9-025a-f4c56b586d80
+	fromColumn: ES_facts_Plan.Date
+	toColumn: _dim_Calendar.Date
+
+relationship 25b5329e-d3c7-1b41-94e4-6c5fc35228eb
+	toCardinality: many
+	fromColumn: _dim_Calendar.Month
+	toColumn: ES_viz_Escalera_periodos.Filas
+
+relationship 380d3e4c-17cc-8f44-af39-dcbb1a9f8b6b
+	fromColumn: viz_Glosario.'ID Idioma'
+	toColumn: viz_Idioma.Idioma
+
+relationship ee172183-6235-f730-810d-8bb1095e22e1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: viz_Cuentas_Idioma.Término
+	toColumn: _dim_Cuentas.Epígrafe
+
+relationship 276ed0cb-46a3-e51d-9a6b-f20daf006f7a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Unidades.fp_Unidades
+	toColumn: viz_Idioma.Idioma
+
+relationship cd35cc96-7ec4-ad9a-c248-104c3681bc31
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Epigrafe.fp_Epigrafe
+	toColumn: viz_Idioma.Idioma
+
+relationship b7f08148-f953-8e4c-2f0b-2da11b8fa677
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: viz_Unidades_idioma.Término
+	toColumn: _dim_Unidades.Unidades
+
+relationship 98020d4b-6eb6-c83f-2962-9cc5bf3347e1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: viz_Idioma.Idioma
+	toColumn: fp_CR_Epigrafe.fp_CR_Epigrafe
+
+relationship 56bf8bfe-ba05-3149-5249-48dea48d0305
+	fromColumn: CR_fact_fbs.Fecha
+	toColumn: _dim_Calendar.Date
+
+relationship 7a9e6f78-5221-9624-0134-7e037e52b9a4
+	fromColumn: CR_fact_fbs.'Sociedad Clave'
+	toColumn: _dim_Company.Company
+
+relationship 32d63e4f-db58-0ab8-93d9-343e090e9320
+	toCardinality: many
+	fromColumn: CR_fact_fbs.'Pos. balance Clave'
+	toColumn: CR_Cuentas.'Clase coste Clave'
+
+relationship 9efdb841-7be4-59f6-ac5c-2548bc5bda7d
+	fromColumn: CR_Cuentas.Orden
+	toColumn: CR_Epigrafes.Orden
+
+relationship 366e61f2-96fd-8685-bdae-617fa17fe515
+	fromColumn: viz_Desglose.'ID Idioma'
+	toColumn: viz_Idioma.Idioma
+

@@ -1,0 +1,38 @@
+table fact_Valoración
+	lineageTag: eae5c799-b1bc-4710-81d3-15bb3c465eb4
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: b57bac06-3848-49b7-b7c5-2cc2aac8de6e
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b30edd72-927b-4ebe-8d93-7b5c07cad172
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fact_Valoración = m
+		mode: import
+		queryGroup: HECHOS
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Split Column by Delimiter" = Table.SplitColumn(Source, "Column1", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"Valor", "Fecha"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Fecha", type date}, {"Valor", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

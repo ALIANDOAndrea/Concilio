@@ -1,0 +1,50 @@
+table fp_Unidades
+	lineageTag: 5179ed67-6377-4eeb-bd9c-bbf1de8cd768
+
+	column fp_Unidades
+		lineageTag: b496d60c-3f05-4752-86f2-84be1ab82ec1
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Unidades Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Unidades Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Unidades Campos'
+		isHidden
+		lineageTag: 0c9a8138-5533-47f5-8caa-a7a53870b6b1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Unidades Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Unidades Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 87ea9c37-ccee-41fe-af77-ba3119d3bc15
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Unidades = calculated
+		mode: import
+		source =
+				{
+				    ("EN", NAMEOF('viz_Unidades_idioma'[EN]), 0),
+				    ("ES", NAMEOF('viz_Unidades_idioma'[ES]), 1),
+				    ("FR", NAMEOF('viz_Unidades_idioma'[FR]), 2),
+				    ("IT", NAMEOF('viz_Unidades_idioma'[IT]), 3)
+				}
+
+	annotation PBI_Id = b34a02ea080e408c8357b8aff93fa627
+

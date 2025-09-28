@@ -1,0 +1,40 @@
+table viz_Idioma
+	lineageTag: 87d207ed-fdf6-49d4-ae4e-c35a810c9e0c
+
+	column 'ID Idioma'
+		dataType: string
+		lineageTag: 0152a47a-d537-4856-ab0b-6b10746c44e6
+		summarizeBy: none
+		sourceColumn: ID Idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column Idioma
+		dataType: string
+		lineageTag: a03777ef-acab-43ec-a204-fc8e4a26a7b6
+		summarizeBy: none
+		sourceColumn: Idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cultura
+		dataType: string
+		lineageTag: d410fcc0-114a-439c-9535-38427d86bf26
+		summarizeBy: none
+		sourceColumn: Cultura
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Idioma = m
+		mode: import
+		queryGroup: VIZ
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcvVT0lFyzUvPySzOALJS83RDg5VidYASwSCJ4oLEwxvzc0AyxbpAodhYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"ID Idioma" = _t, Idioma = _t, Cultura = _t])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,80 @@
+table viz_Unidades_idioma
+	lineageTag: 4b0275f0-72cf-4ddf-9137-a054bb82eeca
+
+	column Término
+		dataType: string
+		lineageTag: b0051d1f-e429-4a48-aa3d-5868ccd85d72
+		summarizeBy: none
+		sourceColumn: Término
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 00ace4dd-bfcb-48d7-bcc5-d10fd7d7faf6
+		summarizeBy: sum
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EN
+		dataType: string
+		lineageTag: 11f906b4-22d1-424a-b4da-109a6d9a0a15
+		summarizeBy: none
+		sourceColumn: EN
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FR
+		dataType: string
+		lineageTag: dc917d70-dcf3-4330-a63c-2d997f830c5e
+		summarizeBy: none
+		sourceColumn: FR
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column IT
+		dataType: string
+		lineageTag: 3f119ce0-6cc5-4bb3-ba53-412b2797dd01
+		summarizeBy: none
+		sourceColumn: IT
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ES
+		dataType: string
+		lineageTag: a7afd746-bde8-4642-9165-57be7df9af49
+		summarizeBy: none
+		sourceColumn: ES
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Unidades_idioma = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("jZBLDsIgFEW3Qhh34m8JNXHiQJ01HZCC9iUISUv349R1uDHhWSgtaJw0uXnn3p5QVXRQYHpa0PJoPzZwxoXLK1oXFW0HxTvBA9CAUEa7uMa7afXQMzUBd5BY38zqRF9Jgo5bhAviW1ts2SRBq3hTaoXADgHn/Hq6vD/lrBs7zODTQGKpjX8QXbjPrUN9VJuh/1j7zYz1w8bD5Zs0KAbME6n0TUJ0T6WxTjiQJfpL2jpDNJk4e8vynLUOknjPPPRUXginTvFE/oFHOT8XydZv", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Unidades = _t, #"ID Idioma" = _t, Término = _t, Orden = _t]),
+				    #"Pivoted Column" = Table.Pivot(Source, List.Distinct(Source[#"ID Idioma"]), "ID Idioma", "Unidades", List.Max),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Pivoted Column",{{"Orden", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

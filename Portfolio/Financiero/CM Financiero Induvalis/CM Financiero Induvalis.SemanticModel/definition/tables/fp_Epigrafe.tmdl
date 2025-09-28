@@ -1,0 +1,50 @@
+table fp_Epigrafe
+	lineageTag: 9f08dc0b-eea6-4e53-98f2-a3bfe5ceb634
+
+	column fp_Epigrafe
+		lineageTag: c8fb4cc1-244b-4636-81c7-d0381fc54242
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Epigrafe Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Epigrafe Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Epigrafe Campos'
+		isHidden
+		lineageTag: 2087741d-75c0-46aa-bd45-7dfbd0215612
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Epigrafe Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Epigrafe Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 401a6649-e1ed-43dd-88ec-a0cf9efcf051
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Epigrafe = calculated
+		mode: import
+		source =
+				{
+				    ("EN", NAMEOF('viz_Cuentas_Idioma'[EN]), 0),
+				    ("ES", NAMEOF('viz_Cuentas_Idioma'[ES]), 1),
+				    ("FR", NAMEOF('viz_Cuentas_Idioma'[FR]), 2),
+				    ("IT", NAMEOF('viz_Cuentas_Idioma'[IT]), 3)
+				}
+
+	annotation PBI_Id = 4e8b60fbf82842d582c6baa13e62f00d
+

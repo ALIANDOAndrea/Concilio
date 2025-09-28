@@ -1,0 +1,81 @@
+table fact_ejemplo
+	lineageTag: f2d4c2a9-ebb5-4d32-a1ca-61fa11b64544
+
+	measure 'sum of QUANTITY' = SUM(fact_ejemplo[Altura])
+		lineageTag: 616bdf5e-3f1f-4012-beb8-a83fcb270ee6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '03 YTD CR' = SUM(fact_ejemplo[Edad])
+		formatString: 0
+		lineageTag: dcfddd79-5eac-4663-9e98-966530bf3fa3
+
+	column Nombre
+		dataType: string
+		lineageTag: 2117451a-1c0d-48d9-b3b3-cd6147020db3
+		summarizeBy: none
+		sourceColumn: Nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Género
+		dataType: string
+		lineageTag: 1653b5ef-5a27-45b4-961b-29eb6a65f613
+		summarizeBy: none
+		sourceColumn: Género
+
+		annotation SummarizationSetBy = Automatic
+
+	column Edad
+		dataType: int64
+		formatString: 0
+		lineageTag: 9619303d-4caa-41dc-b675-6395a0c87976
+		summarizeBy: sum
+		sourceColumn: Edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Altura
+		dataType: double
+		formatString: 0
+		lineageTag: 566521e0-3652-41dc-af58-9cc36cff31a9
+		summarizeBy: sum
+		sourceColumn: Altura
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: double
+		formatString: 0
+		lineageTag: 4646976b-45a8-470d-8570-94de4234a540
+		summarizeBy: sum
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLINIC = fact_ejemplo[Nombre]
+		lineageTag: 30e3cad0-fd8f-4919-8613-240e88af0520
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_ejemplo = m
+		mode: import
+		queryGroup: HECHOS
+		source =
+				let
+				    Origen = src_manual_ejemplo,
+				    #"Valor reemplazado" = Table.ReplaceValue(Origen,"     ""","",Replacer.ReplaceText,{"Column2"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","""","",Replacer.ReplaceText,{"Column2"}),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Valor reemplazado1", [PromoteAllScalars=true]),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Encabezados promovidos",{{" ""Age""", "Edad"}, {" ""Height (in)""", "Altura"}, {" ""Weight (lbs)""", "Peso"}, {"Sex", "Género"}, {"Name", "Nombre"}}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Altura", Int64.Type}, {"Peso", Int64.Type}, {"Edad", Int64.Type}}),
+				    #"Calcular altura" = Table.TransformColumns(#"Tipo cambiado1",{{"Altura", each _*2.54, type number}}),
+				    #"Calcular peso" = Table.TransformColumns(#"Calcular altura",{{"Peso", each _*0.45, type number}})
+				in
+				    #"Calcular peso"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

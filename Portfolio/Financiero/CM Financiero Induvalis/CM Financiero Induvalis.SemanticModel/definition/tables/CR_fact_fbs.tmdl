@@ -1,0 +1,77 @@
+table CR_fact_fbs
+	lineageTag: 461182d8-d184-43e1-bfee-849bf9e197b2
+
+	column 'Sociedad Clave'
+		dataType: string
+		lineageTag: 03ae7a52-7281-4d6c-9ae7-caef6da17b81
+		summarizeBy: none
+		sourceColumn: Sociedad Clave
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pos. balance Clave'
+		dataType: string
+		lineageTag: d4968ff4-1dfb-4ba5-aeea-978291749564
+		summarizeBy: none
+		sourceColumn: Pos. balance Clave
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f78ca4ba-f620-42d5-a056-14e759c21715
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Balance mens.'
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 012a4308-56b3-4833-acaf-2dab9c7fad69
+		summarizeBy: sum
+		sourceColumn: Balance mens.
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	column Plan
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: f6eef495-d03e-4335-b8e2-6f1f893725bb
+		summarizeBy: sum
+		sourceColumn: Plan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	partition CR_fact_fbs = m
+		mode: import
+		queryGroup: FACT
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\InésBenaches_slu1k7o\OneDrive - Aliando\Documents\Induvalis\fact_fbs.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Fecha", type datetimezone}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"Fecha", type date}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type1",".",",",Replacer.ReplaceText,{"Balance mens."}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Replaced Value",{{"Balance mens.", Currency.Type}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Changed Type2","1005","1",Replacer.ReplaceText,{"Sociedad Clave"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","3020","2",Replacer.ReplaceText,{"Sociedad Clave"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","1118","3",Replacer.ReplaceText,{"Sociedad Clave"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","1012","5",Replacer.ReplaceText,{"Sociedad Clave"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","1035","6",Replacer.ReplaceText,{"Sociedad Clave"}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Value5", "Plan", each Number.RandomBetween(-0.15, 0.15) * [#"Balance mens."] + [#"Balance mens."]),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom",{{"Plan", Currency.Type}})
+				in
+				    #"Changed Type3"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

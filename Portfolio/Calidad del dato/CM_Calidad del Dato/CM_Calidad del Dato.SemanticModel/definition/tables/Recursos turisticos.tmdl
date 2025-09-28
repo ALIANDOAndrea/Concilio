@@ -1,0 +1,624 @@
+table 'Recursos turisticos'
+	lineageTag: f1fdf34a-654b-459c-8803-88979482cf3d
+
+	column 'Recurso Turistico'
+		dataType: string
+		lineageTag: a03bcd07-9cab-4d83-9c21-398c4dd98050
+		summarizeBy: none
+		sourceColumn: dc_recursoturisticov2id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Autor
+		dataType: string
+		lineageTag: 8010b174-723c-4008-8599-8d87e4138ecc
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdbyyominame
+		dataType: string
+		lineageTag: b33eff3a-f9d8-4add-8419-29d763ac386c
+		summarizeBy: none
+		sourceColumn: createdbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modificado por'
+		dataType: string
+		lineageTag: 8c7d6e46-bf1b-4298-baeb-920d2680b8a5
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedbyyominame
+		dataType: string
+		lineageTag: a18b23ee-31ad-400a-8e2f-de89ebc7a89c
+		summarizeBy: none
+		sourceColumn: modifiedbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modificado por (delegado)'
+		dataType: string
+		lineageTag: 2e7baa8f-f9f6-4438-95f0-739db263586e
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Propietario
+		dataType: string
+		lineageTag: 06d5b0f2-eb2b-4d02-b503-26606bf2e34b
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		annotation SummarizationSetBy = Automatic
+
+	column owneridyominame
+		dataType: string
+		lineageTag: dbde5ce8-2d64-4cbc-b6af-98c96c5dfcc0
+		summarizeBy: none
+		sourceColumn: owneridyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre comercial'
+		dataType: string
+		lineageTag: 4c026bc6-513b-47b9-9d9b-4dc573e0f34a
+		summarizeBy: none
+		sourceColumn: dc_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc__web_recomendadoenwikipaella
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 37d03890-4f91-421d-bb4f-e46d22dc6ac9
+		summarizeBy: none
+		sourceColumn: dc__web_recomendadoenwikipaella
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recomendado en Wikipaella'
+		dataType: string
+		lineageTag: 59f488dc-1df9-48f8-9e50-f99700eb7e0a
+		summarizeBy: none
+		sourceColumn: dc__web_recomendadoenwikipaellaname
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_actividadempresa
+		dataType: string
+		lineageTag: 40416221-404b-4437-a14f-08625544193f
+		summarizeBy: none
+		sourceColumn: dc_actividadempresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Número
+		dataType: string
+		lineageTag: eb248379-89b9-4539-83b6-26d7534ef249
+		summarizeBy: none
+		sourceColumn: dc_address1_line2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Piso
+		dataType: string
+		lineageTag: 302e79ec-9478-4779-86ec-44d363a68e36
+		summarizeBy: none
+		sourceColumn: dc_address1_line3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Puerta
+		dataType: string
+		lineageTag: d3878442-fff7-4cfb-a39c-dd6f377caafc
+		summarizeBy: none
+		sourceColumn: dc_address1_line4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código postal'
+		dataType: string
+		lineageTag: f1a9f39b-c514-46a1-b2eb-6f30750230cb
+		summarizeBy: none
+		sourceColumn: dc_address1_postalcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_address1typecode
+		dataType: int64
+		formatString: 0
+		lineageTag: 9da75004-9747-454f-97e5-9c9be599cb56
+		summarizeBy: sum
+		sourceColumn: dc_address1typecode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de vía'
+		dataType: string
+		lineageTag: 59181390-5719-42e3-8590-b325d67638a6
+		summarizeBy: none
+		sourceColumn: dc_address1typecodename
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_asociado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87fee6b3-6dbc-419e-8243-96198f28b081
+		summarizeBy: none
+		sourceColumn: dc_asociado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Asociado
+		dataType: string
+		lineageTag: fb215985-40a0-4ca0-82fe-7d2f284e4b13
+		summarizeBy: none
+		sourceColumn: dc_asociadoname
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_ciudad
+		dataType: string
+		lineageTag: 87b40b38-7005-4b4e-b1a6-fc74413ed1a3
+		summarizeBy: none
+		sourceColumn: dc_ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Junior Suits'
+		dataType: int64
+		formatString: 0
+		lineageTag: fc250e54-d3e7-48da-843e-3edc8345f968
+		summarizeBy: sum
+		sourceColumn: dc_dc_juniorsuites
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_eliminar
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6bc2f6b1-94d3-4c8c-987a-37bf840346e1
+		summarizeBy: none
+		sourceColumn: dc_eliminar
+
+		annotation SummarizationSetBy = Automatic
+
+	column Eliminar
+		dataType: string
+		lineageTag: 59b8607e-f120-4b44-8eed-2af62af45135
+		summarizeBy: none
+		sourceColumn: dc_eliminarname
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_empresa
+		dataType: string
+		lineageTag: 821164e7-02cc-4ede-bb3b-2deae29c69f7
+		summarizeBy: none
+		sourceColumn: dc_empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_grupoactividad
+		dataType: string
+		lineageTag: 86743544-8a81-437d-91eb-ab5904f8e905
+		summarizeBy: none
+		sourceColumn: dc_grupoactividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitud
+		dataType: string
+		lineageTag: 361b46aa-1f59-418e-94d4-d827338fd2f8
+		summarizeBy: none
+		sourceColumn: dc_latitud
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitud
+		dataType: string
+		lineageTag: 1f91d11f-1c33-4058-9093-295826ac5a6d
+		summarizeBy: none
+		sourceColumn: dc_longitud
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número de lectores'
+		dataType: int64
+		formatString: 0
+		lineageTag: b2211dc1-8097-4e2e-a90a-380cff394d73
+		summarizeBy: sum
+		sourceColumn: dc_numerolectores
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_pais
+		dataType: string
+		lineageTag: 1c35d4b3-b4f4-42e6-ba13-010da0b8cf15
+		summarizeBy: none
+		sourceColumn: dc_pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column Perfil
+		dataType: string
+		lineageTag: e1f54f65-8ab4-402d-834a-dd08be746881
+		summarizeBy: none
+		sourceColumn: dc_perfil
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Programas de producto'
+		dataType: string
+		lineageTag: 31092aa5-2ce7-4101-a832-265ad96f3065
+		summarizeBy: none
+		sourceColumn: dc_programaproductoprincipal
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_programaproductoprioritario
+		dataType: int64
+		formatString: 0
+		lineageTag: 851555c9-a904-4f09-bfc0-dd164ae7b354
+		summarizeBy: sum
+		sourceColumn: dc_programaproductoprioritario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Programa de producto prioritario'
+		dataType: string
+		lineageTag: 44a0096a-409c-43dc-b8c0-66c32b10858d
+		summarizeBy: none
+		sourceColumn: dc_programaproductoprioritarioname
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_provincia
+		dataType: string
+		lineageTag: d2682c12-2353-43d7-ab08-81443b324255
+		summarizeBy: none
+		sourceColumn: dc_provincia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Servicios Restaurante'
+		dataType: string
+		lineageTag: 805cb708-3ca2-4d18-90d1-fcf007e63098
+		summarizeBy: none
+		sourceColumn: dc_servicios_restaurante
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_sicted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f70aac09-ebd5-48ff-acbc-4e126a56e820
+		summarizeBy: none
+		sourceColumn: dc_sicted
+
+		annotation SummarizationSetBy = Automatic
+
+	column SICTED
+		dataType: string
+		lineageTag: e0a75146-6c91-42f6-be66-30044f399c13
+		summarizeBy: none
+		sourceColumn: dc_sictedname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Telefono
+		dataType: string
+		lineageTag: 533ce471-5bf8-43b1-a000-00ec86c95174
+		summarizeBy: none
+		sourceColumn: dc_telefono
+
+		annotation SummarizationSetBy = Automatic
+
+	column Web
+		dataType: string
+		lineageTag: aa629f38-7c3c-4bda-a590-c3ebe4542013
+		summarizeBy: none
+		sourceColumn: dc_web
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_web_adaptadomovilidadreducida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d9f3d70d-90e5-46ba-a256-8a1c3c5896ae
+		summarizeBy: none
+		sourceColumn: dc_web_adaptadomovilidadreducida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Adaptado Movilidad reducida'
+		dataType: string
+		lineageTag: b1c443c7-e313-4650-9694-4e2194ee5e61
+		summarizeBy: none
+		sourceColumn: dc_web_adaptadomovilidadreducidaname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Via
+		dataType: string
+		lineageTag: 4ace661c-3994-4cb8-ba23-6046461dcd4a
+		summarizeBy: none
+		sourceColumn: dc_web_address1_line1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Correo electrónico'
+		dataType: string
+		lineageTag: 74ae7423-e581-468b-9120-b3d0f5b2fc2c
+		summarizeBy: none
+		sourceColumn: emailaddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cuenta
+		dataType: string
+		lineageTag: aa52249f-e1f6-4241-b9fb-9018b64db38e
+		summarizeBy: none
+		sourceColumn: dc_empresaname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actividad
+		dataType: string
+		lineageTag: bbb38c97-816d-4b82-8f74-2e0db7a18d76
+		summarizeBy: none
+		sourceColumn: dc_actividadempresaname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo de actividad'
+		dataType: string
+		lineageTag: 58a8a7f3-c9ac-49c5-af9b-2e11ceef0bcf
+		summarizeBy: none
+		sourceColumn: dc_grupoactividadname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Provincia
+		dataType: string
+		lineageTag: 2cc90d71-592f-4fe0-82f2-dbd9d12bc1f2
+		summarizeBy: none
+		sourceColumn: dc_provincianame
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciudad
+		dataType: string
+		lineageTag: 72501a25-08b8-44ec-a28c-d221129f15ab
+		summarizeBy: none
+		sourceColumn: dc_ciudadname
+
+		annotation SummarizationSetBy = Automatic
+
+	column País
+		dataType: string
+		lineageTag: 1c49f16b-c511-408b-bb80-1304dc0f09b0
+		summarizeBy: none
+		sourceColumn: dc_paisname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidad de negocio propietaria'
+		dataType: string
+		lineageTag: 4e202be5-8c28-4e33-98b9-3d09e31b210e
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_RecTur_name
+		dataType: string
+		lineageTag: b71f55b1-f2aa-4836-89e1-14586615d507
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_RecTur_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ADD_M_Formato_RecTur_grupo actividad'
+		dataType: string
+		lineageTag: 0ddf6cb4-e989-4171-bcc0-e0aed201a3b7
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_RecTur_grupo actividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_RecTur_actividad
+		dataType: string
+		lineageTag: d8c19fb9-4668-44ab-90d2-8b6e7b77ccc8
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_RecTur_actividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ADD_M_Formato_RecTur_programas de producto prioritario'
+		dataType: string
+		lineageTag: 7c3e4857-7e94-4714-8615-d77e48069ae6
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_RecTur_programas de producto prioritario
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_RecTur_emailaddress
+		dataType: string
+		lineageTag: ad2c44b6-73c3-4ae1-9977-f2748d61d3d7
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_RecTur_emailaddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_RecTur_telephone
+		dataType: string
+		lineageTag: db1d9810-8366-4283-aa05-49e42505f5e2
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_RecTur_telephone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: f8559248-a4de-401c-b82e-42e95519f79e
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndexName = 'Recursos turisticos'[Índice] & ") " & 'Recursos turisticos'[Nombre comercial]
+		lineageTag: 2a3ca08b-d4bb-42ab-888b-d2a69ac47972
+		summarizeBy: none
+		sortByColumn: Índice
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ADD_M_Formato_RecTur_programas de producto'
+		dataType: string
+		lineageTag: 2eff7035-c3ac-4fad-a897-dacdf6a37ee2
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_RecTur_programas de producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_M_Formato_RecTur_Asociado
+		dataType: string
+		lineageTag: d858543f-3390-4d70-8a69-613085c7fe18
+		summarizeBy: none
+		sourceColumn: ADD_M_Formato_RecTur_Asociado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownerid
+		dataType: string
+		lineageTag: 4a3b0d92-d0e2-4de9-bc1c-11b12b7e0a61
+		summarizeBy: none
+		sourceColumn: ownerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_Duplicados
+		dataType: string
+		lineageTag: 0e86fe97-7b0f-4bae-be9f-33d053e6adf2
+		summarizeBy: none
+		sourceColumn: ADD_Duplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADD_RecTur_Diagnostico = ```
+			
+			SWITCH (
+			    TRUE (),
+			    [ADD_M_Formato_RecTur_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_emailaddress] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_name] = "Formato correcto"
+			        && (LEFT ([ADD_M_Formato_RecTur_programas de producto], SEARCH ( ".", [ADD_M_Formato_RecTur_programas de producto],, BLANK () )) = "Formato correcto." || [ADD_M_Formato_RecTur_programas de producto] = "Formato correcto")
+			        && [ADD_M_Formato_RecTur_programas de producto prioritario] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_telephone] = "Formato correcto", "Excelente",
+			
+			    [ADD_M_Formato_RecTur_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_emailaddress] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_name] = "Formato correcto"
+			        && ((LEFT ([ADD_M_Formato_RecTur_programas de producto], SEARCH ( ".", [ADD_M_Formato_RecTur_programas de producto],, BLANK () )) = "Formato correcto." || [ADD_M_Formato_RecTur_programas de producto] = "Formato correcto") || [ADD_M_Formato_RecTur_programas de producto prioritario] = "Formato correcto"), "Bueno",
+			
+			    [ADD_M_Formato_RecTur_actividad] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_grupo actividad] = "Formato correcto"
+			        && [ADD_M_Formato_RecTur_name] = "Formato correcto", "Suficiente",
+			
+			    [ADD_M_Formato_RecTur_actividad] = "En blanco"
+			        && [ADD_M_Formato_RecTur_emailaddress] = "En blanco"
+			        && [ADD_M_Formato_RecTur_grupo actividad] = "En blanco" 
+			        && ([ADD_M_Formato_RecTur_name] = "En blanco" || [ADD_M_Formato_RecTur_name] = "Formato correcto" || [ADD_M_Formato_RecTur_name] = "Formato incorrecto")
+			        && [ADD_M_Formato_RecTur_programas de producto] = "En blanco"
+			        && [ADD_M_Formato_RecTur_programas de producto prioritario] = "En blanco"
+			        && [ADD_M_Formato_RecTur_telephone] = "En blanco", "Vacío",
+			
+			
+			    "Deficiente"
+			)
+			
+			```
+		lineageTag: 98cd951a-69ba-4fd9-b6cb-ba67e506e4db
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: 8c8dfc61-feda-46cd-b232-86ae060d94e2
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: int64
+		formatString: 0
+		lineageTag: 53590951-f684-4450-aa38-def575e20c93
+		summarizeBy: none
+		sourceColumn: statecode
+
+		annotation SummarizationSetBy = Automatic
+
+	column AUX_dc_asociado
+		dataType: int64
+		formatString: 0
+		lineageTag: d125c19e-9dbb-4b4c-b3a7-00b96cbbec66
+		summarizeBy: none
+		sourceColumn: AUX_dc_asociado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Recursos turisticos-72654d6e-bf65-4056-8291-7c8eb43260f0' = m
+		mode: import
+		queryGroup: Hechos
+		source =
+				let
+				    Origen = CommonDataService.Database("visitvalencia.crm4.dynamics.com"),
+				    dbo_dc_recursoturisticov2 = Origen{[Schema="dbo",Item="dc_recursoturisticov2"]}[Data],
+				    #"Columnas quitadas" = Table.RemoveColumns(dbo_dc_recursoturisticov2,{"createdonbehalfby", "createdonbehalfbyname", "createdonbehalfbyyominame", "owningteam", "overriddencreatedon", "timezoneruleversionnumber", "utcconversiontimezonecode", "dc_actividad", "dc_cifdni", "dc_horarios", "dc_opcioneshorario", "dc_opcioneshorarioname", "dc_raznsocial", "dc_textoampliadoes", "dc_tipoderecurso", "dc_web_facebooktexto", "dc_web_juniorsuites3", "dc_web_texto_linkedin", "dc_web_textoinstagram", "dc_web_textotwitter", "dc_web_textoyoutube", "dc_web_ubicacin", "dc_websiteurl2", "dc_websiteurl3", "dc_empresayominame", "dc_tipoderecursoname"}),
+				    #"Formato Name" = Table.AddColumn(#"Columnas quitadas", "ADD_M_Formato_RecTur_name", each if [dc_name] = null then "En blanco" else if Value.FromText([dc_name]) = null then "En blanco" else if Text.Start([dc_name], 1) = " " then "Formato incorrecto. Primer caracter blanco" else if Text.Contains([dc_name], "@") = true then "Formato incorrecto. Mail" else if [dc_name] = Text.Upper([dc_name]) then "Formato incorrecto. Mayúscula" else if [dc_name] = Text.Lower([dc_name]) then "Formato incorrecto. Minúscula" else if Text.Start([dc_name], 1) <> Text.Upper(Text.Start([dc_name], 1)) then "Formato incorrecto. Primera letra minúscula" else "Formato correcto", type text),
+				    #"Formato grupo act" = Table.AddColumn(#"Formato Name" , "ADD_M_Formato_RecTur_grupo actividad", each if [dc_grupoactividadname] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato actividad" = Table.AddColumn(#"Formato grupo act" , "ADD_M_Formato_RecTur_actividad", each if [dc_actividadempresaname] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato programas producto prioritario" = Table.AddColumn(#"Formato actividad" , "ADD_M_Formato_RecTur_programas de producto prioritario", each if [dc_programaproductoprioritarioname] = null then "En blanco" else "Formato correcto", type text),
+				    #"Formato programas prod principal" = Table.AddColumn(#"Formato programas producto prioritario" , "ADD_M_Formato_RecTur_programas de producto", each if [dc_programaproductoprincipal] = null then "En blanco" else if Text.Contains([dc_programaproductoprincipal], ",") = true then "Formato correcto. Varios" else "Formato correcto", type text),
+				    #"Formato Mail" = Table.AddColumn(#"Formato programas prod principal", "ADD_M_Formato_RecTur_emailaddress", each if [emailaddress] = null then "En blanco" else if Value.FromText([emailaddress]) = null then "En blanco" else if Text.Contains([emailaddress], "@") = false  then "Formato incorrecto. Sin @" else if Text.Contains([emailaddress], "@") = true and Text.Contains((Text.AfterDelimiter([emailaddress], "@")), ".") = false then "Formato incorrecto. Sin punto"  else if [emailaddress] = Text.Upper([emailaddress]) then "Formato incorrecto. Mayúscula" else if Text.Contains([emailaddress], "@") = true and Text.Contains((Text.AfterDelimiter([emailaddress], "@")), ".") = true then "Formato correcto" else "Desconocido", type text),
+				    #"Formato Telefono" = Table.AddColumn(#"Formato Mail", "ADD_M_Formato_RecTur_telephone", each if [dc_telefono] = null then "En blanco" else if Value.FromText([dc_telefono]) = null then "En blanco" else if Text.Select([dc_telefono], {"0".."9"}) = "" then "Formato incorrecto. Texto" else  "Formato correcto", type text),
+				    #"Formato Asociado" = Table.AddColumn(#"Formato Telefono", "ADD_M_Formato_RecTur_Asociado", each if [dc_asociadoname] = null then "En blanco" else [dc_asociadoname], type text),
+				    #"Columnas quitadas1" = Table.RemoveColumns(#"Formato Asociado",{"dc_textobrevecn", "dc_textobrevede", "dc_textobreveen", "dc_textobreveespanyol", "dc_textobrevefr", "dc_textobreveit", "dc_textobrevenl", "dc_textobreveval", "dc_web_autobus", "dc_web_capacidad", "dc_web_checkin", "dc_web_checkout", "dc_web_compromisoturstico", "dc_web_compromisotursticoname", "dc_web_cuerpo", "dc_web_dobles", "dc_web_dtovalenciatouristcard", "dc_web_dtovalenciatouristcardname", "dc_web_familiares", "dc_web_gourmet", "dc_web_gourmetname", "dc_web_individuales", "dc_web_lineasmetro", "dc_web_michelin", "dc_web_michelinname", "dc_web_michelingourmand", "dc_web_michelingourmandname", "dc_web_ndehabitaciones", "dc_web_nid", "dc_web_preciomedio", "dc_web_puntodeutilizacinvtc", "dc_web_puntodeutilizacinvtcname", "dc_web_reservaonline", "dc_web_restaurantecentenario", "dc_web_restaurantecentenarioname", "dc_web_servicioshotel", "dc_web_solesrepsol", "dc_web_solesrepsolname", "dc_web_suites", "dc_web_taxfree", "dc_web_taxfreename", "dc_web_textoreservaonline", "dc_web_tipodeclnica", "dc_web_tipodeclnicaname", "dc_web_tipodecocina", "dc_web_tipodecocinaname", "dc_web_tipodedeporte", "dc_web_tipodedeportename", "dc_web_tipodetienda", "dc_web_tipodetiendaname", "dc_web_url_facebook", "dc_web_url_instagram", "dc_web_url_twitter", "dc_web_url_youtube", "dc_webzonaturistica", "dc_webzonaturisticaname", "dc_wed_linkedin", "activityparty", "activitypointer", "adx_alertsubscription", "adx_inviteredemption", "adx_portalcomment", "annotation", "appointment(dc_recursoturisticov2id)", "appointment(dc_recursoturisticov2id) 2", "asyncoperation", "businessunit", "contact", "dc_actividad(dc_actividadempresa)", "dc_actividad(dc_tipoderecurso)", "dc_asociadoenoportunidad", "dc_dc_edicion_dc_recursoturisticov2", "dc_dc_reportaje_dc_recursoturisticov2", "dc_edicion", "dc_grupoactividad(dc_grupoactividad)", "dc_opportunity_dc_recursoturisticov2", "dc_provincia(dc_provincia)", "dc_web_saloneswebv2", "email", "eve_ciudad", "eve_ofertagva", "eve_pais", "eve_sinonimode_direccion_empresa", "fax", "letter", "li_inmail", "li_message", "li_pointdrivepresentationviewed", "msdyn_bookingalert", "msfp_alert", "msfp_surveyinvite", "msfp_surveyresponse", "phonecall", "processsession", "recurringappointmentmaster", "serviceappointment", "sharepointdocumentlocation", "socialactivity", "systemuser(createdby)", "systemuser(createdonbehalfby)", "systemuser(modifiedby)", "systemuser(modifiedonbehalfby)", "systemuser(owninguser)", "task", "team", "createdon", "createdby", "modifiedon", "modifiedby", "modifiedonbehalfby", "modifiedonbehalfbyyominame", "owningbusinessunit", "owninguser", "importsequencenumber", "account", "dc_horariocn", "dc_horariode", "dc_horarioen", "dc_horarioes", "dc_horariofr", "dc_horarioit", "dc_horarionl", "dc_horarioval", "statuscode", "statecodename", "statuscodename"}),
+				    #"Filas ordenadas" = Table.Sort(#"Columnas quitadas1",{{"dc_name", Order.Ascending}}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Filas ordenadas", "Índice", 1, 1, Int64.Type),
+				    #"Personalizada agregada" = Table.AddColumn(#"Índice agregado", "ADD_Duplicados", each [emailaddress] & [dc_name] & [dc_latitud] & [dc_longitud]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Personalizada agregada",{{"ADD_Duplicados", type text}}),
+				    #"Personalizada agregada1" = Table.AddColumn(#"Tipo cambiado", "URL", each "https://visitvalencia.crm4.dynamics.com/main.aspx?appid=623e44ab-77dc-e811-a962-000d3a2cb88d&pagetype=entityrecord&etn=dc_recursoturisticov2&id="&[dc_recursoturisticov2id]),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Personalizada agregada1",{{"URL", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Tipo cambiado1","948170000","València Convention Bureau",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","948170001","Gastronomía",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","948170002","Shopping",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","948170003","Cultura y Ocio",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","948170004","València Sports",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","948170005","València Medical Destination",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","948170006","FILM OFFICE",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","948170007","Naturaleza",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","948170008","Idiomático / Estudios",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Replaced Value8",",",", ",Replacer.ReplaceText,{"dc_programaproductoprincipal"}),
+				    Personalizado1 = Table.AddColumn(#"Valor reemplazado", "AUX_dc_asociado", each if [dc_asociado] = true then 1 else if [dc_asociado] = false then 2 else 3, Int64.Type)
+				in
+				    Personalizado1
+
+	annotation PBI_ResultType = Table
+

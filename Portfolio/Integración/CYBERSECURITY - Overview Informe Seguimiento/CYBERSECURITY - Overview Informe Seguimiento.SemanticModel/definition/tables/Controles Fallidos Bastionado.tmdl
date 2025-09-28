@@ -1,0 +1,77 @@
+table 'Controles Fallidos Bastionado'
+	lineageTag: b50abbd1-a6ca-4530-93a9-781064530e57
+
+	measure 'Controles fallidos manuales' = ```
+			SUM('Controles Fallidos Bastionado'[Controles fallidos]) 
+			```
+		formatString: #,0
+		lineageTag: 8edca78c-b92b-403f-bf5c-2425b4cb8075
+
+		changedProperty = FormatString
+
+	column 'Controles fallidos'
+		dataType: int64
+		formatString: 0
+		lineageTag: c2042c2e-a3e0-4f21-b7ae-431042ad3dd2
+		summarizeBy: sum
+		sourceColumn: Controles fallidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column tecnology_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b0bc1a50-2d21-4582-9e40-d32b867025f1
+		summarizeBy: none
+		sourceColumn: tecnology_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column idActivo
+		dataType: int64
+		formatString: 0
+		lineageTag: 866676c4-7399-424c-adac-976dd5a0952e
+		summarizeBy: none
+		sourceColumn: idActivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticidad
+		dataType: string
+		lineageTag: df6f4939-4fa9-422b-bec8-733377c28687
+		summarizeBy: none
+		sourceColumn: Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column skEstadoControl
+		dataType: int64
+		formatString: 0
+		lineageTag: 90a9f2d9-3bcc-4e6e-99fc-579a9aafd8ae
+		summarizeBy: none
+		sourceColumn: skEstadoControl
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Controles Fallidos Bastionado-27b1d336-c69f-43b4-bb74-32c47ba20a8c' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = scr_excel_ControlesFallidosBastionado,
+				    #"Filas filtradas" = Table.SelectRows(Origen, each ([controles bastionado totales] <> 0)),
+				    #"Calcular skEstadoControl" = Table.AddColumn(#"Filas filtradas", "skEstadoControl", each 0),
+				    #"Merge aux_TecnologiasControlesFallidosBastionado" = Table.NestedJoin(#"Calcular skEstadoControl", {"Tecnología"}, aux_TecnologiasControlesFallidosBastionado, {"Tecnologia"}, "aux_TecnologiasControlesFallidosBastionado", JoinKind.LeftOuter),
+				    #"Se expandió aux_TecnologiasControlesFallidosBastionado" = Table.ExpandTableColumn(#"Merge aux_TecnologiasControlesFallidosBastionado", "aux_TecnologiasControlesFallidosBastionado", {"tecnology_id"}, {"tecnology_id"}),
+				    #"Merge Activo" = Table.NestedJoin(#"Se expandió aux_TecnologiasControlesFallidosBastionado", {"FQDN", "IP de Gestión"}, Activo, {"dns", "ip"}, "Activo", JoinKind.LeftOuter),
+				    #"Se expandió Activo" = Table.ExpandTableColumn(#"Merge Activo", "Activo", {"idActivo"}, {"idActivo"}),
+				    #"Calcular Criticidad" = Table.AddColumn(#"Se expandió Activo", "Criticidad", each Criticidad),
+				    #"Se expandió Criticidad" = Table.ExpandTableColumn(#"Calcular Criticidad", "Criticidad", {"Criticidad"}, {"Criticidad"}),
+				    #"Calcular Controles fallidos" = Table.AddColumn(#"Se expandió Criticidad", "Controles fallidos", each Number.Round([controles bastionado totales]/4,0)),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Calcular Controles fallidos",{"skEstadoControl", "tecnology_id", "idActivo", "Criticidad", "Controles fallidos"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"Criticidad", type text}, {"Controles fallidos", Int64.Type}, {"skEstadoControl", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

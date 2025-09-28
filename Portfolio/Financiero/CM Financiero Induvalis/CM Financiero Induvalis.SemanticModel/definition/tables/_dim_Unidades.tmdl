@@ -1,0 +1,36 @@
+table _dim_Unidades
+	lineageTag: 317d6ef6-5623-4b4f-884a-c0538053e50b
+
+	column Unidades
+		dataType: string
+		lineageTag: d5c4d9cb-b6e9-49b1-8a5f-49f2afa6c18e
+		summarizeBy: none
+		sourceColumn: Unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column divisor
+		dataType: int64
+		formatString: 0
+		lineageTag: 91cb3155-f007-4d4a-a4c6-93024e253879
+		summarizeBy: sum
+		sourceColumn: divisor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _dim_Unidades = m
+		mode: import
+		queryGroup: DIM
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WKs3LTElMSS1W0lEyVIrViVZKzkzNK8kH8w0MwCK5mTmpUL4BshKFlFQFZDmE8pz8PCRRoHAsAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Unidades = _t, divisor = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"divisor", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

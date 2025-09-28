@@ -1,0 +1,32 @@
+table tipoContacto
+	lineageTag: bcf62417-5a49-41c9-8acc-3507d55fb87b
+
+	column codTipoContacto
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a3f1541-4ebd-4f82-a821-b0a68fc39305
+		summarizeBy: none
+		sourceColumn: codTipoContacto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de contacto'
+		dataType: string
+		lineageTag: e4f21bd2-6b42-40aa-8cd1-1189d5d2f2f4
+		summarizeBy: none
+		sourceColumn: Tipo de contacto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tipoContacto-42c4650d-6d54-4dbd-baa6-f95ef931db04 = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WsjQyMbY0AAIlHSXHlNzMvMzikqLE5MzDm/OUYnUQ8oZAeef83NSi5MzEHBQZI4hMaV5mMhZ9xkBZz7ziksyS0uTM/Dw0vSZA2eD8vJTUfBRhU6Cwf0lRfrFSbCwA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [codTipoContacto = _t, #"Tipo de contacto" = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"codTipoContacto", Int64.Type}, {"Tipo de contacto", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

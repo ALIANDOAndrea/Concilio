@@ -1,0 +1,250 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "635f31641898fd53b4e1",
+  "position": {
+    "x": 2.0395994351834839,
+    "y": 85.1932942694699,
+    "z": 1000,
+    "height": 477.73228346456688,
+    "width": 397.96040056481638,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Medida ejemplo IMC"
+                }
+              },
+              "queryRef": "Medidas.Medida ejemplo IMC",
+              "nativeQueryRef": "Medida ejemplo IMC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ejemplo"
+                    }
+                  },
+                  "Property": "Nombre"
+                }
+              },
+              "queryRef": "fact_ejemplo.Nombre",
+              "nativeQueryRef": "Nombre"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Medida ejemplo IMC"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "465.7322834645669D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "375.9604005648164D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"data\": [\n    {\n      \"name\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\"max\"],\n          \"fields\": [\"Medida ejemplo IMC\"],\n          \"as\": [\"maxSuper\"]\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.maxSuper*1.3\",\n          \"as\": [\"maximo\"]\n        }\n      ]\n    }\n  ],\n  \"signals\": [\n    {\n      \"name\": \"font\",\n      \"value\": \"Segoe UI\"\n    },\n    {\n      \"name\": \"colorFondo\",\n      \"value\": \"#E9ECF1\"\n    },\n    {\n      \"name\": \"colorBarra\",\n      \"value\": \"#0E3C65\"\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"yscale\",\n      \"type\": \"band\",\n      \"domain\": {\n        \"data\": \"dataset\",\n        \"field\": \"Nombre\"\n      },\n      \"range\": \"height\",\n      \"padding\": 0.25,\n      \"round\": true\n    },\n    {\n      \"name\": \"xscale\",\n      \"domain\": {\n        \"data\": \"dataset\",\n        \"field\": \"Medida ejemplo IMC\"\n      },\n      \"nice\": true,\n      \"range\": \"width\"\n    }\n  ],\n  \"axes\": [\n    {\n      \"orient\": \"left\",\n      \"scale\": \"yscale\",\n      \"ticks\": false,\n      \"offset\": 5,\n      \"domain\": false,\n      \"labelFont\": {\"signal\": \"font\"},\n      \"labelFontSize\": {\"value\": 14},\n      \"labelFontWeight\":\"500\",\n      \"labelColor\": {\"value\": \"dimgray\"}\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"rect\",\n      \"from\": {\n        \"data\": \"dataset\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"maximo\"\n          },\n          \"x2\": {\n            \"scale\": \"xscale\",\n            \"value\": 0\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"field\": \"Nombre\"\n          },\n          \"cornerRadius\": {\"value\": 25},\n          \"height\": {\n            \"scale\": \"yscale\",\n            \"band\": 1\n          },\n          \"fill\": {\"signal\":\"colorFondo\"}\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"from\": {\n        \"data\": \"dataset\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Medida ejemplo IMC\"\n          },\n          \"x2\": {\n            \"scale\": \"xscale\",\n            \"value\": 0\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"field\": \"Nombre\"\n          },\n          \"cornerRadius\": {\"value\": 25},\n          \"height\": {\n            \"scale\": \"yscale\",\n            \"band\": 1\n          },\n          \"fill\": {\"signal\":\"colorBarra\"}\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"contains\": \"padding\",\n    \"type\": \"fit\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.2'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "364a2d06235582330efc"
+}

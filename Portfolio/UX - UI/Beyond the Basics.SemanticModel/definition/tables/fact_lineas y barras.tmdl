@@ -1,0 +1,110 @@
+table 'fact_lineas y barras'
+	lineageTag: a12a3079-70a8-4750-a20a-64f4506ef781
+
+	measure 'Base Value' =
+			
+			VAR _Sum = SUM('fact_lineas y barras'[Value])
+			VAR NoBlanks = IF(_Sum = 0 , BLANK(), _Sum)
+			Return
+			    NoBlanks
+		formatString: 0
+		lineageTag: 18756e0c-bc9b-4edb-94a2-63101896c2b7
+
+	measure 'Production CY' =
+			CALCULATE(
+			                [Base Value] , KEEPFILTERS( 'fact_lineas y barras'[Metric] = "_Production CY")
+			                )
+		formatString: 0
+		lineageTag: a9b91b31-c260-413e-b587-bf59a40257d1
+
+	measure 'Production PY' =
+			CALCULATE(
+			                [Base Value] , KEEPFILTERS( 'fact_lineas y barras'[Metric] = "_Production PY")
+			                )
+		formatString: 0
+		lineageTag: a18402a7-86ed-4eae-927e-a875a321d0e9
+
+	measure Target =
+			CALCULATE(
+			                [Base Value] , KEEPFILTERS( 'fact_lineas y barras'[Metric] = "_Target")
+			                )
+		formatString: 0
+		lineageTag: a8fb86ec-dc1e-4e6f-983b-84af8f543607
+
+	measure 'Usage CY' =
+			CALCULATE(
+			            [Base Value] , KEEPFILTERS( 'fact_lineas y barras'[Metric] = "_Usage CY")
+			                )
+		formatString: 0
+		lineageTag: b0c46082-4b73-4361-b11f-63610612f5cb
+
+	measure 'Usage PY' =
+			CALCULATE(
+			                [Base Value] , KEEPFILTERS( 'fact_lineas y barras'[Metric] = "_Usage PY")
+			                )
+		formatString: 0
+		lineageTag: efdc9da5-c215-4d68-9f04-e8aa20b5511d
+
+	column 'Financial Month Nr'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e6df1d3-a8b3-471e-8871-faea07333f12
+		summarizeBy: sum
+		sourceColumn: Financial Month Nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Month'
+		dataType: string
+		lineageTag: ade39dc3-572b-4fc0-a2e3-4c0fc52aeb69
+		summarizeBy: none
+		sourceColumn: Financial Month
+		sortByColumn: 'Financial Month Nr'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Name'
+		dataType: string
+		lineageTag: 735f305d-9772-48ca-aa47-79500079b171
+		summarizeBy: none
+		sourceColumn: KPI Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metric
+		dataType: string
+		lineageTag: 083771f8-5ad0-47d8-8eaf-c3a67fa91367
+		summarizeBy: none
+		sourceColumn: Metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 109c979c-0495-40de-a8ba-3bd05fa210e1
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	partition 'fact_lineas y barras' = m
+		mode: import
+		queryGroup: HECHOS
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lVjJahtBEP2VoHOl6eq9jyEhB0MSkeUQjAmyI0zAyMZLQv4+LU91NJ4ZVZUuBo/em+pXe8/5+QpXsDrb7Nrfz9vd9s/m8mb70P758e1hc7199fb7/geHkMrqAiT0ekB7CI5Ff93cX28f6c2lstj1/e3Pp6vHX7c7OkwwtlrjatTShlNFY30yJfgJ7ePt7vVx5WgRbFZSyFAEDCLj4IKIEOVDzdzgTQzFoJ+6gaWuyYPVWhNwsOrao/fbSz4BbNfEoykBMsTMokcJECHz2JlyNKVEk4XjL6h2Dg2mKY1PgOIAnZIx2EkZnGzj4IHkoMj4mRecqdjkhGlYFPFPqRpLBe3bgw+bezb6oWV0VKDJzwF8YtEH7QEh8G9e0O1tMbHyJmaam7tKNdm5CU0q/wIRlZTBUPWQZMbBBSVDmIZCVf4pWROxnkLtrrDRGRcGamiP3tzxCeArVK9AUwMswINHvS908cewS9VvvSmoptGhUjDZ2gmJj37N4Kdm+OAjtnEx9SsXfbQeCoqE+RBMaFI+iUjV2XpgoGqOz1nzlw89AuUYj6a3N/mJRR+k+5YmmcUu1b6zbeapacOpck6mOpyQpMr3fSzLlB78NstkK+PgF0DZxkIJxNpKwJZTqGtqGyFnE9NQCKk9Ontidz8FjrpKa/ueRY+GvoPMY6eateA+6tFlU2fnYUOuxFKXr701cIyD4tqGfBbxgmpFfNH4lE0uw1aQn6k3Ynx5HMW3gPDWUXwT0Hp+DLuoVAGm+Oa2/6XpaeToyljyYqyQskgZVXKoQA2GIwiqVfG1bfdNcVhjyr7zP12rtMtYsrCXUkXKSHvbDmhH4giL2pUEqjksJpU4IWpVM5ntIBYW/eK+OpV6kkxpUmFbzNLg/doefNneiRJ5HAU1gUcWPYpnBBdY7KJGBbiPyXZ7t1ONcgLL2P7+0Cc3RxmP4QzWiQRBtSaBfTaOxgba9uTT1aNKugJM2n0CqzAwEt8u65hlxqJ6LaPfO/L+5uZn1tTiGeEZ8kz3Uc2pX9GOgiW5otSSoqmZPs7gs4N+y1J54Lp/jAs8etSuLI9clqlAD0cpbdfw/YvagaVIaBlMcW1rBw07ljNOaEstmiVIylX5HGoxxVE+7z/BvNteyUHmgX0DgZJ4+Hj7gOJ48LJcBbqvHTk4Y93sSIpQy+D/KzVNBZbyYqdWnEdSrro0pRpM3Ku/+Ac=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Financial Month Nr" = _t, #"Financial Month" = _t, #"KPI Name" = _t, Metric = _t, Value = _t]),
+				    #"Replaced Value" = Table.ReplaceValue(Source,"R","",Replacer.ReplaceText,{"Value"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"Value", Currency.Type}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type1",{{"Financial Month Nr", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

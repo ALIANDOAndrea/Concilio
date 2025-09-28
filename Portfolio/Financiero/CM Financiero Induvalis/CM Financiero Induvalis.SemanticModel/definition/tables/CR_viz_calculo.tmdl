@@ -1,0 +1,23 @@
+table CR_viz_calculo
+	lineageTag: 40f14588-4629-4cff-b590-6845462b2379
+
+	column Calculo
+		dataType: string
+		lineageTag: 70c2c90c-ce9f-4fff-9788-73cebe3c1455
+		summarizeBy: none
+		sourceColumn: Calculo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CR_viz_calculo = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8k3NKy5NzFGK1YlWckwuzS3NSUzJV4qNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Calculo = _t])
+				in
+				    Source
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,14 @@
+relationship 1857ebb2-cfe6-cb82-2437-58d17588474d
+	fromColumn: fact_Valoración.Fecha
+	toColumn: dim_Calendario.Fecha
+
+relationship AutoDetected_e47d6d32-bceb-40ee-bb02-2adadfa5808d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_Textos_descriptivos.Orden
+	toColumn: viz_desglose.Orden
+
+relationship AutoDetected_9fa396df-d07f-4190-b37d-a027d2e90f6c
+	fromColumn: fact_Textos_descriptivos.'ID Idioma'
+	toColumn: dim_Idioma.'ID Idioma'
+

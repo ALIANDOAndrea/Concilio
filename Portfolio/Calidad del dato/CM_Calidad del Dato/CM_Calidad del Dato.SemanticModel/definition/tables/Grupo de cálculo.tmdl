@@ -1,0 +1,60 @@
+table 'Grupo de cálculo'
+	lineageTag: c7823d3f-0dbb-4b9d-933a-ed08d07ccd59
+
+	calculationGroup
+
+		calculationItem Cuentas =
+				
+				VAR __medida = [SWITCH_Cuentas_Campo_Asociado]
+				VAR __campo = SELECTEDVALUE('Selector Cuentas_M'[Campo])
+				VAR __listaCamposPII = {"Nombre comercial", "Teléfono", "Correo electrónico"}
+				VAR __grupo_campos = SELECTEDVALUE('Selector Cuentas_M'[Grupo campos])
+				RETURN
+				IF(
+				    SELECTEDMEASURENAME() = "SWITCH_Cuentas_Campo_Asociado" && NOT ISBLANK(__medida) && (__grupo_campos = "Datos fiscales" || __campo in __listaCamposPII),
+				    "********",
+				    SELECTEDMEASURE()
+				)
+
+		calculationItem Contactos =
+				
+				VAR __medida = [SWITCH Campo]
+				VAR __campo = SELECTEDVALUE('Selector Contactos_M'[Campo])
+				VAR __listaCamposPII = {"Apellidos", "Móvil", "Email"}
+				RETURN
+				IF(
+				    SELECTEDMEASURENAME() = "SWITCH Campo" && NOT ISBLANK(__medida) && ( __campo in __listaCamposPII),
+				    "********",
+				    SELECTEDMEASURE()
+				)
+
+		calculationItem RecTur =
+				
+				VAR __medida = [SWITCH_RecTur_Campo]
+				VAR __campo = SELECTEDVALUE('Selector Rec Tur_M'[Campo])
+				VAR __listaCamposPII = {"Nombre comercial", "Teléfono", "Email"}
+				RETURN
+				IF(
+				    SELECTEDMEASURENAME() = "SWITCH_RecTur_Campo" && NOT ISBLANK(__medida) && ( __campo in __listaCamposPII),
+				    "********",
+				    SELECTEDMEASURE()
+				)
+
+	column 'Columna de grupo de cálculo'
+		dataType: string
+		lineageTag: 7f68c768-e19a-4693-bd70-0b35350a82dd
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: c41b5ebe-152f-436a-bf23-60ed0c138cc6
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

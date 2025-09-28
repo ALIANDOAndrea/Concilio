@@ -1,0 +1,32 @@
+table Gr_BrandManagement
+	lineageTag: d017eac2-3f4a-4bbc-b14c-4b1596b59c81
+
+	column usuarioName
+		dataType: string
+		lineageTag: 5fb7f3b5-ee55-4056-a8f6-e6cdd5c41997
+		summarizeBy: none
+		sourceColumn: usuarioName
+
+		annotation SummarizationSetBy = Automatic
+
+	column usuarioMail
+		dataType: string
+		lineageTag: 147fce3a-4121-42d2-b659-8f1349e98cf9
+		summarizeBy: none
+		sourceColumn: usuarioMail
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Gr_BrandManagement-2bc8586e-d86c-4ca4-9e3b-3eff8d5b84f2 = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = src_sharepint_Gr_BrandManagement
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

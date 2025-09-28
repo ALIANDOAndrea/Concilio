@@ -1,0 +1,194 @@
+table 'Medidas Formato'
+	lineageTag: ac642d50-6c43-47bf-89d5-746a7ed0b158
+
+	measure 'Fecha Formato' = "2024-01-01"
+		displayFolder: Fecha
+		lineageTag: 80571132-eadf-496a-87c2-6b573b3c5e1f
+
+	measure 'TIT CM' =
+			
+			SWITCH(
+			    SELECTEDVALUE(dim_Idioma[ID Idioma]),
+			    "ES", "Beyond the basics || Creando visuales a medida",
+			    "EN", "Beyond the basics || Designing tailored visuals",
+			    ""
+			)
+		displayFolder: Texto
+		lineageTag: c9bca411-3863-4c9d-b951-93fa5472d36d
+
+	measure 'Color 1' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 1")
+		displayFolder: Colores
+		lineageTag: 721dfb3b-9c7f-4bd3-8fcd-7f9c49f55910
+
+	measure 'Color 2' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 2")
+		displayFolder: Colores
+		lineageTag: 206e2f2c-a125-4d9f-ae50-64f3815ca294
+
+	measure 'Color 3' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 3")
+		displayFolder: Colores
+		lineageTag: 5c81b3ab-bd25-4d24-ad31-99dd08b73e22
+
+	measure 'Color 4' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 4")
+		displayFolder: Colores
+		lineageTag: 0bc23673-4a98-48a2-b688-d8074bbade01
+
+	measure 'Color 5' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 5")
+		displayFolder: Colores
+		lineageTag: 455d0cde-ea44-4833-99af-1788f1bbcb44
+
+	measure 'Color Positivo' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "good")
+		displayFolder: Colores
+		lineageTag: f334f845-a858-4c85-966a-27b189862ad3
+
+	measure 'Color Negativo' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "bad")
+		displayFolder: Colores
+		lineageTag: 73236060-43c2-4e06-9b94-5b3826e98156
+
+	measure 'Color Neutral' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "neutral")
+		displayFolder: Colores
+		lineageTag: ab12c703-a2cc-4a14-b087-62828a06f7e3
+
+	measure 'Color Max' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "maximum")
+		displayFolder: Colores
+		lineageTag: d080fc83-8e0f-4ed7-984b-8f4d4de888bd
+
+	measure 'Color Min' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "minimum")
+		displayFolder: Colores
+		lineageTag: e5895b5b-4282-4ce4-9d99-8f9b077f4561
+
+	measure 'Color Med' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "center")
+		displayFolder: Colores
+		lineageTag: 1fc95779-c6af-4736-9e15-de5952ec4260
+
+	measure 'Color Texto' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "good")
+		displayFolder: Colores
+		lineageTag: a149a99a-47cf-4e4f-a083-7cd7faa15ec3
+
+	measure 'Color Titulos' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "good")
+		displayFolder: Colores
+		lineageTag: f9d09de0-fbd6-4462-a0b1-dc95b9c2a35d
+
+	measure 'Color 6' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 6")
+		displayFolder: Colores
+		lineageTag: 3ebaafa0-5c18-416c-9411-cc1640d0ce0d
+
+	measure 'Color 7' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 7")
+		displayFolder: Colores
+		lineageTag: 84b416c0-029e-4464-b6c4-4889abfe3efe
+
+	measure 'Color 8' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 8")
+		displayFolder: Colores
+		lineageTag: 61c5d4d1-4783-4893-8966-8e53ef1315f8
+
+	measure 'Color Fondo' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "good")
+		displayFolder: Colores
+		lineageTag: d3accd92-ad19-4fdd-8583-74ce7b420a70
+
+	measure 'Logo Entero Aliando' =
+			
+			VAR __header = "data:image/svg+xml;utf8,"
+			VAR __cuerpo = "<svg preserveAspectRatio='xMidYMid meet' data-bbox='0 0.01 100.74 17.92' viewBox='0 0.01 100.74 17.92' xmlns='http://www.w3.org/2000/svg' data-type='color' role='presentation' aria-hidden='true' aria-label=''>
+			    <g>
+			        <path d='M12.07 16.89c-.77.4-1.57.68-2.39.86-.45.09-.9.15-1.35.17-1.43.07-2.78-.22-4.01-.84-.56-.28-1.11-.66-1.67-1.16-.54-.48-1-1.01-1.38-1.56A6.87 6.87 0 0 1 .11 11c0-.02 0-.04-.01-.06v-.92s.01-.04.01-.06c.03-.46.11-.94.24-1.42.35-1.31.99-2.46 1.91-3.42.63-.66 1.36-1.18 2.17-1.54q1.02-.45 2.13-.54l.23-.02h.66l.33.02c.43.03.87.11 1.32.22-.86.16-1.67.43-2.42.82-.79.41-1.49.9-2.1 1.45-.86.79-1.44 1.76-1.72 2.88-.14.58-.2 1.17-.17 1.78a7.6 7.6 0 0 0 .83 3.1 6.7 6.7 0 0 0 2.15 2.44c.94.66 2 1.11 3.13 1.32.5.1 1.03.13 1.61.1.57-.03 1.12-.12 1.67-.27' fill='#0e3c65' data-color='1'></path>
+			        <path d='M16.91 12.5c-.31.69-.74 1.33-1.26 1.88-.71.75-1.6 1.34-2.63 1.74-.63.24-1.3.4-1.98.48-.48.05-.96.06-1.42.02a7.5 7.5 0 0 1-1.9-.39c-.86-.29-1.62-.74-2.26-1.31a6.8 6.8 0 0 1-1.47-1.87c-.27-.5-.49-1.04-.65-1.61.59.69 1.26 1.27 2 1.73.66.41 1.37.75 2.08.99a5.8 5.8 0 0 0 4.28-.2 6.8 6.8 0 0 0 1.92-1.31c.7-.66 1.22-1.36 1.59-2.15.31-.65.51-1.35.6-2.08.05-.39.07-.74.06-1.06-.04-1.36-.33-2.51-.89-3.54a7.6 7.6 0 0 0-1.12-1.54c-.07-.08-.14-.15-.22-.23.35.23.69.47.99.74.6.51 1.13 1.08 1.56 1.7.59.84 1.02 1.79 1.27 2.81.11.46.17.88.19 1.27.06 1.37-.19 2.69-.75 3.93' fill='#fec846' data-color='2'></path>
+			        <path d='M14.99 9.59a7.4 7.4 0 0 1-1.19 2.13c-.16.21-.34.41-.53.61.21-.6.36-1.21.44-1.84.06-.48.08-.91.07-1.31-.03-.66-.08-1.38-.27-2.09-.23-.88-.64-1.67-1.21-2.33a6.3 6.3 0 0 0-2.17-1.6c-.61-.28-1.28-.48-1.98-.6-.37-.06-.73-.09-1.07-.09h-.26c-.94.04-1.84.27-2.68.67-.66.31-1.27.71-1.87 1.23C1.49 5.04.88 5.86.44 6.82c-.18.39-.33.81-.44 1.23 0-.15.02-.31.03-.45a8.9 8.9 0 0 1 1.1-3.55c.3-.52.65-1.01 1.04-1.44.45-.5.91-.9 1.4-1.23.52-.35 1.12-.64 1.81-.89C6.09.24 6.8.09 7.5.03h.11c.08 0 .16 0 .25-.02h.44c.09.02.17.02.25.02h.11c.7.06 1.4.23 2.07.51.7.29 1.35.71 1.94 1.22.67.58 1.23 1.26 1.67 2.03.44.76.74 1.58.89 2.41.06.33.09.66.11 1.03.03.79-.09 1.58-.36 2.34' fill='#1ca0fb' data-color='3'></path>
+			        <path d='m27.96 2.75 4.62 12.43h-2.72l-2.97-7.95-2.95 7.95h-2.73l4.62-12.43z' fill='#ffffff' data-color='4'></path>
+			        <path d='M34.17 2.75h2.56v9.87h4.99v2.56h-7.55z' fill='#ffffff' data-color='4'></path>
+			        <path d='M44.2 2.75h2.56v12.43H44.2z' fill='#ffffff' data-color='4'></path>
+			        <path d='m55.1 2.75 4.62 12.43H57l-2.97-7.95-2.95 7.95h-2.73l4.62-12.43z' fill='#ffffff' data-color='4'></path>
+			        <path d='M73.02 2.75v12.43h-3.04l-6.11-8.66v8.66h-2.56V2.75h3.04l6.11 8.66V2.75z' fill='#ffffff' data-color='4'></path>
+			        <path d='M86.09 8.97c0 3.34-2.57 6.21-6.02 6.21h-4.21V2.75h4.21c3.44 0 6.02 2.88 6.02 6.21Zm-7.67 3.65h1.65c1.92 0 3.46-1.63 3.46-3.66S81.99 5.3 80.07 5.3h-1.65z' fill='#ffffff' data-color='4'></path>
+			        <path d='M100.74 8.97c0 3.6-2.84 6.53-6.33 6.53s-6.35-2.93-6.35-6.53 2.84-6.53 6.35-6.53 6.33 2.93 6.33 6.53m-2.69 0c0-2.13-1.62-3.85-3.64-3.85s-3.66 1.72-3.66 3.85 1.64 3.85 3.66 3.85 3.64-1.72 3.64-3.85' fill='#ffffff' data-color='4'></path>
+			    </g>
+			</svg>"
+			RETURN __header & __cuerpo
+		displayFolder: Logo
+		lineageTag: 5f91e0ff-e16c-4acb-8e80-d3b46cf3bae5
+		dataCategory: ImageUrl
+
+	measure 'Logo Aliando' =
+			
+			VAR __header = "data:image/svg+xml;utf8,"
+			VAR __cuerpo = "<svg preserveAspectRatio='xMidYMid meet' data-bbox='0 0 18 18' viewBox='0 0 18 18' xmlns='http://www.w3.org/2000/svg' data-type='color' role='presentation' aria-hidden='true' aria-label=''>
+			    <g>
+			        <path d='M12.07 16.89c-.77.4-1.57.68-2.39.86-.45.09-.9.15-1.35.17-1.43.07-2.78-.22-4.01-.84-.56-.28-1.11-.66-1.67-1.16-.54-.48-1-1.01-1.38-1.56A6.87 6.87 0 0 1 .11 11c0-.02 0-.04-.01-.06v-.92s.01-.04.01-.06c.03-.46.11-.94.24-1.42.35-1.31.99-2.46 1.91-3.42.63-.66 1.36-1.18 2.17-1.54q1.02-.45 2.13-.54l.23-.02h.66l.33.02c.43.03.87.11 1.32.22-.86.16-1.67.43-2.42.82-.79.41-1.49.9-2.1 1.45-.86.79-1.44 1.76-1.72 2.88-.14.58-.2 1.17-.17 1.78a7.6 7.6 0 0 0 .83 3.1 6.7 6.7 0 0 0 2.15 2.44c.94.66 2 1.11 3.13 1.32.5.1 1.03.13 1.61.1.57-.03 1.12-.12 1.67-.27' fill='#0e3c65' data-color='1'></path>
+			        <path d='M16.91 12.5c-.31.69-.74 1.33-1.26 1.88-.71.75-1.6 1.34-2.63 1.74-.63.24-1.3.4-1.98.48-.48.05-.96.06-1.42.02a7.5 7.5 0 0 1-1.9-.39c-.86-.29-1.62-.74-2.26-1.31a6.8 6.8 0 0 1-1.47-1.87c-.27-.5-.49-1.04-.65-1.61.59.69 1.26 1.27 2 1.73.66.41 1.37.75 2.08.99a5.8 5.8 0 0 0 4.28-.2 6.8 6.8 0 0 0 1.92-1.31c.7-.66 1.22-1.36 1.59-2.15.31-.65.51-1.35.6-2.08.05-.39.07-.74.06-1.06-.04-1.36-.33-2.51-.89-3.54a7.6 7.6 0 0 0-1.12-1.54c-.07-.08-.14-.15-.22-.23.35.23.69.47.99.74.6.51 1.13 1.08 1.56 1.7.59.84 1.02 1.79 1.27 2.81.11.46.17.88.19 1.27.06 1.37-.19 2.69-.75 3.93' fill='#fec846' data-color='2'></path>
+			        <path d='M14.99 9.59a7.4 7.4 0 0 1-1.19 2.13c-.16.21-.34.41-.53.61.21-.6.36-1.21.44-1.84.06-.48.08-.91.07-1.31-.03-.66-.08-1.38-.27-2.09-.23-.88-.64-1.67-1.21-2.33a6.3 6.3 0 0 0-2.17-1.6c-.61-.28-1.28-.48-1.98-.6-.37-.06-.73-.09-1.07-.09h-.26c-.94.04-1.84.27-2.68.67-.66.31-1.27.71-1.87 1.23C1.49 5.04.88 5.86.44 6.82c-.18.39-.33.81-.44 1.23 0-.15.02-.31.03-.45a8.9 8.9 0 0 1 1.1-3.55c.3-.52.65-1.01 1.04-1.44.45-.5.91-.9 1.4-1.23.52-.35 1.12-.64 1.81-.89C6.09.24 6.8.09 7.5.03h.11c.08 0 .16 0 .25-.02h.44c.09.02.17.02.25.02h.11c.7.06 1.4.23 2.07.51.7.29 1.35.71 1.94 1.22.67.58 1.23 1.26 1.67 2.03.44.76.74 1.58.89 2.41.06.33.09.66.11 1.03.03.79-.09 1.58-.36 2.34' fill='#1ca0fb' data-color='3'></path>
+			    </g>
+			</svg>"
+			RETURN __header & __cuerpo
+		displayFolder: Logo
+		lineageTag: 10b8a1ad-7c0a-4f5e-ac9e-285eb2637ad4
+
+	measure 'TIT calendario' = "Ventas en " & YEAR(MAX(dim_Calendario[Fecha]))
+		displayFolder: Texto
+		lineageTag: a9de0f4c-59ca-4dd2-aa18-93d6f39aa2bc
+
+	measure 'Logo Entero Aliando azul' =
+			
+			VAR __header = "data:image/svg+xml;utf8,"
+			VAR __cuerpo = "<svg preserveAspectRatio='xMidYMid meet' data-bbox='0 0.01 100.74 17.92' viewBox='0 0.01 100.74 17.92' xmlns='http://www.w3.org/2000/svg' data-type='color' role='presentation' aria-hidden='true' aria-label=''>
+			    <g>
+			        <path d='M12.07 16.89c-.77.4-1.57.68-2.39.86-.45.09-.9.15-1.35.17-1.43.07-2.78-.22-4.01-.84-.56-.28-1.11-.66-1.67-1.16-.54-.48-1-1.01-1.38-1.56A6.87 6.87 0 0 1 .11 11c0-.02 0-.04-.01-.06v-.92s.01-.04.01-.06c.03-.46.11-.94.24-1.42.35-1.31.99-2.46 1.91-3.42.63-.66 1.36-1.18 2.17-1.54q1.02-.45 2.13-.54l.23-.02h.66l.33.02c.43.03.87.11 1.32.22-.86.16-1.67.43-2.42.82-.79.41-1.49.9-2.1 1.45-.86.79-1.44 1.76-1.72 2.88-.14.58-.2 1.17-.17 1.78a7.6 7.6 0 0 0 .83 3.1 6.7 6.7 0 0 0 2.15 2.44c.94.66 2 1.11 3.13 1.32.5.1 1.03.13 1.61.1.57-.03 1.12-.12 1.67-.27' fill='#0e3c65' data-color='1'></path>
+			        <path d='M16.91 12.5c-.31.69-.74 1.33-1.26 1.88-.71.75-1.6 1.34-2.63 1.74-.63.24-1.3.4-1.98.48-.48.05-.96.06-1.42.02a7.5 7.5 0 0 1-1.9-.39c-.86-.29-1.62-.74-2.26-1.31a6.8 6.8 0 0 1-1.47-1.87c-.27-.5-.49-1.04-.65-1.61.59.69 1.26 1.27 2 1.73.66.41 1.37.75 2.08.99a5.8 5.8 0 0 0 4.28-.2 6.8 6.8 0 0 0 1.92-1.31c.7-.66 1.22-1.36 1.59-2.15.31-.65.51-1.35.6-2.08.05-.39.07-.74.06-1.06-.04-1.36-.33-2.51-.89-3.54a7.6 7.6 0 0 0-1.12-1.54c-.07-.08-.14-.15-.22-.23.35.23.69.47.99.74.6.51 1.13 1.08 1.56 1.7.59.84 1.02 1.79 1.27 2.81.11.46.17.88.19 1.27.06 1.37-.19 2.69-.75 3.93' fill='#fec846' data-color='2'></path>
+			        <path d='M14.99 9.59a7.4 7.4 0 0 1-1.19 2.13c-.16.21-.34.41-.53.61.21-.6.36-1.21.44-1.84.06-.48.08-.91.07-1.31-.03-.66-.08-1.38-.27-2.09-.23-.88-.64-1.67-1.21-2.33a6.3 6.3 0 0 0-2.17-1.6c-.61-.28-1.28-.48-1.98-.6-.37-.06-.73-.09-1.07-.09h-.26c-.94.04-1.84.27-2.68.67-.66.31-1.27.71-1.87 1.23C1.49 5.04.88 5.86.44 6.82c-.18.39-.33.81-.44 1.23 0-.15.02-.31.03-.45a8.9 8.9 0 0 1 1.1-3.55c.3-.52.65-1.01 1.04-1.44.45-.5.91-.9 1.4-1.23.52-.35 1.12-.64 1.81-.89C6.09.24 6.8.09 7.5.03h.11c.08 0 .16 0 .25-.02h.44c.09.02.17.02.25.02h.11c.7.06 1.4.23 2.07.51.7.29 1.35.71 1.94 1.22.67.58 1.23 1.26 1.67 2.03.44.76.74 1.58.89 2.41.06.33.09.66.11 1.03.03.79-.09 1.58-.36 2.34' fill='#1ca0fb' data-color='3'></path>
+			        <path d='m27.96 2.75 4.62 12.43h-2.72l-2.97-7.95-2.95 7.95h-2.73l4.62-12.43z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M34.17 2.75h2.56v9.87h4.99v2.56h-7.55z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M44.2 2.75h2.56v12.43H44.2z' fill='#0E3C65' data-color='4'></path>
+			        <path d='m55.1 2.75 4.62 12.43H57l-2.97-7.95-2.95 7.95h-2.73l4.62-12.43z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M73.02 2.75v12.43h-3.04l-6.11-8.66v8.66h-2.56V2.75h3.04l6.11 8.66V2.75z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M86.09 8.97c0 3.34-2.57 6.21-6.02 6.21h-4.21V2.75h4.21c3.44 0 6.02 2.88 6.02 6.21Zm-7.67 3.65h1.65c1.92 0 3.46-1.63 3.46-3.66S81.99 5.3 80.07 5.3h-1.65z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M100.74 8.97c0 3.6-2.84 6.53-6.33 6.53s-6.35-2.93-6.35-6.53 2.84-6.53 6.35-6.53 6.33 2.93 6.33 6.53m-2.69 0c0-2.13-1.62-3.85-3.64-3.85s-3.66 1.72-3.66 3.85 1.64 3.85 3.66 3.85 3.64-1.72 3.64-3.85' fill='#0E3C65' data-color='4'></path>
+			    </g>
+			</svg>"
+			RETURN __header & __cuerpo
+		displayFolder: Logo
+		lineageTag: ba486b1f-9253-44ad-bdb4-ea6e866162cf
+		dataCategory: ImageUrl
+
+	measure Textos_SUB = SELECTEDVALUE(fact_Textos_descriptivos[SUB])
+		displayFolder: Texto
+		lineageTag: 7773f1d0-3e56-4e74-97c9-bb922fdf7fff
+
+	measure Textos_TEXT = SELECTEDVALUE(fact_Textos_descriptivos[TEXT])
+		displayFolder: Texto
+		lineageTag: ca7f582a-8517-439a-805e-14a14c7385ac
+
+	measure Textos_TIT = SELECTEDVALUE(fact_Textos_descriptivos[Traducción])
+		displayFolder: Texto
+		lineageTag: 007fe8cc-106b-4cd8-801e-df0385461fea
+
+	measure Nav_gantt = CALCULATE(MAX(fact_Textos_descriptivos[Traducción]), fact_Textos_descriptivos[Término] = "Gantt")
+		displayFolder: Texto
+		lineageTag: 5025967c-1806-4f38-a2cd-211c22fede46
+
+	measure Nav_Waterfall = CALCULATE(MAX(fact_Textos_descriptivos[Traducción]), fact_Textos_descriptivos[Término] = "Waterfall")
+		displayFolder: Texto
+		lineageTag: 1e8fc0f0-c000-4785-b7b1-90241674f7a0
+
+	measure Nav_Calendario = CALCULATE(MAX(fact_Textos_descriptivos[Traducción]), fact_Textos_descriptivos[Término] = "Calendario")
+		displayFolder: Texto
+		lineageTag: af6ddecb-b121-4be4-bb7e-886ffacab092
+
+	measure Nav_LyB = CALCULATE(MAX(fact_Textos_descriptivos[Traducción]), fact_Textos_descriptivos[Término] = "LyB")
+		displayFolder: Texto
+		lineageTag: cf0ef9d8-d4f8-4e63-a3e5-4122a28f0659
+
+	measure Nav_Otros = CALCULATE(MAX(fact_Textos_descriptivos[Traducción]), fact_Textos_descriptivos[Término] = "Otros")
+		displayFolder: Texto
+		lineageTag: 0ca4496c-28cc-457a-b133-a11e24da3e67
+
+	partition 'Medidas Formato' = m
+		mode: import
+		queryGroup: MEDIDAS
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

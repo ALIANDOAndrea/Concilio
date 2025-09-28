@@ -1,0 +1,41 @@
+table orden
+	lineageTag: 93d1bcca-345d-48cb-b407-a0530c75a43a
+
+	column criticidad
+		dataType: string
+		lineageTag: 30c55de4-8e48-46b0-8cd8-c28e7d9cc0c8
+		summarizeBy: none
+		sourceColumn: criticidad
+		sortByColumn: orden
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: d02408cb-e453-451a-ac42-c173fa4ac52f
+		summarizeBy: none
+		sourceColumn: orden
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition orden-a4a23b67-46b9-4f6f-b269-546ec0fd5803 = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wci7KLMlMTlTSUTJUitWJVnLMKQFxjMAc39SUTBDPGMxzSswCcUyUYmMB", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [criticidad = _t, orden = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"orden", Int64.Type}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","Critica","Crítica",Replacer.ReplaceText,{"criticidad"})
+				in
+				    #"Valor reemplazado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

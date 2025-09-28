@@ -1,0 +1,374 @@
+table Calendario
+	lineageTag: 8a9a94bf-8a69-49fa-84a8-b5e0d7ba0cda
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6b34b400-f8cd-4a5a-acc7-e7ec3169ea1c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 43c234a0-bb75-4325-8571-317b41923fb7
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Year'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ca6bc056-8528-4cb9-b0fe-91d2be6503dd
+		summarizeBy: none
+		sourceColumn: Start of Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Year'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 220129d6-a0dc-4de6-b321-0ebce95241d2
+		summarizeBy: none
+		sourceColumn: End of Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 041d7ddf-4d35-4214-aa77-a69d49545642
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ff617bac-7179-49aa-9d03-bd9eb2474a1a
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d3d36bbd-9930-405b-ac7e-ae85e8df0c23
+		summarizeBy: none
+		sourceColumn: End of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Days in Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: fcd2c695-e01f-4bce-b7cf-091f41e549ba
+		summarizeBy: none
+		sourceColumn: Days in Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: eeaa3d98-dd6d-4ae1-906c-5841d6c9ef0a
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 96441fcd-d778-4c79-8823-81353bc0b4c2
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 821dd9bf-ae90-42ef-b6b8-96e1f7d0a7b5
+		summarizeBy: none
+		sourceColumn: Day of Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: f5ab797b-86ed-4aac-9986-f81215e4d8c8
+		summarizeBy: none
+		sourceColumn: Day of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 11729e4f-77fb-4f07-a8e2-fe6db7356305
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month short'
+		dataType: string
+		lineageTag: 135607c9-b9bf-4f42-92d7-fdc0ef909e16
+		summarizeBy: none
+		sourceColumn: Month short
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		dataType: string
+		lineageTag: 2b9a0ec2-2dfc-4147-bb09-259dd8628ef3
+		summarizeBy: none
+		sourceColumn: Month Year
+		sortByColumn: 'Month year order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month year order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 861d9e04-8565-4387-acd5-8fcf1d6e63a1
+		summarizeBy: none
+		sourceColumn: Month year order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 03af73d1-f11c-46f9-9c69-f687e5e37425
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Quarter'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 954176dc-89b4-4b6b-9112-d879b99366d2
+		summarizeBy: none
+		sourceColumn: Start of Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Quarter'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80cbb00d-b6cc-4020-9d44-f12d289c857b
+		summarizeBy: none
+		sourceColumn: End of Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Week of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 513eda70-0257-4933-877f-0d4501793093
+		summarizeBy: none
+		sourceColumn: Week of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: a75fd38f-aed9-4064-82be-52b7be037102
+		summarizeBy: none
+		sourceColumn: Week of Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Week'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e3efc63e-70d4-47b0-a1cc-8090e0d93c65
+		summarizeBy: none
+		sourceColumn: Start of Week
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Week'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8f57b62b-8128-46fa-b7fb-22a713a9a97f
+		summarizeBy: none
+		sourceColumn: End of Week
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day Offset'
+		dataType: int64
+		formatString: 0
+		lineageTag: 945d7765-ee29-4b25-a628-48e3ee7448c8
+		summarizeBy: none
+		sourceColumn: Day Offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateInt
+		dataType: int64
+		formatString: 0
+		lineageTag: cf328859-cbc7-4c7c-827a-252626fec4bd
+		summarizeBy: none
+		sourceColumn: DateInt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Offset'
+		dataType: int64
+		formatString: 0
+		lineageTag: fe78f80c-1c56-4e3a-a31a-49c354035858
+		summarizeBy: none
+		sourceColumn: Month Offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Offset'
+		dataType: int64
+		formatString: 0
+		lineageTag: 19a459d9-35e8-4129-a658-10641d494e8f
+		summarizeBy: none
+		sourceColumn: Year Offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Offset'
+		dataType: int64
+		formatString: 0
+		lineageTag: d31137f7-f0ae-489c-9b9c-1f50217e3392
+		summarizeBy: none
+		sourceColumn: Quarter Offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre mes informe'
+		dataType: string
+		lineageTag: 055e21a6-f1d5-42c8-b114-588d62e4a1a2
+		summarizeBy: none
+		sourceColumn: Nombre mes informe
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre mes año informe'
+		dataType: string
+		lineageTag: 3ca79bfd-cdc7-40ae-9595-9ac86114477a
+		summarizeBy: none
+		sourceColumn: Nombre mes año informe
+		sortByColumn: 'Orden mes informe asc'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha dd de MMMM de YYYYY'
+		dataType: string
+		lineageTag: 1c72d45f-f181-4a97-988c-39fb437082ac
+		summarizeBy: none
+		sourceColumn: Fecha dd de MMMM de YYYYY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden mes informe asc'
+		dataType: int64
+		formatString: 0
+		lineageTag: 02244c3f-43ce-4ecf-8dc6-66aa210225a2
+		summarizeBy: none
+		sourceColumn: Orden mes informe asc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario-b3402307-ec9c-4009-a195-f1766d4c7738 = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    // configurations start
+				    Today=Date.From(aux_fechaReferencia), // today's date
+				    FromYear = 2022, // set the start year of the date dimension. dates start from 1st of January of this year
+				    ToYear=Date.Year(DateTime.LocalNow()), // set the end year of the date dimension. dates end at 31st of December of this year
+				    firstDayofWeek=Day.Monday, // set the week's start day, values: Day.Monday, Day, Sunday....
+				    // configuration end
+				    FromDate=#date(FromYear,1,1),
+				    ToDate=#date(ToYear,12,31),
+				    Source=List.Dates(
+				        FromDate,
+				        Duration.Days(ToDate-FromDate)+1,
+				        #duration(1,0,0,0)
+				    ),
+				    #"Converted to Table" = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}}),
+				    #"Inserted Year" = Table.AddColumn(#"Changed Type", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Start of Year" = Table.AddColumn(#"Inserted Year", "Start of Year", each Date.StartOfYear([Date]), type date),
+				    #"Inserted End of Year" = Table.AddColumn(#"Inserted Start of Year", "End of Year", each Date.EndOfYear([Date]), type date),
+				    #"Inserted Month" = Table.AddColumn(#"Inserted End of Year", "Month", each Date.Month([Date]), Int64.Type),
+				    #"Inserted Start of Month" = Table.AddColumn(#"Inserted Month", "Start of Month", each Date.StartOfMonth([Date]), type date),
+				    #"Inserted End of Month" = Table.AddColumn(#"Inserted Start of Month", "End of Month", each Date.EndOfMonth([Date]), type date),
+				    #"Inserted Days in Month" = Table.AddColumn(#"Inserted End of Month", "Days in Month", each Date.DaysInMonth([Date]), Int64.Type),
+				    #"Inserted Day" = Table.AddColumn(#"Inserted Days in Month", "Day", each Date.Day([Date]), Int64.Type),
+				    #"Inserted Day Name" = Table.AddColumn(#"Inserted Day", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Inserted Day of Week" = Table.AddColumn(#"Inserted Day Name", "Day of Week", each Date.DayOfWeek([Date]), Int64.Type),
+				    #"Inserted Day of Year" = Table.AddColumn(#"Inserted Day of Week", "Day of Year", each Date.DayOfYear([Date]), Int64.Type),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Day of Year", "Month Name", each Date.MonthName([Date]), type text),
+				    #"Inserted Month short" = Table.AddColumn(#"Inserted Month Name", "Month short", each Date.ToText([Date], "MMM", "es-es"), type text),
+				    #"Inserted Month year" = Table.AddColumn(#"Inserted Month short", "Month Year", each [Month short]& " " & Number.ToText([Year]), type text),
+				    #"Inserted Month year order" = Table.AddColumn(#"Inserted Month year", "Month year order", each [Year]*10000 + [Month]*100, Int64.Type),
+				    #"Inserted Quarter" = Table.AddColumn(#"Inserted Month year order", "Quarter", each Date.QuarterOfYear([Date]), Int64.Type),
+				    #"Inserted Start of Quarter" = Table.AddColumn(#"Inserted Quarter", "Start of Quarter", each Date.StartOfQuarter([Date]), type date),
+				    #"Inserted End of Quarter" = Table.AddColumn(#"Inserted Start of Quarter", "End of Quarter", each Date.EndOfQuarter([Date]), type date),
+				    #"Inserted Week of Year" = Table.AddColumn(#"Inserted End of Quarter", "Week of Year", each Date.WeekOfYear([Date],firstDayofWeek), Int64.Type),
+				    #"Inserted Week of Month" = Table.AddColumn(#"Inserted Week of Year", "Week of Month", each Date.WeekOfMonth([Date],firstDayofWeek), Int64.Type),
+				    #"Inserted Start of Week" = Table.AddColumn(#"Inserted Week of Month", "Start of Week", each Date.StartOfWeek([Date],firstDayofWeek), type date),
+				    #"Inserted End of Week" = Table.AddColumn(#"Inserted Start of Week", "End of Week", each Date.EndOfWeek([Date],firstDayofWeek), type date),
+				    #"Inserted Age" = Table.AddColumn(#"Inserted End of Week", "Age", each [Date]-Date.From(Today), type duration),
+				    #"Extracted Days" = Table.TransformColumns(#"Inserted Age",{{"Age", Duration.Days, Int64.Type}}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Extracted Days",{{"Age", "Day Offset"}}),
+				    #"Added DateInt" = Table.AddColumn(#"Renamed Columns4", "DateInt", each Date.Year([Date]) *10000 + Date.Month([Date]) *100 + Date.Day([Date])),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Added DateInt",{{"DateInt", Int64.Type}}),
+				    #"Added Month Offset" = Table.AddColumn(#"Tipo cambiado", "Month Offset", each (([Year]-Date.Year(Today))*12)
+				+([Month]-Date.Month(Today))),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Month Offset",{{"Month Offset", Int64.Type}}),
+				    #"Added Year Offset" = Table.AddColumn(#"Changed Type2", "Year Offset", each [Year]-Date.Year(Today)),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Year Offset",{{"Year Offset", Int64.Type}}),
+				    #"Added Quarter Offset" = Table.AddColumn(#"Changed Type3", "Quarter Offset", each (([Year]-Date.Year(Today))*4)
+				+([Quarter]-Date.QuarterOfYear(Today))),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Quarter Offset",{{"Quarter Offset", Int64.Type}}),
+				    #"Calcular Nombre mes actualización" = Table.AddColumn(#"Changed Type4", "Nombre mes informe", each Text.Proper(Date.MonthName(Date.AddDays([Date],-15))) & "'" & Text.End(Text.From(Date.Year(Date.AddDays([Date],-15))),2), type text),
+				    #"Calcular Nombre mes corto año actualización corto" = Table.AddColumn(#"Calcular Nombre mes actualización", "Nombre mes año informe", each Date.ToText(Date.AddDays([Date],-15), "MMM", "es-es")& " " & Number.ToText(Date.Year((Date.AddDays([Date],-15)))), type text),
+				    #"Calcular Orden mes informe desc" = Table.AddColumn(#"Calcular Nombre mes corto año actualización corto", "Orden mes informe asc", each ((Date.Month(Date.AddDays([Date],-15))-Date.Month(Today)) - (Date.Year(Date.AddDays([Date],-15))-Date.Year(Today))*-12)+1),
+				    #"Calcular Fecha actualizacion mes" = Table.AddColumn(#"Calcular Orden mes informe desc", "Fecha dd de MMMM de YYYYY", each Text.PadStart(Text.From(Date.Day([Date])),2,"0") & " de " & Text.Proper(Date.MonthName([Date])) & " de " & Text.From(Date.Year([Date])), type text),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Calcular Fecha actualizacion mes",{{"Orden mes informe asc", Int64.Type}})
+				in
+				    #"Tipo cambiado1"
+
+	annotation PBI_ResultType = Table
+

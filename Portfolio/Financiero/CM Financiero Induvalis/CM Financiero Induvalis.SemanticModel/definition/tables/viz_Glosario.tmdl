@@ -1,0 +1,42 @@
+table viz_Glosario
+	lineageTag: 873f4c20-28db-412c-ba25-5865d25910e6
+
+	column Término
+		dataType: string
+		lineageTag: ce4d3e14-d8df-4ddf-8fa1-137166020462
+		summarizeBy: none
+		sourceColumn: Término
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Idioma'
+		dataType: string
+		lineageTag: 6bb3f651-5986-466d-9665-1197b4f351b6
+		summarizeBy: none
+		sourceColumn: ID Idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column Traducción
+		dataType: string
+		lineageTag: efa70c7e-af49-493a-a207-519628497991
+		summarizeBy: none
+		sourceColumn: Traducción
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Glosario = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [IT = _t, ES = _t, FR = _t, EN = _t]),
+				    #"Duplicated Column" = Table.DuplicateColumn(Source, "ES", "ES - Copia"),
+				    #"Unpivoted Only Selected Columns" = Table.Unpivot(#"Duplicated Column", {"EN", "FR", "ES", "IT"}, "ID Idioma", "Traducción"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Only Selected Columns",{{"ES - Copia", "Término"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

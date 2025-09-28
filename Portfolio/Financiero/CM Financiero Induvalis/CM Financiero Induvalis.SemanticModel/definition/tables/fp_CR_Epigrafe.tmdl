@@ -1,0 +1,50 @@
+table fp_CR_Epigrafe
+	lineageTag: b93a3b20-e727-4685-91b0-626b426e8e7d
+
+	column fp_CR_Epigrafe
+		lineageTag: 068f3af6-0f43-4647-b1a8-be909cd63308
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_CR_Epigrafe Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_CR_Epigrafe Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_CR_Epigrafe Campos'
+		isHidden
+		lineageTag: 29242236-f3c2-4bbb-bb50-e05bd453bed5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_CR_Epigrafe Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_CR_Epigrafe Orden'
+		isHidden
+		formatString: 0
+		lineageTag: ea1e6885-b6cb-43a2-bbcc-6a7caf3f2ef8
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_CR_Epigrafe = calculated
+		mode: import
+		source =
+				{
+				    ("EN", NAMEOF('CR_Epigrafes'[EN]), 0),
+				    ("ES", NAMEOF('CR_Epigrafes'[ES]), 1),
+				    ("FR", NAMEOF('CR_Epigrafes'[FR]), 2),
+				    ("IT", NAMEOF('CR_Epigrafes'[IT]), 3)
+				}
+
+	annotation PBI_Id = abcf24617c7a4b1fb11f894699b85d16
+

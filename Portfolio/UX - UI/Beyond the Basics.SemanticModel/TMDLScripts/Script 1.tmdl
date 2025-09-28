@@ -1,0 +1,58 @@
+createOrReplace
+
+	table 'Medidas Formato'
+		lineageTag: ac642d50-6c43-47bf-89d5-746a7ed0b158
+
+		measure 'Fecha Formato' = "2024-01-01"
+
+		measure 'TIT CM' = "Título ejemplo"
+
+		measure 'Color 1' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 1")
+
+		measure 'Color 2' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 2")
+
+		measure 'Color 3' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 3")
+
+		measure 'Color 4' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 4")
+
+		measure 'Color 5' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 5")
+
+		measure 'Color 6' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 6")
+
+		measure 'Color 7' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 7")
+
+		measure 'Color 8' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "Color 8")
+		
+		measure 'Color Positivo' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "good")
+
+		measure 'Color Negativo' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "bad")
+
+		measure 'Color Neutral' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "neutral")
+		
+		measure 'Color Max' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "maximum")
+		
+		measure 'Color Min' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "minimum")
+
+		measure 'Color Med' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "center")
+
+		measure 'Color Texto' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "good")
+		
+		measure 'Color Titulos' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "good")
+
+		measure 'Color Fondo' = CALCULATE(MAX(viz_Tema[Color]), viz_Tema[Atributo] = "good")
+
+
+		partition 'Medidas Formato' = m
+			mode: import
+			queryGroup: MEDIDAS
+			source =
+					let
+					    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+					    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+					in
+					    #"Columnas quitadas"
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navegación
+

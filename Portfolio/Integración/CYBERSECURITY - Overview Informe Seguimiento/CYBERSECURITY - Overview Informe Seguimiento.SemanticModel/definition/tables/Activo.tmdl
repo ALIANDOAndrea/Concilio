@@ -1,0 +1,295 @@
+table Activo
+	lineageTag: 4c2af0ca-929f-4e85-b18c-1d432f7157b7
+
+	column dns
+		dataType: string
+		lineageTag: 692218d7-89e2-48b1-bb75-4d987255d858
+		summarizeBy: none
+		sourceColumn: dns
+
+		annotation SummarizationSetBy = Automatic
+
+	column ip
+		dataType: string
+		lineageTag: 64cfa4b9-e390-4ef7-bcb9-1e81db738d5a
+		summarizeBy: none
+		sourceColumn: ip
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo activo'
+		dataType: string
+		lineageTag: 22e0ff88-ed15-46d6-bd8b-41db28cb0e7f
+		summarizeBy: none
+		sourceColumn: Tipo activo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entorno L1'
+		dataType: string
+		lineageTag: 0713224c-f2a4-4463-9794-c197f28b36de
+		summarizeBy: none
+		sourceColumn: Entorno L1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entorno L2'
+		dataType: string
+		lineageTag: 19c3fe45-671a-4124-b942-33d8ecd5e258
+		summarizeBy: none
+		sourceColumn: Entorno L2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Activo","TableItemName":"Entorno L2 (grupos)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Entorno L3'
+		dataType: string
+		lineageTag: 0de1b7f1-3483-4280-a78c-67ace1222dac
+		summarizeBy: none
+		sourceColumn: Entorno L3
+		sortByColumn: OrdenL3
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdenL3
+		dataType: int64
+		formatString: 0
+		lineageTag: 5730090c-d715-4480-a5d7-a8296a101066
+		summarizeBy: sum
+		sourceColumn: OrdenL3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado integración'
+		dataType: string
+		lineageTag: e54afef7-bcaa-4db1-a5cf-ef2e1de8999b
+		summarizeBy: none
+		sourceColumn: Estado integración
+
+		annotation SummarizationSetBy = Automatic
+
+	column idActivo
+		dataType: int64
+		formatString: 0
+		lineageTag: 4544d752-9689-4f4c-849e-8c38aa29a9f8
+		summarizeBy: none
+		sourceColumn: idActivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias último escaneo'
+		dataType: int64
+		formatString: 0
+		lineageTag: afaa6a85-aab9-40ee-897c-a65e72c52b48
+		summarizeBy: sum
+		sourceColumn: Dias último escaneo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias último escaneo texto'
+		dataType: string
+		lineageTag: f848608f-0bd3-4029-af2b-0b440e1bf62c
+		summarizeBy: none
+		sourceColumn: Dias último escaneo texto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Franja último escaneo'
+		dataType: string
+		lineageTag: 42961b6d-c5ad-4b67-918e-f0996c2cdad7
+		summarizeBy: none
+		sourceColumn: Franja último escaneo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dns normalizado'
+		dataType: string
+		lineageTag: 52965bd0-2d85-4378-b9e7-a8d6322e2869
+		summarizeBy: none
+		sourceColumn: dns normalizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column host_id
+		dataType: double
+		lineageTag: c7c31928-9958-4c2f-ae75-6a403b7a0f35
+		summarizeBy: sum
+		sourceColumn: host_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Entorno L2 (grupos)' =
+			SWITCH(
+			  TRUE,
+			  ISBLANK('Activo'[Entorno L2]),
+			  "(En blanco)",
+			  'Activo'[Entorno L2] IN {"Endpoint-Actualizador"},
+			  "Actualizador",
+			  'Activo'[Entorno L2] IN {"Endpoint-Cajero"},
+			  "Cajero",
+			  'Activo'[Entorno L2] IN {"Endpoint-Fijo",
+			    "Endpoint-Portátil"},
+			  "Fijo & Portátil",
+			  'Activo'[Entorno L2] IN {"Endpoint-Virtual"},
+			  "Virtual",
+			  'Activo'[Entorno L2]
+			)
+		lineageTag: 2b44cb48-f6d7-4579-96da-6ee626a66602
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Activo"
+				          }
+				        },
+				        "Property": "Entorno L2"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"a","Entity":"Activo"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"a"}},"Property":"Entorno L2"}}],"GroupItems":[{"DisplayName":"(En blanco)","BlankDefaultPlaceholder":true},{"DisplayName":"Actualizador","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"a"}},"Property":"Entorno L2"}}],"Values":[[{"Literal":{"Value":"'Endpoint-Actualizador'"}}]]}}},{"DisplayName":"Cajero","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"a"}},"Property":"Entorno L2"}}],"Values":[[{"Literal":{"Value":"'Endpoint-Cajero'"}}]]}}},{"DisplayName":"Fijo & Portátil","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"a"}},"Property":"Entorno L2"}}],"Values":[[{"Literal":{"Value":"'Endpoint-Fijo'"}}],[{"Literal":{"Value":"'Endpoint-Portátil'"}}]]}}},{"DisplayName":"Virtual","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"a"}},"Property":"Entorno L2"}}],"Values":[[{"Literal":{"Value":"'Endpoint-Virtual'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 6a7492e5-c064-4149-a5a5-64025f4a0fcf
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conectividad
+		dataType: string
+		lineageTag: 36bcee7d-79d1-4fe1-9187-9c68c7504ec8
+		summarizeBy: none
+		sourceColumn: Conectividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column esBajaSospechosa
+		dataType: string
+		lineageTag: 22b05af1-ac22-4572-b140-e7b8115b02e4
+		summarizeBy: none
+		sourceColumn: esBajaSospechosa
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_report_scan_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 00dd73dd-ba3a-4379-bb18-3965c879d8bb
+		summarizeBy: none
+		sourceColumn: last_report_scan_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_qualys_scan_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5e353e48-69dc-4299-bf7c-de2593d6dbb6
+		summarizeBy: none
+		sourceColumn: last_qualys_scan_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias último escaneo Qualys'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9586f6be-6cda-4390-85ad-9b5943b011c9
+		summarizeBy: sum
+		sourceColumn: Dias último escaneo Qualys
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responsable Técnico'
+		dataType: string
+		lineageTag: a7823aff-a68f-4808-8f55-823e029c9b0c
+		summarizeBy: none
+		sourceColumn: Responsable Técnico
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Empresa responsable'
+		dataType: string
+		lineageTag: 0d060d92-47cb-42ca-9afa-7fcf4d4c6c52
+		summarizeBy: none
+		sourceColumn: Empresa responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entorno
+		dataType: string
+		lineageTag: 661ee076-4945-4f72-98e4-7557f784666b
+		summarizeBy: none
+		sourceColumn: Entorno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: a1d3e028-2b43-400c-984a-cffc04c930ea
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Versión
+		dataType: string
+		lineageTag: 5e0817bf-6181-476e-aaa0-36d865403bfc
+		summarizeBy: none
+		sourceColumn: Versión
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sistema Operativo'
+		dataType: string
+		lineageTag: eb8531cf-5b3f-404c-a0f5-7965fea2d275
+		summarizeBy: none
+		sourceColumn: Sistema Operativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rol de Sistema'
+		dataType: string
+		lineageTag: d4e64906-876c-4168-9052-1f9dd64949a4
+		summarizeBy: none
+		sourceColumn: Rol de Sistema
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Activo-3d08feea-b063-4fb8-8ed3-bfdf54d56738 = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = Table.Combine({aux_activosLista_unificado,#"aux_activosQualys_noCMDB/AD"}),
+				    #"Valor reemplazado" = Table.ReplaceValue(Origen,null,"No está en CMDB/AD",Replacer.ReplaceValue,{"Tipo activo", "Entorno L1", "Entorno L2", "Entorno L3"}),
+				    #"Calcular Estado integración" = Table.AddColumn(#"Valor reemplazado", "Estado integración", each if [host_id] = null then "No integrado" else "Integrado", type text),
+				    #"Calcular Dias desde último escaneo" = Table.AddColumn(#"Calcular Estado integración", "Dias último escaneo", each if [last_report_scan_datetime] = #datetime(1900, 1, 1, 0, 0, 0) then null else Duration.Days(Date.From(aux_fechaReferencia) - Date.From([last_report_scan_datetime]))),
+				    #"Calcular Dias desde último escaneo Qualys" = Table.AddColumn(#"Calcular Dias desde último escaneo", "Dias último escaneo Qualys", each if [last_qualys_scan_datetime] = #datetime(1900, 1, 1, 0, 0, 0) then null else Duration.Days(Date.From(aux_fechaReferencia) - Date.From([last_qualys_scan_datetime]))),
+				    #"Filtro Activos baja" = Table.SelectRows(#"Calcular Dias desde último escaneo Qualys", each not ( (List.Contains({"DESHABILITADO", "Retirado", "Recibido"},[Estado]) or [Conectividad] = "NO") and ([Dias último escaneo Qualys] > p_limite_dias_escaneo_bajas or [Dias último escaneo Qualys] = null) ) ),
+				    #"Calcular Dias último escaneo texto" = Table.AddColumn(#"Filtro Activos baja", "Dias último escaneo texto", each if [Dias último escaneo] = null then "Sin fecha" else Text.From([Dias último escaneo]), type text),
+				    #"Calcular Franja último escaneo" = Table.AddColumn(#"Calcular Dias último escaneo texto", "Franja último escaneo", each if [Dias último escaneo] = null then "No disponible" else if [Dias último escaneo] > 30 then "Más de 30 días" else if [Dias último escaneo] > 15 then "Entre 16 y 30 días" else if [Dias último escaneo] > 7 then "Entre 8 y 15 días" else "7 días o menos", type text),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Calcular Franja último escaneo", "Índice", 1, 1, Int64.Type),
+				    #"Calcular idActivo" = Table.AddColumn(#"Índice agregado", "idActivo", each if [host_id] = null then [Índice] * -1 else [host_id]),
+				    #"Calcular OrdenL3" = Table.AddColumn(#"Calcular idActivo", "OrdenL3", each if [Entorno L3] = "Entorno Crítico" then 1 else if [Entorno L3] = "Entorno No Crítico" then 2 else if [Entorno L3] = "Endpoint-Ofimática" then 3 else if [Entorno L3] = "Endpoint-Autoservicio" then 4 else 99),
+				    #"Duplicados quitados" = Table.Distinct(#"Calcular OrdenL3", {"idActivo"}),
+				    #"Calcular esBajaSospechosa" = Table.AddColumn(#"Duplicados quitados", "esBajaSospechosa", each if (List.Contains({"DESHABILITADO", "Retirado", "Recibido"},[Estado]) or [Conectividad] = "NO") and [Dias último escaneo Qualys] <= p_limite_dias_escaneo_bajas then "SI" else "NO", type text),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Calcular esBajaSospechosa",{"Índice"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas quitadas",{{"Dias último escaneo", Int64.Type}, {"OrdenL3", Int64.Type}, {"ip", type text}, {"idActivo", Int64.Type}, {"Dias último escaneo Qualys", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

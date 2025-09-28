@@ -1,0 +1,36 @@
+table 'Producto prioritario_Cuentas'
+	lineageTag: 0380b377-426b-438f-9101-e562cea56b3f
+
+	column 'Data.dc_programaproductoprioritario'
+		dataType: string
+		lineageTag: 62ab5669-1191-49da-9ed9-042bee49b785
+		summarizeBy: none
+		sourceColumn: Data.dc_programaproductoprioritario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data.dc_programaproductoprioritarioname'
+		dataType: string
+		lineageTag: 4a66cfce-f8ae-4f7f-b382-2dff9bbbf774
+		summarizeBy: none
+		sourceColumn: Data.dc_programaproductoprioritarioname
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Producto prioritario_Cuentas-58f21c88-34a7-43cb-a6fe-bd78a0743bd1' = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = CommonDataService.Database("visitvalencia.crm4.dynamics.com"),
+				    #"Filas filtradas" = Table.SelectRows(Origen, each ([Item] = "account")),
+				    #"Se expandió Data" = Table.ExpandTableColumn(#"Filas filtradas", "Data", {"dc_programaproductosecundario", "dc_autorizarinfoproductos", "dc_autorizarinfoproductosname", "dc_programaproductoprioritario", "dc_programaproductoprioritarioname", "adx_accountproduct", "msdyn_rmaproduct(accountid)", "msdyn_rmaproduct(accountid) 2", "opportunityproduct", "product"}, {"Data.dc_programaproductosecundario", "Data.dc_autorizarinfoproductos", "Data.dc_autorizarinfoproductosname", "Data.dc_programaproductoprioritario", "Data.dc_programaproductoprioritarioname", "Data.adx_accountproduct", "Data.msdyn_rmaproduct(accountid)", "Data.msdyn_rmaproduct(accountid) 2", "Data.opportunityproduct", "Data.product"}),
+				    #"Filas filtradas1" = Table.SelectRows(#"Se expandió Data", each ([Data.dc_programaproductoprioritarioname] <> null)),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Filas filtradas1",{"Data.dc_programaproductoprioritario", "Data.dc_programaproductoprioritarioname"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas", {"Data.dc_programaproductoprioritario"}),
+				    #"Filas ordenadas" = Table.Sort(#"Duplicados quitados",{{"Data.dc_programaproductoprioritario", Order.Ascending}})
+				in
+				    #"Filas ordenadas"
+
+	annotation PBI_ResultType = Table
+

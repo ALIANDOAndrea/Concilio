@@ -1,0 +1,40 @@
+table dim_Idioma
+	lineageTag: 107debc0-e7c9-4ec4-a178-11dedadbaa7d
+
+	column 'ID Idioma'
+		dataType: string
+		lineageTag: 09de9220-c398-4c95-abe5-b7e7395e6e29
+		summarizeBy: none
+		sourceColumn: ID Idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Idioma largo'
+		dataType: string
+		lineageTag: 88b22ce6-c2eb-47e1-aabb-f083dbf7cfa5
+		summarizeBy: none
+		sourceColumn: Idioma largo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cultura
+		dataType: string
+		lineageTag: 255c5d45-a236-43ae-b054-668330b41124
+		summarizeBy: none
+		sourceColumn: Cultura
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Idioma = m
+		mode: import
+		queryGroup: DIMENSIONES
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcvVT0lFyzUvPySzOALJS83RDg5VidYASwSCJ4oLEwxvzc0AyxbquxUqxsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"ID Idioma" = _t, #"Idioma largo" = _t, Cultura = _t])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

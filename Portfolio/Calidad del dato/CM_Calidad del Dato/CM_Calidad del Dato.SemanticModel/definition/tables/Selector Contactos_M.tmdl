@@ -1,0 +1,69 @@
+table 'Selector Contactos_M'
+	lineageTag: 4a5087bf-4103-4023-90f4-520cc345f449
+
+	column Campo
+		dataType: string
+		lineageTag: c1d2df40-ca55-4a27-b665-43dcd09f6db5
+		summarizeBy: none
+		sourceColumn: Campo
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Formato
+		dataType: string
+		lineageTag: bc30ed3e-f172-4cd4-a306-157a3683ea30
+		summarizeBy: none
+		sourceColumn: Formato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 30993486-0079-4fc8-a71f-211d850f6973
+		summarizeBy: sum
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Personalizado
+		dataType: string
+		lineageTag: cb9767b6-842c-43d7-bb18-88ecf6820e9b
+		summarizeBy: none
+		sourceColumn: Personalizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Formato Abr'
+		dataType: string
+		lineageTag: 3938fc24-7f37-4a6b-a8e2-97980edb782c
+		summarizeBy: none
+		sourceColumn: Formato Abr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Selector Contactos_M-14c45edf-a2f2-467d-8246-1277c12049b1' = m
+		mode: import
+		source =
+				let
+				    Origen = Contactos,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"ADD_M_Formato_firstname", "ADD_M_Formato_lastname", "ADD_M_Formato_emailaddress1", "ADD_M_Formato_telephone", "ADD_M_Formato_mobilephone", "ADD_M_Formato_city", "ADD_M_Formato_country", "ADD_M_Formato_Tipo de contacto", "ADD_M_Formato_Cargo", "ADD_M_Formato_NombreCompania"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Otras columnas quitadas",{{"ADD_M_Formato_firstname", "Nombre"}, {"ADD_M_Formato_lastname", "Apellidos"}, {"ADD_M_Formato_emailaddress1", "Email"}, {"ADD_M_Formato_telephone", "Teléfono fijo"}, {"ADD_M_Formato_mobilephone", "Móvil"}, {"ADD_M_Formato_city", "Ciudad"}, {"ADD_M_Formato_country", "País"},  {"ADD_M_Formato_Tipo de contacto", "Tipo de contacto"}, {"ADD_M_Formato_Cargo", "Cargo"}, {"ADD_M_Formato_NombreCompania", "Nombre de la compañía"}}),
+				    #"Columna de anulación de dinamización" = Table.UnpivotOtherColumns(#"Columnas con nombre cambiado", {}, "Atributo", "Valor"),
+				    #"Personalizada agregada" = Table.AddColumn(#"Columna de anulación de dinamización", "Personalizado", each [Atributo]&[Valor]),
+				    #"Duplicados quitados" = Table.Distinct(#"Personalizada agregada", {"Personalizado"}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Duplicados quitados",{"Personalizado"}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columnas quitadas",{{"Atributo", "Campo"}, {"Valor", "Formato"}}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Columnas con nombre cambiado1", "Orden", each if [Campo] = "Nombre" then 1 else if [Campo] = "Apellidos" then 2 else if [Campo] = "Email" then 3 else if [Campo] = "Tipo de contacto" then 4 else if [Campo] = "Cargo" then 5 else if [Campo] = "Teléfono fijo" then 7 else if [Campo] = "Móvil" then 8 else if [Campo] = "Ciudad" then 9 else if [Campo] = "Nombre de la compañía" then 6 else if [Campo] = "País" then 10 else 0),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columna condicional agregada",{{"Orden", Int64.Type}}),
+				    #"Columna condicional agregada1" = Table.AddColumn(#"Tipo cambiado", "Personalizado", each if [Campo] = "Nombre" then "Información de contacto" else if [Campo] = "Apellidos" then "Información de contacto" else "Contacto"),
+				    #"Texto insertado antes del delimitador" = Table.AddColumn(#"Columna condicional agregada1", "Texto antes del delimitador", each Text.BeforeDelimiter([Formato], "."), type text),
+				    #"Columnas con nombre cambiado2" = Table.RenameColumns(#"Texto insertado antes del delimitador",{{"Texto antes del delimitador", "Formato Abr"}})
+				in
+				    #"Columnas con nombre cambiado2"
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,108 @@
+cultureInfo es-ES
+	translations
+		model Model
+			table _dim_Calendar
+				column Date
+					caption: Fecha
+				column Year
+					caption: Año
+				column Month
+					caption: Mes
+				column Day
+					caption: Día
+				column 'Day Name'
+					caption: Día semana
+				column 'Day of Week'
+					caption: Día semana núm.
+				column 'Month Name'
+					caption: Nombre mes
+				column 'Month short'
+					caption: Nombre mes corto
+				column 'Month Year'
+					caption: Año mes
+				column 'Month year order'
+					caption: Año mes orden
+				column 'Week of Year'
+					caption: Semana
+			table Medidas
+				caption: Medidas
+				measure Valor
+					caption: Valor
+				measure ESC_Plan
+					caption: Plan
+				measure 'ACUMULADO AÑO ACTUAL REAL'
+					caption: ACUMULADO AÑO ACTUAL REAL
+				measure 'ACUMULADO AÑO ANTERIOR REAL'
+					caption: ACUMULADO AÑO ANTERIOR REAL
+				measure 'ACUMULADO AÑO PG REAL'
+					caption: ACUMULADO AÑO PG REAL
+				measure 'Acumulado (s/año anterior)'
+					caption: Acumulado (s/año anterior)
+				measure 'Acumulado (s/PG)'
+					caption: Acumulado (s/PG)
+				measure 'Cuatrimestre (s/año anterior)'
+					caption: Cuatrimestre (s/año anterior)
+				measure 'Mes (s/año anterior)'
+					caption: Mes (s/año anterior)
+				measure Mostrar
+					caption: Mostrar
+				measure Hoy
+					caption: Hoy
+				measure 'Mes (s/PG)'
+					caption: Mes (s/PG)
+				measure 'Previsión año (s/año anterior)'
+					caption: Previsión (s/año anterior)
+				measure 'Previsión año (s/PG)'
+					caption: Previsión año (s/PG)
+			table _dim_Cuentas
+				caption: dim_Cuentas
+				column Cuentas
+					caption: Cuentas
+				column Epígrafe
+					caption: Epígrafe
+			table ES_facts
+				caption: hechos
+				column Importe
+					caption: Importe
+				column Cuenta
+					caption: Cuenta
+				column Date
+					caption: Fecha
+				column Company
+					caption: Compañía
+			table _dim_Company
+				caption: dim_Compañía
+				column Company
+					caption: Compañía
+				column Name
+					caption: Nombre
+			table ES_facts_Plan
+				caption: facts_Plan
+				column Importe
+					caption: Importe
+				column Cuenta
+					caption: Cuenta
+				column Date
+					caption: Fecha
+				column Company
+					caption: Compañía
+			table viz_Idioma
+				caption: viz_Idioma
+				column Idioma
+					caption: Idioma
+				column Nombre
+					caption: Nombre
+				column Cultura
+					caption: Cultura
+			table ES_viz_Escalera_periodos
+				column Filas
+					caption: Filas
+				column Columnas
+					caption: Columnas
+			table _dim_Unidades
+				caption: dim_Unidades
+				column Unidades
+					caption: Unidades
+				column divisor
+					caption: Divisor
+

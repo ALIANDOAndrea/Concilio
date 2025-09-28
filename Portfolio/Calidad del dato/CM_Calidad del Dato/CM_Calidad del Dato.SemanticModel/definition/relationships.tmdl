@@ -1,0 +1,75 @@
+relationship 8e8dda45-09db-47f3-9279-2dd188aae8ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Cuentas.dc_fechaalta
+	toColumn: LocalDateTable_0a18be72-d51d-474a-a474-a9d9affe2123.Date
+
+relationship be190eaa-79d1-463b-bff0-7379903fc377
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Cuentas.dc_fechabaja
+	toColumn: LocalDateTable_8b75bbcd-8522-494e-8ef2-c049fee89e48.Date
+
+relationship 147e2126-3cfc-40bb-ba5d-35a59d17093a
+	fromColumn: Contactos._ownerid_value
+	toColumn: Propietarios.'Data.ownerid'
+
+relationship e2311100-a5b1-4da4-8d4d-3c3dd1bddd00
+	fromColumn: Cuentas.dc_programaproductoprioritario
+	toColumn: 'Producto prioritario_Cuentas'.'Data.dc_programaproductoprioritario'
+
+relationship c80b5206-b642-49eb-9953-0b770a760fb5
+	fromColumn: Cuentas._ownerid_value
+	toColumn: Propietarios.'Data.ownerid'
+
+relationship 05eb6f2e-f598-46b8-bbc0-423c626b0823
+	fromColumn: Cuentas.ADD_Cuentas_Diagnostico
+	toColumn: EstadoDiagnostico.Diagnostico
+
+relationship ea7f386f-9fbe-4086-a65d-745bddd8052e
+	fromColumn: Contactos.ADD_Contactos_Diagnostico
+	toColumn: EstadoDiagnostico.Diagnostico
+
+relationship e818d6e5-636d-4440-93e0-9dc2936052be
+	fromColumn: 'Recursos turisticos'.ownerid
+	toColumn: Propietarios.'Data.ownerid'
+
+relationship aca9784a-9ccd-4551-b204-2fe8bc410cb8
+	fromColumn: 'Recursos turisticos'.ADD_RecTur_Diagnostico
+	toColumn: EstadoDiagnostico.Diagnostico
+
+relationship dfdb80fd-2067-42cb-9336-db51aa3b30ba
+	fromColumn: Cuentas.statecode
+	toColumn: estadoActivoInactivo.statecode
+
+relationship 4cca5541-50c3-43a5-8a8e-bd57679798e7
+	fromColumn: Contactos.statecode
+	toColumn: estadoActivoInactivo.statecode
+
+relationship 266ebf1d-3e95-4d59-b9d7-01777995e475
+	fromColumn: 'Recursos turisticos'.Estado
+	toColumn: estadoActivoInactivo.statecode
+
+relationship bbc9741e-adb7-4ff1-b041-3a29da3f25ea
+	fromColumn: Contactos.sth_tipodecontacto
+	toColumn: tipoContacto.codTipoContacto
+
+relationship f72055ac-6067-491c-a0e0-cfd712786e8c
+	isActive: false
+	fromColumn: Contactos._sth_nombredelacompania_value
+	toColumn: Cuentas.accountid
+
+relationship f8ed9b27-b442-4e84-bfce-343b7d04cfdf
+	fromColumn: Contactos._sth_nombredelacompania_value
+	toColumn: estadoAsociadoCuentas.accountid
+
+relationship 8dd7c44c-832c-423e-87df-833b5554c378
+	fromColumn: estadoAsociadoCuentas.dc_asociado
+	toColumn: estadoAsociado.dc_asociado
+
+relationship 0afca6cf-9fed-41f9-8625-03e2be1c447e
+	fromColumn: Cuentas.AUX_dc_asociado
+	toColumn: estadoAsociado.dc_asociado
+
+relationship 139d881e-b74a-499d-bad4-3a8daa180a07
+	fromColumn: 'Recursos turisticos'.AUX_dc_asociado
+	toColumn: estadoAsociado.dc_asociado
+

@@ -1,0 +1,384 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "9b73a1781add697050a0",
+  "position": {
+    "x": 0,
+    "y": 71.666666666666671,
+    "z": 1000,
+    "height": 893.33333333333337,
+    "width": 888.33333333333337
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Desglose"
+                    }
+                  },
+                  "Property": "Desglose"
+                }
+              },
+              "queryRef": "viz_desglose.Desglose",
+              "nativeQueryRef": "Desglose"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Desglose"
+                    }
+                  },
+                  "Property": "Orden"
+                }
+              },
+              "queryRef": "viz_desglose.Orden",
+              "nativeQueryRef": "Orden"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Waterfall"
+                }
+              },
+              "queryRef": "Medidas.Waterfall",
+              "nativeQueryRef": "Waterfall"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Waterfall Value fin"
+                }
+              },
+              "queryRef": "Medidas.Waterfall Value fin",
+              "nativeQueryRef": "Waterfall Value fin"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Waterfall Value ini"
+                }
+              },
+              "queryRef": "Medidas.Waterfall Value ini",
+              "nativeQueryRef": "Waterfall Value ini"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Waterfall var"
+                }
+              },
+              "queryRef": "Medidas.Waterfall var",
+              "nativeQueryRef": "Waterfall var"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas Formato"
+                    }
+                  },
+                  "Property": "colorFin"
+                }
+              },
+              "queryRef": "Medidas Formato.colorFin",
+              "nativeQueryRef": "colorFin"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas Formato"
+                    }
+                  },
+                  "Property": "colorPos"
+                }
+              },
+              "queryRef": "Medidas Formato.colorPos",
+              "nativeQueryRef": "colorPos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas Formato"
+                    }
+                  },
+                  "Property": "colorNeg"
+                }
+              },
+              "queryRef": "Medidas Formato.colorNeg",
+              "nativeQueryRef": "colorNeg"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas Formato"
+                    }
+                  },
+                  "Property": "colorIni"
+                }
+              },
+              "queryRef": "Medidas Formato.colorIni",
+              "nativeQueryRef": "colorIni"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "viz_Desglose"
+                  }
+                },
+                "Property": "Desglose"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "883.3333333333334D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "878.3333333333334D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"data\": [\n    {\n      \"name\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"Desglose\",\n          \"expr\": \"split(datum[''Desglose''], '' '')\"\n        }\n      ]\n    },\n    {\n      \"name\": \"filtered_0\", \n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\", \n          \"expr\": \"datum[''Orden''] == 0\"\n        }\n      ]\n    },\n    {\n      \"name\": \"filtered_100\", \n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\", \n          \"expr\": \"datum[''Orden''] == 100\"\n        }\n      ]\n    },\n    {\n      \"name\": \"filtered_no100\", \n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\", \n          \"expr\": \"datum[''Orden''] < 100\"\n        }\n      ]\n    },\n    {\n      \"name\": \"filtered_no0\", \n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\", \n          \"expr\": \"datum[''Orden''] > 0\"\n        }\n      ]\n    },\n    {\n      \"name\": \"filtered_0-100\", \n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\", \n          \"expr\": \"datum[''Orden''] == 100 || datum[''Orden''] == 0  \"\n        }\n      ]\n    },\n    {\n      \"name\": \"filtered_1-99\", \n      \"source\": \"filtered_no100\",\n      \"transform\": [\n        {\n          \"type\": \"filter\", \n          \"expr\": \"datum[''Orden''] > 0\"\n        }\n      ]\n    },\n    {\n      \"name\": \"ejes\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"fields\": [\"Waterfall Value ini\", \"Waterfall Value ini\"],\n          \"ops\": [\"min\", \"max\"],\n          \"as\": [\"min\", \"max\"]\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"round(datum[''max'']/10000 )*10000\",\n          \"as\": \"realmax\"\n        }\n      ]\n    },\n    {\n      \"name\": \"ejes2\",\n      \"source\": \"ejes\",\n      \"transform\": [\n        {\n          \"type\": \"fold\",\n          \"fields\": [\"min\", \"realmax\"]\n        }\n      ]\n    }\n  ],\n  \"signals\": [\n    {\n      \"name\": \"variance\",\n      \"update\": \"data(''filtered_0-100'')[1][''Waterfall''] - data(''filtered_0-100'')[0][''Waterfall'']\"\n    },\n    {\n      \"name\": \"variancePerc\",\n      \"update\": \"(data(''filtered_0-100'')[1][''Waterfall''] - data(''filtered_0-100'')[0][''Waterfall'']) / data(''filtered_0-100'')[0][''Waterfall''] * 100\"\n    },\n    {\n      \"name\": \"corners\",\n      \"value\": 5\n    },\n    {\n      \"name\": \"globalFont\",\n      \"value\": [\"DIN\"]\n    },\n    {\n      \"name\": \"hueco\",\n      \"update\": \"data(''ejes2'')[1][''realmax'']/20\"\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"yscale\",\n      \"domain\": {\n        \"data\": \"ejes2\",\n        \"field\": \"value\"\n      },\n      \"range\": [730,0]\n    },\n    {\n      \"name\": \"xscale\",\n      \"type\": \"band\",\n      \"domain\":{\n        \"data\": \"dataset\",\n        \"field\": \"Desglose\"\n      },\n      \"range\": [0,800]\n    }\n  ],\n  \"axes\": [\n    {\n      \"scale\": \"xscale\",\n      \"orient\": \"bottom\",\n      \"ticks\": false,\n      \"labelAlign\": \"center\",\n      \"labelBaseline\": \"middle\",\n      \"labelFontSize\": 16,\n      \"labelFont\" : {\"signal\": \"globalFont\"},\n      \"domain\": false,\n      \"labelOffset\": -8,\n      \"zindex\": 1,\n      \"labelLimit\": {\"value\": 90}\n    },\n    {\n      \"orient\": \"left\",\n      \"scale\": \"yscale\",\n      \"grid\": true,\n      \"gridWidth\": {\"signal\": \"datum.value === 0 ? 3 : 1\"},\n      \"gridColor\": {\"signal\": \"datum.value === 0 ? ''dimgray'' : ''lightgray''\"},\n      \"domain\": false,\n      \"ticks\": false,\n      \"offset\": 15,\n      \"labelFont\" : {\"signal\": \"globalFont\"},\n      \"labelFontSize\": 14,\n      \"gridOpacity\": {\"value\": 0.3}\n    }\n  ],\n  \"marks\": [\n    {\n      \"name\": \"Barras\",\n      \"type\": \"rect\",\n      \"from\": {\n        \"data\": \"dataset\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\"\n          },\n          \"width\":{\n            \"scale\": \"xscale\", \n            \"band\": 0.8\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"field\": \"Waterfall Value ini\"\n          },\n          \"y2\": {\n            \"scale\": \"yscale\",\n            \"field\": \"Waterfall Value fin\"\n          },\n          \"height\": {\n            \"scale\": \"yscale\",\n            \"value\": 0\n          },\n          \"fill\": {\n            \"signal\": \"datum[''Orden''] == 0 ? datum[''colorIni''] : datum[''Orden''] == 100 ? datum[''colorFin''] : datum[''Waterfall''] >= 0 ? datum[''colorPos''] : datum[''colorNeg'']\"\n          },\n          \"cornerRadiusBottomLeft\": {\n            \"signal\": \"datum[''Orden''] > 0 && datum[''Orden''] < 100 && datum[''Waterfall Value ini''] > datum[''Waterfall Value fin''] ? corners: 0\"\n          },\n          \"cornerRadiusBottomRight\": {\n            \"signal\": \"datum[''Orden''] > 0 && datum[''Orden''] < 100 &&datum[''Waterfall Value ini''] < datum[''Waterfall Value fin''] ? corners: 0\"\n          },\n          \"cornerRadiusTopLeft\": {\n            \"signal\": \"datum[''Waterfall Value ini''] < datum[''Waterfall Value fin''] ? corners: 0\"\n          },\n          \"cornerRadiusTopRight\": {\n            \"signal\": \"datum[''Waterfall Value ini''] > datum[''Waterfall Value fin''] ? corners: 0\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Reglas_total_0-100\",\n      \"type\": \"line\",\n      \"from\": {\n        \"data\": \"filtered_0-100\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\",\n            \"band\": {\"signal\": \"datum[''Orden''] == 0 ? 0.4 :-0.1\"}\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"signal\": \"datum[''Orden''] == 0 ? datum[''Waterfall Value fin''] + hueco : datum[''Waterfall Value ini''] + hueco+hueco\"\n          },\n          \"interpolate\": {\"value\": \"step-before\"},\n          \"height\": {\n            \"scale\": \"yscale\",\n            \"value\": 0\n          },\n          \"strokeWidth\": {\"value\": 2},\n          \"strokeDash\" : {\"value\": [1,6]},\n          \"stroke\" : {\"signal\": \"variance > 0 ? datum[''colorPos''] : datum[''colorNeg'']\"},\n          \"strokeJoin\": {\"value\": \"round\"},\n          \"strokeCap\":{\"value\": \"round\"},\n          \"strokeMiterLimit\":{\"value\": 50},\n          \"opacity\": {\"value\": 0.4}\n        }\n      }\n    },\n    {\n      \"name\": \"Symbol_total_0-100\",\n      \"type\": \"symbol\",\n      \"from\": {\n        \"data\": \"filtered_0-100\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\",\n            \"band\": {\"signal\": \"datum[''Orden''] == 0 ? 0.4 :-0.1\"}\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"signal\": \"datum[''Orden''] == 0 ? datum[''Waterfall Value fin'']+ hueco : datum[''Waterfall Value ini'']+ hueco+hueco\"\n          },\n          \"fill\": {\"signal\": \"variance > 0 ? datum[''colorPos''] : datum[''colorNeg'']\"},\n          \"shape\":{\"value\": \"circle\"},\n          \"opacity\":{\"value\": 0.8}\n        }\n      }\n    },\n    {\n      \"name\": \"Valor_label_no100\",\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"filtered_no100\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"text\" : {\n            \"signal\": \"format(datum[''Waterfall''], '',.0f'')\"\n          },\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\",\n            \"band\": 0.4\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"field\": \"Waterfall Value fin\"\n          },\n          \"dy\": {\n            \"signal\": \"datum[''Waterfall''] > 0 ? datum[''Orden'']== 100 ? 15: -5: datum[''Orden'']== 100 ? - 5: 15\"},\n          \"height\": {\n            \"scale\": \"yscale\",\n            \"value\": 0\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"font\": {\"signal\": \"globalFont\"},\n          \"fontWeight\": {\n            \"signal\": \"datum[''Orden''] == 0 ? ''bold'': datum[''Orden''] == 100 ? ''bold'': ''normal''\"\n          },\n          \"fontSize\": {\n            \"signal\": \"datum[''Orden''] == 0 ? 18: datum[''Orden''] == 100 ? 20: 18\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Valor_var\",\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"filtered_1-99\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"text\" : {\n            \"signal\": \"format(datum[''Waterfall var''], ''+,.0%'' )\"\n          },\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\",\n            \"band\": 0.4\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"field\": \"Waterfall Value fin\"\n          },\n          \"dy\": {\n            \"signal\": \"datum[''Waterfall''] >= 0 ? datum[''Orden'']== 100 ? 40: -25: datum[''Orden'']== 100 ? - 25: 40\"},\n          \"height\": {\n            \"scale\": \"yscale\",\n            \"value\": 0\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"font\": {\"signal\": \"globalFont\"},\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fontSize\": {\n            \"value\": 20\n          },\n          \"fill\": {\"signal\": \"datum[''Waterfall var''] >= 0 ? datum[''colorPos''] : datum[''colorNeg'']\"},\n          \"opacity\": {\"signal\": \"datum[''Waterfall var''] == 0 ? 0: 1\"}\n        }\n      }\n    },\n    {\n      \"name\": \"Valor_label_100\",\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"filtered_100\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"text\" : {\n            \"signal\": \"format(datum[''Waterfall''], '',.0f'')\"\n          },\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\",\n            \"band\": 0.4\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"field\": \"Waterfall Value ini\"\n          },\n          \"dy\": {\n            \"signal\": \"datum[''Waterfall''] > 0 ? -5 : 15\"},\n          \"height\": {\n            \"scale\": \"yscale\",\n            \"value\": 0\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"font\": {\"signal\": \"globalFont\"},\n          \"fontWeight\": {\n            \"signal\": \"datum[''Orden''] == 0 ? ''bold'': datum[''Orden''] == 100 ? ''bold'': ''normal''\"\n          },\n          \"fontSize\": {\n            \"value\": 18\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Reglas_no100\",\n      \"type\": \"rule\",\n      \"from\": {\n        \"data\": \"filtered_no100\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\",\n            \"band\": 0.06\n          },\n          \"x2\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\",\n            \"band\": 1.74\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"field\": \"Waterfall Value fin\"\n          },\n          \"strokeWidth\": {\"value\": 0.5},\n          \"stroke\" : {\"signal\": \"datum[''Waterfall var''] > 0 ? datum[''colorPos''] : datum[''colorNeg'']\"}\n        }\n      }\n    },\n    {\n      \"name\": \"Valor_var_final\",\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"filtered_100\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"text\" : {\n            \"signal\": \"format(variancePerc, '',.2f'') + ''%''\"\n          },\n          \"x\": {\n            \"scale\": \"xscale\",\n            \"field\": \"Desglose\",\n            \"band\": 0.5\n          },\n          \"y\": {\n            \"scale\": \"yscale\",\n            \"signal\": \"datum[''Waterfall Value ini'']+hueco+hueco\"\n          },\n          \"dy\": {\n            \"value\": 4\n          },\n          \"height\": {\n            \"scale\": \"yscale\",\n            \"value\": 0\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"font\": {\"signal\": \"globalFont\"},\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fontSize\": {\n            \"value\": 26\n          },\n          \"fill\": {\"signal\": \"variance > 0 ? datum[''colorPos''] : datum[''colorNeg'']\"}\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"contains\": \"padding\",\n    \"type\": \"fit\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.2'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "debugTableRowsPerPage": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "368d8c81bb0acc710809",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e5f41cbc05083943705a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Waterfall"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Medidas",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "m"
+                            }
+                          },
+                          "Property": "Waterfall"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

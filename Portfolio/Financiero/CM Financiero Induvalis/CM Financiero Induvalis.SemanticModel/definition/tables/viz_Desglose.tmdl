@@ -1,0 +1,54 @@
+table viz_Desglose
+	lineageTag: fa14d84f-2f02-48e5-9ea4-e69d734674a0
+
+	column Desglose
+		dataType: string
+		lineageTag: 55a202a5-a1fa-4634-b2e0-91e8df0a5040
+		summarizeBy: none
+		sourceColumn: Desglose
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 52edcf53-27ed-4c1e-ae93-9c8a1e15dbf8
+		summarizeBy: sum
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Idioma'
+		dataType: string
+		lineageTag: 5ded8f4b-c2ad-41b1-b525-3e82320b1d44
+		summarizeBy: none
+		sourceColumn: ID Idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column Término
+		dataType: string
+		lineageTag: 03a2bad1-3089-4018-b5b5-f320ee859a37
+		summarizeBy: none
+		sourceColumn: Término
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Desglose = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ldPBTsJAEAbgV9n0rAmIyhnBGi57EBIPhMO2nejEstvsbpH4Rt59A17M3aFbS1sEDxCY/2+hX2ZXq+hhMo+uooF7PS7cm/+6vlpF801RgrHKuNkwhL9DX5lslLb4KVJUEnzvJvRaiS8vymQLsq6OQvVo7osvSr+jfGVTUaAVuavchm478nX3WexcdhdKh4GPZrjFDGRGz3Af8sbUl2IN4G5o3q7jXH24fByKrcSXl+rwj4aD2usw8mEDkjcgl2IHNSLvIM6g0JCisE4gEPJ+wictpK3x+D/w+CV4vBevtuN/2LGmHb/Ijp+wmy+P7IyByo6C9gJ6JLEBabGyo1aP3VRJqzEpqTgKxY5fhQMsRZ2q3HlDZUj9c4ZU6hpiZUhx2zAvjVEsQ5a6hxUsxwS0qizpglOWUGNSrQ8zfj4+0ftvG1aRor7z7MQ9aDjP1Dt5nv3Who2kZkc0Vm6HWAZMqzKnO1egVD8HSqUuKIStpLwruvM/aPX+yygNGsHxmkJJTAhtHC48u6XUqmDXPw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Desglose = _t, Orden = _t, #"ID Idioma" = _t, Término = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Orden", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

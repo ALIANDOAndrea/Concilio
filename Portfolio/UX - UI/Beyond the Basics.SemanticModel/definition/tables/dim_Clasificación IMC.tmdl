@@ -1,0 +1,70 @@
+table 'dim_Clasificación IMC'
+	lineageTag: f739ae16-a6ff-4864-be5b-d1b9bc40ec89
+
+	column Clasificación
+		dataType: string
+		lineageTag: 6b43f680-deee-4659-afca-1dab3bfad86f
+		summarizeBy: none
+		sourceColumn: Clasificación
+		sortByColumn: Índice
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column IMC
+		dataType: string
+		lineageTag: 398f5917-30c2-46d9-afac-3ae8c5cc4f08
+		summarizeBy: none
+		sourceColumn: IMC
+		sortByColumn: Índice
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: fe0cd96f-ca8e-48d9-a40b-09d2c78e7b22
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max
+		dataType: double
+		lineageTag: c1185a2d-f550-4281-bcf2-7303bfa29e29
+		summarizeBy: sum
+		sourceColumn: Max
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Min
+		dataType: double
+		lineageTag: 2e2d3483-e4a9-4343-91e2-444d9deebfdd
+		summarizeBy: sum
+		sourceColumn: Min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dim_Clasificación IMC' = m
+		mode: import
+		queryGroup: DIMENSIONES
+		source =
+				let
+				    Origen = #"src_manual_Clasificación IMC",
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Encabezados promovidos", "Índice", 0, 1, Int64.Type),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Índice agregado",{{"Max", type number}, {"Min", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

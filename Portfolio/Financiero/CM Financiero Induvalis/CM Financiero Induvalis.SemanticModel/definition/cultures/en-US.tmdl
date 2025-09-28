@@ -1,0 +1,267 @@
+cultureInfo en-US
+	translations
+		model Model
+			table ES_viz_Escalera_matrix
+				caption: viz_Escalera_matrix
+				column Filas
+					caption: Filas
+				column Columnas
+					caption: Columnas
+			table _dim_Calendar
+				caption: dim_Calendar
+				column Date
+					caption: Date
+				column Year
+					caption: Year
+				column Month
+					caption: Month
+				column Day
+					caption: Day
+				column 'Day Name'
+					caption: Day Name
+				column 'Day of Week'
+					caption: Day of Week
+				column 'Month Name'
+					caption: Month Name
+				column 'Month short'
+					caption: Month short
+				column 'Month Year'
+					caption: Month Year
+				column 'Month year order'
+					caption: Month year order
+				column 'Week of Year'
+					caption: Week of Year
+			table Medidas
+				caption: Medidas
+				measure Valor
+					caption: Valor
+				measure 'Aux Matrix Escalera'
+					caption: Aux Matrix Escalera
+				measure ESC_Plan
+					caption: Plan
+				measure 'Aux Matrix Planes'
+					caption: Aux Matrix Planes
+				measure Vacio
+					caption: Vacio
+				measure 'ACUMULADO AÑO ACTUAL REAL'
+					caption: ACUMULADO AÑO ACTUAL REAL
+				measure 'ACUMULADO AÑO ANTERIOR REAL'
+					caption: ACUMULADO AÑO ANTERIOR REAL
+				measure 'ACUMULADO AÑO PG REAL'
+					caption: ACUMULADO AÑO PG REAL
+				measure 'Acumulado (s/año anterior)'
+					caption: Acumulado (s/año anterior)
+				measure 'Acumulado (s/PG)'
+					caption: Acumulado (s/PG)
+				measure 'Cuatrimestre (s/año anterior)'
+					caption: Cuatrimestre (s/año anterior)
+				measure 'Mes (s/año anterior)'
+					caption: Mes (s/año anterior)
+				measure Mostrar
+					caption: Mostrar
+				measure Hoy
+					caption: Hoy
+				measure 'Mes (s/PG)'
+					caption: Mes (s/PG)
+				measure 'Previsión año (s/año anterior)'
+					caption: Previsión año (s/año anterior)
+				measure 'Previsión año (s/PG)'
+					caption: Previsión año (s/PG)
+			table _dim_Cuentas
+				caption: dim_Cuentas
+				column Cuentas
+					caption: Cuentas
+				column Epígrafe
+					caption: Epígrafe
+			table ES_facts
+				caption: facts
+				column Importe
+					caption: Importe
+				column Cuenta
+					caption: Cuenta
+				column Date
+					caption: Date
+				column Company
+					caption: Company
+			table _dim_Company
+				caption: dim_Company
+				column Company
+					caption: Company
+				column Name
+					caption: Name
+			table ES_facts_Plan
+				caption: facts_Plan
+				column Importe
+					caption: Importe
+				column Cuenta
+					caption: Cuenta
+				column Date
+					caption: Date
+				column Company
+					caption: Company
+			table viz_Idioma
+				caption: viz_Idioma
+				column Idioma
+					caption: Idioma
+				column Nombre
+					caption: Nombre
+				column Cultura
+					caption: Cultura
+			table ES_viz_Escalera_periodos
+				caption: viz_Escalera_periodos
+				column Filas
+					caption: Filas
+				column Columnas
+					caption: Columnas
+			table _dim_Unidades
+				caption: dim_Unidades
+				column Unidades
+					caption: Unidades
+				column divisor
+					caption: divisor
+			table _cg_Formato
+				caption: cg_Formato
+				column Ordinal
+					caption: Ordinal
+			table 'Medidas Formato'
+				measure color_azul
+					caption: color_azul
+				measure color_gris
+					caption: color_gris
+				measure color_gris_claro
+					caption: color_gris_claro
+				measure color_lima
+					caption: color_lima
+				measure color_white
+					caption: color_white
+				measure 'Color Fondo Escalera'
+					caption: Color Fondo Escalera
+				measure 'Color Fondo Planes'
+					caption: Color Fondo Planes
+				measure 'Color fondo trimestres'
+					caption: Color fondo trimestres
+				measure 'Color Fuente Escalera'
+					caption: Color Fuente Escalera
+				measure 'Color Fuente Planes'
+					caption: Color Fuente Planes
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "medidas.vacio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Vacio"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "viz_escalera_matrix.filas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ES_viz_Escalera_matrix",
+			          "ConceptualProperty": "Filas"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "viz_unidades_idioma.es": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "viz_Unidades_idioma",
+			          "ConceptualProperty": "ES"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "viz_unidades_idioma.en": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "viz_Unidades_idioma",
+			          "ConceptualProperty": "EN"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "EN": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medidas.cr_mostrar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "CR_Real"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Real": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "viz_cuentas_idioma.en": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "viz_Cuentas_Idioma",
+			          "ConceptualProperty": "EN"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "EN": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medidas.roe": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "ROE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ROE - ROA": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,281 @@
+table 'Medidas Formato'
+	lineageTag: 6468f9ae-0fe4-4d98-8852-dde8f85e4d03
+
+	measure TITULO = MAX(viz_Glosario[Traducción])
+		displayFolder: Textos
+		lineageTag: 8f5d2bd3-db58-4cac-977c-ca5b68c604d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TITULO PESTAÑA' = ```
+			
+			[TITULO] & " || " & 
+			IF( 
+			    HASONEVALUE(_dim_Cuentas[Epígrafe]),
+			    CALCULATE(
+			        [TITULO], 
+			        REMOVEFILTERS(viz_Glosario[Término]), 
+			        viz_Glosario[Término] = SELECTEDVALUE(_dim_Cuentas[Epígrafe])
+			    ),
+			    UPPER(FORMAT(MAX(_dim_Calendar[Date]), "MMMM - YYYY", SELECTEDVALUE(viz_Idioma[Cultura])))
+			)
+			```
+		displayFolder: Textos
+		lineageTag: a34b3d43-107f-42de-a9da-9c311e9f342a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Nav_1 = "" & CALCULATE([TITULO], viz_Glosario[Término] = "Cuenta de resultados")
+		displayFolder: Navegador
+		lineageTag: da0ff3c2-bac3-4586-9e1b-18f51c5b86c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Nav_2 = "" & CALCULATE([TITULO], viz_Glosario[Término] = "Balance")
+		displayFolder: Navegador
+		lineageTag: 1e14b437-871f-4e80-a23b-4e8f39c5eca2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Nav_3 = "" & CALCULATE([TITULO], viz_Glosario[Término] = "CM Financiero Escaleras")
+		displayFolder: Navegador
+		lineageTag: b653307a-b599-4868-a1ed-8e41825e94a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Nav_4 = "" & CALCULATE([TITULO], viz_Glosario[Término] = "Flujo de Caja")
+		displayFolder: Navegador
+		lineageTag: 90599506-7e24-48eb-b279-9247b89f0bb4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CR Fuente' = ""&IF(SELECTEDVALUE(CR_Epigrafes[Nivel Visual]) = 1, [color_white], [color_azul])
+		displayFolder: Cuenta Resultados
+		lineageTag: 5dcc1730-9b69-47b0-bc78-dd8f48151612
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure color_azul = "#2C3E50"
+		displayFolder: Colores
+		lineageTag: da766b31-ac15-448f-b718-b43cc6d5c3d4
+
+	measure color_gris = "#BDC3C7"
+		displayFolder: Colores
+		lineageTag: e4431ec7-9451-43fd-a671-91cc749154d3
+
+	measure color_gris_claro = "#E5E7E9"
+		displayFolder: Colores
+		lineageTag: d41da743-dd47-4fa5-ace3-a398a0c0ded3
+
+	measure color_lima = "#D9F7AF"
+		displayFolder: Colores
+		lineageTag: 774a88ad-6e7b-42cf-a706-cbbc308afdca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure color_white = "#FFFFFF"
+		displayFolder: Colores
+		lineageTag: 7c03d876-3308-4cae-813f-8aa8dea32caf
+
+	measure 'Color Fondo Escalera' = ```
+			
+			VAR __blanco = "#FFFFFF"
+			VAR __mesMax = CALCULATE(MONTH([Hoy]), REMOVEFILTERS(ES_viz_Escalera_matrix))
+			RETURN
+			SWITCH(
+			    TRUE,
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 0 && MAX( ES_viz_Escalera_matrix[Columnas]) = 0, [color_lima],
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 13 && MAX( ES_viz_Escalera_matrix[Columnas]) = 0, [color_lima],
+			    MAX('ES_viz_Escalera_matrix'[Columnas]) = 13, [color_azul],
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 0, [color_azul],
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 13, [color_azul],
+			    MAX('ES_viz_Escalera_matrix'[Columnas]) = 0, [color_azul],
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = MAX('ES_viz_Escalera_matrix'[Columnas]) && CALCULATE(MAX('ES_viz_Escalera_matrix'[Filas]), REMOVEFILTERS(_dim_Calendar)) < __mesMax +1, [color_lima], 
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = MAX('ES_viz_Escalera_matrix'[Columnas]), [color_white], 
+			    MAX('ES_viz_Escalera_matrix'[Filas]) > MAX('ES_viz_Escalera_matrix'[Columnas]), [color_gris_claro], 
+			    BLANK()
+			)
+			```
+		displayFolder: Escaleras\Formato
+		lineageTag: 13627631-06ae-4645-948c-00b9ea260d3e
+
+	measure 'Color Fondo Planes' =
+			
+			SWITCH(
+			    TRUE,
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 0 && MAX('ES_viz_Escalera_periodos'[Columnas]) = 0, [color_lima],
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 13 && MAX('ES_viz_Escalera_periodos'[Columnas]) = 0, [color_lima],
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 0, [color_azul],
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 13, [color_azul],
+			    MAX('ES_viz_Escalera_periodos'[Columnas]) = 0, [color_azul],
+			    [color_gris_claro]
+			)
+		displayFolder: Escaleras\Formato
+		lineageTag: 4adba775-0dc0-4e32-afe6-4806adc07387
+
+	measure 'Color fondo trimestres' =
+			
+			SWITCH(
+			    MAX(ES_viz_Escalera_matrix[Columnas]),
+			    4, "#E6E6E6",
+			    8, "#E6E6E6",
+			    12, "#E6E6E6",
+			    BLANK()
+			)
+		displayFolder: Escaleras\Formato
+		lineageTag: ece85991-eb72-4580-903f-bb8770a34cb7
+
+	measure 'Color Fuente Escalera' = ```
+			
+			VAR __mesMax = CALCULATE(MONTH([Hoy]), REMOVEFILTERS(ES_viz_Escalera_matrix))
+			RETURN
+			SWITCH(
+			    TRUE,
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 0 && MAX( ES_viz_Escalera_matrix[Columnas]) = 0, [color_azul],
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 13 && MAX( ES_viz_Escalera_matrix[Columnas]) = 0, [color_azul],
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 0, [color_white],
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = 13, [color_white],
+			    MAX('ES_viz_Escalera_matrix'[Columnas]) = 0,[color_white],
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = MAX('ES_viz_Escalera_matrix'[Columnas]) && CALCULATE(MAX('ES_viz_Escalera_matrix'[Filas]), REMOVEFILTERS(_dim_Calendar)) <= __mesMax, [color_azul], 
+			    MAX('ES_viz_Escalera_matrix'[Filas]) = MAX('ES_viz_Escalera_matrix'[Columnas]), [color_gris], 
+			    MAX('ES_viz_Escalera_matrix'[Filas]) > MAX('ES_viz_Escalera_matrix'[Columnas]),[color_azul], 
+			    "#000000"
+			)
+			```
+		displayFolder: Escaleras\Formato
+		lineageTag: 0f604120-843a-4d05-906f-795c9b04d009
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color Fuente Planes' =
+			
+			SWITCH(
+			    TRUE,
+			    MAX('ES_viz_Escalera_periodos'[Columnas]) = 0 && MAX('ES_viz_Escalera_periodos'[Filas]) = 13, [color_azul],
+			    MAX('ES_viz_Escalera_periodos'[Columnas]) = 0, [color_white],
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 0, [color_white],
+			    MAX('ES_viz_Escalera_periodos'[Filas]) = 13, [color_white],
+			    [color_azul]
+			)
+		displayFolder: Escaleras\Formato
+		lineageTag: 26619480-8c83-4b7f-8517-f9c62284dc9d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CR Fondo' = ""&IF(SELECTEDVALUE(CR_Epigrafes[Nivel Visual]) = 1, [color_azul], BLANK())
+		displayFolder: Cuenta Resultados
+		lineageTag: cb6fbc30-3acc-4588-9338-af635aae0e25
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CR_Etiqueta mes/ac' =
+			
+			IF(
+			    SELECTEDVALUE(CR_viz_calculo[Calculo]) = "Mensual",
+			    CALCULATE([TITULO], viz_Glosario[Término] = "Mensual"),
+			    CALCULATE([TITULO], viz_Glosario[Término] = "Acumulado")
+			)
+		displayFolder: Cuenta Resultados
+		lineageTag: 6855d6c4-c792-4490-ad47-7722f8829648
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure colorFin = "#C00000"
+		displayFolder: CashFlow
+		lineageTag: ce4269ab-7949-4c48-aac7-bdb4c283cada
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure colorIni = "#C00000"
+		displayFolder: CashFlow
+		lineageTag: 776e7263-59ea-48a4-880f-8f9c5fc8f1c3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure colorNeg = "#FF0000"
+		displayFolder: CashFlow
+		lineageTag: 341d8d0c-465d-4ca0-bcf9-0e76a88a1294
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure colorPos = "#FF6600"
+		displayFolder: CashFlow
+		lineageTag: f61d8c8f-8d22-4708-bbcc-ecf5dcf1da02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_ROE = ""&CALCULATE([TITULO], viz_Glosario[Término] = "ROE (Rentabilidad sobre patrimonio)")
+		lineageTag: 5770d729-817e-48bb-9037-8d63678bce9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TIT ROE ROA' =
+			
+			""&
+			CALCULATE([TITULO], viz_Glosario[Término] = "ROE (Rentabilidad sobre patrimonio)") & " vs " &
+			CALCULATE([TITULO], viz_Glosario[Término] = "ROA (Rentabilidad sobre activos)") & " by " &
+			CALCULATE([TITULO], viz_Glosario[Término] = "Año")
+		displayFolder: CashFlow
+		lineageTag: c73030fd-c59d-4d64-bcf0-9ecdb3361ad7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_ROA = ""&CALCULATE([TITULO], viz_Glosario[Término] = "ROA (Rentabilidad sobre activos)")
+		lineageTag: 3023b8b0-0d15-46f7-9b75-ab1eee8cd161
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_M_EBIT = ""&CALCULATE([TITULO], viz_Glosario[Término] = "Margen EBIT")
+		lineageTag: 53d5a159-6b6b-4703-988b-865cdc762954
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_M_EBITDA = ""&CALCULATE([TITULO], viz_Glosario[Término] = "Margen EBITDA")
+		lineageTag: 4e5b3d8c-9558-4b60-839d-976012a5b243
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_M_NETO = ""&CALCULATE([TITULO], viz_Glosario[Término] = "Margen Neto")
+		lineageTag: 40a774e0-a387-4d65-8077-09f3820ed97a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_M_BAI = ""&CALCULATE([TITULO], viz_Glosario[Término] = "Margen BAI")
+		lineageTag: 2049d5b6-47cc-4e76-b8d4-41da7489fac3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_R_ENde = ""&CALCULATE([TITULO], viz_Glosario[Término] = "Ratio de endeudamiento")
+		lineageTag: f0671200-ac60-4b17-bfb4-e0ec37c63bf1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_R_Payout = ""&CALCULATE([TITULO], viz_Glosario[Término] = "Ratio de payout")
+		lineageTag: e570234c-347a-4637-b2a1-e0281c88967f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TIT_R_Liq = ""&CALCULATE([TITULO], viz_Glosario[Término] = "Ratio de liquidez")
+		lineageTag: 54076e86-db87-4740-93ed-48d3264d08bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'vs AANT' = CALCULATE([TITULO], viz_Glosario[Término] = "vs AAnt")&""
+		displayFolder: Textos
+		lineageTag: f325b9ee-d1bf-418c-b29e-b047858c059a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Medidas Formato' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Columna1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,106 @@
+table viz_Textos
+	lineageTag: c27363f5-f33f-4740-a671-77a9dbb24f0a
+
+	column Pestaña
+		dataType: string
+		lineageTag: 2fb04fdc-4603-4c2e-9573-fdb2bdc82802
+		summarizeBy: none
+		sourceColumn: Pestaña
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIT
+		dataType: string
+		lineageTag: 8d143c16-9010-454d-aaf7-b5e23b01983e
+		summarizeBy: none
+		sourceColumn: TIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoria num'
+		dataType: int64
+		formatString: 0
+		lineageTag: 22edd4c0-ef26-4d15-af03-c3cd467b9b31
+		summarizeBy: sum
+		sourceColumn: Categoria num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 51461a40-8f95-4716-b01c-d377c4b5a164
+		summarizeBy: none
+		sourceColumn: Categoria
+		sortByColumn: 'Categoria num'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SubCategoria num'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bff7fb9-96ed-4f9b-91c3-8c8f2f4684bd
+		summarizeBy: sum
+		sourceColumn: SubCategoria num
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubCategoria
+		dataType: string
+		lineageTag: 6cf4c587-df93-401d-90b6-d4b56d040829
+		summarizeBy: none
+		sourceColumn: SubCategoria
+		sortByColumn: 'SubCategoria num'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Página
+		dataType: int64
+		formatString: 0
+		lineageTag: 084caee1-89fd-4261-b5c8-ae7e591cb3de
+		summarizeBy: min
+		sourceColumn: Página
+
+		annotation SummarizationSetBy = User
+
+	column 'ID Idioma'
+		dataType: string
+		lineageTag: d40c7139-e65d-4254-bc0c-b7bd26cc6f68
+		summarizeBy: none
+		sourceColumn: ID Idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custom cat'
+		dataType: string
+		lineageTag: f202b543-d7cd-41bd-b737-1c7858ae44c0
+		summarizeBy: none
+		sourceColumn: Custom cat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custom sub '
+		dataType: string
+		lineageTag: 79a650dc-d3f2-4e15-ac12-44fec903b376
+		summarizeBy: none
+		sourceColumn: "Custom sub "
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Textos = m
+		mode: import
+		queryGroup: VIZ
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("tVZLbtswEL0KobVrRHbipsvUMdosWgdVdkEWtDR2GFBkQFJufIgeogfIqkfwxcoRqY8tJ5BjCSABWaN58zgznOf7+2D7RyQshmBQezqz+xfoLAVBEiA0NmwttTfYNbZ7Frnn4GFwGCTEPSQFDjxBnCGOdxsE5yeieFPNugIBinLkHEthlOSg8cdXqoEzAR0EHTnTaEhm2tBEIjyXeiceLwOiNYJVplhCE4JQnExvry3GxYk8xs40/iCPmUieJROmLRM8tj3zDYInWRyz7T9RFnJyAkLoXtujzBdP4A93CqB/bdcPMDKRXK62r7QtKKbV5nSapc+cpQyEkXkiF1QbJgUmul5Ftz73gBy6z8P9+qKfElhotX01LJau0M7psgciI/e5zee0bC1n91SIbSNQAsyxRPAqnrchUmtWt770BR86n/Dtw8olS7d/beJpUZG6+1lfxEbO550q0MxIDWrNYiY/TA1nwcWQ3HIqDOOc5tOz4lUpQBi2gcMrNxmSKwEvdfkI3xk5d3TBwWY5H2T2bIXblda2w6IsTanaBLtK9LM1kh+osxc3SKEGGFSa1AlepU7fvCrN11ge+I0Y5WD25dSdxq5EKjLUZBo9I/uZYmbTDG0vMDGPQK6poWQKeJt9K3TDppKqtmz21ak9jT1RwL4tazvpAmpXr/CPEXQFvaNcj066NseDF/Nd4nihIs7t36lKQDCxOlxs5zIkgRezfqNV2lY1xNR2gx2qOPTWTEmRIv5h98v+GTZEr6RyU4hdjScCnkyzUIW3aR6WwZ4iNJSwzMB8ubQx9s/fkJqeeDWEsOQVAV9+inIF7JKdl8SKzx1YntRAXdDC4zBLXbTCCA1hLHEe/gM=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Pestaña = _t, TIT = _t, #"Categoria num" = _t, Categoria = _t, #"SubCategoria num" = _t, SubCategoria = _t, Página = _t, #"ID Idioma" = _t, #"Custom cat" = _t, #"Custom sub " = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Categoria num", Int64.Type}, {"SubCategoria num", Int64.Type}, {"Página", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
