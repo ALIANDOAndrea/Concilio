@@ -1,0 +1,367 @@
+table Medidas
+	lineageTag: e05405cd-197a-4c10-afdc-b8b198e464d3
+
+	measure Projects = DISTINCTCOUNT(fact_Projects[Código proyecto])
+		formatString: 0
+		displayFolder: KPIS
+		lineageTag: 7376877f-3da7-4d6e-b543-bd4ff6efd79f
+
+	measure 'Customer Total' = DISTINCTCOUNT(fact_Projects[Cliente])
+		formatString: 0
+		displayFolder: KPIS
+		lineageTag: d5668184-bbe3-4ba4-b926-dea467daacf7
+
+	measure 'Sectores Total' = DISTINCTCOUNT('dim_Sector'[Grupo])
+		formatString: 0
+		displayFolder: KPIS
+		lineageTag: b3f9e87e-d7f1-479c-b871-8cfd20148f6e
+
+	measure 'Technology Total' = DISTINCTCOUNT('fact_Projects'[Tecnología])
+		formatString: 0
+		displayFolder: KPIS
+		lineageTag: c10be237-4cf6-4818-9c57-83e31a18c0b1
+
+	measure 'Industries Total Label' =
+			
+			SWITCH(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]),
+			    "es", "Sectores",
+			    "en", "Industries"
+			    )
+		displayFolder: Label
+		lineageTag: 82b228c5-431e-4d5f-b9eb-de64b3be717e
+
+	measure 'Customer Total Label' =
+			
+			SWITCH(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]),
+			    "es", "Clientes",
+			    "en", "Customers"
+			    )
+		displayFolder: Label
+		lineageTag: ed5c7072-d156-4054-bccf-358b8d1f2668
+
+	measure 'Technology Total Label' =
+			
+			SWITCH(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]),
+			    "es", "Tecnologías",
+			    "en", "Technologies"
+			    )
+		displayFolder: Label
+		lineageTag: c0f77b64-a30b-4ac5-b2e6-96bf2b2aecc2
+
+	measure 'Projects Total Label' =
+			
+			SWITCH(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]),
+			    "es", "Proyectos",
+			    "en", "Projects"
+			    )
+		displayFolder: Label
+		lineageTag: c3060f0a-03c5-4f96-a1e7-9fd0e42a3bc1
+
+	measure 'Card Color' = ```
+			
+			IF( ISSELECTEDMEASURE([Customer Total]), "#21A2FE", "#636562")
+			 
+			```
+		displayFolder: AUX
+		lineageTag: cdd337fc-51be-4559-9deb-77b02e68e258
+
+	measure 'Projects Total Text' = ```
+			
+			VAR totalProjects = [Projects]
+			VAR restante = totalProjects - 10
+			VAR pintar = 
+			IF( 
+			    totalProjects > 10,
+			    REPT("|", 10)&"+"&CONVERT(restante,STRING),
+			    REPT("|", [Projects])
+			)
+			RETURN
+			    pintar
+			```
+		displayFolder: Label
+		lineageTag: 74f6857c-8ceb-47a7-9d95-26f0e3018dab
+
+	measure 'Tooltip Label' =
+			
+			SWITCH(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]),
+			    "es", "Proyecto por Sector y Tecnología",
+			    "en", "Project by Industry and Technology"
+			)
+		displayFolder: Label
+		lineageTag: 5b40d9ea-d663-42f8-bc22-48b5d9f3389d
+
+	measure 'Projects by Category and Industries Group' =
+			
+			SWITCH(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]),
+			    "es", "Proyectos por Categoría y Grupo de Industrias",
+			    "en", "Projects by Category and Industries Group"
+			)
+		displayFolder: Label
+		lineageTag: 41982e7e-653e-4127-824b-185de73ea65a
+
+	measure 'Projects by Category and Technology' =
+			
+			SWITCH(SELECTEDVALUE('dim_Idioma'[Id Language]),
+			"es", "Proyectos por Categoría y Tecnología",
+			"en", "Projects by Category and Technology"
+			)
+		displayFolder: Label
+		lineageTag: 684e1e1b-7943-4259-975d-aeee93f84fd5
+
+	measure '% Projects Total by Technology' = ```
+			
+			VAR categories = SELECTEDVALUE('dim_Tecnologias'[Categoría])
+			VAR TechTotal = 
+			CALCULATETABLE(
+			    VALUES('fact_Projects'[Sector]),
+			    'dim_Tecnologias'[Categoría] = categories
+			)
+			VAR projectosCategory =  CALCULATE(
+			        DISTINCTCOUNT(fact_Projects[Código proyecto]),
+			        REMOVEFILTERS(fact_Projects),
+			        'dim_Tecnologias'[Categoría] = categories
+			)
+			
+			RETURN
+			DIVIDE(
+			    DISTINCTCOUNT(fact_Projects[Código proyecto]),
+			    projectosCategory
+			)
+			```
+		formatString: 0%;-0%;0%
+		displayFolder: KPIS
+		lineageTag: 99f06adf-ef2f-4d1a-8f64-bdb06f900ecb
+
+	measure '% Projects Total by Industry' =
+			
+			VAR groups = SELECTEDVALUE('dim_Sector'[Grupo])
+			VAR projectsGroups =  CALCULATE(
+			        DISTINCTCOUNT(fact_Projects[Código proyecto]),
+			        REMOVEFILTERS(fact_Projects),
+			        'dim_Sector'[Grupo] = groups
+			)
+			RETURN
+			DIVIDE(
+			    DISTINCTCOUNT(fact_Projects[Código proyecto]),
+			    projectsGroups
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: KPIS
+		lineageTag: 3b3fd294-7e19-4352-9348-87e3d1450159
+
+	measure 'Projects by Industries Group and Category' =
+			
+			SWITCH(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]),
+			    "es", "Proyectos por Grupo de Sector y Categoría",
+			    "en", "Projects by Industries Group and Category"
+			)
+		displayFolder: Label
+		lineageTag: 9466c233-2f0a-4e6b-978d-789cbc1d6760
+
+	measure 'Projects by Industries Group and Industry' =
+			
+			SWITCH(SELECTEDVALUE('dim_Idioma'[Id Language]),
+			"es", "Proyectos por Grupo Sector y Sector",
+			"en", "Projects by Industries Group and Industry"
+			)
+		displayFolder: Label
+		lineageTag: b4671f5b-5491-4f20-89aa-1d10899f5c0d
+
+	measure '% Projects by Category and Technology' =
+			
+			SWITCH(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]),
+			    "es", "Porcentaje de participación de cada tecnología en nuestros proyectos por categoría",
+			    "en", "The percentage of participation of each Technology in our Projects by Category"
+			)
+		displayFolder: Label
+		lineageTag: 48ffcfdd-0766-4410-b060-462e8b753df8
+
+	measure '% Projects by Industry Group and Industries' =
+			
+			SWITCH(SELECTEDVALUE('dim_Idioma'[Id Language]),
+			"es", "Porcentaje de participación de cada Sector en nuestros Proyectos por Grupo de Sector",
+			"en", "The percentage of participation of each Industry in our Projects by Industry Group")
+		displayFolder: Label
+		lineageTag: 9f1d3a28-1295-467c-aeb3-cfefdf77d3f5
+
+	measure 'Text Overview' =
+			
+			SWITCH(SELECTEDVALUE('dim_Idioma'[Id Language]),
+			"es", "Nuestra sólida trayectoria abarca un amplio espectro de tecnologías, aplicadas con éxito en una variedad de sectores económicos",
+			"en", "Our strong track record encompasses a wide range of technologies, successfully applied across a variety of economic sectors"
+			)
+		displayFolder: Label
+		lineageTag: bfa63e51-1bca-4ff3-ba02-3160f177c806
+
+	measure 'TIT CM' = "Power Platform ShowCases"
+		displayFolder: AUX
+		lineageTag: d7c16b5d-09e8-4e1c-a065-7d1b3eafac9e
+
+	measure 'Nav Overview' =
+			
+			IF(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]) = "es",
+			    "Resumen",
+			    "Overview"
+			)
+		displayFolder: Nav
+		lineageTag: 6121c5dc-00a9-448b-ae3e-26d0fe9e360b
+
+	measure 'Nav Tecnologia' =
+			
+			IF(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]) = "es",
+			    "Tecnología",
+			    "Technology"
+			)
+		displayFolder: Nav
+		lineageTag: a7644ec1-0a61-4955-bb31-1aacfef0efe2
+
+	measure 'Nav Industria' =
+			
+			IF(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]) = "es",
+			    "Industria",
+			    "Industry"
+			)
+		displayFolder: Nav
+		lineageTag: 1a2787b6-53b3-4078-933b-0c300f08d246
+
+	measure Proyectos = [Projects]
+		formatString: 0
+		displayFolder: KPIS
+		lineageTag: cff1b839-53df-4b27-9b9e-1d13002fb94c
+
+	measure 'Implementacione spor Tecnología'
+		displayFolder: KPIS
+		lineageTag: d34e9d99-abdc-4949-a51d-3e2c58342490
+
+	measure 'color tec fondo' = MAX('viz_colores tec'[fondo])
+		displayFolder: AUX
+		lineageTag: 2e81dae4-6679-4028-9dd1-61344a234133
+
+	measure 'color fuente sec' = MAX('viz_colores sector'[fuente])
+		displayFolder: AUX
+		lineageTag: 0becd05d-51d4-4a68-8588-23ca8896f154
+
+	measure 'color sec fondo' = MAX('viz_colores sector'[fondo])
+		displayFolder: AUX
+		lineageTag: 1b5586d6-fa7a-4f2f-ab9d-1c14c8ba37fd
+
+	measure 'color fuente tec' = MAX('viz_colores tec'[fuente])
+		displayFolder: AUX
+		lineageTag: efe4c688-312b-45b2-b218-92758d430eac
+
+	measure 'Tit Tooltip' =
+			
+			IF(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]) = "es",
+			        IF(HASONEVALUE('dim_Sector'[Grupo]), MAX('dim_Sector'[Grupo]) & " ", "") &
+			        IF(ISINSCOPE('dim_Sector'[Sector]), MAX('dim_Sector'[Sector]) & " ", "") &
+			        IF(HASONEVALUE('dim_Tecnologias'[Categoría]),  IF(HASONEVALUE('dim_Sector'[Grupo]), " & ", "") & MAX('dim_Tecnologias'[Categoría]) & " ", "") &
+			        IF(ISFILTERED('dim_Tecnologias'[Tecnología]), MAX('dim_Tecnologias'[Tecnología]), "")
+			    ,
+			        IF(HASONEVALUE('dim_Sector'[Grupo en inglés]), MAX('dim_Sector'[Grupo en inglés]) & " ", "") &
+			        IF(HASONEVALUE('dim_Sector'[Sector en inglés]), MAX('dim_Sector'[Sector en inglés]) & " ", "") &
+			        IF(HASONEVALUE('dim_Tecnologias'[Categoría en inglés]),  IF(HASONEVALUE('dim_Sector'[Grupo]), " & ", "") & MAX('dim_Tecnologias'[Categoría en inglés]) & " ", "") &
+			        IF(HASONEVALUE('dim_Tecnologias'[Tecnología en inglés]), MAX('dim_Tecnologias'[Tecnología en inglés]), "")
+			)
+		displayFolder: Label
+		lineageTag: 22328ba5-3d3d-47c7-a812-3f0d0f7d8250
+
+	measure 'SubTit Tooltip' =
+			
+			IF(
+			    SELECTEDVALUE('dim_Idioma'[Id Language]) = "es",
+			        IF(HASONEVALUE('dim_Sector'[Grupo]), MAX('dim_Sector'[Grupo]) & " ", "") &
+			        IF(ISINSCOPE('dim_Sector'[Sector]), MAX('dim_Sector'[Sector]) & " ", "") &
+			        IF(HASONEVALUE('dim_Tecnologias'[Categoría]), MAX('dim_Tecnologias'[Categoría]) & " ", "") &
+			        IF(ISFILTERED('dim_Tecnologias'[Tecnología]), MAX('dim_Tecnologias'[Tecnología]), "")
+			    ,
+			        IF(HASONEVALUE('dim_Sector'[Grupo en inglés]), MAX('dim_Sector'[Grupo en inglés]) & " ", "") &
+			        IF(HASONEVALUE('dim_Sector'[Sector en inglés]), MAX('dim_Sector'[Sector en inglés]) & " ", "") &
+			        IF(HASONEVALUE('dim_Tecnologias'[Categoría en inglés]), MAX('dim_Tecnologias'[Categoría en inglés]) & " ", "") &
+			        IF(HASONEVALUE('dim_Tecnologias'[Tecnología en inglés]), MAX('dim_Tecnologias'[Tecnología en inglés]), "")
+			)
+		displayFolder: Label
+		lineageTag: 190e3a87-3408-4918-b6d7-8989ad90d20d
+
+	measure Wide = 100000000
+		formatString: 0
+		displayFolder: AUX
+		lineageTag: e2b5ceee-f12e-4cf0-9393-2c9b5e8db51c
+
+	measure 'Logo Aliando' =
+			
+			VAR __header = "data:image/svg+xml;utf8,"
+			VAR __cuerpo = "<svg preserveAspectRatio='xMidYMid meet' data-bbox='0 0 18 18' viewBox='0 0 18 18' xmlns='http://www.w3.org/2000/svg' data-type='color' role='presentation' aria-hidden='true' aria-label=''>
+			    <g>
+			        <path d='M12.07 16.89c-.77.4-1.57.68-2.39.86-.45.09-.9.15-1.35.17-1.43.07-2.78-.22-4.01-.84-.56-.28-1.11-.66-1.67-1.16-.54-.48-1-1.01-1.38-1.56A6.87 6.87 0 0 1 .11 11c0-.02 0-.04-.01-.06v-.92s.01-.04.01-.06c.03-.46.11-.94.24-1.42.35-1.31.99-2.46 1.91-3.42.63-.66 1.36-1.18 2.17-1.54q1.02-.45 2.13-.54l.23-.02h.66l.33.02c.43.03.87.11 1.32.22-.86.16-1.67.43-2.42.82-.79.41-1.49.9-2.1 1.45-.86.79-1.44 1.76-1.72 2.88-.14.58-.2 1.17-.17 1.78a7.6 7.6 0 0 0 .83 3.1 6.7 6.7 0 0 0 2.15 2.44c.94.66 2 1.11 3.13 1.32.5.1 1.03.13 1.61.1.57-.03 1.12-.12 1.67-.27' fill='#0e3c65' data-color='1'></path>
+			        <path d='M16.91 12.5c-.31.69-.74 1.33-1.26 1.88-.71.75-1.6 1.34-2.63 1.74-.63.24-1.3.4-1.98.48-.48.05-.96.06-1.42.02a7.5 7.5 0 0 1-1.9-.39c-.86-.29-1.62-.74-2.26-1.31a6.8 6.8 0 0 1-1.47-1.87c-.27-.5-.49-1.04-.65-1.61.59.69 1.26 1.27 2 1.73.66.41 1.37.75 2.08.99a5.8 5.8 0 0 0 4.28-.2 6.8 6.8 0 0 0 1.92-1.31c.7-.66 1.22-1.36 1.59-2.15.31-.65.51-1.35.6-2.08.05-.39.07-.74.06-1.06-.04-1.36-.33-2.51-.89-3.54a7.6 7.6 0 0 0-1.12-1.54c-.07-.08-.14-.15-.22-.23.35.23.69.47.99.74.6.51 1.13 1.08 1.56 1.7.59.84 1.02 1.79 1.27 2.81.11.46.17.88.19 1.27.06 1.37-.19 2.69-.75 3.93' fill='#fec846' data-color='2'></path>
+			        <path d='M14.99 9.59a7.4 7.4 0 0 1-1.19 2.13c-.16.21-.34.41-.53.61.21-.6.36-1.21.44-1.84.06-.48.08-.91.07-1.31-.03-.66-.08-1.38-.27-2.09-.23-.88-.64-1.67-1.21-2.33a6.3 6.3 0 0 0-2.17-1.6c-.61-.28-1.28-.48-1.98-.6-.37-.06-.73-.09-1.07-.09h-.26c-.94.04-1.84.27-2.68.67-.66.31-1.27.71-1.87 1.23C1.49 5.04.88 5.86.44 6.82c-.18.39-.33.81-.44 1.23 0-.15.02-.31.03-.45a8.9 8.9 0 0 1 1.1-3.55c.3-.52.65-1.01 1.04-1.44.45-.5.91-.9 1.4-1.23.52-.35 1.12-.64 1.81-.89C6.09.24 6.8.09 7.5.03h.11c.08 0 .16 0 .25-.02h.44c.09.02.17.02.25.02h.11c.7.06 1.4.23 2.07.51.7.29 1.35.71 1.94 1.22.67.58 1.23 1.26 1.67 2.03.44.76.74 1.58.89 2.41.06.33.09.66.11 1.03.03.79-.09 1.58-.36 2.34' fill='#1ca0fb' data-color='3'></path>
+			    </g>
+			</svg>"
+			RETURN __header & __cuerpo
+		lineageTag: 1bccb235-30b9-49d5-8f05-9759ae385ce8
+
+	measure 'Logo Entero Aliando' =
+			
+			VAR __header = "data:image/svg+xml;utf8,"
+			VAR __cuerpo = "<svg preserveAspectRatio='xMidYMid meet' data-bbox='0 0.01 100.74 17.92' viewBox='0 0.01 100.74 17.92' xmlns='http://www.w3.org/2000/svg' data-type='color' role='presentation' aria-hidden='true' aria-label=''>
+			    <g>
+			        <path d='M12.07 16.89c-.77.4-1.57.68-2.39.86-.45.09-.9.15-1.35.17-1.43.07-2.78-.22-4.01-.84-.56-.28-1.11-.66-1.67-1.16-.54-.48-1-1.01-1.38-1.56A6.87 6.87 0 0 1 .11 11c0-.02 0-.04-.01-.06v-.92s.01-.04.01-.06c.03-.46.11-.94.24-1.42.35-1.31.99-2.46 1.91-3.42.63-.66 1.36-1.18 2.17-1.54q1.02-.45 2.13-.54l.23-.02h.66l.33.02c.43.03.87.11 1.32.22-.86.16-1.67.43-2.42.82-.79.41-1.49.9-2.1 1.45-.86.79-1.44 1.76-1.72 2.88-.14.58-.2 1.17-.17 1.78a7.6 7.6 0 0 0 .83 3.1 6.7 6.7 0 0 0 2.15 2.44c.94.66 2 1.11 3.13 1.32.5.1 1.03.13 1.61.1.57-.03 1.12-.12 1.67-.27' fill='#0e3c65' data-color='1'></path>
+			        <path d='M16.91 12.5c-.31.69-.74 1.33-1.26 1.88-.71.75-1.6 1.34-2.63 1.74-.63.24-1.3.4-1.98.48-.48.05-.96.06-1.42.02a7.5 7.5 0 0 1-1.9-.39c-.86-.29-1.62-.74-2.26-1.31a6.8 6.8 0 0 1-1.47-1.87c-.27-.5-.49-1.04-.65-1.61.59.69 1.26 1.27 2 1.73.66.41 1.37.75 2.08.99a5.8 5.8 0 0 0 4.28-.2 6.8 6.8 0 0 0 1.92-1.31c.7-.66 1.22-1.36 1.59-2.15.31-.65.51-1.35.6-2.08.05-.39.07-.74.06-1.06-.04-1.36-.33-2.51-.89-3.54a7.6 7.6 0 0 0-1.12-1.54c-.07-.08-.14-.15-.22-.23.35.23.69.47.99.74.6.51 1.13 1.08 1.56 1.7.59.84 1.02 1.79 1.27 2.81.11.46.17.88.19 1.27.06 1.37-.19 2.69-.75 3.93' fill='#fec846' data-color='2'></path>
+			        <path d='M14.99 9.59a7.4 7.4 0 0 1-1.19 2.13c-.16.21-.34.41-.53.61.21-.6.36-1.21.44-1.84.06-.48.08-.91.07-1.31-.03-.66-.08-1.38-.27-2.09-.23-.88-.64-1.67-1.21-2.33a6.3 6.3 0 0 0-2.17-1.6c-.61-.28-1.28-.48-1.98-.6-.37-.06-.73-.09-1.07-.09h-.26c-.94.04-1.84.27-2.68.67-.66.31-1.27.71-1.87 1.23C1.49 5.04.88 5.86.44 6.82c-.18.39-.33.81-.44 1.23 0-.15.02-.31.03-.45a8.9 8.9 0 0 1 1.1-3.55c.3-.52.65-1.01 1.04-1.44.45-.5.91-.9 1.4-1.23.52-.35 1.12-.64 1.81-.89C6.09.24 6.8.09 7.5.03h.11c.08 0 .16 0 .25-.02h.44c.09.02.17.02.25.02h.11c.7.06 1.4.23 2.07.51.7.29 1.35.71 1.94 1.22.67.58 1.23 1.26 1.67 2.03.44.76.74 1.58.89 2.41.06.33.09.66.11 1.03.03.79-.09 1.58-.36 2.34' fill='#1ca0fb' data-color='3'></path>
+			        <path d='m27.96 2.75 4.62 12.43h-2.72l-2.97-7.95-2.95 7.95h-2.73l4.62-12.43z' fill='#ffffff' data-color='4'></path>
+			        <path d='M34.17 2.75h2.56v9.87h4.99v2.56h-7.55z' fill='#ffffff' data-color='4'></path>
+			        <path d='M44.2 2.75h2.56v12.43H44.2z' fill='#ffffff' data-color='4'></path>
+			        <path d='m55.1 2.75 4.62 12.43H57l-2.97-7.95-2.95 7.95h-2.73l4.62-12.43z' fill='#ffffff' data-color='4'></path>
+			        <path d='M73.02 2.75v12.43h-3.04l-6.11-8.66v8.66h-2.56V2.75h3.04l6.11 8.66V2.75z' fill='#ffffff' data-color='4'></path>
+			        <path d='M86.09 8.97c0 3.34-2.57 6.21-6.02 6.21h-4.21V2.75h4.21c3.44 0 6.02 2.88 6.02 6.21Zm-7.67 3.65h1.65c1.92 0 3.46-1.63 3.46-3.66S81.99 5.3 80.07 5.3h-1.65z' fill='#ffffff' data-color='4'></path>
+			        <path d='M100.74 8.97c0 3.6-2.84 6.53-6.33 6.53s-6.35-2.93-6.35-6.53 2.84-6.53 6.35-6.53 6.33 2.93 6.33 6.53m-2.69 0c0-2.13-1.62-3.85-3.64-3.85s-3.66 1.72-3.66 3.85 1.64 3.85 3.66 3.85 3.64-1.72 3.64-3.85' fill='#ffffff' data-color='4'></path>
+			    </g>
+			</svg>"
+			RETURN __header & __cuerpo
+		lineageTag: 2166f78f-f5da-4b86-92f5-d141a5a83185
+
+	measure 'Logo Entero Aliando azul' =
+			
+			VAR __header = "data:image/svg+xml;utf8,"
+			VAR __cuerpo = "<svg preserveAspectRatio='xMidYMid meet' data-bbox='0 0.01 100.74 17.92' viewBox='0 0.01 100.74 17.92' xmlns='http://www.w3.org/2000/svg' data-type='color' role='presentation' aria-hidden='true' aria-label=''>
+			    <g>
+			        <path d='M12.07 16.89c-.77.4-1.57.68-2.39.86-.45.09-.9.15-1.35.17-1.43.07-2.78-.22-4.01-.84-.56-.28-1.11-.66-1.67-1.16-.54-.48-1-1.01-1.38-1.56A6.87 6.87 0 0 1 .11 11c0-.02 0-.04-.01-.06v-.92s.01-.04.01-.06c.03-.46.11-.94.24-1.42.35-1.31.99-2.46 1.91-3.42.63-.66 1.36-1.18 2.17-1.54q1.02-.45 2.13-.54l.23-.02h.66l.33.02c.43.03.87.11 1.32.22-.86.16-1.67.43-2.42.82-.79.41-1.49.9-2.1 1.45-.86.79-1.44 1.76-1.72 2.88-.14.58-.2 1.17-.17 1.78a7.6 7.6 0 0 0 .83 3.1 6.7 6.7 0 0 0 2.15 2.44c.94.66 2 1.11 3.13 1.32.5.1 1.03.13 1.61.1.57-.03 1.12-.12 1.67-.27' fill='#0e3c65' data-color='1'></path>
+			        <path d='M16.91 12.5c-.31.69-.74 1.33-1.26 1.88-.71.75-1.6 1.34-2.63 1.74-.63.24-1.3.4-1.98.48-.48.05-.96.06-1.42.02a7.5 7.5 0 0 1-1.9-.39c-.86-.29-1.62-.74-2.26-1.31a6.8 6.8 0 0 1-1.47-1.87c-.27-.5-.49-1.04-.65-1.61.59.69 1.26 1.27 2 1.73.66.41 1.37.75 2.08.99a5.8 5.8 0 0 0 4.28-.2 6.8 6.8 0 0 0 1.92-1.31c.7-.66 1.22-1.36 1.59-2.15.31-.65.51-1.35.6-2.08.05-.39.07-.74.06-1.06-.04-1.36-.33-2.51-.89-3.54a7.6 7.6 0 0 0-1.12-1.54c-.07-.08-.14-.15-.22-.23.35.23.69.47.99.74.6.51 1.13 1.08 1.56 1.7.59.84 1.02 1.79 1.27 2.81.11.46.17.88.19 1.27.06 1.37-.19 2.69-.75 3.93' fill='#fec846' data-color='2'></path>
+			        <path d='M14.99 9.59a7.4 7.4 0 0 1-1.19 2.13c-.16.21-.34.41-.53.61.21-.6.36-1.21.44-1.84.06-.48.08-.91.07-1.31-.03-.66-.08-1.38-.27-2.09-.23-.88-.64-1.67-1.21-2.33a6.3 6.3 0 0 0-2.17-1.6c-.61-.28-1.28-.48-1.98-.6-.37-.06-.73-.09-1.07-.09h-.26c-.94.04-1.84.27-2.68.67-.66.31-1.27.71-1.87 1.23C1.49 5.04.88 5.86.44 6.82c-.18.39-.33.81-.44 1.23 0-.15.02-.31.03-.45a8.9 8.9 0 0 1 1.1-3.55c.3-.52.65-1.01 1.04-1.44.45-.5.91-.9 1.4-1.23.52-.35 1.12-.64 1.81-.89C6.09.24 6.8.09 7.5.03h.11c.08 0 .16 0 .25-.02h.44c.09.02.17.02.25.02h.11c.7.06 1.4.23 2.07.51.7.29 1.35.71 1.94 1.22.67.58 1.23 1.26 1.67 2.03.44.76.74 1.58.89 2.41.06.33.09.66.11 1.03.03.79-.09 1.58-.36 2.34' fill='#1ca0fb' data-color='3'></path>
+			        <path d='m27.96 2.75 4.62 12.43h-2.72l-2.97-7.95-2.95 7.95h-2.73l4.62-12.43z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M34.17 2.75h2.56v9.87h4.99v2.56h-7.55z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M44.2 2.75h2.56v12.43H44.2z' fill='#0E3C65' data-color='4'></path>
+			        <path d='m55.1 2.75 4.62 12.43H57l-2.97-7.95-2.95 7.95h-2.73l4.62-12.43z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M73.02 2.75v12.43h-3.04l-6.11-8.66v8.66h-2.56V2.75h3.04l6.11 8.66V2.75z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M86.09 8.97c0 3.34-2.57 6.21-6.02 6.21h-4.21V2.75h4.21c3.44 0 6.02 2.88 6.02 6.21Zm-7.67 3.65h1.65c1.92 0 3.46-1.63 3.46-3.66S81.99 5.3 80.07 5.3h-1.65z' fill='#0E3C65' data-color='4'></path>
+			        <path d='M100.74 8.97c0 3.6-2.84 6.53-6.33 6.53s-6.35-2.93-6.35-6.53 2.84-6.53 6.35-6.53 6.33 2.93 6.33 6.53m-2.69 0c0-2.13-1.62-3.85-3.64-3.85s-3.66 1.72-3.66 3.85 1.64 3.85 3.66 3.85 3.64-1.72 3.64-3.85' fill='#0E3C65' data-color='4'></path>
+			    </g>
+			</svg>"
+			RETURN __header & __cuerpo
+		lineageTag: 0a741582-6796-4e23-a6a6-9e735d2f3a3f
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

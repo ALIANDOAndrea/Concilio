@@ -1,0 +1,40 @@
+table 'viz_colores tec'
+	lineageTag: 45ad3b42-c26c-4de5-b0a3-c08957c641f2
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: dc12ffea-e42e-4bd5-a02c-37bc5bb6221a
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column fondo
+		dataType: string
+		lineageTag: 969bfa48-7348-47e8-8c22-a8a6f5644a57
+		summarizeBy: none
+		sourceColumn: fondo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuente
+		dataType: string
+		lineageTag: 416efca8-20f2-4c29-89af-c48a887790ee
+		summarizeBy: none
+		sourceColumn: fuente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'viz_colores tec' = m
+		mode: import
+		source =
+				let
+				    Source = aux_colores
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

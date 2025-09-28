@@ -1,0 +1,65 @@
+table fact_Textos_descriptivos
+	lineageTag: 387eef57-c38c-4085-a76b-735b14f2facb
+
+	column Término
+		dataType: string
+		lineageTag: 2e5238b5-2f72-47f8-bc1f-0af02c148b8a
+		summarizeBy: none
+		sourceColumn: Término
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Idioma'
+		dataType: string
+		lineageTag: baf0281a-4b15-4794-990a-8b82c779cfec
+		summarizeBy: none
+		sourceColumn: ID Idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column Traducción
+		dataType: string
+		lineageTag: 9165858b-4d17-4d2a-9dd0-4d2339a3f6b7
+		summarizeBy: none
+		sourceColumn: Traducción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 28178c0e-9581-43c1-8ad0-06ac23e6eb06
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUB
+		dataType: string
+		lineageTag: f68e00d3-6715-401d-a08b-b4903d4b6c0a
+		summarizeBy: none
+		sourceColumn: SUB
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEXT
+		dataType: string
+		lineageTag: fa705bf8-6930-47a0-97e2-4a473e0b56a3
+		summarizeBy: none
+		sourceColumn: TEXT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Textos_descriptivos = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fVRLbtswEL3KIOvAQD8XSH9AF00XWWQRZDGhRjJTiqOSlBP3Dj1IF1n5CLpY35CyjRZoFzJEajjzfvTd3cXn2MnzxeXFx2v8HBev8NxKcDoKFaWr4Dl2is2vc6KswXdUErtvlMRp6ihPHDMxPflOKHEchLSnIm4bNejgJV9Snp2TnPs5hD3xNAUvHbFLmjPtOHmdM6Fb1NE7yuKKpryhq0xfvBVpX2jiVKIkNHuyAb0k8jHqjovfCQEiuTkXNPiB1oA5F6/AVbZcDG/MvaaR3JZDEGDMOA12Q9KnsiWdJk1ljr4A7oZuBazEeQ7ohsIzmz0BZZ5D8XEA0LTzzvgJ9pJtybMTG+AaJOl77zyWe+siO0l7mpI+guHm4v7yHw68XsW+Wftj+SnpSNztGJ1Bb5+LjOTHKcgosbBxNbMe5uwjhLYhJjiIFQ9JakFVrrAPmkibl0eRFDqtnAGYokiXzUVhtyUHt2KBKh5KMXXQO2UhU6xHHNQKV1LNna2E6QQFSqOJB3eb4RMNyiE3dYLAvuO+TpL4DzxRnguhRsJfYt3gZ/kZO4iDtzd43gHiTqLv1KJ4zuz1LBnuU14OCC5bEvY1Xp6JHzg5pjkSQ0jwEBOgJCUEGY5Xw5cXBinGd8cdZ7Ofll/PHhAl4izX/ErHnZ1q0ZUW5uWANCvi9F5HPeXXyk6pvoR2uEYyArbZ4UC/RtOC3WnCQAQGpzRaFiuC77OcA82RglrPzP3ygjeA0jXLwCR1nMMIpAAm6oaureiUbh7bmTXVmsC3EbHoeXxsQiyHwbhAiSzDnExdCtzijnhDzT3C3rKOhXUEWItFlfu//r09+YRxN8fB2PwgGVAw5hx055dDrAC9XQHIwbgTEAZHt5wLW/kx9KfidhuM6TjBHRjGwa4tIE6lShBbTv5wwXrhC+zJq5ZVt+UFPLkJaxzb9RCzuQXCwWlEeb0ovAKoOtjM/dzVka39isiWHJxRwcXEv6E+PAr+2dQCUAWYQ66fAGhQIEQ5RBjmOpyib7fk/jc=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Término = _t, #"ID Idioma" = _t, Traducción = _t, Orden = _t, SUB = _t, TEXT = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Orden", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

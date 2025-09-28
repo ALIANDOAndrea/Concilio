@@ -1,0 +1,56 @@
+table 'fp_Translated Industry Names'
+	lineageTag: cae6157f-6dc1-4cc9-b437-1ff24663bcb7
+
+	column 'Translated Sector Names'
+		lineageTag: ab83c21e-dd32-4f93-ab46-04f387ea045d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: SortOrder
+
+		relatedColumnDetails
+			groupByColumn: 'Translated Sector Names Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Translated Sector Names Fields'
+		isHidden
+		lineageTag: 548259b4-02ae-4c75-bb19-896473c5c986
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: SortOrder
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		isHidden
+		formatString: 0
+		lineageTag: e86111a7-5a20-48e7-a15e-af1ac067be97
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Language'
+		isHidden
+		lineageTag: e43717db-2393-4fda-b0ed-31a7326c0a17
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Translated Industry Names' = calculated
+		mode: import
+		source =
+				{
+				    ("Sector", NAMEOF('dim_Sector'[Sector]), 0, "es"),
+				    ("Industry", NAMEOF('dim_Sector'[Sector en inglés]), 1, "en")
+				}
+
+	annotation PBI_Id = fab30c721a1d4c3098164506bb8cc9a3
+

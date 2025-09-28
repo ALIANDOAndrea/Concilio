@@ -1,0 +1,76 @@
+table dim_Sector
+	lineageTag: 023f82a9-042c-478e-abd5-3d497799333e
+
+	column Sector
+		dataType: string
+		lineageTag: 6f2ed4d4-86cc-4cb0-be9b-464b6bdd45e6
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: c93669cf-2ebf-4ef6-9d74-3885e8bcc916
+		summarizeBy: none
+		sourceColumn: Grupo
+		sortByColumn: Index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sector en inglés'
+		dataType: string
+		lineageTag: 6e38ce2c-b086-4760-9351-8aa92dae7f46
+		summarizeBy: none
+		sourceColumn: Sector en inglés
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo en inglés'
+		dataType: string
+		lineageTag: 607536ff-9b2d-48b2-a0a7-e3aa26e308f3
+		summarizeBy: none
+		sourceColumn: Grupo en inglés
+		sortByColumn: Index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 2705d7bf-4532-4767-a202-c0533bde537e
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Sector = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Source = src_excel_powerPlatformShowcases_sector,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Sector", "Grupo", "Sector en inglés", "Grupo en inglés"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Other Columns","Cultura, Deporte y Educación","Culture, Sport and Education",Replacer.ReplaceText,{"Grupo en inglés"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Food Industry","Food and Beverage",Replacer.ReplaceText,{"Grupo en inglés"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value1", each ([Sector] <> null)),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"Sector"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"Sector", Order.Ascending}}),
+				    #"Grouped Rows" = Table.Group(#"Sorted Rows", {"Grupo"}, {{"Count", each Table.RowCount(_), Int64.Type}, {"All", each _, type table [Sector=nullable text, Grupo=nullable text, Sector en inglés=nullable text, Grupo en inglés=nullable text]}}),
+				    #"Sorted Rows1" = Table.Sort(#"Grouped Rows",{{"Grupo", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows1", "Index", 1, 1, Int64.Type),
+				    #"Expanded All" = Table.ExpandTableColumn(#"Added Index", "All", {"Sector", "Sector en inglés", "Grupo en inglés"}, {"Sector", "Sector en inglés", "Grupo en inglés"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Expanded All",{"Sector", "Sector en inglés", "Grupo en inglés", "Grupo", "Index"})
+				in
+				    #"Removed Other Columns1"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

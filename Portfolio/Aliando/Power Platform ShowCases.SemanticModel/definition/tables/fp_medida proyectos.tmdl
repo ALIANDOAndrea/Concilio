@@ -1,0 +1,56 @@
+table 'fp_medida proyectos'
+	lineageTag: 277ffdf5-eaaa-4f49-844a-02bbeaf098fb
+
+	column 'fp_medida proyectos'
+		lineageTag: 76cfe40b-c556-4e3c-a3b5-d59efaafdb22
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_medida proyectos Order'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_medida proyectos Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_medida proyectos Fields'
+		isHidden
+		lineageTag: 6dea091b-eeb2-4487-be17-376801f8f33e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_medida proyectos Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_medida proyectos Order'
+		isHidden
+		lineageTag: 861426b0-66a6-4c93-a563-357f85cb0d77
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: c3ff44e8-ec6a-4924-8bb1-010fb537cbc5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_medida proyectos' = calculated
+		mode: import
+		source =
+				{
+				    ("Projects", NAMEOF('Medidas'[Projects]), "en", 0),
+				    ("Proyectos", NAMEOF('Medidas'[Proyectos]), "es", 1)
+				}
+
+	annotation PBI_Id = a464f70ffbf04ea7bf8d195ea9a06d90
+

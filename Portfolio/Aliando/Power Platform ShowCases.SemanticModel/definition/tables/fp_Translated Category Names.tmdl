@@ -1,0 +1,56 @@
+table 'fp_Translated Category Names'
+	lineageTag: e1bb5d01-a20c-4814-9e05-dc11789f33e5
+
+	column 'Translated Category Names'
+		lineageTag: e2e25876-4ba8-4639-a7ff-6d991690d9f2
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: SortOrder
+
+		relatedColumnDetails
+			groupByColumn: 'Translated Category Names Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Translated Category Names Fields'
+		isHidden
+		lineageTag: 2d5d1a96-ae6e-4b00-ad07-fc6ac51cb207
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: SortOrder
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		isHidden
+		formatString: 0
+		lineageTag: 3a717258-9310-44cf-b8ce-7bbbf5cf59c7
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Language'
+		isHidden
+		lineageTag: 4b699861-3c85-4d0a-b5c3-ddbe2b9bd7fd
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Translated Category Names' = calculated
+		mode: import
+		source =
+				{
+				    ("Categoría", NAMEOF('dim_Tecnologias'[Categoría]), 0, "es"),
+				    ("Category", NAMEOF('dim_Tecnologias'[Categoría en inglés]), 1, "en")
+				}
+
+	annotation PBI_Id = 92778a905cd44da998c4661f20e3e941
+

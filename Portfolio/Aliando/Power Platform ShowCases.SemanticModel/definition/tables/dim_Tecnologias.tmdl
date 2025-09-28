@@ -1,0 +1,76 @@
+table dim_Tecnologias
+	lineageTag: 6425aa03-3841-495e-affb-4f95207df270
+
+	column Categoría
+		dataType: string
+		lineageTag: a460e26e-d9d2-47bd-b369-15e3aa56049a
+		summarizeBy: none
+		sourceColumn: Categoría
+		sortByColumn: Index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tecnología
+		dataType: string
+		lineageTag: d266670b-82b2-4e35-81fd-868a19ad0cee
+		summarizeBy: none
+		sourceColumn: Tecnología
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tecnología en inglés'
+		dataType: string
+		lineageTag: 73feabc0-715f-49ed-94d6-8939a3874530
+		summarizeBy: none
+		sourceColumn: Tecnología en inglés
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoría en inglés'
+		dataType: string
+		lineageTag: e4b0561a-0d87-4de2-8afe-8abba93ac6a5
+		summarizeBy: none
+		sourceColumn: Categoría en inglés
+		sortByColumn: Index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: double
+		formatString: 0
+		lineageTag: fdff9626-3b16-4369-a32b-af1c499f9bfb
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Tecnologias = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Source = src_excel_powerPlatformShowcases_tecnologias,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Tecnología] <> null)),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"Tecnología"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"Tecnología", Order.Ascending}}),
+				    #"Grouped Rows" = Table.Group(#"Sorted Rows", {"Categoría"}, {{"Count", each Table.RowCount(_), Int64.Type}, {"All", each _, type table [Tecnología=nullable text, Categoría=nullable text, Tecnología en inglés=nullable text, Categoría en inglés=nullable text]}}),
+				    #"Sorted Rows1" = Table.Sort(#"Grouped Rows",{{"Categoría", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows1", "Index", 1, 1, Int64.Type),
+				    #"Expanded All" = Table.ExpandTableColumn(#"Added Index", "All", {"Tecnología", "Tecnología en inglés", "Categoría en inglés"}, {"Tecnología", "Tecnología en inglés", "Categoría en inglés"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Expanded All",{"Categoría", "Tecnología", "Tecnología en inglés", "Categoría en inglés", "Index"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Other Columns",7,0,Replacer.ReplaceValue,{"Index"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value",1,7,Replacer.ReplaceValue,{"Index"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",0,1,Replacer.ReplaceValue,{"Index"})
+				in
+				    #"Replaced Value2"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

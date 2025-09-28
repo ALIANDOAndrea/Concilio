@@ -1,0 +1,72 @@
+table fact_Projects
+	lineageTag: b5b9d6a2-a68a-4d54-a82a-0c9f09719262
+
+	column Descripción
+		dataType: string
+		lineageTag: f1a5e649-1db3-4152-be55-ea8da79a5ce5
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector
+		dataType: string
+		lineageTag: 5d5b1d2c-e044-4d8e-bd2e-8c7a388a5af6
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: caa977ab-ad79-45d7-b100-0972586ad00b
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código proyecto'
+		dataType: string
+		lineageTag: 42a95ced-ed81-4ac8-9078-4184d696d90a
+		summarizeBy: none
+		sourceColumn: Código proyecto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tecnología
+		dataType: string
+		lineageTag: 75fc2257-ea45-4b90-aaaf-7f5c5941fd66
+		summarizeBy: none
+		sourceColumn: Tecnología
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 59729cc8-874e-45c4-bfee-8de8499b2fbf
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Projects = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Source = src_excel_powerPlatformShowcases_spanish,
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Código proyecto", type text}, {"Cliente", type text}, {"Sector", type text}, {"Descripción", type text}, {"Tecnología", type text}, {"Description", type text}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Changed Type", "Tecnología", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"Tecnología.1", "Tecnología.2", "Tecnología.3", "Tecnología.4", "Tecnología.5", "Tecnología.6"}),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Split Column by Delimiter", {"Código proyecto", "Cliente", "Sector", "Descripción", "Área", "Año", "Column8", "Description"}, "Attribute", "Tecnología"),
+				    #"Trimmed Text" = Table.TransformColumns(#"Unpivoted Columns",{{"Attribute", Text.Trim, type text}, {"Tecnología", Text.Trim, type text}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Trimmed Text",{"Código proyecto", "Cliente", "Sector", "Descripción", "Tecnología", "Description"})
+				in
+				    #"Removed Other Columns1"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

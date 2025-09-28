@@ -1,0 +1,56 @@
+table 'fp_Translated Industry Description Names'
+	lineageTag: 458b3ce0-5210-4457-9880-29e662f4141d
+
+	column 'Translated Industry Description Names'
+		lineageTag: ab5a4d77-d779-43bd-a957-75e6b1c1f1f0
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: SortOrder
+
+		relatedColumnDetails
+			groupByColumn: 'Translated Industry Description Names Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Translated Industry Description Names Fields'
+		isHidden
+		lineageTag: 4c54a04b-51fa-4c63-8617-c811c0e906f9
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: SortOrder
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		isHidden
+		formatString: 0
+		lineageTag: 076416a4-111c-489c-bdb1-3f1e19228f65
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Language'
+		isHidden
+		lineageTag: afaa66af-52d3-4dc8-96a0-399f41e8d8f0
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Translated Industry Description Names' = calculated
+		mode: import
+		source =
+				{
+				    ("Descripción", NAMEOF('fact_Projects'[Descripción]), 0, "es"),
+				    ("Description", NAMEOF('fact_Projects'[Description]), 1, "en")
+				}
+
+	annotation PBI_Id = 2d8e1faf8c344ab49e913de0f8a92dc9
+

@@ -1,0 +1,25 @@
+table cg_Formato
+	lineageTag: ba6a792b-aed6-4c8a-9a02-e52cf5c7ace0
+
+	calculationGroup
+
+		calculationItem 'Ancho Linea' = "_______________"
+
+	column Formato
+		dataType: string
+		lineageTag: 3b215792-2704-4bf5-93cb-19724e104002
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c74d560-fe9f-4bf4-9a2d-950f456250de
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

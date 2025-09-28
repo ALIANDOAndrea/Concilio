@@ -1,0 +1,56 @@
+table fp_CatTEc
+	lineageTag: 360037e2-aa76-4bd0-a42f-2b01bbac90ae
+
+	column fp_CatTEc
+		lineageTag: 53bc760c-0405-46c1-a427-1101aca6a0b0
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_CatTEc Order'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_CatTEc Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_CatTEc Fields'
+		isHidden
+		lineageTag: 08141c08-b3af-4eed-93d5-262c8f1a6483
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_CatTEc Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_CatTEc Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1ea62055-9bbb-4c62-b9af-83353287cb3e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: 8d923fbb-ea56-4d85-8893-24c892eb92e0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_CatTEc = calculated
+		mode: import
+		source =
+				{
+				    ("Categoría", NAMEOF('dim_Sector'[Grupo]), 0, "es"),
+				    ("Categoría en inglés", NAMEOF('dim_Sector'[Grupo en inglés]), 1, "en")
+				}
+
+	annotation PBI_Id = 055eb8020de5416091b129a6cd1253ae
+

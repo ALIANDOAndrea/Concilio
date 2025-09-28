@@ -1,0 +1,58 @@
+relationship AutoDetected_b55d7c1f-f1e8-4e6f-bab0-1d0f0aeff9b5
+	fromColumn: fact_Projects.Sector
+	toColumn: dim_Sector.Sector
+
+relationship 2a7d7109-2cc1-93be-f0cb-cb9247d577d4
+	fromColumn: 'fp_Translated Industry Names'.'Id Language'
+	toColumn: dim_Idioma.'Id Language'
+
+relationship AutoDetected_80183211-d81d-405a-8d8e-34c6022e68ce
+	fromColumn: fact_Projects.Tecnología
+	toColumn: dim_Tecnologias.Tecnología
+
+relationship 56db5558-40a3-48fb-84a9-7c4870b035ac
+	fromColumn: 'fp_Translated Category Names'.'Id Language'
+	toColumn: dim_Idioma.'Id Language'
+
+relationship b351ffa2-d7fb-ec9d-8b6a-b68464b1a6a6
+	fromColumn: 'fp_Translated Industry Description Names'.'Id Language'
+	toColumn: dim_Idioma.'Id Language'
+
+relationship ff32b5db-2737-4513-10ce-22207215b485
+	fromColumn: 'fp_Translated Technology Names'.'Id Language'
+	toColumn: dim_Idioma.'Id Language'
+
+relationship c583ec2a-afaf-590e-9de7-e0e5d486135d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'fp_medida proyectos'.'fp_medida proyectos Order'
+	toColumn: dim_Idioma.'Id Language'
+
+relationship AutoDetected_7f9f8e34-6e65-407d-afd6-26144e51899a
+	fromColumn: viz_Textos.'Id language'
+	toColumn: dim_Idioma.'Id Language'
+
+relationship 2aa67bf0-3ed2-7503-aab0-5559975cad90
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_Idioma.'Id Language'
+	toColumn: fp_CatTEc.Value4
+
+relationship AutoDetected_613d62cf-2c11-4686-ab29-75a307388f7a
+	crossFilteringBehavior: bothDirections
+	fromColumn: dim_Sector.Index
+	toColumn: 'viz_colores sector'.Index
+
+relationship AutoDetected_42069958-6429-475a-937b-267c316f1380
+	crossFilteringBehavior: bothDirections
+	fromColumn: dim_Tecnologias.Index
+	toColumn: 'viz_colores tec'.Index
+
+relationship AutoDetected_af55f977-d0a6-41d0-b016-1b18ca7d013f
+	fromColumn: viz_Textos.orden
+	toColumn: fact_Textos_descriptivos.Orden
+
+relationship 8ce40f99-d209-4b85-90db-b29113b4ab1c
+	fromColumn: 'fp_Translated Group Names'.'Id Language'
+	toColumn: dim_Idioma.'Id Language'
+

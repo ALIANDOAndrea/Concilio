@@ -1,0 +1,56 @@
+table 'fp_Translated Group Names'
+	lineageTag: 5fe3b81d-cf30-4384-94cb-97f0050ae463
+
+	column 'Translated Group Names'
+		lineageTag: f13204f9-6aac-4304-befa-f1500f8be579
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: SortOrder
+
+		relatedColumnDetails
+			groupByColumn: 'Translated Group Names Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Translated Group Names Fields'
+		isHidden
+		lineageTag: a0c8f6ed-cde5-4ff0-a7f1-9a78d905571b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: SortOrder
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		isHidden
+		formatString: 0
+		lineageTag: e00bc693-5a3c-4d9d-982c-6e18dae64d4c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Language'
+		isHidden
+		lineageTag: fe6aed74-6ac5-4640-b501-bf75c40e5b15
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Translated Group Names' = calculated
+		mode: import
+		source =
+				{
+				    ("Categoría", NAMEOF('dim_Sector'[Grupo]), 0, "es"),
+				    ("Category", NAMEOF('dim_Sector'[Grupo en inglés]), 1, "en")
+				}
+
+	annotation PBI_Id = 35a22150813f499996ec87c06839cee6
+

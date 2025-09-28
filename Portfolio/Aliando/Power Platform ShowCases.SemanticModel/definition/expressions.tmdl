@@ -1,0 +1,131 @@
+expression src_excel_powerPlatformShowcases_english =
+		let
+		    Source = Excel.Workbook(Web.Contents(p_dataPath), null, true),
+		    English_Sheet = Source{[Item="English",Kind="Sheet"]}[Data]
+		in
+		    English_Sheet
+	lineageTag: 206a2a9b-d3e2-4aef-96f6-85ea887d95a1
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_categorizaciónAplicaciones =
+		let
+		    Source = src_excel_powerPlatformShowcases_english,
+		    #"Kept First Rows" = Table.FirstN(Source,2),
+		    Custom1 = Table.Transpose(#"Kept First Rows"),
+		    #"Filled Down" = Table.FillDown(Custom1,{"Column1"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Filled Down", each ([Column1] <> null)),
+		    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"Column1", "Categoria aplicación"}, {"Column2", "Aplicación"}}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Categoria aplicación", type text}, {"Aplicación", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: d79444ee-fd71-47d5-b133-bed1c27008a9
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_powerPlatformShowcases_spanish =
+		let
+		    Source = Excel.Workbook(Web.Contents(p_dataPath), null, true),
+		    English_Sheet = Source{[Item="Español",Kind="Sheet"]}[Data]
+		in
+		    English_Sheet
+	lineageTag: f7434674-4a86-43d7-bf25-e676cb494b41
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression p_dataPath = "https://myclouddoor.sharepoint.com/sites/mSI-BizzApps/Shared%20Documents/PORTFOLIO/00.%20Documentaci%C3%B3n%20Inter%C3%A9s/PowerPlatform%20-%20ShowCases.xlsx" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 0454938e-5e55-4e5f-9782-371f71c04131
+	queryGroup: Paramethers
+
+	annotation PBI_ResultType = Text
+
+expression p_dataPathLocal = "C:\Users\RobinsonJaraLargo\Downloads\PowerPlatform - ShowCases.xlsx" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: f4a0e54b-dac9-4602-871c-b41c4df435dd
+	queryGroup: Paramethers
+
+	annotation PBI_ResultType = Text
+
+expression src_excel_powerPlatformShowcases_tecnologias =
+		let
+		    Source = Excel.Workbook(Web.Contents(p_dataPath), null, true),
+		    #"Maestro tecnologías_Sheet" = Source{[Item="Maestro tecnologías",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Maestro tecnologías_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Tecnología", type text}, {"Categoría", type text}, {"Tecnología en inglés", type text}, {"Categoría en inglés", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 8d54229d-ea01-4f72-97a8-2c9e6329bfa8
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_englishText =
+		let
+		    Source = src_excel_powerPlatformShowcases_english,
+		    #"Removed Top Rows" = Table.Skip(Source,1),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Código Proyecto", type text}, {"Customer", type text}, {"Sector", type text}, {"Description", type text}, {"Technology", type text}, {"PowerApps Canvas", Int64.Type}, {"PowerApps Model Driven", Int64.Type}, {"Power Automate", Int64.Type}, {"RPA Power Automate", Int64.Type}, {"SharePoint", Int64.Type}, {"Dataverse", Int64.Type}, {"Digital Signature", Int64.Type}, {"SAP", Int64.Type}, {"Business central", Int64.Type}, {"Other Integrations", Int64.Type}, {"PowerBI", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 69cda8b0-ecba-4637-9878-4e872b5bd486
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_powerPlatformShowcases_sector =
+		let
+		    Source = Excel.Workbook(Web.Contents(p_dataPath), null, true),
+		    #"Maestro sectores_Sheet" = Source{[Item="Maestro sectores",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Maestro sectores_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Sector", type text}, {"Sector en inglés", type text}, {"Grupo", type text}, {"Grupo en inglés", type text}, {"Column5", type any}, {"Column6", type any}})
+		in
+		    #"Changed Type"
+	lineageTag: 1cfac97c-a5be-4021-82c7-135e2cf3fc4c
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_powerPlatformShowcases_maestroTecnología =
+		let
+		    Source = Excel.Workbook(Web.Contents(p_dataPath), null, true),
+		    #"Maestro tecnologías_Sheet" = Source{[Item="Maestro tecnologías",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Maestro tecnologías_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Tecnología", type text}, {"Categoría", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 4f7930d4-c66e-4f69-82d6-204b8d8d9fea
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_colores =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("XZBNDoMgEEavYujWhShYWQ5/DYkCobgyHqmrHsmLlcFNwxAS8r4HAxwHAQ+ry04B6Qkt80EtUKtwNdUiZ1+sPYcNsil4xIgpyaxuJCk1ogmxtSCYbAQV/Htfc0jXB9sxjDWV0j5bMW2FcKRqVKO0Te5w+4xw0ZyZto/z2bwSKBe8eZesHj9jDffdsKq5XV+9r6GT+ODlDsVETXNgTEHvKoeCBUbAtbCtlF0MHcSIH1n7LLyM4d86fw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Sector = _t, index = _t, fondo = _t, fuente = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"index", Int64.Type}}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"index", "Index"}}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"Sector"})
+		in
+		    #"Removed Columns"
+	lineageTag: 5be9a60e-95a5-4acf-9e0b-0932043a0102
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

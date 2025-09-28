@@ -1,0 +1,56 @@
+table 'fp_Translated Technology Names'
+	lineageTag: 53da09ad-b4c0-4780-8546-dfe4c2a7871f
+
+	column 'Translated Technology Names'
+		lineageTag: 99e35f05-8ebc-4a84-8770-972807b519ad
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: SortOrder
+
+		relatedColumnDetails
+			groupByColumn: 'Translated Technology Names Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Translated Technology Names Fields'
+		isHidden
+		lineageTag: bb76182d-064e-479b-841f-b3d2be92ed1b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: SortOrder
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		isHidden
+		formatString: 0
+		lineageTag: e52aafeb-8498-4c9c-aae9-b2e467a1fcfd
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Language'
+		isHidden
+		lineageTag: b35441fc-235d-4f70-b13a-39025fdfb0e8
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Translated Technology Names' = calculated
+		mode: import
+		source =
+				{
+				    ("Tecnología", NAMEOF('dim_Tecnologias'[Tecnología]), 0, "es"),
+				    ("Technology", NAMEOF('dim_Tecnologias'[Tecnología en inglés]), 1, "en")
+				}
+
+	annotation PBI_Id = 33802ec9908249f6aab1a19f8250b015
+
