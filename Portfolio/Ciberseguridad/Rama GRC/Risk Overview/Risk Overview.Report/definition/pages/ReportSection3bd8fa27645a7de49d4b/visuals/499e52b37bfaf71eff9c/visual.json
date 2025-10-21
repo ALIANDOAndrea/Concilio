@@ -1,0 +1,207 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "499e52b37bfaf71eff9c",
+  "position": {
+    "x": 0,
+    "y": 234.62794918330309,
+    "z": 0,
+    "height": 485.51724137931035,
+    "width": 614.44646098003625
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Impacto"
+                    }
+                  },
+                  "Property": "Impacto Score"
+                }
+              },
+              "queryRef": "Sum(Impacto.Impacto Score)",
+              "nativeQueryRef": "Impacto Score1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Probabilidad"
+                    }
+                  },
+                  "Property": "Probabilidad Score"
+                }
+              },
+              "queryRef": "Sum(Probabilidad.Probabilidad Score)",
+              "nativeQueryRef": "Probabilidad Score1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cantidad de riesgos"
+                }
+              },
+              "queryRef": "Medidas.Cantidad de riesgos",
+              "nativeQueryRef": "Cantidad de riesgos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Concatenacion Riesgos"
+                }
+              },
+              "queryRef": "Medidas.Concatenacion Riesgos",
+              "nativeQueryRef": "Concatenacion Riesgos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Puntuación media riesgo"
+                }
+              },
+              "queryRef": "Medidas.Puntuación media riesgo",
+              "nativeQueryRef": "Puntuación media riesgo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Impacto"
+                  }
+                },
+                "Property": "Impacto Score"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "display": [
+        {
+          "properties": {}
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"title\": \"Matriz de riesgos\",\r\n  \"data\": {\"name\": \"dataset\"},\r\n  \"layer\": [\r\n    {\r\n      \"mark\": {\"type\": \"rect\"},\r\n      \"encoding\": {\r\n        \"color\": {\r\n          \"field\": \"Puntuación media riesgo\",\r\n          \"type\": \"quantitative\",\r\n          \"scale\": {\r\n            \"range\": [\r\n              \"#41ab5d\",\r\n              \"#ffecb3\",\r\n              \"#ff7c80\"\r\n            ]\r\n          },\r\n          \"legend\": null\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"mark\": {\r\n        \"type\": \"circle\",\r\n        \"color\": \"#969696\",\r\n        \"opacity\": 1,\r\n        \"tooltip\": true\r\n      },\r\n      \"encoding\": {\r\n        \"size\": {\r\n          \"field\": \"Cantidad de riesgos\",\r\n          \"type\": \"nominal\",\r\n          \"scale\": {\r\n            \"rangeMin\": 0,\r\n            \"rangeMax\": 4500\r\n          },\r\n          \"legend\": null\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"mark\": {\r\n        \"type\": \"text\",\r\n        \"color\": \"white\",\r\n        \"fontSize\": 10\r\n      },\r\n      \"encoding\": {\r\n        \"text\": {\"field\": \"Concatenacion Riesgos\"}\r\n      }\r\n    }\r\n  ],\r\n  \"encoding\": {\r\n    \"x\": {\r\n      \"field\": \"Probabilidad Score\",\r\n      \"type\": \"nominal\",\r\n      \"axis\": {\r\n        \"labelAngle\": 0,\r\n        \"title\": \"PROBABILIDAD\"\r\n      }\r\n    },\r\n    \"y\": {\r\n      \"field\": \"Impacto Score\",\r\n      \"type\": \"nominal\",\r\n      \"sort\": \"descending\",\r\n      \"axis\": {\r\n        \"labelAngle\": 0,\r\n        \"title\": \"IMPACTO\"\r\n      }\r\n    }\r\n  }\r\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5.16.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.6.0.2'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

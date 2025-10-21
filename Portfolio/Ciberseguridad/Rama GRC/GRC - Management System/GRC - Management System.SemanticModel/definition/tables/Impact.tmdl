@@ -1,0 +1,31 @@
+table Impact
+	lineageTag: b82ca8a6-ee7f-4000-b5a2-1834b526a96a
+
+	column 'Impact Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 192a58e3-840a-43cd-9415-f1d70166aa9d
+		summarizeBy: none
+		sourceColumn: Impact Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impact
+		dataType: string
+		lineageTag: 057565f9-ab88-416f-a5be-c1da6544d5f9
+		summarizeBy: none
+		sourceColumn: Impact
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Impact = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_Impact
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+table 'Estado avance fases'
+	lineageTag: b464e6e9-324e-4ddd-ba43-c73f18f46aa4
+
+	column FASES
+		dataType: string
+		lineageTag: 9ace70f3-e99e-43f3-91ea-2a4075d5a6f5
+		summarizeBy: none
+		sourceColumn: FASES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo valor'
+		dataType: string
+		lineageTag: 8a5a65f0-b108-42c1-9042-175b57c8f916
+		summarizeBy: none
+		sourceColumn: Tipo valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 03ca49a5-5209-4ce1-aeb9-9ac9f9e7a13d
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Estado avance fases-4a8f30ec-a55f-4a2f-a864-6a6ee60d7463' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_excel_cmCISOv2_avance,
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"PORCENTAJE FASE"}),
+				    #"Columna de anulación de dinamización" = Table.UnpivotOtherColumns(#"Columnas quitadas", {"FASES"}, "Atributo", "Valor"),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columna de anulación de dinamización",{{"Atributo", "Tipo valor"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Table
+

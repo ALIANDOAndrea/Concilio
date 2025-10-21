@@ -1,0 +1,288 @@
+table facts_CIS_Records
+	lineageTag: a7521869-6a92-4863-b62a-8983cc0c7229
+
+	column 'CIS CONTROL 1'
+		dataType: string
+		lineageTag: 7431e158-05cc-432b-8eeb-e8023599b3c8
+		summarizeBy: none
+		sourceColumn: CIS CONTROL 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TITLE 1'
+		dataType: string
+		lineageTag: a9fef1e5-39ab-4e02-87ff-1833a4584685
+		summarizeBy: none
+		sourceColumn: TITLE 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Description 1'
+		dataType: string
+		lineageTag: 262964f8-6960-4073-98fb-19cb6b1a909c
+		summarizeBy: none
+		sourceColumn: Description 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CIS CONTROL 2'
+		dataType: string
+		lineageTag: 196f4cf0-588c-46a5-baac-14fb26d98192
+		summarizeBy: none
+		sourceColumn: CIS CONTROL 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TITLE 2'
+		dataType: string
+		lineageTag: d8802b78-fdcb-4b22-837e-f3c5f438c8f5
+		summarizeBy: none
+		sourceColumn: TITLE 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IG1+ (KKR Baseline)'
+		dataType: string
+		lineageTag: 25705452-f138-464c-8345-bf605d41aa67
+		summarizeBy: none
+		sourceColumn: IG1+ (KKR Baseline)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Assessment'
+		dataType: string
+		lineageTag: ee5e136a-2a8c-4734-83fc-4d023cfca47f
+		summarizeBy: none
+		sourceColumn: Status Assessment
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Status'
+		dataType: string
+		lineageTag: cac5afdd-07c6-473f-b734-c2af87cdabcf
+		summarizeBy: none
+		sourceColumn: Current Status
+		sortByColumn: 'Order Current Status'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Status %'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cdb288d3-1221-4435-ba9a-57429fc7752a
+		summarizeBy: none
+		sourceColumn: Current Status %
+
+		annotation SummarizationSetBy = User
+
+	column 'Finding ID'
+		dataType: string
+		lineageTag: 7aa162f5-2a6b-45e6-a8c6-a5546e395fc2
+		summarizeBy: none
+		sourceColumn: Finding ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Current Status'
+		dataType: int64
+		formatString: 0
+		lineageTag: ef72c35f-d96e-4903-b924-d4584053ff7a
+		summarizeBy: none
+		sourceColumn: Order Current Status
+
+		annotation SummarizationSetBy = User
+
+	column 'CIS Control Category'
+		dataType: string
+		lineageTag: f863462c-9808-4d66-99f7-e78bf92fe45a
+		summarizeBy: none
+		sourceColumn: CIS Control Category
+		sortByColumn: 'CIS CONTROL 1 - Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CIS Control '
+		dataType: string
+		lineageTag: 046beaa5-494f-45cb-a10c-30c22f54a5ca
+		summarizeBy: none
+		sourceColumn: "CIS Control "
+		sortByColumn: 'Order CIS Control'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order CIS Control' = VALUE('facts_CIS_Records'[CIS CONTROL 1])*100 + VALUE('facts_CIS_Records'[CIS CONTROL 2])
+		lineageTag: f4ddb8f3-2766-4ad4-9773-c29643a915b8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PLANNED END'
+		dataType: dateTime
+		formatString: mmmm yyyy
+		lineageTag: a412217d-c1e7-4955-a777-3cbf2fcc9e6a
+		summarizeBy: none
+		sourceColumn: PLANNED END
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'RESHEDULE END'
+		dataType: dateTime
+		formatString: mmmm yyyy
+		lineageTag: 2372df77-a769-4ea1-94d1-facbd2b02243
+		summarizeBy: none
+		sourceColumn: RESHEDULE END
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'REAL END'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7fa22e49-c50d-4870-a270-d6e040f97148
+		summarizeBy: none
+		sourceColumn: REAL END
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'CIS CONTROL 1 - Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 530fae3a-6e4e-4970-8141-1b6198e74d2f
+		summarizeBy: none
+		sourceColumn: CIS CONTROL 1 - Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Description status'
+		dataType: string
+		lineageTag: 021f1301-2503-4467-b63a-d829712a3beb
+		summarizeBy: none
+		sourceColumn: Description status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initiative
+		dataType: string
+		lineageTag: 386413b4-688e-46bf-97a6-76359e663386
+		summarizeBy: none
+		sourceColumn: Initiative
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finding
+		dataType: string
+		lineageTag: 6e45b109-d8f8-41cc-9c05-1c72e5abc81a
+		summarizeBy: none
+		sourceColumn: Finding
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RESCHEDULE END'
+		dataType: string
+		lineageTag: fbe1e55a-c8f9-47e8-8051-b595870336e6
+		summarizeBy: none
+		sourceColumn: RESCHEDULE END
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PLANNED END '
+		dataType: string
+		lineageTag: f32be94a-496d-4d24-b19c-6ef2c148ac49
+		summarizeBy: none
+		sourceColumn: "PLANNED END "
+
+		annotation SummarizationSetBy = Automatic
+
+	column Society
+		dataType: string
+		lineageTag: 958b3619-5245-4d34-891c-a7ecf12ac47b
+		summarizeBy: none
+		sourceColumn: Society
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Status Assessment'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b2d2e18-bc45-4f7e-8736-21bd33aeb302
+		summarizeBy: sum
+		sourceColumn: Order Status Assessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Report
+		dataType: string
+		lineageTag: a1373cec-d157-4b20-9b4e-7f0a74da992e
+		summarizeBy: none
+		sourceColumn: ID_Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column8
+		dataType: string
+		lineageTag: ef98649d-a90c-453c-9fe7-ab909bf98da7
+		summarizeBy: none
+		sourceColumn: Column8
+
+		annotation SummarizationSetBy = Automatic
+
+	partition facts_CIS_Records = m
+		mode: import
+		queryGroup: 'Data Model\Facts'
+		source =
+				let
+				    Origen = aux_CISv8_IVI,
+				    #"Append aux_CISv8_RMA" = Table.Combine({Origen, aux_CISv8_RMA}),
+				    #"Dividir columna por delimitador" = Table.SplitColumn(Table.TransformColumnTypes(#"Append aux_CISv8_RMA", {{"CIS CONTROL", type text}}, "es-ES"), "CIS CONTROL", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"CIS CONTROL 1", "CIS CONTROL 2"}),
+				    #"Calcular TITLE 1" = Table.AddColumn(#"Dividir columna por delimitador", "TITLE 1", each if [CIS CONTROL 2] = null then [TITLE] else null),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Calcular TITLE 1",{{"TITLE", "TITLE 2"}}),
+				    #"Rellenar hacia abajo" = Table.FillDown(#"Columnas con nombre cambiado",{"TITLE 1"}),
+				    #"Calculate Description 1" = Table.AddColumn(#"Rellenar hacia abajo", "Description 1", each if [CIS CONTROL 2] = null then [Description] else null),
+				    #"Rellenar hacia abajo1" = Table.FillDown(#"Calculate Description 1",{"Description 1"}),
+				    #"Rename Columns" = Table.RenameColumns(#"Rellenar hacia abajo1",{{"Description", "Description 2"}}),
+				    #"Filter CIS CONTROL 2" = Table.SelectRows(#"Rename Columns", each ([CIS CONTROL 2] <> null)),
+				    #"Change Type" = Table.TransformColumnTypes(#"Filter CIS CONTROL 2",{{"TITLE 2", type text}, {"Description 2", type text}, {"IG1+ (KKR Baseline)", type text}, {"Status Assessment", type text}, {"Current Status", type text}, {"Current Status %", type number}, {"Initiative", type text}, {"Finding ID", type text}, {"Finding", type text}, {"TITLE 1", type text}, {"Description 1", type text}}),
+				    #"Replace Errors by 0" = Table.ReplaceErrorValues(#"Change Type", {{"Current Status %", 0}}),
+				    #"Replaced Errors by null" = Table.ReplaceErrorValues(#"Replace Errors by 0", {{"Initiative", null}, {"Finding ID", null}, {"Finding", null}}),
+				    #"Replace Value Current Status %" = Table.ReplaceValue(#"Replaced Errors by null",null,0,Replacer.ReplaceValue,{"Current Status %"}),
+				    #"Replace Value Finding ID" = Table.ReplaceValue(#"Replace Value Current Status %","N/A",null,Replacer.ReplaceValue,{"Finding ID"}),
+				    #"Replace Value Real END" = Table.ReplaceValue(#"Replace Value Finding ID",#date(1899, 12, 31),null,Replacer.ReplaceValue,{"Real END"}),
+				    #"Calculate Order Current Status" = Table.AddColumn(#"Replace Value Real END", "Order Current Status", each if [Current Status] = "Complete" then 1 else if [Current Status] = "Partial" then 2 else if [Current Status] = "Absent" then 3 else 4),
+				    #"Calculate Order Status Assessment" = Table.AddColumn(#"Calculate Order Current Status", "Order Status Assessment", each if [Status Assessment] = "Complete" then 1 else if [Status Assessment] = "Partial" then 2 else if [Status Assessment] = "Absent" then 3 else 4),
+				    #"Calculate CIS Control Category" = Table.AddColumn(#"Calculate Order Status Assessment", "CIS Control Category", each [CIS CONTROL 1] & " - " & [TITLE 1], type text),
+				    #"Calculate CIS Control" = Table.AddColumn(#"Calculate CIS Control Category", "CIS Control ", each [CIS CONTROL 1]& "."& [CIS CONTROL 2] & " - " & [TITLE 2], type text),
+				    #"Columna duplicada" = Table.DuplicateColumn(#"Calculate CIS Control", "CIS CONTROL 1", "CIS CONTROL 1 - Copia"),
+				    #"Rename Columns 2" = Table.RenameColumns(#"Columna duplicada",{{"CIS CONTROL 1 - Copia", "CIS CONTROL 1 - Order"}, {"Real END", "REAL END"}, {"Planned END", "PLANNED END"}, {"Reschedule", "RESHEDULE END"}}),
+				    #"Calculate RESCHEDULE END" = Table.AddColumn(#"Rename Columns 2", "RESCHEDULE END", each Date.MonthName([RESHEDULE END], "en-US") & " - " & Text.From(Date.Year([RESHEDULE END]))),
+				    #"Calculate PLANNED END" = Table.AddColumn(#"Calculate RESCHEDULE END", "PLANNED END ", each Date.MonthName([PLANNED END], "en-US") & " - " & Text.From(Date.Year([PLANNED END]))),
+				    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Calculate PLANNED END",{{"Order Current Status", Int64.Type}, {"Order Status Assessment", Int64.Type}, {"PLANNED END", type date}, {"RESHEDULE END", type date}, {"REAL END", type date}, {"CIS CONTROL 1 - Order", Int64.Type}}),
+				    #"Tipo cambiado5" = Table.TransformColumnTypes(#"Tipo cambiado2",{{"RESCHEDULE END", type text}, {"PLANNED END ", type text}}),
+				    #"Columnas reordenadas1" = Table.ReorderColumns(#"Tipo cambiado5",{"CIS CONTROL 1", "TITLE 1", "Description 1", "CIS CONTROL 2", "TITLE 2", "Description 2", "IG1+ (KKR Baseline)", "Status Assessment", "Current Status", "Current Status %", "Initiative", "Finding ID", "Finding"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Columnas reordenadas1",{"Description 2"}),
+				    #"Calcular ID_Report" = Table.AddColumn(#"Removed Columns", "ID_Report", each "Cybersecurity Dashboard", type text)
+				in
+				    #"Calcular ID_Report"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

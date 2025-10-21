@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSectionf52aa978b1209675ce1e",
+  "displayName": "Duplicate of GESTIÓN RIESGOS FINAL",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter9bd8678b0cb4b0d04a38",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Riesgo"
+              }
+            },
+            "Property": "PROBABILIDAD"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Pod5",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filter9bd8678b0cb4b0d04a38",
+        "boundFilter": "Filter9bd8678b0cb4b0d04a38",
+        "asAggregation": true,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Riesgo"
+              }
+            },
+            "Property": "PROBABILIDAD"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'PBI MyCD - Backgrounds templates.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "PBI_MyCD_-_Backgrounds_templat2982259535602858.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'PBI MyCD - Backgrounds templates.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "PBI_MyCD_-_Backgrounds_templat9308628796539535.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "535dcf031105c9dea9f9",
+      "target": "d5720fbdb943e399f94e",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "d5720fbdb943e399f94e",
+      "target": "9a9ae64ebebf4ce7612e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d5720fbdb943e399f94e",
+      "target": "c52455b1d08316f534fb",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+table Medidas
+	excludeFromModelRefresh
+	lineageTag: 6d304f7b-7f9a-480b-9ba6-0b0c4dd6d314
+
+	measure 'Tickets gestionados' = COUNTROWS('Registro incidentes')+0
+		formatString: #,0
+		displayFolder: Tickets
+		lineageTag: c651ae6d-8577-4efc-a32a-c953e75348dc
+
+		changedProperty = FormatString
+
+	measure 'Alertas gestionadas' =
+			
+			CALCULATE(
+			    [Tickets gestionados],
+			    'Registro incidentes'[Tipo registro] = "Alertas"
+			)
+		formatString: #,0
+		displayFolder: Tickets\Alertas
+		lineageTag: 61bdd569-4db7-40c8-9d8f-3b937061eda9
+
+		changedProperty = FormatString
+
+	measure 'Tareas operativas gestionadas' =
+			
+			CALCULATE(
+			    [Tickets gestionados],
+			    'Registro incidentes'[Tipo registro] = "Tarea operativa"
+			)
+		formatString: #,0
+		displayFolder: Tickets\Tareas
+		lineageTag: c0e639e9-3734-4f3b-ab86-149c319dc6cf
+
+		changedProperty = FormatString
+
+	measure 'Duración ticket hh:mm:ss' = ```
+			
+			// * Given a number of seconds, returns a format of "hh:mm:ss"
+			//
+			// We start with a duration in number of seconds
+			VAR Duration = [Duración ticket segundos]
+			// There are 3,600 seconds in an hour
+			VAR Hours =
+			    INT ( Duration / 3600)
+			// There are 60 seconds in a minute
+			VAR Minutes =
+			    INT ( MOD( Duration - ( Hours * 3600 ),3600 ) / 60)
+			// Remaining seconds are the remainder of the seconds divided by 60 after subtracting out the hours 
+			VAR Seconds =
+			    ROUNDUP(MOD ( MOD( Duration - ( Hours * 3600 ),3600 ), 60 ),0) // We round up here to get a whole number
+			// These intermediate variables ensure that we have leading zero's concatenated onto single digits
+			// Hours with leading zeros
+			VAR H =
+			    IF ( LEN ( Hours ) = 1, 
+			        CONCATENATE ( "0", Hours ),
+			        CONCATENATE ( "", Hours )
+			      )
+			// Minutes with leading zeros
+			VAR M =
+			    IF (
+			        LEN ( Minutes ) = 1,
+			        CONCATENATE ( "0", Minutes ),
+			        CONCATENATE ( "", Minutes )
+			    )
+			// Seconds with leading zeros
+			VAR S =
+			    IF (
+			        LEN ( Seconds ) = 1,
+			        CONCATENATE ( "0", Seconds ),
+			        CONCATENATE ( "", Seconds )
+			    )
+			// Now return hours, minutes and seconds with leading zeros in the proper format "hh:mm:ss"
+			RETURN
+			    CONCATENATE (
+			        H,
+			        CONCATENATE ( ":", CONCATENATE ( M, CONCATENATE ( ":", S ) ) )
+			    )
+			```
+		displayFolder: Tiempo
+		lineageTag: f921c9c6-de72-465d-8b86-867ec40634c4
+
+	measure 'Duración ticket segundos' = SUM('Registro incidentes'[Tiempo de trabajo en segundos])
+		formatString: 0
+		displayFolder: Tiempo
+		lineageTag: f221660d-cd5a-42e4-978c-d71c339913c0
+
+	measure 'Duración media ticket segundos' =
+			
+			DIVIDE(
+			    [Duración ticket segundos],
+			    [Tickets gestionados]
+			)
+		displayFolder: Tiempo
+		lineageTag: 6a810196-a83c-497a-86c9-d903114dc8c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Duración media ticket hh:mm:ss' = ```
+			
+			// * Given a number of seconds, returns a format of "hh:mm:ss"
+			//
+			// We start with a duration in number of seconds
+			VAR Duration = [Duración media ticket segundos]
+			// There are 3,600 seconds in an hour
+			VAR Hours =
+			    INT ( Duration / 3600)
+			// There are 60 seconds in a minute
+			VAR Minutes =
+			    INT ( MOD( Duration - ( Hours * 3600 ),3600 ) / 60)
+			// Remaining seconds are the remainder of the seconds divided by 60 after subtracting out the hours 
+			VAR Seconds =
+			    ROUNDUP(MOD ( MOD( Duration - ( Hours * 3600 ),3600 ), 60 ),0) // We round up here to get a whole number
+			// These intermediate variables ensure that we have leading zero's concatenated onto single digits
+			// Hours with leading zeros
+			VAR H =
+			    IF ( LEN ( Hours ) = 1, 
+			        CONCATENATE ( "0", Hours ),
+			        CONCATENATE ( "", Hours )
+			      )
+			// Minutes with leading zeros
+			VAR M =
+			    IF (
+			        LEN ( Minutes ) = 1,
+			        CONCATENATE ( "0", Minutes ),
+			        CONCATENATE ( "", Minutes )
+			    )
+			// Seconds with leading zeros
+			VAR S =
+			    IF (
+			        LEN ( Seconds ) = 1,
+			        CONCATENATE ( "0", Seconds ),
+			        CONCATENATE ( "", Seconds )
+			    )
+			// Now return hours, minutes and seconds with leading zeros in the proper format "hh:mm:ss"
+			RETURN
+			IF(
+			    NOT ISBLANK(Duration),
+			    CONVERT(H & M & S, INTEGER),
+			    "00:00:00"
+			)
+			```
+		formatString: 00:00:00
+		displayFolder: Tiempo
+		lineageTag: 1b4db9e0-3f1c-4609-8047-de06ca7bac0b
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Alertas gestionadas manualmente' = ```
+			
+			CALCULATE( 
+			    [Alertas gestionadas],
+			    'Registro incidentes'[Tipo gestión] = "Gestión Manual"
+			)
+			```
+		formatString: #,0
+		displayFolder: Tickets\Alertas
+		lineageTag: 4bdcfc81-8fee-401d-8a0a-fb95cab75e80
+
+		changedProperty = FormatString
+
+	measure 'Duracion media ref' = ```
+			
+			CALCULATE( 
+			    [Duración media ticket segundos], 
+			    REMOVEFILTERS('Registro incidentes'[Criticidad revisada] )
+			)
+			```
+		displayFolder: Tiempo
+		lineageTag: 8de3f084-72ed-4e51-8c9e-a7600b7968d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Run Count (X)' =
+			
+			var MinDate = CALCULATE(MIN('Registro incidentes'[Fecha Ocurrencia]),ALLSELECTED('Calendario')) //* A variable to pre-calculate the earliest Date
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISFILTERED('Calendario'[Month Year]),CALCULATE(DISTINCTCOUNT('Calendario'[Month Year]),FILTER(ALL('Calendario'[Date]),[Date] <= MAX('Registro incidentes'[Fecha Ocurrencia]) && [Date] >= MinDate)), //* Calculate the number of months leading up to and including the current month.
+			    BLANK() //* Return a blank if other columns are used on the axis.
+			)
+		formatString: 0
+		displayFolder: Tickets\Tendencia
+		lineageTag: b2424962-6992-4cee-ace2-83ba4e950450
+
+	measure 'Tickets gestionados Prev' = ```
+			//* A calculation of the previous calculation on the axis. 
+			SWITCH(
+			    TRUE(),
+			    [Run Count (X)] < 1,BLANK(), //* Don't show any values if either 1) the current member on the axis is the first one, or 2) the current member is not on the axis of the visual.
+			    ISFILTERED('Calendario'[Month Year]),CALCULATE([Tickets gestionados],PREVIOUSMONTH('Calendario'[Date])), //* Calculate the i380 Avg for the previous month.
+			    BLANK() //* Return a blank if other columns are used on the axis.
+			)
+			```
+		formatString: 0
+		displayFolder: Tickets
+		lineageTag: 93f481b6-ed90-4891-9032-180b8e8951af
+
+	measure Rise =
+			//* Calculate the delta (change) of the calculated measure between the current and previous Months on the axis.
+			SWITCH(
+			    TRUE(),
+			    [Run Count (X)] <= 1, BLANK(), //* Don't show any values if either 1) the current member on the axis is the first one, or 2) the current member is not on the axis of the visual.
+			    [Tickets gestionados] - [Tickets gestionados Prev]
+			)
+		formatString: 0
+		displayFolder: Tickets\Tendencia
+		lineageTag: ac94d214-fa9f-4094-9897-8594d96d1b17
+
+	measure 'Avg Rise (M)' = ```
+			//* Calculate the average rise for the entire series of data. 
+			SWITCH(
+			    TRUE(),
+			    [Run Count (X)] < 1,BLANK(), //* Don't show any values if either 1) the current member on the axis is the first one, or 2) the current member is not on the axis of the visual.
+			    ISFILTERED('Calendario'[Month Year]),CALCULATE(AVERAGEX(SUMMARIZE('Calendario','Calendario'[Month Year]),[Rise]),ALLSELECTED('Calendario')), //* Calculate the average rise at the month level for all dates that have been selected.
+			    BLANK() //* Return a blank if other columns are used on the axis.
+			)
+			```
+		displayFolder: Tickets\Tendencia
+		lineageTag: 2ffc9536-1a1c-4151-b653-015aafdc5de0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Y Intercept (B)' =
+			//* Calculating the Y intercept, which is the value of the regression line when it crosses zero on the x axis.
+			SWITCH(
+			    TRUE(),
+			    [Run Count (X)] < 1,BLANK(), //* Don't show any values if either 1) the current member on the axis is the first one, or 2) the current member is not on the axis of the visual.
+			    ISFILTERED('Calendario'[Month Year]),CALCULATE(AVERAGEX(SUMMARIZE('Calendario','Calendario'[Month Year]),([Tickets gestionados] - ([Avg Rise (M)] * [Run Count (X)]))),ALLSELECTED('Calendario')), //* Calculate the Y intercept at the month level (the B in Y = MX + B) by 1) calculating the (Rise * Run) and then subtracting it from the i380 average and 2) averaging all of those values.
+			    BLANK() //* Return a blank if other columns are used on the axis.
+			)
+		displayFolder: Tickets\Tendencia
+		lineageTag: 5a39cf7a-2b00-4490-bdf6-7f2a7309a305
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regression (Y)' = ```
+			([Avg Rise (M)] * [Run Count (X)]) + [Y Intercept (B)] //* Complete the (Y = MX + B) equation for your regression! 
+			```
+		displayFolder: Tickets\Tendencia
+		lineageTag: 5be3442a-c1ca-4287-99a7-85f6c6f812cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Duración ticket horas' = [Duración ticket segundos]/3600
+		displayFolder: Tiempo
+		lineageTag: 3c0baf1e-933c-4b8c-8f2b-627d56691b34
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Duración media ticket horas' =
+			
+			DIVIDE(
+			    [Duración ticket horas],
+			    [Tickets gestionados]
+			)
+		formatString: 0.00 h
+		displayFolder: Tiempo
+		lineageTag: 9c5f7deb-c5ba-43d3-b6ca-1aa4e9116243
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Fecha referencia' = TODAY()
+		formatString: Short Date
+		displayFolder: Auxiliares
+		lineageTag: c3130177-6bbb-4502-8300-a4bb2e895fcd
+
+		changedProperty = FormatString
+
+	measure 'Tickets abiertos' =
+			
+			CALCULATE(
+			    [Tickets gestionados],
+			    'Registro incidentes'[Status] = "Active"
+			)
+		formatString: 0
+		displayFolder: Tickets
+		lineageTag: e9c2ca4b-822e-4e4d-a69f-3823b5597dc9
+
+	measure 'Registros sin numero ticket' = ```
+			
+			VAR registrosSinTicket = 
+			CALCULATE(
+			    COUNTROWS('Registro incidentes'),
+			    KEEPFILTERS(NOT LEFT('Registro incidentes'[ID],1) in {"0","1","2","3","4","5","6","7","8","9"})
+			)
+			RETURN COALESCE(registrosSinTicket,0)
+			```
+		formatString: #,0
+		displayFolder: Calidad dato
+		lineageTag: ae641d4e-ad67-44f2-a4c5-ba80b46c0fcf
+
+		changedProperty = FormatString
+
+	measure 'Registros abiertos con motivo de cierre' =
+			
+			VAR ticketsAbiertosConCierre =
+			CALCULATE(
+			    COUNTROWS('Registro incidentes'),
+			    'Registro incidentes'[Status] = "Active" && 'Registro incidentes'[Close Reason] <> "N/A"
+			)
+			RETURN COALESCE(ticketsAbiertosConCierre,0)
+		formatString: #,0
+		displayFolder: Calidad dato
+		lineageTag: dfe5130c-129e-4c92-b2d4-40d735bb3a5d
+
+		changedProperty = FormatString
+
+	measure 'Registros sin datos categorización' =
+			
+			VAR ticketsSinDatosCategorizacion =
+			CALCULATE(
+			    COUNTROWS('Registro incidentes'),
+			    'Registro incidentes'[Source Brand] = ""
+			)
+			RETURN COALESCE(ticketsSinDatosCategorizacion,0)
+		formatString: #,0
+		displayFolder: Calidad dato
+		lineageTag: 21de30c4-1108-4312-ac21-80068aa7732b
+
+		changedProperty = FormatString
+
+	measure 'Incumplimientos SLA resolución' =
+			
+			CALCULATE(
+			    [Tickets gestionados]+0,
+			    'Registro incidentes'[IsSLABreached] = "true"
+			)
+		formatString: 0
+		displayFolder: Tickets\SLA
+		lineageTag: 5c1e5745-0e27-4a9a-b3a6-18333cf37b26
+
+	measure 'Automatizaciones solicitadas' = ```
+			COUNTROWS('Automatización')                 
+			```
+		formatString: 0
+		displayFolder: Auto
+		lineageTag: c723b679-5213-4e0d-a7e8-3119a26cb681
+
+	measure 'Eventos gestionados' = COUNTROWS(CTI)+0
+		formatString: 0
+		displayFolder: Auxiliares
+		lineageTag: d54ea7ad-5075-4ae8-98d1-33a8b166b17f
+
+	measure 'IOC''s Gestionados' = SUM(CTI[#Attr.])+0
+		formatString: #,0
+		displayFolder: Auxiliares
+		lineageTag: 1cea869e-8b85-4a69-8e93-a48d4e790297
+
+		changedProperty = FormatString
+
+	measure '% Tickets gestionados' = ```
+			
+			var totalActual = CALCULATE( [Tickets gestionados], ALLSELECTED('Registro incidentes'))
+			RETURN
+			DIVIDE(
+			    [Tickets gestionados],
+			    totalActual
+			) 
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Tickets
+		lineageTag: 74734e42-8739-47b4-a759-b67ee4e4517f
+
+		changedProperty = FormatString
+
+	measure 'Automatizaciones finalizadas' =
+			
+			CALCULATE(
+			    [Automatizaciones solicitadas],
+			    USERELATIONSHIP('Automatización'[Fecha de finalización],Calendario[Date])
+			)
+		formatString: 0
+		displayFolder: Auto
+		lineageTag: 366a0934-be16-4db0-b9b6-00ec0295b5a1
+
+	measure 'Incidentes gestionados' =
+			
+			CALCULATE(
+			    [Tickets gestionados]+0,
+			    'Registro incidentes'[Tipo registro] = "Incidente"
+			)
+		formatString: 0
+		displayFolder: Auxiliares
+		lineageTag: 5a20d8af-9cd4-4996-9361-91c31df167c6
+
+	measure 'Tareas Finalizadas' = COUNTROWS('Tareas finalizadas')
+		formatString: 0
+		displayFolder: Auto
+		lineageTag: 03f55e13-2e7b-4e0b-a68a-e63750653ca5
+
+	measure Fuentes = COUNTROWS('QRadar Fuentes')
+		formatString: 0
+		displayFolder: Monitorizacion
+		lineageTag: 13f6f558-5ff6-41d3-a00b-d422267ace29
+
+	measure 'Reglas modificadas' = DISTINCTCOUNT('Registro Reglas'[uuid])
+		formatString: 0
+		displayFolder: Monitorizacion
+		lineageTag: d55a5ffe-b4b5-491d-bf38-d45530dc8cb7
+
+	measure '% Reglas' = ```
+			
+			    VAR _TotalReglas = CALCULATE([Reglas modificadas], ALL('Registro Reglas'[Tactic]))
+			    Return
+			    DIVIDE([Reglas modificadas], _TotalReglas)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Monitorizacion
+		lineageTag: ba762123-6c64-434f-9e4d-2a8bf48b9a5e
+
+		changedProperty = FormatString
+
+	measure 'Reglas Creadas' =
+			
+			CALCULATE(
+			    [Reglas modificadas]+0,
+			    USERELATIONSHIP(Calendario[Date],'Registro Reglas'[Creation date])
+			)
+		formatString: 0
+		displayFolder: Monitorizacion
+		lineageTag: 93e6c998-d907-431b-a097-81e0c6ab9eeb
+
+	measure 'Reglas Totales' = COUNTROWS(Reglas)
+		formatString: 0
+		displayFolder: Monitorizacion
+		lineageTag: f1b7116b-5920-419d-ba4b-ed1b9b6ce32f
+
+	measure 'Tecnicas Mitre' = ```
+			COUNTROWS('Tecnicas Mitre') 
+			```
+		formatString: 0
+		lineageTag: 5564a9d0-37fe-46cc-b870-9e8a59b94b14
+
+	measure 'Modificaciones de reglas' = COUNTROWS('Registro Reglas')
+		formatString: 0
+		displayFolder: Monitorizacion
+		lineageTag: 94e0929d-394f-4e1e-9d9c-a317038a601d
+
+	/// KPI-52
+	measure 'KPI-53 Alertas manuales Escaladas N2' =
+			
+			CALCULATE(
+			    [Alertas gestionadas manualmente],
+			   'Registro incidentes'[Owner] = "ERI_N2" && 'Registro incidentes'[Scaled] = "Si",
+			   REMOVEFILTERS('Registro incidentes'[Status])
+			)
+		formatString: 0
+		lineageTag: 62d63c16-7824-45bb-8c07-d9208a42dbd8
+
+	measure 'Dias laborables' =
+			
+			CALCULATE(
+			    COUNTROWS(Calendario),
+			    NOT Calendario[Day of Week] in {5,6},
+			    NOT Calendario[esFestivo] = 1
+			)
+		formatString: 0
+		lineageTag: 6df6d396-15cd-4d35-93b0-541782150841
+
+	measure 'KPI-52 Alertas Gestionadas Manualmente diarias' =
+			
+			DIVIDE(
+			    [Alertas gestionadas manualmente],
+			    [Dias laborables]
+			)
+		lineageTag: d7f35517-37e3-459a-8d05-276dc8cf2015
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'KPI-54 Alertas Escaladas' =
+			
+			CALCULATE(
+			    [Tickets gestionados],
+			    'Registro incidentes'[Owner] in {"ERI_N2", "ERI_N3"} && 'Registro incidentes'[Scaled] = "Si"
+			)
+		formatString: 0
+		lineageTag: 652194d7-c7b4-4ac1-a470-eaf057d46f7f
+
+	measure 'KPI-58 Alertas Escaladas N3' =
+			
+			CALCULATE(
+			    [Tickets gestionados],
+			    'Registro incidentes'[Owner] = "ERI_N3" && 'Registro incidentes'[Scaled] = "Si"
+			)
+		formatString: 0
+		lineageTag: f4546c3c-dda6-4ca7-8f62-e4d9a9b4cf5a
+
+	measure 'Periodo seleccionado' =
+			
+			VAR minMesAnyoNum = MIN(Calendario[Month year order])
+			VAR maxMesAnyoNum = MAX(Calendario[Month year order])
+			VAR mesAnyoInicio = CALCULATE( SELECTEDVALUE(Calendario[Month Year]), Calendario[Month year order] = minMesAnyoNum)
+			VAR mesAnyoFin = CALCULATE( SELECTEDVALUE(Calendario[Month Year]), Calendario[Month year order] = maxMesAnyoNum)
+			RETURN mesAnyoInicio & " - " & mesAnyoFin
+		lineageTag: 8f9e5535-e770-4f88-9f1a-e5d4e4269c05
+
+	measure 'KPI-60 Alertas gestionadas SOCRadarIncidents' =
+			
+			CALCULATE(
+			    [Tickets gestionados],
+			    'Registro incidentes'[Source Brand] = "SOCRadarIncidents",
+			    'Registro incidentes'[Status] = "Closed"
+			)
+		formatString: 0
+		lineageTag: 090e9d9a-46bd-4156-ae96-c974ba3763da
+
+	measure 'Alertas gestionadas manualmente N1' = ```
+			
+			 CALCULATE(
+			     [Alertas gestionadas manualmente],
+			     'Registro incidentes'[Owner] = "ERI_N1"
+			 )
+			```
+		formatString: #,0
+		lineageTag: 3a448694-49db-4a03-85f2-96dfcd76acfb
+
+		changedProperty = FormatString
+
+	measure 'Alertas gestionadas manualmente N2' = ```
+			
+			 CALCULATE(
+			     [Alertas gestionadas manualmente],
+			     'Registro incidentes'[Owner] = "ERI_N2" && 'Registro incidentes'[Scaled] = "Si"
+			 )
+			```
+		formatString: 0
+		lineageTag: 115cfe85-ffca-4083-9027-25cb17783c89
+
+	measure 'Alertas gestionadas manualmente N3' = ```
+			
+			 CALCULATE(
+			     [Alertas gestionadas manualmente],
+			     'Registro incidentes'[Owner] = "ERI_N3" && 'Registro incidentes'[Scaled] = "Si"
+			 )
+			```
+		formatString: 0
+		lineageTag: e42aa808-5802-41fe-a7bc-6309d934c672
+
+	measure 'Alertas gestionadas manualmente N1 cumple SLA atención' =
+			
+			CALCULATE(
+			    [Alertas gestionadas manualmente N1],
+			    'Registro incidentes'[Estado SLA atención] = "Cumple SLA"
+			)
+		formatString: 0
+		lineageTag: 25abb6a3-55ba-4648-9bcf-dec3c478f248
+
+	measure 'Alertas gestionadas manualmente N1 cumple SLA resolución' =
+			
+			CALCULATE(
+			    [Alertas gestionadas manualmente N1],
+			    'Registro incidentes'[Estado SLA] = "Cumple SLA"
+			)
+		formatString: 0
+		lineageTag: d19ddaad-303b-449c-86d7-ee97cf4efbd0
+
+	measure 'Alertas gestionadas manualmente % cumplimiento SLA resolución' =
+			
+			DIVIDE(
+			    [Alertas gestionadas manualmente N1 cumple SLA resolución],
+			    [Alertas gestionadas manualmente N1]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: ad025f57-c35c-46c3-a810-689affcb27c0
+
+		changedProperty = FormatString
+
+	measure 'Alertas gestionadas manualmente % cumplimiento SLA asignación' =
+			
+			DIVIDE(
+			    [Alertas gestionadas manualmente N1 cumple SLA atención],
+			    [Alertas gestionadas manualmente N1]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: f46a3c9e-5609-4128-99ad-fb94881672bc
+
+		changedProperty = FormatString
+
+	measure 'Buzón Eri gestionadas' =
+			
+			CALCULATE(
+			    [Tickets gestionados],
+			    'Registro incidentes'[Source Brand] = "EWSO365",
+			    'Registro incidentes'[Type] = "[BCC] Buzón ERI",
+			    'Registro incidentes'[TipoBuzonEri] in {"PE", "AC"}
+			)
+		formatString: 0
+		lineageTag: f46601cb-79f8-471b-8b62-4528c7a72bc5
+
+	measure 'Buzón ERI gestionados manualmente cumple SLA atención' =
+			
+			CALCULATE(
+			    [Buzón ERI Gestionados Manualmente],
+			    'Registro incidentes'[Estado SLA atención] = "Cumple SLA"
+			)
+		formatString: 0
+		lineageTag: d2a498b7-7cf9-4512-abd2-2252d9967a66
+
+	measure 'Buzón ERI Gestionados Manualmente' = ```
+			
+			CALCULATE( 
+			    [Buzón Eri gestionadas],
+			    'Registro incidentes'[Tipo gestión] = "Gestión Manual"
+			)
+			```
+		formatString: 0
+		lineageTag: 0015c945-124b-4639-b8fb-5283c440463b
+
+	measure 'Buzón ERI gestionados manualmente cumple SLA resolución' =
+			
+			CALCULATE(
+			    [Buzón ERI Gestionados Manualmente],
+			    'Registro incidentes'[Estado SLA] = "Cumple SLA"
+			)
+		formatString: 0
+		lineageTag: eb15023b-d43f-4cfe-98dc-51f1201e32a4
+
+	measure 'Buzón ERI gestionadas manualmente % cumplimiento SLA asignación' =
+			
+			DIVIDE(
+			    [Buzón ERI gestionados manualmente cumple SLA atención],
+			    [Buzón ERI gestionados manualmente]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: cfca89a3-61e0-4478-9a5b-ae6680ee6ff4
+
+		changedProperty = FormatString
+
+	measure 'Buzón ERI gestionadas manualmente % cumplimiento SLA resolución' =
+			
+			DIVIDE(
+			    [Buzón ERI gestionados manualmente cumple SLA resolución],
+			    [Buzón ERI gestionados manualmente]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: a8e8981d-e20a-4bbd-a27b-32e12226a654
+
+		changedProperty = FormatString
+
+	partition Medidas-c68e3818-33b4-4bba-82b8-1888b77a92e7 = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

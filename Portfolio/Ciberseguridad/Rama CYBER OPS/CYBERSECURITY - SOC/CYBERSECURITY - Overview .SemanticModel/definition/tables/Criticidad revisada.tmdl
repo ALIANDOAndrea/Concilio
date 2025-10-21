@@ -1,0 +1,53 @@
+table 'Criticidad revisada'
+	lineageTag: e31ac661-70ce-455e-8103-74a24bbd99de
+
+	column 'Criticidad revisada'
+		dataType: string
+		lineageTag: 08a58805-6285-4072-a0e6-29ea3da1cdde
+		summarizeBy: none
+		sourceColumn: Criticidad revisada
+		sortByColumn: 'Criticidad revisada orden'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column idCriticidadRevisada
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6998d070-3c6f-4d44-a4e7-7f92252050d6
+		summarizeBy: none
+		sourceColumn: idCriticidadRevisada
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Criticidad revisada orden'
+		dataType: int64
+		formatString: 0
+		lineageTag: c64eb54a-0a78-462c-b118-022de1cf3060
+		summarizeBy: none
+		sourceColumn: Criticidad revisada orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Criticidad revisada-56d8b7f3-91b8-4f27-af83-31942cf11d6b' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = #"src_sharepoint_carpetaTicketsSOAR",
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Criticidad revisada"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas"),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Duplicados quitados", "Índice", 0, 1, Int64.Type),
+				    #"Calcular Orden" = Table.AddColumn(#"Índice agregado", "Criticidad revisada orden", each if [Criticidad revisada] = "High" then 0 else if [Criticidad revisada] = "Medium" then 1 else if [Criticidad revisada] = "Low" then 2 else if [Criticidad revisada] = "Informational" then 3 else [Índice] + 4),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calcular Orden",{{"Criticidad revisada orden", Int64.Type}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado",null,"Sin asignar",Replacer.ReplaceValue,{"Criticidad revisada"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Valor reemplazado",{{"Índice", "idCriticidadRevisada"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Table
+

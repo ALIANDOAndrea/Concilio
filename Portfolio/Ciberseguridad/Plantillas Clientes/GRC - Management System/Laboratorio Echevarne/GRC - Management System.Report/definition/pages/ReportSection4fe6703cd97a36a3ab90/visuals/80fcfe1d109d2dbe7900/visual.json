@@ -1,0 +1,426 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "80fcfe1d109d2dbe7900",
+  "position": {
+    "x": 165.0807387764967,
+    "y": 68.171153740818283,
+    "z": 1000,
+    "height": 471.54443630522451,
+    "width": 636.59989558936832,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "radarChartE89D21F3E4E64221B79113B5015EA81B",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_CMM Plan SNSF Summary"
+                    }
+                  },
+                  "Property": "DOMAIN"
+                }
+              },
+              "queryRef": "CMM Plan SNSF Summary.DOMAIN",
+              "nativeQueryRef": "DOMAIN"
+            }
+          ]
+        },
+        "measure": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_CMM Plan SNSF Summary"
+                        }
+                      },
+                      "Property": "CMM OBJECTIVE"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(CMM Plan SNSF Summary.CMM OBJECTIVE)",
+              "nativeQueryRef": "CMM OBJECTIVE1",
+              "displayName": "CMM OBJECTIVE"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_CMM Plan SNSF Summary"
+                        }
+                      },
+                      "Property": "CURRENT CMM"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(CMM Plan SNSF Summary.CURRENT CMM)",
+              "nativeQueryRef": "CURRENT CMM",
+              "displayName": "CURRENT CMM"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_CMM Plan SNSF Summary"
+                        }
+                      },
+                      "Property": "INITIAL CMM"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(CMM Plan SNSF Summary.INITIAL CMM)",
+              "nativeQueryRef": "INITIAL CMM",
+              "displayName": "INITIAL CMM"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "fact_CMM Plan SNSF Summary"
+                      }
+                    },
+                    "Property": "CMM OBJECTIVE"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "license": [
+        {
+          "properties": {
+            "appSourceLicense": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "enabletheme": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#118dff'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CMM Plan SNSF Summary.CURRENT CMM)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ED6E6C'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CMM Plan SNSF Summary.INITIAL CMM)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CMM Plan SNSF Summary.CMM OBJECTIVE)"
+          }
+        }
+      ],
+      "datalabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "numberformat": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "miscellaneous": [
+        {
+          "properties": {
+            "enableFooter": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "enableCustomTheme": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "summaryTable": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "xaxis": [
+        {
+          "properties": {
+            "autoAxisMinMax": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "xWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "axisLineWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "valueAxisfontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "valueAxisfontcolor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "chartOptions": [
+        {
+          "properties": {
+            "radarChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'radar'"
+                }
+              }
+            },
+            "conditionalFormattingLegend": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "seriesType": [
+        {
+          "properties": {
+            "seriesTypeChart": {
+              "expr": {
+                "Literal": {
+                  "Value": "'area'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CMM Plan SNSF Summary.INITIAL CMM)"
+          }
+        },
+        {
+          "properties": {
+            "seriesTypeChart": {
+              "expr": {
+                "Literal": {
+                  "Value": "'area'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CMM Plan SNSF Summary.CURRENT CMM)"
+          }
+        },
+        {
+          "properties": {
+            "seriesTypeChart": {
+              "expr": {
+                "Literal": {
+                  "Value": "'area'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CMM Plan SNSF Summary.CMM OBJECTIVE)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CMM PLAN SNSF: 2022'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "b619917a460ed2e751a2"
+}

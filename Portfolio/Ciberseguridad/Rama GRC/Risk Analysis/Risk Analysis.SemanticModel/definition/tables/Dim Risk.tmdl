@@ -1,0 +1,27 @@
+table 'Dim Risk'
+	lineageTag: e3632102-2e47-423c-82ad-a41e6b1c8e82
+
+	column 'Id Risk'
+		dataType: string
+		lineageTag: 5eb37f8c-5164-411e-ba84-5be814c5470c
+		summarizeBy: none
+		sourceColumn: Id Risk
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Risk' = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = #"Risk Matrix",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"ID"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"ID", "Id Risk"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

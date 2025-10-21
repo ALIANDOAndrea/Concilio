@@ -1,0 +1,722 @@
+table Medidas
+	excludeFromModelRefresh
+	lineageTag: 0955eb30-9f47-4282-be85-07ddd5232241
+
+	measure 'Recomendaciones emitidas' = COUNTROWS('Recomendaciones Auditoria')
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 5d2b30b6-a9b6-4bfa-bed6-f577684a419b
+
+	measure 'Recomendaciones en curso MEDIA' = ```
+			
+			CALCULATE(
+			    [Recomendaciones emitidas], 
+			    'Recomendaciones Auditoria'[Estado]="EN CURSO",
+			    Prioridad[Prioridad]="Media"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 74b63813-6e21-49f2-8119-8f08ad45b965
+
+	measure 'Recomendaciones en curso + 1año' = ```
+			
+			CALCULATE(
+			    [Recomendaciones emitidas],
+			    'Recomendaciones Auditoria'[Estado]= "EN CURSO", 
+			    'Recomendaciones Auditoria'[años de antigüedad]>=12
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 58925e8c-bc25-4d66-b090-df8dcb7e3263
+
+	measure '% Recomendaciones en curso con mas de 1 año de antigüedad' =
+			
+			DIVIDE(
+			    [Recomendaciones en curso + 1año],
+			    [Recomendaciones en curso TOTAL],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Auditoria
+		lineageTag: ce52d455-276e-40eb-8c39-3243b74ef8f3
+
+		changedProperty = FormatString
+
+	measure 'Recomendaciones cerradas' =
+			
+			CALCULATE(
+			    [Recomendaciones emitidas],
+			    USERELATIONSHIP(Calendario[Date],'Recomendaciones Auditoria'[Fecha Cierre])
+			)
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: bbc418e9-0aa7-407c-a833-6a299f40a798
+
+	measure 'Debilidades técnicas emitidas' = COUNTROWS('Revisiones Tecnicas')
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 9734b31f-f8b7-456e-b422-e2a0ac395367
+
+	measure 'Debilidades técnicas en curso' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas emitidas], 
+			    'Revisiones Tecnicas'[Estado]="Abierto"
+			)
+			```
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 33522a64-850e-4688-af73-ccee8caf0503
+
+	measure 'Debilidades técnicas en curso + 1 año' = CALCULATE([Debilidades técnicas en curso], 'Revisiones Tecnicas'[> un año abierta]="Sí")
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: c3d707f9-c48c-431b-a75d-2019f1041e29
+
+	measure '% Debilidades en curso + 1año' =
+			
+			DIVIDE(
+			    [Debilidades técnicas en curso + 1 año],
+			    [Debilidades técnicas en curso],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Debilidades técnicas
+		lineageTag: 1a449e9f-f644-4478-88c0-02009ce9e1c3
+
+		changedProperty = FormatString
+
+	measure 'Nombre informe' = "Seguimiento de Recomendaciones de Auditorias y Debilidades Técnicas"
+		displayFolder: Auxiliares
+		lineageTag: 04ed39c1-9746-40d7-9881-d1af0661ad1c
+
+	measure 'Debilidades técnicas cerradas' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas emitidas], 
+			    'Revisiones Tecnicas'[Estado]="Finalizado",
+			    USERELATIONSHIP(Calendario[Date], 'Revisiones Tecnicas'[Fecha de fin])
+			)
+			```
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 8fdda427-3d81-4e3b-a784-69002239225a
+
+	measure 'Debilidades Fuera de Plazo' =
+			
+			CALCULATE(
+			    [Debilidades técnicas emitidas],
+			    'Revisiones Tecnicas'[Estado2]="Fuera de plazo"
+			)
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 83ba40e1-79a8-4786-97b8-d9307cec24b2
+
+	measure 'Color Prioridad Auditoria' =
+			
+			VAR __criticidad = SELECTEDVALUE('Recomendaciones Auditoria en curso orden semaforo'[Prioridad])
+			RETURN
+			SWITCH(
+			    __criticidad,
+			    "Baja", "#437D79",
+			    "Media", "#D9B300",
+			    "Alta", "#D64550",
+			    "#0D6ABF"
+			)
+		displayFolder: Auxiliares
+		lineageTag: 194ff2eb-9d87-4b63-99f2-46aae4bb2080
+
+	measure 'Color Semaforo' =
+			
+			VAR estadoIndicador = SELECTEDVALUE('Recomendaciones Auditoria'[Semáforo])
+			RETURN
+			SWITCH(
+			    estadoIndicador,
+			    "Verde", "#437D79",
+			    "Amarillo", "#D9B300",
+			    "Rojo", "#D64550",
+			    "#0D6ABF"
+			)
+		displayFolder: Auxiliares
+		lineageTag: b32a94ff-53da-4f6e-9f5b-6bcec0f62286
+
+	measure 'Recomendaciones emitidas (nb)' = [Recomendaciones emitidas]+0
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 7fb08bf8-6690-440f-a7d8-6d692b1c693f
+
+	measure 'Recomendaciones cerradas (nb)' = [Recomendaciones cerradas]+0
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 59a61dc3-184d-4aaa-a471-0b8e7c6ba2d9
+
+	measure 'Recomendaciones auditoria' = COUNTROWS('Revisiones Tecnicas')
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 7831ddfa-0d72-4190-a86e-8e8584b8e197
+
+	measure 'Recomendaciones auditoria fecha implantación' = CALCULATE([Recomendaciones auditoria], USERELATIONSHIP(Calendario[Date],'Recomendaciones Auditoria'[Fecha Implantación Actual]))
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: b1a63ff1-45fb-4f1a-969e-d90b4e03479a
+
+	measure 'id fecha implactacion' = ```
+			
+			CALCULATE(
+			    SELECTEDVALUE('Recomendaciones Auditoria'[Id2]), 
+			    USERELATIONSHIP(Calendario[Date],
+			    'Recomendaciones Auditoria'[Fecha Implantación Actual])
+			)
+			```
+		formatString: 0
+		displayFolder: Auxiliares
+		lineageTag: 16d4b795-3018-43d3-8098-aff1f118000b
+
+	measure 'ID Recomendacion auditoria seleccionado' = SELECTEDVALUE('Recomendaciones Auditoria'[Id2])
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 0e693a33-a2a4-4376-9234-79a50a1e8883
+
+	measure 'Url seleccionado' = SELECTEDVALUE('Recomendaciones Auditoria'[Id])
+		displayFolder: Auditoria
+		lineageTag: 5985fd23-b3b9-498a-a05d-4dee680a66db
+
+	measure 'Color Prioridad Recomendaciones Auditoria' =
+			
+			VAR __criticidad = SELECTEDVALUE('Recomendaciones Auditoria'[Prioridad])
+			RETURN
+			SWITCH(
+			    __criticidad,
+			    "Baja", "#437D79",
+			    "Media", "#D9B300",
+			    "Alta", "#D64550",
+			    "#0D6ABF"
+			)
+		displayFolder: Auxiliares
+		lineageTag: 018b991b-9295-4eb4-be53-01441e184793
+
+	measure 'Color blanco' = "#FFFFFF"
+		displayFolder: Auxiliares
+		lineageTag: 6573525d-48df-467d-bef4-da75c00ed8dc
+
+	measure 'Color criticidad' =
+			
+			VAR __criticidad = SELECTEDVALUE('Criticidad'[Criticidad])
+			RETURN
+			SWITCH(
+			    __criticidad,
+			    "Bajo", "#437D79",
+			    "Medio", "#D9B300",
+			    "Alto", "#D64550",
+			    "Crítico", "#A22118",
+			    "#0D6ABF"
+			)
+		displayFolder: Auxiliares
+		lineageTag: 4aa51da6-66b7-4000-bc15-992cafdc9ce2
+
+	measure 'Debilidades técnicas en curso Crítico' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas emitidas], 
+			    'Revisiones Tecnicas'[Estado]="Abierto", 
+			    Criticidad[Criticidad]="Crítico"
+			)
+			```
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 50b2ca16-11ae-4682-99f5-2702e2f97ecd
+
+	measure 'Debilidades técnicas en curso Alto' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas emitidas], 
+			    'Revisiones Tecnicas'[Estado]="Abierto", 
+			    Criticidad[Criticidad]="Alto")
+			```
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 7c95b9fc-9fbf-4d9f-9f7c-8ed6e9260e22
+
+	measure 'Debilidades técnicas en curso Medio' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas emitidas], 
+			    'Revisiones Tecnicas'[Estado]="Abierto", 
+			    Criticidad[Criticidad]="Medio"
+			)
+			```
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: b3d4b05e-da68-4235-b9ea-45a6ae3dac15
+
+	measure 'Debilidades técnicas en curso Bajo' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas emitidas], 
+			    'Revisiones Tecnicas'[Estado]="Abierto", 
+			    Criticidad[Criticidad]="Bajo"
+			)
+			```
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 0e0ea938-f63e-466e-b7fd-5d74e327c5b4
+
+	measure 'Debilidades técnicas en curso Total' = CALCULATE([Debilidades técnicas emitidas], 'Revisiones Tecnicas'[Estado]="Abierto")
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: de12bfe0-f163-417a-9152-6b2a7cfdbb54
+
+	measure 'Revisiones tecnicas auditoria' = SUM('Historico indicadores Rev Tecnicas'[Valor])
+		formatString: 0
+		displayFolder: Revisiones técnicas
+		lineageTag: 57ee2f05-d2b2-43af-b9a8-eab9d797ecde
+
+	measure 'Revisiones tecnicas audit Crítico' =
+			
+			CALCULATE(
+			    [Indicador],
+			    Indicadores[Codigo Indicador] = "DEB03",
+			    Criticidad[Criticidad]="Crítico"
+			)
+		formatString: 0
+		displayFolder: Revisiones técnicas
+		lineageTag: 2de91011-d0b3-4fe9-8ef0-b806ca6937c2
+
+	measure 'Revisiones tecnicas audit Alto' =
+			
+			CALCULATE(
+			    [Indicador],
+			    Indicadores[Codigo Indicador] = "DEB03",
+			    Criticidad[Criticidad]="Alto"
+			)
+		formatString: 0
+		displayFolder: Revisiones técnicas
+		lineageTag: dc8c2015-3500-4a60-8cc1-4aa14a027318
+
+		changedProperty = IsHidden
+
+	measure 'Revisiones tecnicas audit Medio' =
+			
+			CALCULATE(
+			    [Indicador],
+			    Indicadores[Codigo Indicador] = "DEB03",
+			    Criticidad[Criticidad]="Medio"
+			)
+		formatString: 0
+		displayFolder: Revisiones técnicas
+		lineageTag: 1cfbf92a-3387-49a5-abcb-99171f2a7a78
+
+	measure 'Revisiones tecnicas audit Bajo' =
+			
+			CALCULATE(
+			    [Indicador],
+			    Indicadores[Codigo Indicador] = "DEB03",
+			    Criticidad[Criticidad]="Bajo"
+			)
+		formatString: 0
+		displayFolder: Revisiones técnicas
+		lineageTag: 2561bd3f-f3c5-456d-a556-e76eacddc4bc
+
+	measure 'Revisiones tecnicas audit Total' =
+			
+			CALCULATE(
+			    [Indicador],
+			    Indicadores[Codigo Indicador] = "DEB03"
+			)
+		formatString: 0
+		displayFolder: Revisiones técnicas
+		lineageTag: 5c211d81-1bbf-4d0b-bf4a-c70fa3df7192
+
+	measure 'Color Semaforo anexo' =
+			
+			VAR estadoIndicador = SELECTEDVALUE('Recomendaciones Auditoria en curso orden semaforo'[Semáforo])
+			RETURN
+			SWITCH(
+			    estadoIndicador,
+			    "Verde", "#437D79",
+			    "Amarillo", "#D9B300",
+			    "Rojo", "#D64550",
+			    "#0D6ABF"
+			)
+		displayFolder: Auxiliares
+		lineageTag: 7431c53a-65ab-4b0c-a059-aa63991baea7
+
+	measure '% Recomendaciones en curso con mas de 1 año de antigüedad no blank' =
+			
+			DIVIDE(
+			    [Recomendaciones en curso + 1año],
+			    [Recomendaciones en curso TOTAL],
+			    0
+			)+0
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Auditoria
+		lineageTag: a2258131-63b2-41af-a22f-181e2c107077
+
+		changedProperty = FormatString
+
+	measure 'Historico indicadores Rec Auditoria' = SUM('Historico indicadores Rec Auditoria'[Valor])
+		formatString: 0
+		displayFolder: Indicadores
+		lineageTag: c8f2a866-18cd-4183-aeda-c9744fd8d226
+
+	measure 'Mes del informe (Mes año)' = SELECTEDVALUE('Fecha Referencia Auditoria'[Fecha referencia Mes-año])
+		displayFolder: Auxiliares
+		lineageTag: 071ab36a-a013-42cf-879f-11fc3f429887
+
+	measure 'Debilidades técnicas Emitidas (nb)' = [Debilidades técnicas emitidas]+0
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 27d7c4fe-a4d2-444f-a378-6f0afe7c2687
+
+	measure 'Indicador actual' =
+			
+			VAR mesInforme = MIN(Calendario[Mes num informe])
+			RETURN
+			SWITCH(
+			    SELECTEDVALUE(Indicadores[Codigo Indicador]),
+			    "AUD01",[Recomendaciones emitidas],
+			    "AUD02",[Recomendaciones cerradas],
+			    "AUD03",CALCULATE([Recomendaciones en curso TOTAL], REMOVEFILTERS(Calendario)),
+			    "AUD04",CALCULATE([Recomendaciones emitidas],REMOVEFILTERS(Criticidad)),
+			    "AUD05",CALCULATE([Recomendaciones cerradas],REMOVEFILTERS(Criticidad)),
+			    "AUD06",CALCULATE([Recomendaciones en curso TOTAL], REMOVEFILTERS(Calendario)),
+			    "AUD07",CALCULATE([Recomendaciones en curso fuera de plazo], REMOVEFILTERS(Calendario)),
+			    "AUD08",CALCULATE([Recomendaciones en curso sin plan de acción], REMOVEFILTERS(Calendario)),
+			    "AUD09",CALCULATE([Recomendaciones en curso sin responsable], REMOVEFILTERS(Calendario)),
+			    "DEB01",[Debilidades técnicas emitidas],
+			    "DEB02",[Debilidades técnicas cerradas],
+			    "DEB03",CALCULATE([Debilidades técnicas en curso],REMOVEFILTERS(Calendario)),
+			    "DEB04",BLANK(),
+			    "DEB05",BLANK(),
+			    "DEB06",CALCULATE([Debilidades técnicas en curso],REMOVEFILTERS(Calendario)),
+			    "DEB07",CALCULATE([Debilidades en curso fuera de plazo],REMOVEFILTERS(Calendario)),
+			    "DEB08",CALCULATE([Debilidades en curso sin plan de acción],REMOVEFILTERS(Calendario))
+			)
+		formatString: 0
+		displayFolder: Indicadores
+		lineageTag: 2eaff711-4161-406f-aee0-424189d790b0
+
+	measure 'Indicador histórico' =
+			
+			IF(
+			    HASONEVALUE(Indicadores[Codigo Indicador]),
+			    SUM('Histórico indicadores Total'[Valor])
+			)
+		displayFolder: Indicadores
+		lineageTag: 0823c68f-93bd-4174-95b8-c8f41cb8c811
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Indicador =
+			
+			VAR ultimoMes = MIN(Calendario[Orden mes informe asc])
+			VAR FechaRef = 0
+			RETURN
+			SWITCH(
+			    TRUE,
+			    ultimoMes < FechaRef, [Indicador histórico],
+			    ultimoMes = FechaRef, [Indicador actual]
+			)
+		formatString: 0
+		displayFolder: Indicadores
+		lineageTag: 1b104c21-dacf-4d9c-beab-296137126658
+
+		changedProperty = FormatString
+
+	measure 'Recomendaciones en curso ALTA' = ```
+			
+			CALCULATE(
+			    [Recomendaciones emitidas]+0, 
+			    'Recomendaciones Auditoria'[Estado]="EN CURSO",
+			    Prioridad[Prioridad]="Alta"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: df93c8e9-6798-4a99-8ed7-4073d97aec90
+
+	measure 'Recomendaciones en curso BAJA' = ```
+			
+			CALCULATE(
+			    [Recomendaciones emitidas]+0, 
+			    'Recomendaciones Auditoria'[Estado]="EN CURSO",
+			    Prioridad[Prioridad]="Baja"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 43d663de-fe94-4787-a34f-941cdf3108bd
+
+	measure 'Recomendaciones en curso TOTAL' = ```
+			
+			CALCULATE(
+			    [Recomendaciones emitidas], 
+			    'Recomendaciones Auditoria'[Estado]="EN CURSO"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 1538cc43-cd5f-4624-8449-b0e77f6ebad3
+
+	measure 'Semaforo ROJO' = ```
+			
+			CALCULATE(
+			    [Recomendaciones emitidas], 
+			    'Recomendaciones Auditoria'[Semáforo]="Rojo"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 540ac600-36d9-43cc-9ce8-8df0ba8ef976
+
+	measure 'Semaforo VERDE' = ```
+			
+			CALCULATE(
+			    [Recomendaciones emitidas], 
+			    'Recomendaciones Auditoria'[Semáforo]="Verde"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: f3928ec5-eb06-41ae-b12b-a3b2b7212531
+
+	measure 'Semaforo TOTAL' =
+			
+			CALCULATE(
+			    [Recomendaciones emitidas]
+			)
+		formatString: 0
+		lineageTag: 31b8bcd7-f397-41b1-8d0e-ba618c0d802b
+
+	measure 'Semaforo AMARILLO' = ```
+			
+			CALCULATE(
+			    [Recomendaciones emitidas], 
+			    'Recomendaciones Auditoria'[Semáforo]="Amarillo"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 9cfd25c3-7dac-4fa7-812f-9bb7caa37900
+
+	measure 'Recomendaciones auditoria en curso MEDIA' = ```
+			
+			CALCULATE(
+			    [Indicador], 
+			    'Recomendaciones Auditoria'[Estado]="EN CURSO",
+			    Prioridad[Prioridad]="Media"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 89589971-d110-40a4-b6c0-f3aa4c2cade1
+
+	measure 'Recomendaciones auditoria en curso ALTA' = ```
+			
+			CALCULATE(
+			    [Indicador], 
+			    'Recomendaciones Auditoria'[Estado]="EN CURSO",
+			    Prioridad[Prioridad]="Alta",
+			    Indicadores[Codigo Indicador] = "AUD03"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 3906a156-0f9b-4176-a34f-343e94acf731
+
+	measure 'Recomendaciones auditoria en curso BAJA' = ```
+			
+			CALCULATE(
+			    [Indicador], 
+			    'Recomendaciones Auditoria'[Estado]="EN CURSO",
+			    Prioridad[Prioridad]="Baja"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 6ff2fb70-88d2-473d-b36a-1ac85f786b95
+
+	measure 'Debilidades técnicas cerradas (nb)' = [Debilidades técnicas cerradas]+0
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 5dcac020-9a07-47a2-a0ee-131502035f89
+
+	measure 'Debilidades técnicas segun fecha prevista tabla 3.5' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas emitidas], 
+			    USERELATIONSHIP(Calendario[Date],'Revisiones Tecnicas'[Fecha prevista de fin real])
+			)
+			```
+		displayFolder: Debilidades técnicas
+		lineageTag: 4378dcb1-7ce7-4979-b066-223f0718e2df
+
+	measure 'LARGO DE COLUMNA' = "0000"
+		lineageTag: 314a407a-7d8c-4eb2-9709-deb69ea26407
+
+	measure TMI = ```
+			
+			 VAR fechainicio = MIN(Calendario[Start Year tendencia mensual])
+			 return
+			 [Recomendaciones en curso TOTAL] - CALCULATE([Recomendaciones en curso TOTAL], Calendario[Date] = fechainicio, REMOVEFILTERS(Calendario))
+			```
+		formatString: 0
+		lineageTag: fe0aad97-ac4a-4e5e-898a-2cea79e5b170
+
+	measure 'Recomendaciones auditoria en curso TOTAL' = ```
+			
+			CALCULATE(
+			    [Indicador], 
+			    'Recomendaciones Auditoria'[Estado]="EN CURSO"    
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: 77145d8b-d0bb-45af-a939-9c27c47f3cb8
+
+	measure 'Recomendaciones en curso fuera de plazo' = ```
+			
+			CALCULATE(
+			    [Recomendaciones en curso TOTAL], 
+			    'Recomendaciones Auditoria'[fuera plazo o sin plan]="Fuera de plazo"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: c215bf53-1260-4edf-a086-9bd0796cef23
+
+	measure 'Recomendaciones en curso sin plan de acción' = ```
+			
+			CALCULATE(
+			    [Recomendaciones en curso TOTAL], 
+			    'Recomendaciones Auditoria'[fuera plazo o sin plan]="Sin plan de acción"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: dfd9ebb9-2d1e-4919-90da-98ad445f0b99
+
+	measure 'Recomendaciones en curso sin responsable' = ```
+			
+			CALCULATE(
+			    [Recomendaciones en curso TOTAL], 
+			    'Recomendaciones Auditoria'[Responsable]="Sin Responsable"
+			)
+			```
+		formatString: 0
+		displayFolder: Auditoria
+		lineageTag: f4d258b9-f5ae-4f4c-a115-16545107f15c
+
+	measure 'Debilidades en curso fuera de plazo' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas en curso], 
+			    'Revisiones Tecnicas'[fuera plazo o sin plan]="Fuera de plazo"
+			)+0
+			```
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: 99510e8f-98c6-48dc-84fc-b161200cc370
+
+	measure 'Debilidades en curso sin plan de acción' = ```
+			
+			CALCULATE(
+			    [Debilidades técnicas en curso], 
+			    'Revisiones Tecnicas'[fuera plazo o sin plan]="Sin plan de acción"
+			)
+			```
+		formatString: 0
+		displayFolder: Debilidades técnicas
+		lineageTag: c972f670-590e-4bb8-9612-1d6ad7ca4c72
+
+	measure 'Indicador cierre ultimo año' =
+			
+			var __anyo_referencia = YEAR(MIN('Fecha Referencia Auditoria'[Fecha informe inicio]))-1
+			var __cierre_ultimo_anyo = DATE(__anyo_referencia,12,01)
+			return
+			CALCULATE(
+			    [Indicador],
+			    Calendario[Date]=__cierre_ultimo_anyo
+			    )
+		formatString: 0
+		lineageTag: afe7665b-e829-4e27-a7de-bfa743adb95b
+
+	measure 'Indicador cierre dos años antes' = ```
+			
+			var __anyo_referencia = YEAR(MIN('Fecha Referencia Auditoria'[Fecha informe inicio]))-2
+			var __cierre_ultimo_anyo = DATE(__anyo_referencia,12,01)
+			return
+			CALCULATE(
+			    [Indicador],
+			    Calendario[Date]=__cierre_ultimo_anyo
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: e925f8a2-8f3f-4322-9b4c-a1a84b34f881
+
+	measure 'Indicador ultimo mes' =
+			
+			CALCULATE(
+			    [Indicador],
+			    PREVIOUSMONTH('Calendario'[Date])
+			    )
+		formatString: 0
+		lineageTag: 7c71b70b-0896-42a0-a5b8-525875603e91
+
+	measure 'DIF INDICADOR ULTIMO MES' =
+			
+			[Indicador actual] - [Indicador ultimo mes]
+		formatString: 0
+		lineageTag: 0ace441e-5ca9-4b54-8de1-eca722d4072f
+
+	measure 'DIF INDICADOR ULTIMO CIERRE' =
+			
+			[Indicador actual]-[Indicador cierre ultimo año]
+		formatString: 0
+		lineageTag: 9fe581c6-f953-49a1-811e-82505ff7aa55
+
+	measure 'DIF INDICADOR CIERRE DOS AÑOS ANTES' =
+			
+			[Indicador actual]-[Indicador cierre dos años antes]
+		formatString: 0
+		lineageTag: 56a31dd0-e15c-4e67-ad6d-9e460dca6143
+
+	measure 'DIF % INDICADOR ULTIMO MES' =
+			
+			([Indicador actual] - [Indicador ultimo mes]) / [Indicador ultimo mes]
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 9f738a41-e0d2-4d90-9a64-5381145110d2
+
+		changedProperty = FormatString
+
+	measure 'DIF % INDICADOR ULTIMO CIERRE' =
+			
+			([Indicador actual]-[Indicador cierre ultimo año]) / [Indicador cierre ultimo año]
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 9e60a623-e48a-415c-a9fe-b87a22b36f07
+
+		changedProperty = FormatString
+
+	measure 'DIF % INDICADOR CIERRE DOS AÑOS ANTES' =
+			
+			([Indicador actual]-[Indicador cierre dos años antes]) / [Indicador cierre dos años antes]
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: d8b7731f-4704-4fd4-b2d8-afc994ef84b3
+
+		changedProperty = FormatString
+
+	partition Medidas-00bd6470-d091-41ef-9917-5ecab20aa8cb = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,110 @@
+table Indicador
+	lineageTag: 1de2b1ba-1491-4de3-9c66-f0f0a8c1ff58
+
+	column 'Codigo indicador'
+		dataType: string
+		lineageTag: 2ff13d41-46c0-4af5-ab48-a177024a6c21
+		summarizeBy: none
+		sourceColumn: Codigo indicador
+		sortByColumn: 'Orden indicador'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre Indicador'
+		dataType: string
+		lineageTag: 86db533b-aeeb-470f-b0c7-46f77793c084
+		summarizeBy: none
+		sourceColumn: Nombre Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descripción '
+		dataType: string
+		lineageTag: 1f13e779-e76d-4f01-b11a-0fd7b80b96b0
+		summarizeBy: none
+		sourceColumn: "Descripción "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo indicador'
+		dataType: string
+		lineageTag: 97fbc2c1-8fc7-471a-a137-461ccdc6a02d
+		summarizeBy: none
+		sourceColumn: Tipo indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BAU '
+		dataType: string
+		lineageTag: a736274b-4898-4683-bc0d-c5745ce3fbf9
+		summarizeBy: none
+		sourceColumn: "BAU "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EWI '
+		dataType: string
+		lineageTag: 3243ce6d-5e70-4ce2-8dd5-0b1e1d7f9860
+		summarizeBy: none
+		sourceColumn: "EWI "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AL '
+		dataType: string
+		lineageTag: 3a636927-333a-422d-8bc1-c77ee1da8722
+		summarizeBy: none
+		sourceColumn: "AL "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: 42090291-a8f8-43cb-9a7b-760c9f5c8b87
+		summarizeBy: sum
+		sourceColumn: Orden indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre layout' = Indicador[Codigo indicador] & " - " & Indicador[Nombre Indicador]
+		lineageTag: 498b843c-1c8c-4527-8d32-6b49788e1626
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descripción Numerador'
+		dataType: string
+		lineageTag: 97193a86-1d19-47bb-bce1-a7d31239f0b0
+		summarizeBy: none
+		sourceColumn: Descripción Numerador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descripción Denominador'
+		dataType: string
+		lineageTag: f6b2d0e9-6d7c-4f50-b747-4332f68aae8c
+		summarizeBy: none
+		sourceColumn: Descripción Denominador
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicador-825290da-8f31-4972-bf66-5920a10a7cf0 = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_excel_seguimientoRAF_indicadores,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Codigo indicador", type text}, {"Nombre Indicador", type text}, {"Descripción ", type text}, {"Tipo indicador", type text}, {"BAU ", type text}, {"EWI ", type text}, {"AL ", type text}, {"Descripción Numerador", type text}, {"Descripción Denominador", type text}}),
+				    #"Texto recortado" = Table.TransformColumns(#"Tipo cambiado",{{"Codigo indicador", Text.Trim, type text}}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Texto recortado",{{"Orden indicador", Int64.Type}}),
+				    #"Texto recortado1" = Table.TransformColumns(#"Tipo cambiado1",{{"Codigo indicador", Text.Trim, type text}}),
+				    #"Texto limpio" = Table.TransformColumns(#"Texto recortado1",{{"Codigo indicador", Text.Clean, type text}})
+				in
+				    #"Texto limpio"
+
+	annotation PBI_ResultType = Table
+

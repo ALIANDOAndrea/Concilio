@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSectionf41949e97aae2ee83c28",
+  "displayName": "6. Anexos",
+  "displayOption": "FitToPage",
+  "height": 1280,
+  "width": 900,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter6af05e6cf1da9248a09b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tecnologia"
+              }
+            },
+            "Property": "Tecnologia"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Tecnologia",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Contains": {
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "t"
+                            }
+                          },
+                          "Property": "Tecnologia"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "'explorer'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "296L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

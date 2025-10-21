@@ -1,0 +1,54 @@
+expression src_excel_seguimientoRAF =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Informes%20PBI/PBI%20RAF/Seguimiento_RAF.xlsx"), null, true)
+		in
+		    Origen
+	lineageTag: bee69955-f1a9-4f88-962b-9b36366081aa
+	queryGroup: SCR
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression src_excel_seguimientoRAF_indicadores =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Informes%20PBI/PBI%20RAF/Seguimiento_RAF.xlsx"), null, true),
+		    Indicadores_Sheet = Origen{[Item="Indicadores",Kind="Sheet"]}[Data],
+		    #"Filas en blanco eliminadas" = Table.SelectRows(Indicadores_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: d7eed1c1-4084-4850-9f0b-79e268b54e3c
+	queryGroup: SCR
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression src_excel_seguimientoRAF_metricasMes =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Informes%20PBI/PBI%20RAF/Seguimiento_RAF.xlsx"), null, true),
+		    #"Metricas Mes_Sheet" = Origen{[Item="Metricas Mes",Kind="Sheet"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Metricas Mes_Sheet",{"Column1", "Column2", "Column3", "Column4", "Column5"}),
+		    #"Filas en blanco eliminadas" = Table.SelectRows(#"Otras columnas quitadas", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas en blanco eliminadas",{{"Column3", type text}}),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado",".",",",Replacer.ReplaceText,{"Column3"}),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Valor reemplazado", [PromoteAllScalars=true]),
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Valor Metrica", type number}, {"Ratio", type number}, {"Metrica Mes", type text}, {"Codigo indicador", type text}}),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"Tipo cambiado1",{"Codigo indicador", "Metrica Mes", "Valor Metrica", "Ratio"}),
+		    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Columnas reordenadas",{{"Fecha", type date}})
+		in
+		    #"Tipo cambiado2"
+	lineageTag: 62fee0be-1dc9-4f40-8bc1-db9f6fb71836
+	queryGroup: SCR
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression src_excel_seguimientoRAF_datosAuxiliares =
+		let
+		    Origen = src_excel_seguimientoRAF,
+		    #"Datos auxiliares_Sheet" = Origen{[Item="Datos auxiliares",Kind="Sheet"]}[Data]
+		in
+		    #"Datos auxiliares_Sheet"
+	lineageTag: a15897ce-152f-4270-9c31-2a4979f90b06
+	queryGroup: SCR
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

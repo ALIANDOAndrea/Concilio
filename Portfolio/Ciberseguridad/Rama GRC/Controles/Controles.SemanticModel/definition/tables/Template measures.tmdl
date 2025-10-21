@@ -1,0 +1,188 @@
+table 'Template measures'
+	excludeFromModelRefresh
+	lineageTag: 1813fa4c-f54d-4601-82e6-b43dabcdf586
+
+	measure 'Color fondo cabeceras' = "#666660"
+		displayFolder: _Config
+		lineageTag: 8fec2843-fcef-4066-9565-4c1a472932a6
+
+	measure 'Maturity AVG' = ROUND(AVERAGE('Records'[Maturity Value]),0)
+		formatString: 0
+		displayFolder: GENERAL
+		lineageTag: 1c32c549-5af4-4341-83c2-822279ec5513
+
+	measure 'Dinamic Function and Category Name' =
+			
+			VAR functionName = SELECTEDVALUE('Dim NIST'[Function Short])
+			VAR categoryName = SELECTEDVALUE('Dim NIST'[Category Short])
+			RETURN
+			    IF(
+			        HASONEVALUE('Dim NIST'[Category Short]),
+			        "Maturity Level - Controls "&functionName&", Category "&categoryName,
+			        "Select Category" )
+		displayFolder: Text
+		lineageTag: e8812ab3-e7e3-4baa-9abd-f55c530eb676
+
+	measure 'Dinamic Sub-Process Name' = ```
+			
+			VAR subprocessName = SELECTEDVALUE('Dim SOX'[Sub-Process])
+			RETURN
+			    IF(
+			        HASONEVALUE('Dim SOX'[Sub-Process]),
+			        subprocessName,
+			        "Select Sub-Process" 
+			    )
+			```
+		displayFolder: Text
+		lineageTag: 2c9f9452-a4ac-4873-af79-c0728c292d87
+
+	measure 'Controls Quantity' = DISTINCTCOUNT(Records[Master Key])
+		formatString: 0
+		displayFolder: GENERAL
+		lineageTag: d3d2d8e3-05c6-4e13-a95d-b006a27e6842
+
+	measure 'Dinamic CMMI Text' = ```
+			
+			VAR maturityAVG = [Maturity AVG]
+			VAR res = 
+			    CALCULATE(
+			        SELECTEDVALUE('Config - Maturity Level'[Maturity Level]),
+			        FILTER(
+			            'Config - Maturity Level',
+			            'Config - Maturity Level'[Value] = maturityAVG
+			        )
+			    )
+			RETURN
+			    "CMMI = "&res
+			
+			```
+		displayFolder: Text
+		lineageTag: d749a75f-fbe5-4ae6-b1c5-376f5bfce2b5
+
+	measure 'Maturity AVG Decimal' = AVERAGE('Records'[Maturity Value])
+		displayFolder: GENERAL
+		lineageTag: 18a50e10-13ea-4131-b5cd-9e355878244b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dinamic Domain Name' = ```
+			
+			VAR domainName = MAX('Dim NERC'[Domain])
+			RETURN
+			    IF(
+			        HASONEVALUE('Dim NERC'[CIP Domain]),
+			        domainName,
+			        "Select Domain" 
+			    )
+			```
+		displayFolder: Text
+		lineageTag: 2db80ad1-a6ea-4d9f-a634-a6f833dbcae4
+
+	measure 'AVG CMMi by OLIR' = ```
+			
+			VAR totalXDomain = 
+			    SUMX(
+			        SUMMARIZE(
+			            'Dim NERC',
+			            'Dim NERC'[Reference Document Element],
+			            "Total", SUM('Records'[promedio NM SoR]),
+			            "Total filas", COUNTROWS('Records')
+			        ),
+			        [Total]/[Total filas] 
+			    )
+			VAR filasXCategories =
+			    SUMX(
+			            SUMMARIZE(
+			                'Dim NERC',
+			                'Dim NERC'[CIP Domain],
+			                'Dim NERC'[Reference Document Element],
+			                "Total filas categoria", DISTINCTCOUNT('Dim NERC'[Reference Document Element])
+			            ),
+			            [Total filas categoria] 
+			        )
+			
+			RETURN
+			    DIVIDE(totalXDomain, filasXCategories)
+			
+			```
+		displayFolder: NERC
+		lineageTag: e3e43d86-10e3-40ce-ac30-4ff8217578f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Maturity Level by NIST Intersection' = ```
+			
+			VAR totalXDomain = 
+			    SUMX(
+			        SUMMARIZE(
+			            'Dim NERC',
+			            'Dim NERC'[Reference Document Element],
+			            "Total", SUM('Records'[Maturity Value]),
+			            "Total filas", COUNTROWS('Records')
+			        ),
+			        [Total]/[Total filas] 
+			    )
+			VAR filasXCategories =
+			    SUMX(
+			            SUMMARIZE(
+			                'Dim NERC',
+			                'Dim NERC'[CIP Domain],
+			                'Dim NERC'[Reference Document Element],
+			                "Total filas categoria", DISTINCTCOUNT('Dim NERC'[Reference Document Element])
+			            ),
+			            [Total filas categoria] 
+			        )
+			
+			RETURN
+			    ROUND(DIVIDE(totalXDomain, filasXCategories),0)
+			```
+		formatString: 0
+		displayFolder: NERC
+		lineageTag: e334f4bf-3ea0-42a3-bdb8-73f0ce96451f
+
+	measure 'AVG NERC Maturity Level by OLIR' = AVERAGE(Records[promedio NM SoR])
+		formatString: 0.00
+		displayFolder: NERC
+		lineageTag: 078e6ae6-22ae-4c6e-ada0-13946eeb02fc
+
+	measure 'Dinamic Category Name' = ```
+			
+			VAR categoryName = SELECTEDVALUE('Dim SWIFT'[CSCF Control Objective (2024)])
+			RETURN
+			    IF(
+			        HASONEVALUE('Dim SWIFT'[CSCF Control Objective (2024)]),
+			        categoryName,
+			        "Select Category" 
+			    )
+			```
+		displayFolder: Text
+		lineageTag: 35e3336a-aca4-4b52-b8f0-ae02d65d8e5c
+
+	measure 'MAX Maturity AVG' = AVERAGE('Config - MAX Maturity Value'[Max Maturity Value])
+		formatString: 0
+		displayFolder: GENERAL
+		lineageTag: e81fc6bb-6665-47e0-8393-feebb5781d19
+
+	measure 'NERC Radar Value' = AVERAGE('NERC - Radar'[value])
+		formatString: 0
+		displayFolder: NERC
+		lineageTag: 22c491a8-2ad3-4c2f-bcf5-b887ee119c31
+
+	measure 'NERC Radar maxValue' = ```
+			AVERAGE('NERC - Radar'[maxValue]) 
+			```
+		formatString: 0
+		displayFolder: NERC
+		lineageTag: 31442f11-07a8-4798-be25-8e6e59e93292
+
+	partition 'Template measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,985 @@
+table Medidas
+	excludeFromModelRefresh
+	lineageTag: b7b494d1-5ebe-4539-a5d4-31264ed21e43
+
+	measure 'Cantidad controles' = COUNTROWS('Cumplimiento controles') + [Controles fallidos manuales]
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: dc671616-05bf-4285-a765-ac746fdc7970
+
+		changedProperty = FormatString
+
+	measure 'Cantidad controles incumplidos' =
+			
+			CALCULATE(
+			    [Cantidad controles],
+			    'Estado control'[skControlStatus] = 0
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 30128f47-61a7-41e6-a23d-7241dfedc4e8
+
+		changedProperty = FormatString
+
+	measure 'Activos con incumplimientos' =
+			
+			CALCULATE(
+			    [Activos con controles],
+			    'Estado control'[skControlStatus] = 0
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: f03be0f2-6973-4759-809d-e67edc3e4b33
+
+		changedProperty = FormatString
+
+	measure Activos = COUNTROWS('Activo')
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 273365ae-8bee-4085-a2e7-a529e36b02ef
+
+		changedProperty = FormatString
+
+	measure 'Activos con controles' = DISTINCTCOUNT('Cumplimiento controles'[host_id])
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 15477b7f-627e-4136-b22a-b2507db92f28
+
+		changedProperty = FormatString
+
+	measure 'Activos con incumplimientos > 30 dias' =
+			
+			CALCULATE(
+			    [Activos con incumplimientos],
+			    'Cumplimiento controles'[Dias antigüedad] > 30 || ISBLANK('Cumplimiento controles'[Dias antigüedad])
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 67383db2-0045-46a5-be6f-ee015fd67809
+
+		changedProperty = FormatString
+
+	measure 'Activos con incumplimientos > 50 dias' =
+			
+			CALCULATE(
+			    [Activos con incumplimientos],
+			    'Cumplimiento controles'[Dias antigüedad] > 50
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: c77c7800-38d4-4edd-9f7b-5f79ce99d002
+
+		changedProperty = FormatString
+
+	measure '% Activos con controles' = DIVIDE( [Activos con controles], [Activos])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: 075a083d-16ba-4498-9f68-43c0d9ca1ee3
+
+	measure '% Activos con incumplimientos' =
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'))
+			RETURN DIVIDE([Activos con incumplimientos], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: 4910105a-72d4-4a1f-bcb6-c4e96d76d8c4
+
+	measure '% Activos con incumplimientos > 30 dias' =
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'))
+			RETURN DIVIDE([Activos con incumplimientos > 30 dias], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: cf7957b8-ca26-464b-9a31-ab0c64e4fa53
+
+	measure '% Activos con incumplimientos > 50 dias' =
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'))
+			RETURN DIVIDE([Activos con incumplimientos > 50 dias], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: 2c9d9bc1-6f85-459f-94ab-9d19826e28ac
+
+	measure 'Cantidad controles incumplidos >30 días' =
+			
+			CALCULATE(
+			    [Cantidad controles incumplidos],
+			    'Cumplimiento controles'[Dias antigüedad] > 30
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 931c5655-8107-4ebb-bccb-7b084bfaa048
+
+		changedProperty = FormatString
+
+	measure 'Activos sin controles' =
+			
+			CALCULATE(
+			    [Activos],
+			    FILTER(
+			        'Activo',
+			        ISBLANK([Cantidad controles])
+			    )
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: ed10e69a-dbc9-4bf5-ad80-19d171249126
+
+		changedProperty = FormatString
+
+	measure '% Cumplimiento controles' =
+			
+			VAR total = CALCULATE( [Cantidad controles], REMOVEFILTERS('Estado control'))
+			RETURN DIVIDE( [Cantidad controles cumplidos], total)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Controles
+		lineageTag: 0ff57578-48ac-414b-be32-d08eabcf4da6
+
+	measure 'Cantidad controles cumplidos' =
+			
+			CALCULATE(
+			    [Cantidad controles],
+			    'Estado control'[skControlStatus] = 1
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: ed2555ae-6b58-48ab-b22d-7e9c8714ba87
+
+		changedProperty = FormatString
+
+	measure 'Activos con controles > %Cumplimiento treshold' =
+			
+			CALCULATE(
+			    [Activos con controles],
+			    FILTER(
+			        'Activo',
+			        [% Cumplimiento controles] >= [Valor % Cumplimiento treshold]
+			    )
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: bbfce074-43ea-461e-8bf3-61fb697665b1
+
+		changedProperty = FormatString
+
+	measure 'Activos con controles < %Cumplimiento treshold' =
+			
+			CALCULATE(
+			    [Activos con controles],
+			    FILTER(
+			        'Activo',
+			        [% Cumplimiento controles] < [Valor % Cumplimiento treshold]
+			    )
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 9da339db-e11a-4c90-a702-25c1a316f369
+
+		changedProperty = FormatString
+
+	measure 'Activos con incumplimientos < 30 dias' =
+			
+			CALCULATE(
+			    [Activos con incumplimientos],
+			    'Cumplimiento controles'[Dias antigüedad] <= 30 && NOT ISBLANK('Cumplimiento controles'[Dias antigüedad])
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: c087f101-e4b3-43c2-8997-ad79108148af
+
+		changedProperty = FormatString
+
+	measure 'Cantidad controles incumplidos 30 días o menos' =
+			
+			CALCULATE(
+			    [Cantidad controles incumplidos],
+			    'Cumplimiento controles'[Dias antigüedad] <= 30
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: eed67d38-a3da-412a-b15b-8255528a4bd5
+
+		changedProperty = FormatString
+
+	measure 'Cantidad controles plazo solución incumplidos' = ```
+			
+			VAR _criticidad = SELECTEDVALUE('Criticidad'[Criticidad])
+			var plazoDias = 
+			SWITCH(
+			   _criticidad,
+			    "Baja", 90,
+			    "Media", 60,
+			    "Alta", 30,
+			    "Crítica", 30
+			)
+			RETURN
+			CALCULATE(
+			    [Cantidad controles incumplidos],
+			    'Cumplimiento controles'[Dias antigüedad] > plazoDias
+			)
+			```
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 94356257-95d0-47f5-b563-f9d8fab457d2
+
+		changedProperty = FormatString
+
+	measure 'Activos ultimo escaneo > 30 días' =
+			
+			CALCULATE(
+			    [Activos con controles],
+			    'Cumplimiento controles'[Días ultimo escaneo] > 30 || ISBLANK('Cumplimiento controles'[Días ultimo escaneo])
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 9d360a82-0861-4516-b959-65bde8aefa58
+
+		changedProperty = FormatString
+
+	measure '% Activos ultimo escaneo > 30' =
+			
+			VAR total = CALCULATE([Activos con controles], REMOVEFILTERS('Cumplimiento controles'[Días ultimo escaneo]))
+			RETURN DIVIDE([Activos ultimo escaneo > 30 días], total)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: 1abd5aab-806f-4342-9621-1b850e517e00
+
+	measure 'Activos con incumplimientos críticos' =
+			
+			CALCULATE(
+			    [Activos con incumplimientos],
+			    Criticidad[Criticidad] = "Crítica"
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 18207008-5a6f-4e0f-9bbc-00eea35b6150
+
+		changedProperty = FormatString
+
+	measure 'Activos con incumplimientos críticos > 30 días' = ```
+			
+			CALCULATE(
+			    [Activos con incumplimientos > 30 dias], 
+			    Criticidad[Criticidad] = "Crítica"
+			)
+			```
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: efb9d60a-a48a-46b3-b5ef-015eaeb86443
+
+		changedProperty = FormatString
+
+	measure 'Activos con incumplimientos críticos > 50 días' = ```
+			
+			CALCULATE(
+			    [Activos con incumplimientos > 50 dias], 
+			    Criticidad[Criticidad] = "Crítica"
+			)
+			```
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 5355f08b-e0d2-4536-ad87-3afc494c4294
+
+		changedProperty = FormatString
+
+	measure '% Activos con incumplimientos críticos > 30 dias' = ```
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'),REMOVEFILTERS('Criticidad'))
+			RETURN 
+			DIVIDE(
+			    [Activos con incumplimientos críticos > 30 días], 
+			    totalPorEstado
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: 60baa1ce-6534-462e-9eb0-f9c539a8db8a
+
+	measure '% Activos con incumplimientos críticos > 50 dias' =
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'),REMOVEFILTERS('Criticidad'))
+			RETURN DIVIDE([Activos con incumplimientos críticos > 50 días], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: 0d5fd434-b62d-4e1c-b025-177ac9fd98f9
+
+	measure '% Activos con incumplimientos críticos' =
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'),REMOVEFILTERS('Criticidad'))
+			RETURN DIVIDE([Activos con incumplimientos críticos], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: b03a88f9-9a94-4800-8965-785340f8e958
+
+	measure 'Activos sin incumplimientos' =
+			
+			CALCULATE(
+			    [Activos con controles],
+			    FILTER(
+			        'Activo',
+			        ISBLANK([Cantidad controles incumplidos])
+			    )
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 3682c45a-e386-4f8a-b5b8-4d462d226439
+
+		changedProperty = FormatString
+
+	measure 'Activos con incumplimientos altos > 30 días' = ```
+			
+			CALCULATE(
+			    [Activos con incumplimientos > 30 dias], 
+			    Criticidad[Criticidad] = "Alta"
+			)
+			```
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 22551633-a68c-4e89-a74a-fa2881610c11
+
+		changedProperty = FormatString
+
+	measure '% Activos con incumplimientos altos > 30 dias' =
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'),REMOVEFILTERS('Criticidad'))
+			RETURN DIVIDE([Activos con incumplimientos altos > 30 días], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: e6d3744b-6eaa-4c60-93bc-058a9e7d3875
+
+	measure 'Activos con incumplimientos altos > 50 días' = ```
+			
+			CALCULATE(
+			    [Activos con incumplimientos > 50 dias], 
+			    Criticidad[Criticidad] = "Alta"
+			)
+			```
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 8e427d18-9afe-4cda-be59-8dde653758dd
+
+		changedProperty = FormatString
+
+	measure '% Activos con incumplimientos altos > 50 dias' =
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'),REMOVEFILTERS('Criticidad'))
+			RETURN DIVIDE([Activos con incumplimientos altos > 50 días], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: 3f9e896e-774f-480b-b01c-7bc4117107f8
+
+	measure 'Activos con incumplimientos altos' =
+			
+			CALCULATE(
+			    [Activos con incumplimientos],
+			    Criticidad[Criticidad] = "Alta"
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: 3425ca70-9803-4906-b701-c5b8013f5e26
+
+		changedProperty = FormatString
+
+	measure '% Activos con incumplimientos altos' =
+			
+			VAR totalPorEstado = CALCULATE([Activos con controles], REMOVEFILTERS('Estado control'),REMOVEFILTERS('Criticidad'))
+			RETURN DIVIDE([Activos con incumplimientos altos], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos
+		lineageTag: 13a331b8-6afc-4314-a47f-7e80c95910ca
+
+	measure 64 = 64
+		formatString: 0
+		displayFolder: Auxiliares
+		lineageTag: ea588593-bc25-416e-bbe1-27ddf0a3a556
+
+	measure 'Activos con incumplimientos críticos y altos' =
+			
+			CALCULATE(
+			    [Activos con incumplimientos],
+			    Criticidad[Criticidad] in {"Alta","Crítica"}
+			)
+		formatString: #,0
+		displayFolder: Activos
+		lineageTag: f913c1b1-662a-4fbd-92ce-58e68bce9f29
+
+		changedProperty = FormatString
+
+	measure '% Incumplimiento controles' =
+			
+			VAR totalActual = CALCULATE( [Cantidad controles], REMOVEFILTERS('Estado control'))
+			Var valorActual = DIVIDE( [Cantidad controles incumplidos], totalActual)
+			RETURN valorActual
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Controles
+		lineageTag: 932b7f6c-7cde-41b3-b730-110d21c1b61a
+
+	measure 'Cantidad controles críticos' =
+			
+			CALCULATE(
+			    [Cantidad controles],
+			    Criticidad[Criticidad] = "Crítica"
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: abca9552-1904-4027-841c-05f0a9b59d19
+
+		changedProperty = FormatString
+
+	measure 'Cantidad controles altos' =
+			
+			CALCULATE(
+			    [Cantidad controles],
+			    Criticidad[Criticidad] = "Alta"
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 8b7346c4-d4df-4f76-997b-e2dd7f02dfa9
+
+		changedProperty = FormatString
+
+	measure 'Cantidad controles incumplidos críticos' =
+			
+			CALCULATE(
+			    [Cantidad controles incumplidos],
+			    Criticidad[Criticidad] = "Crítica"
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: fb17f435-7968-48ba-b1e1-d653a4ed2d66
+
+		changedProperty = FormatString
+
+	measure 'Cantidad controles incumplidos altos' =
+			
+			CALCULATE(
+			    [Cantidad controles incumplidos],
+			    Criticidad[Criticidad] = "Alta"
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 921cddd4-6854-4f38-a902-85906be30286
+
+		changedProperty = FormatString
+
+	measure '% Controles con incumplimientos altos' =
+			
+			VAR totalPorEstado = CALCULATE([Cantidad controles altos], REMOVEFILTERS('Estado control'),REMOVEFILTERS(Criticidad))
+			RETURN DIVIDE([Cantidad controles incumplidos altos], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Controles
+		lineageTag: c72550f6-e555-4159-b8a8-e093784abb12
+
+		changedProperty = FormatString
+
+	measure 'Controles con incumplimientos > 30 dias' =
+			
+			CALCULATE(
+			    [Cantidad controles incumplidos],
+			    'Cumplimiento controles'[Dias antigüedad] > 30
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 65842e33-84d4-411c-8100-181c88666e33
+
+		changedProperty = FormatString
+
+	measure 'Controles con incumplimientos > 50 dias' =
+			
+			CALCULATE(
+			    [Cantidad controles incumplidos],
+			    'Cumplimiento controles'[Dias antigüedad] > 50
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 33a3cc33-4e67-4484-a75c-91b15f22b21a
+
+		changedProperty = FormatString
+
+	measure 'Controles con incumplimientos altos > 30 días' = ```
+			
+			CALCULATE(
+			    [Controles con incumplimientos > 30 dias], 
+			    Criticidad[Criticidad] = "Alta"
+			)
+			```
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 3d5cb850-5f56-485b-b82c-501a3d64aed4
+
+		changedProperty = FormatString
+
+	measure 'Controles con incumplimientos altos > 50 días' = ```
+			
+			CALCULATE(
+			    [Controles con incumplimientos > 50 dias], 
+			    Criticidad[Criticidad] = "Alta"
+			)
+			```
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: dd009e6d-0b29-4f55-8bec-4ed062cc75c0
+
+		changedProperty = FormatString
+
+	measure 'Controles con incumplimientos críticos > 30 días' = ```
+			
+			CALCULATE(
+			    [Controles con incumplimientos > 30 dias], 
+			    Criticidad[Criticidad] = "Crítica"
+			)
+			```
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: e731b057-1e0f-471b-a06b-f62c0a3eca43
+
+		changedProperty = FormatString
+
+	measure '% Controles con incumplimientos altos > 30 dias' =
+			
+			VAR totalPorEstado = CALCULATE([Cantidad controles incumplidos altos], REMOVEFILTERS('Estado control'),REMOVEFILTERS(Criticidad))
+			RETURN DIVIDE([Controles con incumplimientos altos > 30 días], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Controles
+		lineageTag: 186e3e31-6522-4c9b-8228-100ac953d6c5
+
+	measure '% Controles con incumplimientos altos > 50 dias' =
+			
+			VAR totalPorEstado = CALCULATE([Cantidad controles incumplidos altos], REMOVEFILTERS('Estado control'),REMOVEFILTERS(Criticidad))
+			RETURN DIVIDE([Controles con incumplimientos altos > 50 días], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Controles
+		lineageTag: c29fd979-1857-4525-8a7d-49b3cb4eedec
+
+	measure '% Controles con incumplimientos críticos' =
+			
+			VAR totalPorEstado = CALCULATE([Cantidad controles críticos], REMOVEFILTERS('Estado control'),REMOVEFILTERS(Criticidad))
+			RETURN DIVIDE([Cantidad controles incumplidos críticos], totalPorEstado)
+		displayFolder: Controles
+		lineageTag: c9d20cb6-a346-4b7e-bb48-897136e59d41
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Controles con incumplimientos críticos > 30 dias' =
+			
+			VAR totalPorEstado = CALCULATE([Cantidad controles incumplidos críticos], REMOVEFILTERS('Estado control'),REMOVEFILTERS(Criticidad))
+			RETURN DIVIDE([Controles con incumplimientos críticos > 30 días], totalPorEstado)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Controles
+		lineageTag: 65c931f0-a834-42eb-b9dd-b885e371b92a
+
+	measure 'Instancias en activos con controles' =
+			
+			VAR activos = CALCULATETABLE(FILTER(Activo, not ISBLANK([Cantidad controles])))
+			RETURN
+			SUMX(
+			    activos,
+			    CALCULATE(DISTINCTCOUNT('Cumplimiento controles'[instance]))
+			)
+		formatString: #,0
+		displayFolder: Instancias
+		lineageTag: 7a443a56-2b8c-4ecb-b053-017deee8bf77
+
+		changedProperty = FormatString
+
+	measure 'Instancias con incumplimientos J' =
+			
+			CALCULATE(
+			    [Instancias con controles J],
+			    'Estado control'[skControlStatus] = 0
+			)
+		formatString: 0
+		displayFolder: Instancias
+		lineageTag: 82ec9f79-c36a-4d46-b142-8aebe7586ed7
+
+	measure 'Instancias en activos con incumplimientos J' =
+			
+			VAR activos = CALCULATETABLE(FILTER(Activo, not ISBLANK([Activos con incumplimientos])))
+			RETURN
+			SUMX(
+			    activos,
+			    CALCULATE(DISTINCTCOUNT('Cumplimiento controles'[instance]))
+			)
+		formatString: #,0
+		displayFolder: Instancias
+		lineageTag: 77c9b318-8a50-4574-abcf-379dd432673c
+
+		changedProperty = FormatString
+
+	measure 'Instancias con controles J' = DISTINCTCOUNT('Cumplimiento controles'[host_id]) && DISTINCTCOUNT('Cumplimiento controles'[instance])
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Instancias
+		lineageTag: 6b11b67c-1d76-4c8c-afe1-c743ad490bcd
+
+	measure 'Cantidad controles medios' =
+			
+			CALCULATE(
+			    [Cantidad controles],
+			    Criticidad[Criticidad] = "Media"
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 3a4d2876-e1c3-48f9-af11-7fe0e4327d77
+
+		changedProperty = FormatString
+
+	measure 'Cantidad controles bajos' =
+			
+			CALCULATE(
+			    [Cantidad controles],
+			    Criticidad[Criticidad] = "Baja"
+			)
+		formatString: #,0
+		displayFolder: Controles
+		lineageTag: 732b81a3-0a5a-46c4-b79f-fc696d130aeb
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Color criticidad' =
+			
+			SWITCH(
+			    SELECTEDVALUE('Criticidad'[Criticidad]),
+			    "Baja", "#B8E2E0",
+			    "Media", "#FDEC9C",
+			    "Alta", "#FBCDC8",
+			    "Crítica","#5F68AE"
+			)
+		displayFolder: Auxiliares
+		lineageTag: 274ae6aa-dce6-4a0f-b46d-33296eeb6b0c
+
+	measure lista_tecnologia = ```
+			
+			VAR _lista =
+			    CALCULATETABLE( 
+			        VALUES('Tecnologia'[Tecnologia]),
+			        FILTER('Tecnologia', [Cantidad controles]>0))
+			   
+			RETURN 
+			CONCATENATEX(
+			    _lista,
+			    [Tecnologia], 
+			    ", ")
+			```
+		displayFolder: Auxiliares
+		lineageTag: 7adeea5d-2060-4e5d-b483-38516323c3d5
+
+	measure 'Incumplimientos Críticos Text' =
+			
+			VAR valorAbsoluto = FORMAT([Cantidad controles incumplidos críticos],"#,###")
+			VAR valorPcte = IF( NOT ISBLANK([% Controles con incumplimientos críticos]),"   (" &ROUND([% Controles con incumplimientos críticos]*100,2) &" %)", "-")
+			RETURN valorAbsoluto & valorPcte
+		displayFolder: Auxiliares
+		lineageTag: 6bab6e84-ede2-42a9-b947-be128e5386a6
+
+	measure 'Incumplimientos Altos Text' =
+			
+			VAR valorAbsoluto = FORMAT([Cantidad controles incumplidos altos],"#,###")
+			VAR valorPcte = IF( NOT ISBLANK([% Controles con incumplimientos altos]),"   (" &ROUND([% Controles con incumplimientos altos]*100,2) &" %)", "-")
+			RETURN valorAbsoluto & valorPcte
+		displayFolder: Auxiliares
+		lineageTag: d9c976ad-ac65-4a07-8dc1-e2091ba6342d
+
+	measure 'Incumplimientos Críticos >30 Text' =
+			
+			VAR valorAbsoluto = FORMAT([Controles con incumplimientos críticos > 30 días],"#,###")
+			VAR valorPcte = IF( NOT ISBLANK([% Controles con incumplimientos críticos > 30 dias]),"   (" &ROUND([% Controles con incumplimientos críticos > 30 dias]*100,2) &" %)", "-")
+			RETURN valorAbsoluto & valorPcte
+		displayFolder: Auxiliares
+		lineageTag: 2a4911d0-314e-4992-b479-8668df9efd06
+
+	measure 'Incumplimientos Altos > 30 Text' =
+			
+			VAR valorAbsoluto = FORMAT([Controles con incumplimientos altos > 30 días],"#,###")
+			VAR valorPcte = IF( NOT ISBLANK([% Controles con incumplimientos altos > 30 dias]),"   (" &ROUND([% Controles con incumplimientos altos > 30 dias]*100,2) &" %)", "-")
+			RETURN valorAbsoluto & valorPcte
+		displayFolder: Auxiliares
+		lineageTag: ad34cf98-4fa3-4abf-b7ab-f49968c3ee40
+
+	measure '% Incumplimiento controles histórico' = ```
+			
+			VAR ultimoMes = MAX(Calendario[Start of Month])
+			VAR valorUltimoMes = 
+			CALCULATE(
+			    AVERAGE('Histórico incumplimiento controles'[Valor]),
+			    Calendario[Start of Month] = ultimoMes
+			)
+			RETURN valorUltimoMes
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Controles
+		lineageTag: 10578b1c-1d54-4651-bbce-69e800de1fcd
+
+		changedProperty = FormatString
+
+	measure '% Incumplimiento controles Evolución' =
+			
+			VAR ultimoMes = MIN(Calendario[Orden mes informe asc])
+			VAR fechaReferencia = 0
+			RETURN
+			SWITCH(
+			    TRUE,
+			    ultimoMes < fechaReferencia, [% Incumplimiento controles histórico],
+			    ultimoMes = fechaReferencia, [% Incumplimiento controles]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Controles
+		lineageTag: b8cdf1fd-4eeb-4c8d-93ed-a12f886db8d4
+
+		changedProperty = FormatString
+
+	measure 'Activos plantilla bastionado' = ```
+			
+			CALCULATE(
+			    [Activos con incumplimientos]+[Activos sin incumplimientos], 
+			    REMOVEFILTERS('Criticidad')
+			)
+			```
+		displayFolder: Activos
+		lineageTag: 6b23a17a-22cd-45cd-b1dc-4cf3db5c9a52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Título cabecera' = "Informe Baseline"
+		displayFolder: Auxiliares
+		lineageTag: f22b1672-3c2a-4545-a473-4db62c078fdd
+
+	measure 'Mes del informe (Mes año)' = SELECTEDVALUE('Fecha de referencia'[Mes año informe])
+		displayFolder: Auxiliares
+		lineageTag: ea70cd87-d7f7-4a78-8552-916eb3f2b19a
+
+		changedProperty = FormatString
+
+	measure 'Activos CPD+Endpoint totales' =
+			
+			CALCULATE(
+			    [Activos],
+			    REMOVEFILTERS(Activo),
+			    Activo[Tipo activo] in {"CPD","Endpoint"}
+			)
+		formatString: #,0
+		displayFolder: Activos\Totales
+		lineageTag: ccb49a46-0651-497b-bdd6-775e887fb7fb
+
+		changedProperty = FormatString
+
+	measure 'Activos CPD totales' =
+			
+			CALCULATE(
+			    [Activos],
+			    REMOVEFILTERS(Activo),
+			    Activo[Tipo activo] ="CPD"
+			)
+		formatString: #,0
+		displayFolder: Activos\CPD
+		lineageTag: 39b3c2c4-e9fc-484a-93c7-e794a6352ac9
+
+		changedProperty = FormatString
+
+	measure 'Activos CPD+Endpoint Integrados totales' =
+			
+			CALCULATE(
+			    [Activos],
+			    REMOVEFILTERS(Activo),
+			    Activo[Estado integración] = "Integrado",
+			    Activo[Tipo activo] in {"CPD","Endpoint"}
+			)
+		formatString: #,0
+		displayFolder: Activos\Integración Qualys
+		lineageTag: 42c071ce-e136-4cd2-9a76-0017433b5dda
+
+		changedProperty = FormatString
+
+	measure '% Activos integrados totales' = ```
+			
+			DIVIDE(
+			    [Activos CPD+Endpoint Integrados totales], 
+			    [Activos CPD+Endpoint totales]
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos\Integración Qualys
+		lineageTag: 2cb39761-1786-4b5c-8abd-c2afd3faf198
+
+		changedProperty = FormatString
+
+	measure '% Activos del total' = ```
+			
+			DIVIDE(
+			    [Activos], 
+			    [Activos CPD+Endpoint totales]
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Activos\Totales
+		lineageTag: 48147f49-a3a5-4888-ac90-b26414b19e3c
+
+		changedProperty = FormatString
+
+	measure debug =
+			
+			VAR ultimoMes = MIN(Calendario[Orden mes informe asc])
+			VAR fechaReferencia = 0//LASTDATE('Fecha de referencia'[Fecha de referencia EOM])
+			RETURN
+			SWITCH(
+			    TRUE,
+			    ultimoMes < fechaReferencia, "pasado",
+			    ultimoMes = fechaReferencia, "presente"
+			)
+		lineageTag: a46dfe13-a703-4d61-97fa-7361371626de
+
+	measure 'Activos Integrados CPD totales' =
+			
+			CALCULATE(
+			    [Activos],
+			    REMOVEFILTERS(Activo),
+			    Activo[Estado integración] = "Integrado",
+			    Activo[Tipo activo] ="CPD"
+			)
+		formatString: 0
+		displayFolder: Activos\CPD
+		lineageTag: d3136658-78fe-4e35-9af9-fd8a442f6061
+
+	measure 'Activos Integrados Endpoint totales' =
+			
+			CALCULATE(
+			    [Activos],
+			    REMOVEFILTERS(Activo),
+			    Activo[Estado integración] = "Integrado",
+			    Activo[Tipo activo] = "Endpoint"
+			)
+		formatString: 0
+		displayFolder: Activos\Integración Qualys
+		lineageTag: 7479b668-7977-4db7-9fc8-454a0ea1afe6
+
+	measure '% Activos integrados CPD' =
+			
+			DIVIDE(
+			    [Activos Integrados CPD totales],
+			    [Activos CPD totales]
+			)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: Activos\Integración Qualys
+		lineageTag: e7143887-01dd-45c6-8cfb-33986e412886
+
+		changedProperty = FormatString
+
+	measure 'Activos totales tipologia' =
+			
+			CALCULATE(
+			    [Activos],
+			    ALLEXCEPT(Activo,Activo[Tipo activo],Activo[Entorno L3],Activo[Entorno L2],Activo[Entorno L1])
+			)
+		formatString: #,0
+		displayFolder: Activos\Totales
+		lineageTag: aa7b0d12-2610-4153-9a74-4a2383e79c73
+
+		changedProperty = FormatString
+
+	measure '% Estado integración Endpoint' =
+			
+			DIVIDE(
+			    [Activos Integrados Endpoint totales],
+			    [Activos Endpoint totales]
+			)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: Activos\Integración Qualys
+		lineageTag: 83bd06aa-3d76-4d02-87c1-68c9733398df
+
+		changedProperty = FormatString
+
+	measure 'Activos Endpoint totales' =
+			
+			CALCULATE(
+			    [Activos],
+			    REMOVEFILTERS(Activo),
+			    Activo[Tipo activo] ="Endpoint"
+			)
+		formatString: #,##0;(#,##0)
+		displayFolder: Activos\Endpoint
+		lineageTag: 7f6ed50a-eabf-4a2e-82a2-ed1adb50277b
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Activos integrados totales - % del total' = FORMAT([Activos CPD+Endpoint Integrados totales], "#,###") & " " & FORMAT([% Activos integrados totales], "(0.0%)")
+		displayFolder: Activos\Integración Qualys
+		lineageTag: 46fb2f34-c00c-41ea-ae46-4b0d8d65f78c
+
+	measure 'Activos - % del total' = FORMAT([Activos], "#,###") & " " & FORMAT([% Activos del total], "(##0.0%)")
+		displayFolder: Activos
+		lineageTag: a4a997d9-6e27-4e94-a9c5-c3345e077e76
+
+	measure 'Activos integrados con criterio escaneo incumplido' =
+			
+			VAR limiteDiasEscaneo = [Limite dias escaneo]
+			RETURN
+			CALCULATE(
+			    [Activos],
+			    REMOVEFILTERS(Activo),
+			    Activo[Dias último escaneo] > limiteDiasEscaneo || ISBLANK(Activo[Dias último escaneo]),
+			    Activo[Tipo activo] in {"CPD", "Endpoint"},
+			    Activo[Estado integración] = "Integrado"
+			)
+		formatString: 0
+		displayFolder: Activos\Integración Qualys
+		lineageTag: 597927a8-0070-46c9-8f33-b32bbdfb8c55
+
+		changedProperty = FormatString
+
+	measure 'Activos CPD+Endpoint No Integrados totales' =
+			
+			CALCULATE(
+			    [Activos],
+			    REMOVEFILTERS(Activo),
+			    Activo[Estado integración] = "No Integrado",
+			    Activo[Tipo activo] in {"CPD","Endpoint"}
+			)
+		formatString: #,0
+		displayFolder: Activos\Integración Qualys
+		lineageTag: fc73b5c3-2220-4e3f-8203-e38f5d512849
+
+		changedProperty = FormatString
+
+	measure 'Limite dias escaneo' = MAX('Limite dias escaneo'[Limite dias escaneo])
+		displayFolder: Auxiliares
+		lineageTag: 8e62790c-7e3f-473f-ac4d-cc11c9731355
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Criticidad maxima incumplimientos' = ```
+			
+			VAR criticidadMaxima = 
+			CALCULATE(
+			    MAX(Criticidad[Criticidad orden]),
+			    FILTER(
+			        Criticidad,
+			        [Cantidad controles incumplidos] > 0
+			    )
+			)
+			RETURN
+			SWITCH(
+			    criticidadMaxima,
+			    1, "Baja",
+			    3, "Media",
+			    4, "Alta",
+			    5, "Crítica"
+			)
+			```
+		lineageTag: 20321dce-e2d1-45d2-b692-cc836e72dc3d
+
+	partition Medidas-cc2f88a6-4f3a-42b8-a3ff-51d4e1daa2f5 = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

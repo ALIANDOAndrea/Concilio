@@ -1,0 +1,198 @@
+table 'Control de politicas'
+	lineageTag: fccf2b84-1bf2-4c17-b96f-551999172bb0
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: daf9bc3d-f47e-45b0-a57a-1b48c011e63e
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 2883dde3-c47c-4042-b794-3f844b3278b9
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: bc5a577b-4fb1-461c-be45-46970a7b197d
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column control_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 07ed2d3e-f694-475c-ba3a-761b1c2f07cc
+		summarizeBy: sum
+		sourceColumn: control_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column control_statement
+		dataType: string
+		lineageTag: e13b3a08-a61d-4419-b94f-42fe593c151a
+		summarizeBy: none
+		sourceColumn: control_statement
+
+		annotation SummarizationSetBy = Automatic
+
+	column control_criticality
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b5608a1-bb25-4011-8d38-7d2fd546b94d
+		summarizeBy: sum
+		sourceColumn: control_criticality
+
+		annotation SummarizationSetBy = Automatic
+
+	column idPolicy
+		dataType: string
+		lineageTag: d3d1bb21-3d47-4151-8a84-0ac88b82cfa3
+		summarizeBy: none
+		sourceColumn: idPolicy
+
+		annotation SummarizationSetBy = Automatic
+
+	column skPolicy
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b254970-7834-4119-b8fd-1e08c85feace
+		summarizeBy: none
+		sourceColumn: skPolicy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tecnologia
+		dataType: string
+		lineageTag: 0b43cf66-7344-4390-adfd-7b846b5cb093
+		summarizeBy: none
+		sourceColumn: Tecnologia
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Control de politicas","TableItemName":"Tecnologia grupos","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Tecnologia grupos' =
+			SWITCH(
+			  TRUE,
+			  ISBLANK('Control de politicas'[Tecnologia]),
+			  "(En blanco)",
+			  'Control de politicas'[Tecnologia] IN {"Google Chrome",
+			    "Internet Explorer 10",
+			    "Internet Explorer 11",
+			    "Microsoft Edge",
+			    "Mozilla FireFox"},
+			  "Navegador",
+			  'Control de politicas'[Tecnologia] IN {"Apple macOS 11 Ver1 Rel1 v.1.0",
+			    "Apple macOS 10.14",
+			    "Apple macOS 10.15",
+			    "CentOS Linux 6",
+			    "CentOS Linux 7",
+			    "Windows XP",
+			    "HP-UX 11.31",
+			    "Red Hat Enterprise Linux 6",
+			    "Red Hat Enterprise Linux 7",
+			    "Red Hat Enterprise Linux 8",
+			    "Windows 10",
+			    "Windows 10 Cajeros & Actualizadores",
+			    "Windows 10 Fisicos & Fijos",
+			    "Windows 10 Movilidad",
+			    "Windows 10 Virtuales",
+			    "Windows 7",
+			    "Windows Server 2008 R2 MS",
+			    "Windows Server 2012 R2 MS",
+			    "Windows Server 2016 DC",
+			    "Windows Server 2016 MS",
+			    "Windows Server 2019 DC",
+			    "Windows Server 2019 MS",
+			    "Windows Server 2022 MS"},
+			  "Sistemas operativos",
+			  "Tecnología de referencia"
+			)
+		lineageTag: ac40a0ae-c0d0-4e84-ab73-57b2cabc8454
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Control de politicas"
+				          }
+				        },
+				        "Property": "Tecnologia"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"c","Entity":"Control de politicas"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"Tecnologia"}}],"GroupItems":[{"DisplayName":"(En blanco)","BlankDefaultPlaceholder":true},{"DisplayName":"Navegador","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"Tecnologia"}}],"Values":[[{"Literal":{"Value":"'Google Chrome'"}}],[{"Literal":{"Value":"'Internet Explorer 10'"}}],[{"Literal":{"Value":"'Internet Explorer 11'"}}],[{"Literal":{"Value":"'Microsoft Edge'"}}],[{"Literal":{"Value":"'Mozilla FireFox'"}}]]}}},{"DisplayName":"Sistemas operativos","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"Tecnologia"}}],"Values":[[{"Literal":{"Value":"'Apple macOS 11 Ver1 Rel1 v.1.0'"}}],[{"Literal":{"Value":"'Apple macOS 10.14'"}}],[{"Literal":{"Value":"'Apple macOS 10.15'"}}],[{"Literal":{"Value":"'CentOS Linux 6'"}}],[{"Literal":{"Value":"'CentOS Linux 7'"}}],[{"Literal":{"Value":"'Windows XP'"}}],[{"Literal":{"Value":"'HP-UX 11.31'"}}],[{"Literal":{"Value":"'Red Hat Enterprise Linux 6'"}}],[{"Literal":{"Value":"'Red Hat Enterprise Linux 7'"}}],[{"Literal":{"Value":"'Red Hat Enterprise Linux 8'"}}],[{"Literal":{"Value":"'Windows 10'"}}],[{"Literal":{"Value":"'Windows 10 Cajeros & Actualizadores'"}}],[{"Literal":{"Value":"'Windows 10 Fisicos & Fijos'"}}],[{"Literal":{"Value":"'Windows 10 Movilidad'"}}],[{"Literal":{"Value":"'Windows 10 Virtuales'"}}],[{"Literal":{"Value":"'Windows 7'"}}],[{"Literal":{"Value":"'Windows Server 2008 R2 MS'"}}],[{"Literal":{"Value":"'Windows Server 2012 R2 MS'"}}],[{"Literal":{"Value":"'Windows Server 2016 DC'"}}],[{"Literal":{"Value":"'Windows Server 2016 MS'"}}],[{"Literal":{"Value":"'Windows Server 2019 DC'"}}],[{"Literal":{"Value":"'Windows Server 2019 MS'"}}],[{"Literal":{"Value":"'Windows Server 2022 MS'"}}]]}}},{"DisplayName":"Tecnología de referencia"}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticidad
+		dataType: string
+		lineageTag: b86de751-36ff-4e84-a7d4-ff970cecb26a
+		summarizeBy: none
+		sourceColumn: Criticidad
+		sortByColumn: Columna
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Criticidad orden'
+		dataType: int64
+		formatString: 0
+		lineageTag: b136ed5a-3e30-4ad9-ab70-ab8054830c55
+		summarizeBy: sum
+		sourceColumn: Criticidad orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Criticidad grupos'
+		dataType: string
+		lineageTag: 7f50c99a-448e-490c-bcfc-55011cb76022
+		summarizeBy: none
+		sourceColumn: Criticidad grupos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Columna = RELATED(orden[orden])
+		formatString: 0
+		lineageTag: f440bc57-4e15-4ef5-9ab6-85bf4bdd86f3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Control de politicas-b42b28e6-259e-4c6e-b704-1dd682ed3b17' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = src_sqlqualys_policy,
+				    #"Calcular idPolicy" = Table.AddColumn(Origen, "idPolicy", each Text.From([id]) & "-" & Text.From([control_id]), type text),
+				    #"Calcular Criticidad" = Table.AddColumn(#"Calcular idPolicy", "Criticidad", each if [control_criticality] <= 2 then "Baja" else if [control_criticality] = 3 then "Media" else if [control_criticality] = 4 then "Alta" else if [control_criticality] = 5 then "Crítica" else "Error", type text),
+				    #"Calcular Criticidad orden" = Table.AddColumn(#"Calcular Criticidad", "Criticidad orden", each if [control_criticality] < 3 then 1 else [control_criticality]),
+				    #"Calcular Criticidad grupos" = Table.AddColumn(#"Calcular Criticidad orden", "Criticidad grupos", each if List.Contains({"Crítica", "Alta"}, [Criticidad]) then "Críticos y Altos" else if List.Contains({"Media", "Baja"}, [Criticidad]) then "Medios y Bajos" else "Error", type text),
+				    #"Calcular Tecnologia de referencia" = Table.AddColumn(#"Calcular Criticidad grupos", "Tecnologia de referencia", each if [title] = "DISA Apache Tomcat Application Server 9 Security Technical Implementation Guide Ver 2 Rel 2 v.1.0" then "Apache Tomcat 9" else if[title] = "Nginx" then "Nginx" else Text.BetweenDelimiters([title], "for ", ","), type text),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Calcular Tecnologia de referencia", "skPolicy", 1, 1, Int64.Type),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Índice agregado",{{"idPolicy", type text}, {"Criticidad orden", Int64.Type}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Tecnologia de referencia", "Tecnologia"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Table
+

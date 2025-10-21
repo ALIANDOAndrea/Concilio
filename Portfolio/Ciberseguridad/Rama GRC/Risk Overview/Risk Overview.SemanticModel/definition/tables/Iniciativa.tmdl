@@ -1,0 +1,198 @@
+table Iniciativa
+	lineageTag: 362a5b55-d7fa-4d8b-86be-8bc32200c64d
+
+	measure 'Riesgo Aceptable actual' = SELECTCOLUMNS()
+		lineageTag: d963d177-180b-4492-851c-1d0dfcd91518
+
+	column Iniciativas
+		dataType: string
+		lineageTag: 78ba0960-4a24-4e8d-a810-7e63061cace4
+		summarizeBy: none
+		sourceColumn: Iniciativas
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodIniciativas
+		dataType: string
+		lineageTag: 80b65c72-d390-4720-a05c-ef6e507c9201
+		summarizeBy: none
+		sourceColumn: CodIniciativas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 73650b3e-60d5-4fa6-affb-5abaaf3ec34f
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha Inicio'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e37ac8d0-373e-4ea6-839f-bf1b753056c8
+		summarizeBy: none
+		sourceColumn: Fecha Inicio
+
+		variation Variación
+			isDefault
+			relationship: 6316b200-ae38-49d0-a39b-1c627ab4c3b4
+			defaultHierarchy: LocalDateTable_e97152b7-947c-4d81-a073-c9989875e86a.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha Fin'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8630642a-d49e-43f6-8107-46b28b908461
+		summarizeBy: none
+		sourceColumn: Fecha Fin
+
+		variation Variación
+			isDefault
+			relationship: 9c49d989-9263-4389-b529-429c724801c0
+			defaultHierarchy: LocalDateTable_e23be4fb-8679-414a-874b-1fa54b3c07b6.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Desarrolla
+		dataType: string
+		lineageTag: d46a62b6-67d6-4213-af45-e492a9f76de4
+		summarizeBy: none
+		sourceColumn: Desarrolla
+
+		annotation SummarizationSetBy = Automatic
+
+	column revisa
+		dataType: string
+		lineageTag: 7d4a59be-7e67-4ad9-915b-a789ed58f281
+		summarizeBy: none
+		sourceColumn: revisa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultado
+		dataType: string
+		lineageTag: abeb3904-9546-4e54-9829-7c95f1cfd882
+		summarizeBy: none
+		sourceColumn: Consultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Informado
+		dataType: string
+		lineageTag: da4c629d-aeef-4f98-827c-10e4c46ce0e6
+		summarizeBy: none
+		sourceColumn: Informado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aprueba
+		dataType: string
+		lineageTag: 5261e38f-a70a-402b-8a8b-eff7fc372340
+		summarizeBy: none
+		sourceColumn: Aprueba
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coste
+		dataType: int64
+		formatString: 0
+		lineageTag: bb3aec86-06d6-42af-ae19-5065860ff445
+		summarizeBy: none
+		sourceColumn: Coste
+
+		annotation SummarizationSetBy = User
+
+	column Beneficio
+		dataType: int64
+		formatString: 0
+		lineageTag: fba39c87-d195-4e5f-b213-1543a940b690
+		summarizeBy: none
+		sourceColumn: Beneficio
+
+		annotation SummarizationSetBy = User
+
+	column 'Nivel de Riesgo'
+		dataType: string
+		lineageTag: aa962804-8182-4c02-99de-ea194dbcc2b6
+		summarizeBy: none
+		sourceColumn: Nivel de Riesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Progreso
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: abbb41fe-a067-4d57-b259-95310f1bb98e
+		summarizeBy: none
+		sourceColumn: Progreso
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+	column Columna = [Concatenacion Iniciativa y codigo]
+		lineageTag: 2011a983-5d57-4011-82a6-e10af55c6221
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias realizados' = (Iniciativa[Fecha Fin]-Iniciativa[Fecha Inicio])
+		formatString: yyyy-mm-dd h.nn
+		lineageTag: c601174f-b2c5-4a69-bf38-648beb2da703
+		summarizeBy: none
+
+		variation Variación
+			isDefault
+			relationship: 9f0def6c-dfc0-4e1a-86e3-55b2818d7501
+			defaultHierarchy: LocalDateTable_a26e7b39-8184-4d94-9cf2-16dbcb6ab2e7.'Jerarquía de fechas'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column CAPEX
+		dataType: int64
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		lineageTag: 01cf2df1-790f-4ca1-9814-36f7b1d622ed
+		summarizeBy: sum
+		sourceColumn: CAPEX
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPEX
+		dataType: int64
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		lineageTag: 39a2b75d-4944-4841-91f9-c5235a749e52
+		summarizeBy: sum
+		sourceColumn: OPEX
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Iniciativa-b9963fbe-2178-47ba-8840-2f7d0b69ed39 = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_excel_CISO_iniciativa
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

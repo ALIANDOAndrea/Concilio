@@ -1,0 +1,96 @@
+relationship 90720954-e982-4897-80f8-63bda0f57c91
+	fromColumn: 'Recomendaciones Auditoria'.'Fecha Emisión'
+	toColumn: Calendario.Date
+
+relationship 8a9abd19-bc17-4334-98ba-5b021ff213dc
+	isActive: false
+	fromColumn: 'Recomendaciones Auditoria'.'Fecha Cierre'
+	toColumn: Calendario.Date
+
+relationship 1a50015f-9ef0-44cf-ad25-f2075fbd271e
+	fromColumn: 'Revisiones Tecnicas'.Criticidad
+	toColumn: Criticidad.Criticidad
+
+relationship 47241314-e374-450c-8463-205e16637337
+	fromColumn: 'Revisiones Tecnicas'.'Fecha de identificación'
+	toColumn: Calendario.Date
+
+relationship c253e84f-d973-4a19-a778-e18f29055535
+	fromColumn: 'Historico indicadores Rev Tecnicas'.Criticidad
+	toColumn: Criticidad.Criticidad
+
+relationship 955dc1c9-88fc-47fb-a8db-4ab181d40995
+	fromColumn: 'Historico indicadores Rec Auditoria'.Mes
+	toColumn: Calendario.Date
+
+relationship a6169203-3b50-4713-b3f9-ee817628a702
+	fromColumn: 'Historico indicadores Rev Tecnicas'.Mes
+	toColumn: Calendario.Date
+
+relationship 6ee20145-fae2-423b-b64d-d8253e9471ec
+	fromColumn: 'Historico indicadores Rec Auditoria'.'Codigo indicador'
+	toColumn: Indicadores.'Codigo Indicador'
+
+relationship e9637402-3b0b-40df-b7f7-8bf437fb0215
+	fromColumn: 'Historico indicadores Rev Tecnicas'.'Codigo indicador'
+	toColumn: Indicadores.'Codigo Indicador'
+
+relationship 0efa0118-57b6-4abc-8024-8f8ea86e063a
+	fromColumn: 'Histórico indicadores Total'.Criticidad
+	toColumn: Criticidad.Criticidad
+
+relationship 01be6aa8-5c5b-4e99-9bda-7d127ef2443b
+	fromColumn: 'Histórico indicadores Total'.'Codigo indicador'
+	toColumn: Indicadores.'Codigo Indicador'
+
+relationship 60d45d9c-9153-44d5-be4c-5d0c0da011d1
+	fromColumn: 'Recomendaciones Auditoria'.'Fecha de referencia EOM'
+	toColumn: 'Fecha Referencia Auditoria'.'Fecha de referencia EOM'
+
+relationship 2a4935c5-a902-456e-bea6-ae9de49c08f6
+	isActive: false
+	fromColumn: 'Recomendaciones Auditoria'.'Fecha Implantación Actual'
+	toColumn: Calendario.Date
+
+relationship 69e100de-fa2c-459d-9212-0f47d1b0e6ba
+	fromColumn: 'Revisiones Tecnicas'.'Fecha de referencia EOM'
+	toColumn: 'Fecha Referencia Auditoria'.'Fecha de referencia EOM'
+
+relationship f019b99a-0776-4d43-bc3a-5d72bf452f8f
+	fromColumn: 'Recomendaciones Auditoria'.skEstadoImplantacion
+	toColumn: 'Estado implantación recomendaciones'.skEstadoImplantacion
+
+relationship a32b332e-630f-4008-a0e6-a9d8d207d07e
+	fromColumn: 'Recomendaciones Auditoria en curso orden semaforo'.'Fecha Emisión'
+	toColumn: Calendario.Date
+
+relationship 9fbbda8e-029d-470b-90fc-ae3c2ceec0db
+	fromColumn: 'Histórico indicadores Total'.Mes
+	toColumn: Calendario.Date
+
+relationship 9a0665bd-6172-431f-a8f0-11a9d777df9c
+	isActive: false
+	fromColumn: 'Revisiones Tecnicas'.'Fecha de fin'
+	toColumn: Calendario.Date
+
+relationship b58a202c-aee0-4a1a-a22c-2da3b15b4a5f
+	isActive: false
+	fromColumn: 'Revisiones Tecnicas'.'Fecha prevista de fin real'
+	toColumn: Calendario.Date
+
+relationship 304ba93d-8144-45ee-814c-1e1d431e4bdb
+	fromColumn: 'Recomendaciones Auditoria'.Prioridad
+	toColumn: Prioridad.Prioridad
+
+relationship 3893ca22-cb49-4ead-b70b-047b3ff2c8a4
+	fromColumn: 'Recomendaciones Auditoria en curso orden semaforo'.Prioridad
+	toColumn: Prioridad.Prioridad
+
+relationship 1af510b2-22c3-41fb-83b3-aa885cf1dc4e
+	fromColumn: 'Historico indicadores Rec Auditoria'.Criticidad
+	toColumn: Prioridad.Prioridad
+
+relationship 9ed72d5e-3fa9-4d4d-b798-632ecce03279
+	fromColumn: 'Histórico indicadores Total'.Criticidad
+	toColumn: Prioridad.Prioridad
+

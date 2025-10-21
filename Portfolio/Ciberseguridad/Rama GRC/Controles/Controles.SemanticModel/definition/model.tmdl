@@ -1,0 +1,54 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup src
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Parametros
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Dim
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup Facts
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'AUX\aux - facts'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["p_rutaDatosExcel","Template measures","src_excel_CISO_Controles","src_excel_CISO_Controles_RegistrosNIST","src_excel_CISO_Controles_RegistrosSOX","src_excel_CISO_Controles_NIST","src_excel_CISO_Controles_SOX","src_excel_CISO_Controles_NERC","src_excel_CISO_Controles_SWIFT","Dim Standar","Dim NIST","Dim SOX","Dim SWIFT","Dim NERC","src_excel_CISO_Controles_NISRTCSF1-1vsNERC","NIST Records","SOX Records","NERC Records","SWIFT Records","aux_NERCRecords","Config - Color Settings","Config - Maturity Level","Config - MAX Maturity Value","Records","aux_SWIFTRecords","aux_NERC_mapping"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","CalcGroup"]
+
+ref table DateTableTemplate_7e97a340-3f66-434f-a5d2-f7f3252ff879
+ref table 'Template measures'
+ref table 'Dim NIST'
+ref table 'Dim SOX'
+ref table 'Dim SWIFT'
+ref table 'Dim NERC'
+ref table Records
+ref table 'Config - Color Settings'
+ref table 'Config - Maturity Level'
+ref table 'Dim Standar'
+ref table 'Config - MAX Maturity Value'
+ref table 'NERC - Radar'
+
+ref cultureInfo es-ES
+

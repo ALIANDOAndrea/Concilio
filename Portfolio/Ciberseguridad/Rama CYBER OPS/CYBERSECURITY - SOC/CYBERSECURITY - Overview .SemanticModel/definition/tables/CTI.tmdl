@@ -1,0 +1,79 @@
+table CTI
+	lineageTag: 02c99dd4-1ee4-424e-9e9d-64fda73e8da3
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: ef56f4ce-0835-490d-a82d-4716a4993fdf
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Org
+		dataType: string
+		lineageTag: 0605d8e6-9483-4b53-8b84-3e6b05929ddd
+		summarizeBy: none
+		sourceColumn: Org
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: 966ca898-6f38-4237-a685-46eb48acbd4d
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column '#Attr.'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ac7718c-8e63-420b-ad96-8b2ee6d6c7d6
+		summarizeBy: sum
+		sourceColumn: #Attr.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eff6aac0-ecc0-488e-bac1-d69c54956244
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Info
+		dataType: string
+		lineageTag: ebc61833-e039-461c-8bd7-e5cb0ec4d139
+		summarizeBy: none
+		sourceColumn: Info
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distribution
+		dataType: string
+		lineageTag: 6c18e363-aa77-4e3c-8fb6-b01324a8a639
+		summarizeBy: none
+		sourceColumn: Distribution
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CTI-c8dda45c-eb82-4813-9641-561a8e13af88 = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = #"scr_tsv_CTI -MISPeventos_loc",
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Org", "Id", "Tags", "#Attr.", "Date", "Info", "Distribution"}),
+				    #"Texto limpio" = Table.TransformColumns(#"Otras columnas quitadas",{{"Org", Text.Clean, type text}}),
+				    #"Texto recortado" = Table.TransformColumns(#"Texto limpio",{{"Distribution", Text.Trim, type text}, {"Info", Text.Trim, type text}, {"Tags", Text.Trim, type text}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Texto recortado",{{"Id", Int64.Type},{"Date", type date}, {"#Attr.", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

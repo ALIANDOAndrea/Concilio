@@ -1,0 +1,45 @@
+table 'Tabla SLAs'
+	lineageTag: 62b98eec-41ce-41bb-983f-c3dd7da67fba
+
+	column 'Herramienta ticket'
+		dataType: string
+		lineageTag: f144323a-d103-4c15-8f8d-fb755a6cdc16
+		summarizeBy: none
+		sourceColumn: Herramienta ticket
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticidad
+		dataType: string
+		lineageTag: b9e4df5a-6799-40ea-8283-943de491e144
+		summarizeBy: none
+		sourceColumn: Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horario
+		dataType: string
+		lineageTag: c9e0d998-1ee1-4e01-a645-2a499886ebe1
+		summarizeBy: none
+		sourceColumn: Horario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo SLA'
+		dataType: string
+		lineageTag: e7f0a51d-4a4d-47e7-9525-8d60cf76c335
+		summarizeBy: none
+		sourceColumn: Tipo SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tabla SLAs-be502a6a-47ce-4c6e-8e13-e40d55d5fbcb' = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCvZ3DFLSUfLJLweS7ql5qUWJKYkKqXkKHvlFiUWZ+Qo+iUlAVg5Q1rEkNS858/DmPKVYHbhG39SUzNJc8vR6ZKZnkKfTuSizJDMZLE+KbqfSKiBTISU1R8E1yBMo7afvSJ4DiAmvoNTi/JxSckMMh26iwgyHXqJDDV0/WeGGwxG4Q86PssRGWDuesCOsmUDg4TGAhNAj7Awig4+ctEeMAcQGIXkpEK8R5AYjijmxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Herramienta ticket" = _t, Criticidad = _t, Horario = _t, #"Tipo SLA" = _t])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

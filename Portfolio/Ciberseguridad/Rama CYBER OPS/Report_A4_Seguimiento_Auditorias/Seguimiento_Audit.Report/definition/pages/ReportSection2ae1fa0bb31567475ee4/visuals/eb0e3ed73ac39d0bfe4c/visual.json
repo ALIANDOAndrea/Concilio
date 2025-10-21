@@ -1,0 +1,407 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "eb0e3ed73ac39d0bfe4c",
+  "position": {
+    "x": 28,
+    "y": 152,
+    "z": 3000,
+    "height": 1128,
+    "width": 856,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Criticidad"
+                    }
+                  },
+                  "Property": "Criticidad"
+                }
+              },
+              "queryRef": "Criticidad.Criticidad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Revisiones Tecnicas"
+                    }
+                  },
+                  "Property": "Fecha de identificación"
+                }
+              },
+              "queryRef": "Revisiones Tecnicas.Fecha de identificación"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Revisiones Tecnicas"
+                    }
+                  },
+                  "Property": "ID del hallazgo"
+                }
+              },
+              "queryRef": "Revisiones Tecnicas.ID del hallazgo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Revisiones Tecnicas"
+                    }
+                  },
+                  "Property": "Descripción"
+                }
+              },
+              "queryRef": "Revisiones Tecnicas.Descripción"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Revisiones Tecnicas"
+                    }
+                  },
+                  "Property": "Responsable del hallazgo"
+                }
+              },
+              "queryRef": "Revisiones Tecnicas.Responsable del hallazgo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Revisiones Tecnicas"
+                    }
+                  },
+                  "Property": "Acción mes informe"
+                }
+              },
+              "queryRef": "Revisiones Tecnicas.Acción mes informe"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Revisiones Tecnicas"
+                  }
+                },
+                "Property": "Acción mes informe"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "394.5555407770671D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Revisiones Tecnicas.Descripción"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "165.3642790639659D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Revisiones Tecnicas.Responsable del hallazgo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.90716280810231D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Revisiones Tecnicas.Fecha de identificación"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.54524031201137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Revisiones Tecnicas.ID del hallazgo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71.33176228808337D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Revisiones Tecnicas.Acción mes informe"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Criticidad.Criticidad"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Revisiones Tecnicas.Fecha de identificación"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Revisiones Tecnicas.ID del hallazgo"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Revisiones Tecnicas.Acción mes informe"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterf270587c0a8859894440",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Revisiones Tecnicas"
+              }
+            },
+            "Property": "flag cierre o emitida"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "r",
+              "Entity": "Revisiones Tecnicas",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "r"
+                        }
+                      },
+                      "Property": "flag cierre o emitida"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "'1'"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterd1fcb118d1e157008519",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Criticidad"
+              }
+            },
+            "Property": "Criticidad"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter989f3b3074a0e7a78ace",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Revisiones Tecnicas"
+              }
+            },
+            "Property": "Descripción"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filtercb5a0f8a988a9c16d224",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Revisiones Tecnicas"
+              }
+            },
+            "Property": "Fecha de identificación"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter0021a379f322bbcc5465",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Revisiones Tecnicas"
+              }
+            },
+            "Property": "ID del hallazgo"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter4d90d62910cf71c937d4",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Revisiones Tecnicas"
+              }
+            },
+            "Property": "Responsable del hallazgo"
+          }
+        },
+        "type": "Categorical"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

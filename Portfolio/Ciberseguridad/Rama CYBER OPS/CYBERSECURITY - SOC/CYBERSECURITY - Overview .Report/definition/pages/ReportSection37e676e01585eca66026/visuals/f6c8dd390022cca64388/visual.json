@@ -1,0 +1,305 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "f6c8dd390022cca64388",
+  "position": {
+    "x": 216,
+    "y": 448,
+    "z": 6000,
+    "height": 264,
+    "width": 1064,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registro incidentes"
+                    }
+                  },
+                  "Property": "ID"
+                }
+              },
+              "queryRef": "Registro incidentes.ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registro incidentes"
+                    }
+                  },
+                  "Property": "Fichero Origen"
+                }
+              },
+              "queryRef": "Registro incidentes.Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registro incidentes"
+                    }
+                  },
+                  "Property": "Tipo registro"
+                }
+              },
+              "queryRef": "Registro incidentes.Tipo registro"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registro incidentes"
+                    }
+                  },
+                  "Property": "Fecha Ocurrencia"
+                }
+              },
+              "queryRef": "Registro incidentes.Fecha Ocurrencia"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registro incidentes"
+                    }
+                  },
+                  "Property": "Criticidad revisada"
+                }
+              },
+              "queryRef": "Registro incidentes.Criticidad revisada"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registro incidentes"
+                    }
+                  },
+                  "Property": "Estado SLA"
+                }
+              },
+              "queryRef": "Registro incidentes.Estado SLA",
+              "displayName": "SLA resolución"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registro incidentes"
+                    }
+                  },
+                  "Property": "Estado SLA atención"
+                }
+              },
+              "queryRef": "Registro incidentes.Estado SLA asignación",
+              "displayName": "SLA asignación"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Registro incidentes"
+                  }
+                },
+                "Property": "Fecha Ocurrencia"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "51D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.ID"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "426.7037037037037D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "117D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.Fecha Ocurrencia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "590D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.Type"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "108D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.Criticidad revisada"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.IsSLABreachedAssigned"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.Estado SLA"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.Estado SLA asignación"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "101.5925925925926D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Registro incidentes.Tipo registro"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

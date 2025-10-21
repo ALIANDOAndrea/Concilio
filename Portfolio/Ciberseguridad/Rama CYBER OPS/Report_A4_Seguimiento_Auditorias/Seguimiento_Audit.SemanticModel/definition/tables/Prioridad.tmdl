@@ -1,0 +1,36 @@
+table Prioridad
+	lineageTag: a4767e01-8c22-40c0-8fe9-9412044d5cd2
+
+	column Prioridad
+		dataType: string
+		lineageTag: ed142f39-905d-4219-956d-a2053bf63ea5
+		summarizeBy: none
+		sourceColumn: Prioridad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden prioridad'
+		dataType: int64
+		formatString: 0
+		lineageTag: ea607900-a002-4860-a396-0f83e0233dcb
+		summarizeBy: sum
+		sourceColumn: Orden prioridad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Prioridad-d2ca7f7e-5666-4b11-8f6f-896af59529ae = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = scr_excel_RecAuditoria,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Prioridad"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas"),
+				    #"Calcular Orden prioridad" = Table.AddColumn(#"Duplicados quitados", "Orden prioridad", each if Text.Lower([Prioridad]) = "alta" then 0 else if Text.Lower([Prioridad]) = "media" then 1 else if Text.Lower([Prioridad]) = "baja" then 2 else 3),
+				    #"Poner En Mayúsculas Cada Palabra" = Table.TransformColumns(#"Calcular Orden prioridad",{{"Prioridad", Text.Proper, type text}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Poner En Mayúsculas Cada Palabra",{{"Prioridad", type text}, {"Orden prioridad", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

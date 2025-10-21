@@ -1,0 +1,286 @@
+table facts_Initiatives_Records
+	lineageTag: 67c39b70-27e4-4e92-873c-3f452a870bea
+
+	column 'Initiatives Type'
+		dataType: string
+		lineageTag: 5a8bbe48-27a6-4187-a54a-f1510c5e6e0d
+		summarizeBy: none
+		sourceColumn: Initiatives Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Finding ID'
+		dataType: string
+		lineageTag: b2e0351a-9dff-4872-8827-6c6c91dfe495
+		summarizeBy: none
+		sourceColumn: Finding ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiatives Category Description'
+		dataType: string
+		lineageTag: 6f727ad8-863d-455e-ac6e-1e55e51c2269
+		summarizeBy: none
+		sourceColumn: Initiatives Category Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finding
+		dataType: string
+		lineageTag: 2772dbd0-cfb0-440d-bb88-52e7134a8a02
+		summarizeBy: none
+		sourceColumn: Finding
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOURCE
+		dataType: string
+		lineageTag: 420f6331-4f6d-4a15-8aa6-2fdf0f40fb24
+		summarizeBy: none
+		sourceColumn: SOURCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NUMBER OF TASKS'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3577a030-f6c2-4c26-bddc-6443fd24fa32
+		summarizeBy: sum
+		sourceColumn: NUMBER OF TASKS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRIORITY BCG'
+		dataType: string
+		lineageTag: 6ab25bf5-3a4d-4222-ba9d-3a7450aa0554
+		summarizeBy: none
+		sourceColumn: PRIORITY BCG
+
+		annotation SummarizationSetBy = Automatic
+
+	column PARTICIPANTS
+		dataType: string
+		lineageTag: 462e21c3-4b43-4feb-9e14-251f38345d4c
+		summarizeBy: none
+		sourceColumn: PARTICIPANTS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRIORITY COMPANY'
+		dataType: string
+		lineageTag: 3d08a68d-f20f-4d30-9abb-d8b5fd8a76d6
+		summarizeBy: none
+		sourceColumn: PRIORITY COMPANY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: f7c9120b-54f3-48d7-834a-36b90a4eb5ab
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% IMPLEMENTATION'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: f3823563-a40e-4d24-a9d9-7d61541a1541
+		summarizeBy: sum
+		sourceColumn: % IMPLEMENTATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PLANNED START'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1b58f17b-6f97-4448-bbab-85e0bc540018
+		summarizeBy: none
+		sourceColumn: PLANNED START
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PLANNED END'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 253cd7bf-9083-41a5-8dc3-3c22c5cb72f0
+		summarizeBy: none
+		sourceColumn: PLANNED END
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'RESCHEDULE START'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2ef07d9e-ade4-4516-97d7-9d0165883628
+		summarizeBy: none
+		sourceColumn: RESCHEDULE START
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'RESCHEDULE END'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 01d679ee-2a61-4f98-8646-7c866fd65642
+		summarizeBy: none
+		sourceColumn: RESCHEDULE END
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'REAL START'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6fd1b5fc-4802-4a72-ba02-3518252e752c
+		summarizeBy: none
+		sourceColumn: REAL START
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'REAL END'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 54c3dc3d-e079-4d34-91a1-0824274cc1f7
+		summarizeBy: none
+		sourceColumn: REAL END
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Society
+		dataType: string
+		lineageTag: e8eb5047-a9c5-484c-8019-507913b734d1
+		summarizeBy: none
+		sourceColumn: Society
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRIORITY 2'
+		dataType: string
+		lineageTag: 3fa2548c-cb2b-4ffe-af43-059e161e8e69
+		summarizeBy: none
+		sourceColumn: PRIORITY 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiatives Category'
+		dataType: string
+		lineageTag: b340780e-51f2-4803-9a3f-16458e1d6582
+		summarizeBy: none
+		sourceColumn: Initiatives Category
+		sortByColumn: 'Order Initiatives Catgeory'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Initiatives Catgeory'
+		dataType: int64
+		formatString: 0
+		lineageTag: 53b5b2d7-0a42-403e-a1f4-7bc477e95636
+		summarizeBy: none
+		sourceColumn: Order Initiatives Catgeory
+
+		annotation SummarizationSetBy = User
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 4afea02c-ed7a-4e55-9feb-8be5c814280d
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column 'PLANNED END '
+		dataType: string
+		lineageTag: d7c280b6-ee95-48c8-bcd2-e2476692d2bd
+		summarizeBy: none
+		sourceColumn: "PLANNED END "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RESCHEDULE END '
+		dataType: string
+		lineageTag: bd19cfae-aaf1-4096-a2b0-ac105e32fb83
+		summarizeBy: none
+		sourceColumn: "RESCHEDULE END "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Report
+		dataType: string
+		lineageTag: 62b6f6f3-2e38-4ee0-8ac1-42c7c48bde98
+		summarizeBy: none
+		sourceColumn: ID_Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initiatives
+		dataType: string
+		lineageTag: c6acc4b0-4a4c-4294-9ac3-838974476bf6
+		summarizeBy: none
+		sourceColumn: Initiatives
+		sortByColumn: 'Order Initiatives Catgeory'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIORITY
+		dataType: string
+		lineageTag: dc409117-21bd-4d45-918b-6472d1b572db
+		summarizeBy: none
+		sourceColumn: PRIORITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column InitiativePhase
+		dataType: string
+		lineageTag: 2453bc1c-d371-4c0c-89a3-7ea5b7ecc4b4
+		summarizeBy: none
+		sourceColumn: InitiativePhase
+
+		annotation SummarizationSetBy = Automatic
+
+	partition facts_Initiatives_Records = m
+		mode: import
+		queryGroup: 'Data Model\Facts'
+		source =
+				let
+				    Source = aux_Initiatives_Records_total,
+				    #"Trimmed Text" = Table.TransformColumns(Source,{{"Initiatives Category Description", Text.Trim, type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Trimmed Text", "Initiatives", each [Initiatives Category] & " " & [Initiatives Category Description], type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"PRIORITY", "PRIORITY 2"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns", "PRIORITY", each if [PRIORITY 2] is null  then [PRIORITY IVI] else [PRIORITY 2], type text),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "InitiativePhase", each [Initiatives Category] &"-"&[Society]),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Custom2",{{"PRIORITY IVI", "PRIORITY COMPANY"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns1","IVIRMA","COMPANY 1",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Julián","Cyber Engineer",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Andión","GRC Consultant",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","José Luis Taberner","Cyber Director",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value3","José Luis","Cyber Director",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value5","Domenico","GRC Consultant",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value4","Raúl","GRC Director",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","Carles","Cyber Engineer",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","Christopher","Cyber Engineer",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","Karina","GRC Consultant",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","Alexandre","Cyber Engineer",Replacer.ReplaceText,{"PARTICIPANTS"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","Alberto","Cyber Engineer",Replacer.ReplaceText,{"PARTICIPANTS"})
+				in
+				    #"Replaced Value11"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

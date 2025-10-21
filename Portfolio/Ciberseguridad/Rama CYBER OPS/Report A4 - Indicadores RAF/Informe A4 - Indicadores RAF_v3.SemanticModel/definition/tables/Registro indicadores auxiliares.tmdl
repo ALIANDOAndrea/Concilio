@@ -1,0 +1,55 @@
+table 'Registro indicadores auxiliares'
+	lineageTag: 32e6257d-95e5-4be9-b5ee-40454b362d15
+
+	column 'Código indicador auxiliar'
+		dataType: string
+		lineageTag: 74a4d9b5-976c-43db-adc3-59e60946afd3
+		summarizeBy: none
+		sourceColumn: Código indicador auxiliar
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 217728d0-d667-490d-b359-43e82928bd6e
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Valor indicador auxiliar'
+		dataType: double
+		lineageTag: 658a0997-702d-4835-ba42-31f4c7e79e70
+		summarizeBy: sum
+		sourceColumn: Valor indicador auxiliar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Registro indicadores auxiliares-9a9d6745-a749-4e32-8beb-de9058c47e7a' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_excel_seguimientoRAF,
+				    #"Filtro Kind" = Table.SelectRows(Origen, each ([Kind] = "Sheet")),
+				    #"Filtro Item" = Table.SelectRows(#"Filtro Kind", each Text.StartsWith([Item], "Valores_")),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Filtro Item",{"Data"}),
+				    #"LeerPestañas Valores" = Table.AddColumn(#"Otras columnas quitadas", "LeerPestaña", each Table.UnpivotOtherColumns(Table.SelectRows(Table.PromoteHeaders([Data]), each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))), {"Indicador", "Fecha", "Comentario"}, "Código indicador auxiliar", "Valor indicador auxiliar")),
+				    #"Se expandió LeerPestaña" = Table.ExpandTableColumn(#"LeerPestañas Valores", "LeerPestaña", {"Indicador", "Fecha", "Código indicador auxiliar", "Valor indicador auxiliar"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Se expandió LeerPestaña", each ([Código indicador auxiliar] <> "Valor")),
+				    #"Otras columnas quitadas1" = Table.SelectColumns(#"Filas filtradas",{"Código indicador auxiliar", "Fecha", "Valor indicador auxiliar"}),
+				    #"Texto recortado" = Table.TransformColumns(#"Otras columnas quitadas1",{{"Código indicador auxiliar", Text.Trim, type text}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Texto recortado",{{"Fecha", type date}, {"Valor indicador auxiliar", type number}}),
+				    #"Errores quitados" = Table.RemoveRowsWithErrors(#"Tipo cambiado", {"Valor indicador auxiliar"})
+				in
+				    #"Errores quitados"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

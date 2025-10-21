@@ -1,0 +1,71 @@
+table 'Task Registry'
+	lineageTag: 894d3e30-1cd1-429f-a3c9-2d02797b75bd
+
+	column 'Task Id'
+		dataType: string
+		lineageTag: e6a7bce5-1edd-4466-826e-27d30ba99ed1
+		summarizeBy: none
+		sourceColumn: Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPLEXITY
+		dataType: string
+		lineageTag: e3a849d7-e53c-4411-a700-3d9a4aa0db3c
+		summarizeBy: none
+		sourceColumn: COMPLEXITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Id'
+		dataType: string
+		lineageTag: ea7298f7-ec41-4dbd-a736-d77c52867551
+		summarizeBy: none
+		sourceColumn: Initiative Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column PHASE
+		dataType: string
+		lineageTag: f8a81b45-fd0e-4666-bbf6-489048c6017d
+		summarizeBy: none
+		sourceColumn: PHASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% COMPLETED'
+		dataType: double
+		lineageTag: 8b22bff1-bf89-40ab-9d21-62459a556682
+		summarizeBy: sum
+		sourceColumn: % COMPLETED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Phase Completed'
+		dataType: string
+		lineageTag: 83872c2f-561f-49bd-9a03-377c1debfb5c
+		summarizeBy: none
+		sourceColumn: Phase Completed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Task Registry' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = aux_tasks,
+				    #"Merged Queries1" = Table.NestedJoin(Source, {"INITIATIVE"}, Initiative, {"Description"}, "Initiative.1", JoinKind.LeftOuter),
+				    #"Expanded Initiative.1" = Table.ExpandTableColumn(#"Merged Queries1", "Initiative.1", {"Initiative Id"}, {"Initiative Id"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Expanded Initiative.1",{"COMPLEXITY", "Task Id", "Initiative Id", "PHASE", "% COMPLETED"}),
+				    #"Phase Completed" = Table.AddColumn(#"Removed Other Columns", "Phase Completed", each if [#"% COMPLETED"] = 1 then [PHASE] & " COMPLETED" else [PHASE] & " REMAINING", type text),
+				    #"Filtered Rows" = Table.SelectRows(#"Phase Completed", each ([Phase Completed] <> null))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

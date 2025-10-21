@@ -1,0 +1,38 @@
+table 'Estado implantación recomendaciones'
+	excludeFromModelRefresh
+	lineageTag: bf0720bf-6d8b-44e4-9a22-6e0d36b6286e
+
+	column skEstadoImplantacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f36ed5b-f9eb-4f22-84ba-9009397a2868
+		summarizeBy: none
+		sourceColumn: skEstadoImplantacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado implantación'
+		dataType: string
+		lineageTag: 59630595-ea72-45e3-8f99-776dcc189a5d
+		summarizeBy: none
+		sourceColumn: Estado implantación
+		sortByColumn: skEstadoImplantacion
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Estado implantación recomendaciones-15ec14c9-d44c-4564-bc55-3b053526ec3a' = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlDSUfLLV0jNU0guLSrOV4rViVYyBIq5laYWJSqkpCoE5CRWQYSNgMKueUgCxkCB4Mw8hbTU5IxEpdhYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [skEstadoImplantacion = _t, #"Estado implantación" = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"skEstadoImplantacion", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

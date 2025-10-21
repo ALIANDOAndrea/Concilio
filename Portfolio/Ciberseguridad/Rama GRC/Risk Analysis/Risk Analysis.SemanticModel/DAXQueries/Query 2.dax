@@ -1,0 +1,35 @@
+DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS(
+			{" R03",
+				" R09",
+				" R10",
+				" R11",
+				" R13",
+				" R22",
+				" R23",
+				" R24",
+				" R29",
+				" R33",
+				" R34",
+				"R02"},
+			'Risk'[DATA]
+		)
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({3}, 'Impact'[Impact Score])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({2}, 'Probability'[Probability Score])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS({"CURRENT"}, 'Risk'[STATUS])
+
+EVALUATE
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Risk_Concatetanation", IGNORE('_Measures'[Risk Concatetanation])
+	)

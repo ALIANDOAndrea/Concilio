@@ -1,0 +1,267 @@
+expression p_dataPath = "https://myclouddoor.sharepoint.com/sites/mSI-BizzApps/Shared%20Documents/Desarrollos%20internos/ENTORNO%20DEMO%20POWER%20BI/An%C3%A1lisis%20de%20Riesgo/AARR%20Data.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 76134b0e-9ee8-4540-88d4-8cdb2b189eb1
+	queryGroup: Paramethers
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression src_excel_aarrData =
+		let
+		    Origen = Excel.Workbook(Web.Contents(p_dataPath), null, true)
+		in
+		    Origen
+	lineageTag: 106de602-e90a-408a-8261-0c3575807395
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_Impact =
+		let
+		    Source = src_excel_aarrData,
+		    Impact_Sheet = Source{[Item="Impact",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Impact_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Impact Score", Int64.Type}, {"Impact", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: d6a471d4-8fcf-4dec-8c2a-ee3442370249
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_probability =
+		let
+		    Source = src_excel_aarrData,
+		    Probability_Sheet = Source{[Item="Probability",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Probability_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Probability Score", Int64.Type}, {"Probability", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 9a0565b9-6f6c-43d0-ac2b-51b96987495f
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_criticality =
+		let
+		    Source = src_excel_aarrData,
+		    Risk_Sheet = Source{[Item="Criticality",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Risk_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Level", type text}, {"Score", Int64.Type}, {"Color", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 227a4243-6c2a-416b-8b72-4967dcdd354e
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_currentRisks =
+		let
+		    Source = src_excel_aarrData,
+		    #"Current Risks_Sheet" = Source{[Item="Current Risks",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Current Risks_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PROBABILIDAD", Int64.Type}, {"IMPACTO", Int64.Type}, {"CONTEO", Int64.Type}, {"DATA", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: ae5361ae-16c9-450e-af1e-b6689718a9c6
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_residualRiks =
+		let
+		    Source = src_excel_aarrData,
+		    #"Residual Risks_Sheet" = Source{[Item="Residual Risks",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Residual Risks_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PROBABILIDAD", Int64.Type}, {"IMPACTO", Int64.Type}, {"CONTEO", Int64.Type}, {"DATA", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 9df33504-a9ff-4cbe-902e-34d5f1c3dce4
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_currentRisks =
+		let
+		    Source = src_excel_currentRisks,
+		    #"Added Custom" = Table.AddColumn(Source, "STATUS", each "CURRENT", type text),
+		    #"Split Column by Delimiter" = Table.SplitColumn(#"Added Custom", "DATA", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"DATA.1", "DATA.2", "DATA.3", "DATA.4", "DATA.5", "DATA.6", "DATA.7", "DATA.8", "DATA.9", "DATA.10", "DATA.11", "DATA.12"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"DATA.1", type text}, {"DATA.2", type text}, {"DATA.3", type text}, {"DATA.4", type text}, {"DATA.5", type text}, {"DATA.6", type text}, {"DATA.7", type text}, {"DATA.8", type text}, {"DATA.9", type text}, {"DATA.10", type text}, {"DATA.11", type text}, {"DATA.12", type text}}),
+		    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Changed Type", {"PROBABILIDAD", "IMPACTO", "CONTEO", "STATUS"}, "Attribute", "DATA"),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Unpivoted Columns",{"DATA", "STATUS", "CONTEO", "IMPACTO", "PROBABILIDAD"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each ([DATA] <> ""))
+		in
+		    #"Filtered Rows"
+	lineageTag: b239ca56-dbed-4d11-95c3-3d86e2b28d29
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_residualRiks =
+		let
+		    Source = src_excel_residualRiks,
+		    #"Added Custom" = Table.AddColumn(Source, "STATUS", each "RESIDUAL", type text),
+		    #"Split Column by Delimiter" = Table.SplitColumn(#"Added Custom", "DATA", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"DATA.1", "DATA.2", "DATA.3", "DATA.4", "DATA.5", "DATA.6", "DATA.7", "DATA.8", "DATA.9", "DATA.10", "DATA.11", "DATA.12", "DATA.13", "DATA.14", "DATA.15", "DATA.16", "DATA.17", "DATA.18", "DATA.19"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"DATA.1", type text}, {"DATA.2", type text}, {"DATA.3", type text}, {"DATA.4", type text}, {"DATA.5", type text}, {"DATA.6", type text}, {"DATA.7", type text}, {"DATA.8", type text}, {"DATA.9", type text}, {"DATA.10", type text}, {"DATA.11", type text}, {"DATA.12", type text}, {"DATA.13", type text}, {"DATA.14", type text}, {"DATA.15", type text}, {"DATA.16", type text}, {"DATA.17", type text}, {"DATA.18", type text}, {"DATA.19", type text}}),
+		    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Changed Type", {"PROBABILIDAD", "IMPACTO", "CONTEO", "STATUS"}, "Attribute", "DATA"),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Unpivoted Columns",{"DATA", "STATUS", "CONTEO", "IMPACTO", "PROBABILIDAD"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each ([DATA] <> ""))
+		in
+		    #"Filtered Rows"
+	lineageTag: c1d83694-90cb-44a5-9167-04d062e1c9aa
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_riskAssessment =
+		let
+		    Source = src_excel_aarrData,
+		    #"Risk Assessment_Sheet" = Source{[Item="Risk Assessment",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Risk Assessment_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", type text}, {"THREAT", type text}, {"INFORMATION SYSTEM", type text}, {"#RISK", Int64.Type}, {"#Risk_QUALIF", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 0bb1143c-65fe-4280-a33f-41984d506502
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_riskTreatment =
+		let
+		    Source = src_excel_aarrData,
+		    #"Risk Treatment_Sheet" = Source{[Item="Risk Treatment",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Risk Treatment_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", type text}, {"THREAT", type text}, {"INFORMATION SYSTEM", type text}, {"TREATMENT OPTION", type text}, {"STATUS OF ACTIONS", type text}, {"#RISK", Int64.Type}, {"#Risk_res_QUALIF", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: ec161302-8ce1-448b-8c0a-7e96927fc6b4
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_riskTreatment =
+		let
+		    Source = src_excel_riskTreatment,
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([ID] <> null)),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"ID", "#Risk_res_QUALIF", "THREAT", "STATUS OF ACTIONS", "TREATMENT OPTION", "#RISK"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Other Columns", "STATUS", each "RESIDUAL", type text),
+		    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"#Risk_res_QUALIF", "QUALIF"}, {"#RISK", "RISK"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: a91bf9d4-26ed-41bb-b1d0-5d2c1925b86b
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_riskAssessment =
+		let
+		    Source = src_excel_riskAssessment,
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([ID] <> null)),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"ID", "#Risk_QUALIF","THREAT", "INFORMATION SYSTEM", "#RISK"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Other Columns", "STATUS", each "CURRENT", type text),
+		    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"#Risk_QUALIF", "QUALIF"}, {"#RISK", "RISK"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 50d43e31-a1fc-4f2a-a5e6-08c6866b2002
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_threat =
+		let
+		    Source = src_excel_aarrData,
+		    Threat_Sheet = Source{[Item="Threat",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Threat_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Type", type text}, {"Threat", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 10219f24-e7e1-4ea6-a175-49253cc34932
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_processes =
+		let
+		    Source = src_excel_aarrData,
+		    Processes_Sheet = Source{[Item="Processes",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Processes_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PROCESSES", type text}, {"VERY LOW", Int64.Type}, {"LOW", Int64.Type}, {"MEDIUM", Int64.Type}, {"HIGH", Int64.Type}, {"CRITICAL", Int64.Type}, {"Column7", type any}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type text}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}})
+		in
+		    #"Changed Type"
+	lineageTag: 92a1dd62-5b31-425e-8a65-756b512f0ebe
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_statusActions =
+		let
+		    Source = src_excel_aarrData,
+		    #"Status of Actions_Sheet" = Source{[Item="Status of Actions",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Status of Actions_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OPTIONS", type text}, {"Score", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 98b9fd4e-2fc6-474c-b094-c4b4626dd53e
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_treatmentOptions =
+		let
+		    Source = src_excel_aarrData,
+		    #"Treatment Options_Sheet" = Source{[Item="Treatment Options",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Treatment Options_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OPTIONS", type text}, {"Score", Int64.Type}, {"TITLE OPTIONS", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 117e2963-7a18-42eb-b461-ae86bd9b18ff
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_nivelRiesgoAceptable =
+		let
+		    Source = src_excel_aarrData,
+		    #"Nivel riesgo aceptable_Sheet" = Source{[Item="Nivel riesgo aceptable",Kind="Sheet"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(#"Nivel riesgo aceptable_Sheet",{{"Column1", type any}, {"Column2", type text}, {"Column3", Int64.Type}, {"Column4", type any}, {"Column5", Int64.Type}, {"Column6", Int64.Type}, {"Column7", Int64.Type}, {"Column8", Int64.Type}, {"Column9", type any}, {"Column10", type text}, {"Column11", Int64.Type}, {"Column12", type any}, {"Column13", Int64.Type}, {"Column14", type any}, {"Column15", Int64.Type}, {"Column16", Int64.Type}, {"Column17", type any}, {"Column18", type text}, {"Column19", Int64.Type}, {"Column20", type any}, {"Column21", Int64.Type}, {"Column22", Int64.Type}, {"Column23", Int64.Type}, {"Column24", Int64.Type}, {"Column25", type any}})
+		in
+		    #"Changed Type"
+	lineageTag: 89a48514-3e1d-420a-97a7-fa8cd02f4491
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

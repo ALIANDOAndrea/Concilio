@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "fe57c3de1831ab9939fa",
+  "position": {
+    "x": 708.28025477707,
+    "y": 96.815286624203821,
+    "z": 3000,
+    "height": 91.71974522292993,
+    "width": 211.46496815286622,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riesgo"
+                    }
+                  },
+                  "Property": "Criticidad"
+                }
+              },
+              "queryRef": "Riesgos.Criticidad",
+              "active": true,
+              "displayName": "Criticality"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

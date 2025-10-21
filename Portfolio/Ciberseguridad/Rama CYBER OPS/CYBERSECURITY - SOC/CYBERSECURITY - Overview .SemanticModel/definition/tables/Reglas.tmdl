@@ -1,0 +1,84 @@
+table Reglas
+	lineageTag: d74e2f07-622d-45ac-9944-1c574f84dfc1
+
+	column 'Rule ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: d82e126f-3a3b-41b1-81eb-ad1081ba5b32
+		summarizeBy: none
+		sourceColumn: Rule ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column uuid
+		dataType: string
+		lineageTag: 4665d0ed-506f-4c76-a2be-83493b7a62b7
+		summarizeBy: none
+		sourceColumn: uuid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rule name'
+		dataType: string
+		lineageTag: f938aa57-fce3-4270-aabd-da031a554ff4
+		summarizeBy: none
+		sourceColumn: Rule name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		lineageTag: 976ddf2f-091e-4d5a-b0bb-5eb91e657301
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rule category'
+		dataType: string
+		lineageTag: 1f1bd6da-79fc-4ffa-8e84-f168645b9d37
+		summarizeBy: none
+		sourceColumn: Rule category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 82703c23-3916-41e7-a51e-4e065ab984cc
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: 92559859-73cc-493d-9767-0a8d2c1bac11
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rule enabled'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 610f5483-0b96-4ad2-80c5-2b09364634b9
+		summarizeBy: none
+		sourceColumn: Rule enabled
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reglas-ce6cb5f9-61f6-44a7-8505-4c07255be184 = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = scr_excel_QRadar_Reglas,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"Rule ID", "uuid", "Rule name", "Group", "Rule category", "Type", "Origin", "Rule enabled"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas", {"uuid"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Duplicados quitados",{{"Rule ID", Int64.Type}, {"uuid", type text}, {"Rule name", type text}, {"Group", type text}, {"Rule category", type text}, {"Type", type text}, {"Origin", type text}, {"Rule enabled", type logical}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

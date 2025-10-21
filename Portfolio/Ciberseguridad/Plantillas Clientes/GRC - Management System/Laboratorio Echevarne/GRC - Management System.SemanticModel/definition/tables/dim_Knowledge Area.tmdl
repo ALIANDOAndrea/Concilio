@@ -1,0 +1,38 @@
+table 'dim_Knowledge Area'
+	lineageTag: 5ca4a32a-22e6-457e-94f6-6045e55d018f
+
+	column Area
+		dataType: string
+		lineageTag: 6e89af38-8d53-47f0-9bae-055d442405ec
+		summarizeBy: none
+		sourceColumn: Area
+		sortByColumn: 'Area Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 27e4bca4-bf0c-477e-b4f4-85a2b7627f1a
+		summarizeBy: none
+		sourceColumn: Area Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dim_Knowledge Area' = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_knowledgeArea,
+				    #"Texto limpio" = Table.TransformColumns(Source,{{"Area", Text.Clean, type text}}),
+				    #"Texto recortado" = Table.TransformColumns(#"Texto limpio",{{"Area", Text.Trim, type text}})
+				in
+				    #"Texto recortado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

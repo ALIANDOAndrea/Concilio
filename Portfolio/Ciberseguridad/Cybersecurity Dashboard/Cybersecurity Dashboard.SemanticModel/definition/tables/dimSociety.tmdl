@@ -1,0 +1,56 @@
+table dimSociety
+	lineageTag: 3ba20853-13c9-4b7b-9627-d8133b67f0ff
+
+	column Society
+		dataType: string
+		lineageTag: 0af9cf7e-c644-4aaa-9b52-253be9551ba3
+		summarizeBy: none
+		sourceColumn: Society
+		sortByColumn: 'Society Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logo 64'
+		dataType: string
+		lineageTag: 45260220-d5fd-4f93-8a50-fe7f3af7f0ac
+		summarizeBy: none
+		sourceColumn: Logo 64
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Society Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 331dc3b4-c06f-4af2-bd18-887b1fd36633
+		summarizeBy: none
+		sourceColumn: Society Order
+
+		annotation SummarizationSetBy = User
+
+	partition dimSociety = m
+		mode: import
+		queryGroup: 'Data Model\Dimensions'
+		source =
+				let
+				    Origen = src_sharepointExcel_globalRoadmap,
+				    Tasks_Sheet = Origen{[Item="Tasks",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Tasks_Sheet, [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"Societys", "imagen en base 64 -->100x40px<--"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Otras columnas quitadas", "Index", 1, 1, Int64.Type),
+				    #"Replaced Value" = Table.ReplaceValue(#"Added Index","CREATE Fertility","Create",Replacer.ReplaceText,{"Societys"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","BOSTONIVF","BIVF",Replacer.ReplaceText,{"Societys"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","9.baby","Tecnobios",Replacer.ReplaceText,{"Societys"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","General Life","Genera",Replacer.ReplaceText,{"Societys"}),
+				    #"Calculate Society Order" = Table.AddColumn(#"Replaced Value3", "Society Order", each if [Societys] = "IVI" then 1 else if [Societys] = "RMA" then 2 else if [Societys] = "Create" then 3 else 4 + [Index]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calculate Society Order",{{"Societys", type text}, {"Society Order", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Tipo cambiado",{"Index"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Removed Columns",{{"Societys", "Society"}, {"imagen en base 64 -->100x40px<--", "Logo 64"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

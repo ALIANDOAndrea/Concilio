@@ -1,0 +1,82 @@
+table dim_Risk
+	lineageTag: 04636125-81b8-4ca1-a9ad-4aacd71dcd86
+
+	column 'Risk Id'
+		dataType: string
+		lineageTag: a51432c6-1155-41fc-8d5f-58178c68260a
+		summarizeBy: none
+		sourceColumn: Risk Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: de9a5e23-60e0-45c9-8f6a-5f7df8b693ff
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: 156e5c2e-cd32-4f62-880c-4522efcc4a29
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cybersecurity Dimension'
+		dataType: string
+		lineageTag: c58c2c66-9e3f-44bf-aeed-f679b4e640c2
+		summarizeBy: none
+		sourceColumn: Cybersecurity Dimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Control type'
+		dataType: string
+		lineageTag: bf98bb59-2f56-4ac7-a832-28d6c8e99261
+		summarizeBy: none
+		sourceColumn: Control type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impact
+		dataType: int64
+		formatString: 0
+		lineageTag: dcf1ea00-8527-45a1-a4e5-72c3177c3eed
+		summarizeBy: none
+		sourceColumn: Impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column Probability
+		dataType: int64
+		formatString: 0
+		lineageTag: 54a5e20f-fb25-43fe-87c3-6f7854fa351f
+		summarizeBy: none
+		sourceColumn: Probability
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticality
+		dataType: string
+		lineageTag: 5da9a358-cdc1-48a6-b415-f5eca0d5dcc0
+		summarizeBy: none
+		sourceColumn: Criticality
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Risk = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_risk
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

@@ -1,0 +1,103 @@
+table 'Recomendaciones Auditoria en curso orden semaforo'
+	lineageTag: effc07b9-07f7-4e9b-991f-36267cb3a3ee
+
+	column Prioridad
+		dataType: string
+		lineageTag: 2aeb1a88-f572-4d47-b3c5-08705bf5928a
+		summarizeBy: none
+		sourceColumn: Prioridad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semáforo
+		dataType: string
+		lineageTag: b6168438-740d-4e02-8fb6-007b06a9b37f
+		summarizeBy: none
+		sourceColumn: Semáforo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha Emisión'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 080f3403-d94b-4926-a84b-ecd9caa4b5d4
+		summarizeBy: none
+		sourceColumn: Fecha Emisión
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Propietario
+		dataType: string
+		lineageTag: 5bb0a719-edee-40a7-b88f-ab009a3cfa64
+		summarizeBy: none
+		sourceColumn: Propietario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id2
+		dataType: int64
+		formatString: 0
+		lineageTag: 296696e4-2acd-428c-8471-c846ce471792
+		summarizeBy: none
+		sourceColumn: Id2
+		sortByColumn: Índice
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = User
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: f5ac3475-1179-41df-92e2-5971c55257f0
+		summarizeBy: sum
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bf8c4b9-02c4-492c-912a-e4c397c28096
+		summarizeBy: none
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = User
+
+	column 'Area Responsable'
+		dataType: string
+		lineageTag: 4b0be3d2-9475-4463-b192-d6529848a66f
+		summarizeBy: none
+		sourceColumn: Area Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsable
+		dataType: string
+		lineageTag: e6c47b3b-0111-463e-b325-7b34eea17afa
+		summarizeBy: none
+		sourceColumn: Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Recomendaciones Auditoria en curso orden semaforo-c200a602-2016-4f69-94cc-7b37285aa644' = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = #"Recomendaciones Auditoria",
+				    #"Filas filtradas" = Table.SelectRows(Origen, each ([Estado] = "EN CURSO")),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Filas filtradas",{"Prioridad", "Semáforo", "Area Responsable", "Fecha Emisión", "Propietario", "Id2", "Responsable"}),
+				    #"Calcular orden criticidad-semaforo" = Table.AddColumn(#"Otras columnas quitadas", "orden", each (if ([Prioridad]="Alta" and [Semáforo] ="Rojo") then 1 else if ([Prioridad]="Alta" and [Semáforo] ="Amarillo") then 2 else if ([Prioridad]="Alta" and [Semáforo] ="Verde") then 3 else if ([Prioridad]="Media" and [Semáforo] ="Rojo") then 4 else if  ([Prioridad]="Media" and [Semáforo] ="Amarillo") then 5 else if  ([Prioridad]="Media" and [Semáforo] ="Verde") then 6 else if ([Prioridad]="Baja" and [Semáforo] ="Rojo") then 7 else if ([Prioridad]="Baja" and [Semáforo] ="Amarillo") then 8 else if ([Prioridad]="Baja" and [Semáforo] ="Verde") then 9 else null)),
+				    #"Filas ordenadas" = Table.Sort(#"Calcular orden criticidad-semaforo",{{"orden", Order.Ascending}, {"Id2", Order.Ascending}}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Filas ordenadas", "Índice", 1, 1, Int64.Type),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Índice agregado",{{"orden", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

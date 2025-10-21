@@ -1,0 +1,273 @@
+table 'Revisiones Tecnicas'
+	lineageTag: 5d687548-b48d-480d-a3bd-0f7bb75fe4dd
+
+	column 'ID del hallazgo'
+		dataType: string
+		lineageTag: 254b32bc-a58c-4b1a-b013-5a810eef1503
+		summarizeBy: none
+		sourceColumn: ID del hallazgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Implantaciones
+		dataType: string
+		lineageTag: 5f5e61bc-2aec-4364-8200-332bfa62a09d
+		summarizeBy: none
+		sourceColumn: Implantaciones
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Causa del hallazgo'
+		dataType: string
+		lineageTag: 9f2c63ac-5f08-48af-9048-abb934b961dd
+		summarizeBy: none
+		sourceColumn: Causa del hallazgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del hallazgo'
+		dataType: string
+		lineageTag: def623fc-1a39-488d-85a6-0407b48cc8d6
+		summarizeBy: none
+		sourceColumn: Nombre del hallazgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: ac89e931-2319-4b86-a9ee-080a0c74eaeb
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 2db94981-b347-41d0-8708-f87c991f6e43
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticidad
+		dataType: string
+		lineageTag: 160d6ffa-ea96-4ecb-807e-5cb75e2a44ae
+		summarizeBy: none
+		sourceColumn: Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha de identificación'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 786ae672-b46e-4d0d-bf44-6c2448d7e2f4
+		summarizeBy: none
+		sourceColumn: Fecha de identificación
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de fin'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e669bf6e-f0f2-464b-a08a-6b7c8ffa2f78
+		summarizeBy: none
+		sourceColumn: Fecha de fin
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Responsable del hallazgo'
+		dataType: string
+		lineageTag: d14e9854-5230-40d7-8908-8d321ba63413
+		summarizeBy: none
+		sourceColumn: Responsable del hallazgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipos
+		dataType: string
+		lineageTag: 3ddcd3e8-d39d-493f-b6c4-e61700d03261
+		summarizeBy: none
+		sourceColumn: Equipos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha prevista de fin real'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b35e9d15-c433-4ddd-aac6-827f94697728
+		summarizeBy: none
+		sourceColumn: Fecha prevista de fin real
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Aprobación del plan de acción'
+		dataType: string
+		lineageTag: 0c252e9b-43c7-4be8-abb3-19a132ad14b1
+		summarizeBy: none
+		sourceColumn: Aprobación del plan de acción
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MES EMISIÓN'
+		dataType: int64
+		formatString: 0
+		lineageTag: 207f63e4-e011-4a14-afd8-d69730d954df
+		summarizeBy: sum
+		sourceColumn: MES EMISIÓN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AÑO EMISIÓN'
+		dataType: int64
+		formatString: 0
+		lineageTag: 03f42512-d591-4870-b6e1-6b9be877c91f
+		summarizeBy: sum
+		sourceColumn: AÑO EMISIÓN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MES CIERRE'
+		dataType: int64
+		formatString: 0
+		lineageTag: fd3585de-71a7-4e9f-a4a1-dbf6b0b9dee7
+		summarizeBy: sum
+		sourceColumn: MES CIERRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AÑO CIERRE'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c368480-68b9-49da-a6f7-b86467112cb9
+		summarizeBy: sum
+		sourceColumn: AÑO CIERRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MES FECHA FIN'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4004b85e-3ed1-4465-95c4-d2364b050116
+		summarizeBy: sum
+		sourceColumn: MES FECHA FIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AÑO FECHA FIN'
+		dataType: int64
+		formatString: 0
+		lineageTag: 56b496e2-5497-476c-9838-c414c0835023
+		summarizeBy: sum
+		sourceColumn: AÑO FECHA FIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column '> un año abierta'
+		dataType: string
+		lineageTag: 5b0a623f-9f72-4cc6-abaa-3a58138a595a
+		summarizeBy: none
+		sourceColumn: > un año abierta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area organizativa'
+		dataType: string
+		lineageTag: 68fc1014-76b4-435b-9b87-ace5642369cd
+		summarizeBy: none
+		sourceColumn: Area organizativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado2
+		dataType: string
+		lineageTag: 099073e2-5523-42f0-904a-8efb98f20b91
+		summarizeBy: none
+		sourceColumn: Estado2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha de referencia EOM'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 95bed8c9-80c7-46e3-b1dd-e74d4d9d69b0
+		summarizeBy: none
+		sourceColumn: Fecha de referencia EOM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha informe inicio'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c309ebb-9491-4c0b-a154-5c23dbe4ab21
+		summarizeBy: none
+		sourceColumn: Fecha informe inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'flag cierre o emitida'
+		dataType: string
+		lineageTag: 3d133999-f3a7-465f-be56-cd4e33d4b352
+		summarizeBy: none
+		sourceColumn: flag cierre o emitida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Columna1
+		dataType: string
+		lineageTag: 3e3f2f62-8fd5-4422-9c0b-56d78c957557
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Acción mes informe'
+		dataType: string
+		lineageTag: 0c37b3e7-2a3e-42ea-8c05-0b672834f47f
+		summarizeBy: none
+		sourceColumn: Acción mes informe
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fuera plazo o sin plan'
+		dataType: string
+		lineageTag: 64cf1dd9-cfc1-4638-b9e9-d17e73c32cd7
+		summarizeBy: none
+		sourceColumn: fuera plazo o sin plan
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Revisiones Tecnicas-6cc3a64e-128f-4e9a-8f81-c29b5988cd64' = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = scr_excel_RevTecnicas,
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(Origen,{{"ID del hallazgo", type text}, {"Implantaciones", type text}, {"Causa del hallazgo", type text}, {"Nombre del hallazgo", type text}, {"Descripción", type text}, {"Estado", type text}, {"Criticidad", type text}, {"Fecha de identificación", type date}, {"Fecha de fin", type date}, {"Responsable del hallazgo", type text}, {"Equipos", type text}, {"Fecha prevista de fin real", type date}, {"Aprobación del plan de acción", type text}, {"MES EMISIÓN", Int64.Type}, {"AÑO EMISIÓN", Int64.Type}, {"MES CIERRE", Int64.Type}, {"AÑO CIERRE", Int64.Type}, {"MES FECHA FIN", Int64.Type}, {"AÑO FECHA FIN", Int64.Type}, {"> un año abierta", type text}, {"Area organizativa", type text}, {"Estado2", type text}}),
+				    #"Errores reemplazados" = Table.ReplaceErrorValues(#"Tipo cambiado1", {{"ID del hallazgo", null}, {"Implantaciones", null}, {"Causa del hallazgo", null}, {"Nombre del hallazgo", null}, {"Descripción", null}, {"Estado", null}, {"Criticidad", null}, {"Fecha de identificación", null}, {"Fecha de fin", null}, {"Responsable del hallazgo", null}, {"Equipos", null}, {"Fecha prevista de fin real", null}, {"Aprobación del plan de acción", null}, {"MES EMISIÓN", null}, {"AÑO EMISIÓN", null}, {"MES CIERRE", null}, {"AÑO CIERRE", null}, {"MES FECHA FIN", null}, {"AÑO FECHA FIN", null}, {"> un año abierta", null}, {"Area organizativa", null}, {"Estado2", null}, {"Columna1", null}}),
+				    #"Calcular Fecha de referencia EOM" = Table.AddColumn(#"Errores reemplazados", "Fecha de referencia EOM", each Date.EndOfMonth(aux_fechaReferencia)),
+				    #"Calcular informe inicio" = Table.AddColumn(#"Calcular Fecha de referencia EOM", "Fecha informe inicio", each Date.StartOfMonth(Date.AddDays(aux_fechaReferencia,-15))),
+				    #"Calcular Acción mes actual" = Table.AddColumn(#"Calcular informe inicio", "Acción mes informe", each if Date.StartOfMonth([Fecha de identificación]) = [Fecha informe inicio] and Date.StartOfMonth([Fecha de fin]) = [Fecha informe inicio] then "Emitida y Cerrada" else if Date.StartOfMonth([Fecha de identificación]) = [Fecha informe inicio] then "Emitida" else if Date.StartOfMonth([Fecha de fin]) = [Fecha informe inicio] then "Cerrada" else "Otra", type text),
+				    #"Calcular flag cierre o emitida" = Table.AddColumn(#"Calcular Acción mes actual", "flag cierre o emitida", each if List.Contains({"Cerrada", "Emitida"},[Acción mes informe]) then "1" else "0", type text),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calcular flag cierre o emitida",{{"Fecha de referencia EOM", type date}, {"Fecha informe inicio", type date}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","Pendiente de revisión","Abierto",Replacer.ReplaceText,{"Estado"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","Rechazado por revisión","Abierto",Replacer.ReplaceText,{"Estado"}),
+				    #"Calcular fuera plazo o sin plan" = Table.AddColumn(#"Valor reemplazado1", "fuera plazo o sin plan", each try if ([Fecha prevista de fin real] = null) then "Sin plan de acción" else if Date.From([Fecha prevista de fin real]) > aux_fechaReferencia then "Fuera de plazo" else "Otros" otherwise "Otros")
+				in
+				    #"Calcular fuera plazo o sin plan"
+
+	annotation PBI_ResultType = Table
+

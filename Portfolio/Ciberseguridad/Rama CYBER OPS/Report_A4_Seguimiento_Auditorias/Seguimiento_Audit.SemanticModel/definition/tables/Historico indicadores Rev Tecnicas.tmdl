@@ -1,0 +1,56 @@
+table 'Historico indicadores Rev Tecnicas'
+	lineageTag: 9582f819-ed22-4328-b3f6-af991d18cebf
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: f9a460c2-1e17-4d2a-acc2-af526020d7d1
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Codigo indicador'
+		dataType: string
+		lineageTag: f9aee90d-f59d-4cbb-bf43-8c0bed7ec64e
+		summarizeBy: none
+		sourceColumn: Codigo indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8564bdbf-04b7-45d3-a246-db2538c38200
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Criticidad
+		dataType: string
+		lineageTag: a9ae795a-2591-43ab-a3b3-6e65d164d2ff
+		summarizeBy: none
+		sourceColumn: Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Historico indicadores Rev Tecnicas-ae31eb79-47db-46f7-8604-c7ae0b4a7c5b' = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = scr_excel_historicoIndicadoresRevTecnicas,
+				    #"Filas filtradas" = Table.SelectRows(Origen, each Text.StartsWith([Item], "Datos") and [Kind] = "Sheet"),
+				    #"Calcular Leer pestaña" = Table.AddColumn(#"Filas filtradas", "Leer pestaña", each Table.PromoteHeaders([Data])),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Calcular Leer pestaña",{"Leer pestaña"}),
+				    #"Se expandió TratarDatos" = Table.ExpandTableColumn(#"Otras columnas quitadas", "Leer pestaña", {"Codigo indicador", "Mes", "Criticidad", "Valor"}, {"Codigo indicador", "Mes", "Criticidad", "Valor"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Se expandió TratarDatos",{{"Codigo indicador", type text}, {"Mes", type date}, {"Criticidad", type text}, {"Valor", Int64.Type}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado",null,"Todas",Replacer.ReplaceValue,{"Criticidad"})
+				in
+				    #"Valor reemplazado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,28 @@
+table dim_NivelRiesgoAceptable
+	lineageTag: 4acb82e0-87fd-4ec0-9d34-c8fde8da18df
+
+	column 'NIVEL DE RIESGO ACEPTABLE DEFINIDO'
+		dataType: int64
+		formatString: 0
+		lineageTag: b13d1384-8241-408b-b1f7-086f45d3f662
+		summarizeBy: sum
+		sourceColumn: NIVEL DE RIESGO ACEPTABLE DEFINIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_NivelRiesgoAceptable = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_nivelRiesgoAceptable,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Column2] = "NIVEL DE RIESGO ACEPTABLE DEFINIDO:")),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"Column8", "NIVEL DE RIESGO ACEPTABLE DEFINIDO"}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"NIVEL DE RIESGO ACEPTABLE DEFINIDO"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

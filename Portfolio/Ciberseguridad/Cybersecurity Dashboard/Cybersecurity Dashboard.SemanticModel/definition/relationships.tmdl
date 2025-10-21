@@ -1,0 +1,72 @@
+relationship 30010a26-1c3e-3610-3a0c-a7067102dcbc
+	isActive: false
+	fromColumn: facts_CIS_Records.'PLANNED END'
+	toColumn: dimCalendar.Dates
+
+relationship e851a7c7-474a-91e1-125f-d309f55ce987
+	isActive: false
+	fromColumn: facts_CIS_Records.'REAL END'
+	toColumn: dimCalendar.Dates
+
+relationship 7b666ef5-7e5c-62b7-1858-83bc886fe790
+	isActive: false
+	fromColumn: facts_CIS_Records.'RESHEDULE END'
+	toColumn: dimCalendar.Dates
+
+relationship AutoDetected_167cafa0-ed9a-4307-9b3a-b63236fa212d
+	fromColumn: facts_CIS_Records.Society
+	toColumn: dimSociety.Society
+
+relationship 90b613a9-ceda-66d3-acbf-cf152010f514
+	fromColumn: viz_Global_Roadmap.phase
+	toColumn: dimSociety.Society
+
+relationship 953cbf5d-46ba-42b2-47a0-21d5776767f3
+	fromColumn: facts_CIS_Records.'Current Status'
+	toColumn: dim_Status_current.'Current Status'
+
+relationship bf596282-3c53-027c-afa0-ad5da150ba76
+	fromColumn: facts_CIS_Records.'Status Assessment'
+	toColumn: dim_Status_BGC.Status
+
+relationship 28af9ea6-1607-d862-5e46-c4caac4216b9
+	isActive: false
+	fromColumn: facts_Initiatives_Records.'PLANNED END'
+	toColumn: dimCalendar.Dates
+
+relationship cceed778-f789-5957-3c8c-3a9453fa8599
+	isActive: false
+	fromColumn: facts_Initiatives_Records.'PLANNED START'
+	toColumn: dimCalendar.Dates
+
+relationship 1ff3d3fa-27b2-26e2-8c3e-9419eff47d07
+	isActive: false
+	fromColumn: facts_Initiatives_Records.'RESCHEDULE END'
+	toColumn: dimCalendar.Dates
+
+relationship 023710f7-eb7d-7b70-29df-9cbd4da20750
+	isActive: false
+	fromColumn: facts_Initiatives_Records.'RESCHEDULE END '
+	toColumn: dimCalendar.Dates
+
+relationship 676c784c-32aa-2278-2e73-71c41c1efe4f
+	isActive: false
+	fromColumn: facts_Initiatives_Records.'REAL START'
+	toColumn: dimCalendar.Dates
+
+relationship 5befd0ef-fafa-8e4c-5921-18b17e18a334
+	fromColumn: facts_Initiatives_Records.Society
+	toColumn: dimSociety.Society
+
+relationship fd159b1e-cbfa-faf3-3836-88c39fb3212c
+	isActive: false
+	fromColumn: facts_Initiatives_Records.'REAL END'
+	toColumn: dimCalendar.Dates
+
+relationship d08b7467-7b55-9f9d-9dbe-ac47c641fdcc
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: facts_Initiatives_Records.InitiativePhase
+	toColumn: viz_Initiatives_Gant.InitiativePhase
+

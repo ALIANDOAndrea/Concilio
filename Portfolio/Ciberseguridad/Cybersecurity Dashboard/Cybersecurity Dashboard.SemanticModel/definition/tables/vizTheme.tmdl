@@ -1,0 +1,46 @@
+table vizTheme
+	isHidden
+	lineageTag: 82314c5d-6628-47b6-822b-5060557f61f2
+
+	column dataColors
+		dataType: string
+		isHidden
+		lineageTag: 0eb48038-66a0-4bce-b4fe-aa09a0201dd5
+		summarizeBy: none
+		sourceColumn: dataColors
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96774cba-3802-4486-b575-2675dffa12bf
+		summarizeBy: sum
+		sourceColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vizTheme = m
+		mode: import
+		queryGroup: 'Data Model\Viz'
+		source =
+				let
+				    Origen = src_sharepoint_tema,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"dataColors"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"dataColors", type text}}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Tipo cambiado", "Índice", 1, 1, Int64.Type),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Índice agregado",{{"Índice", "ID"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

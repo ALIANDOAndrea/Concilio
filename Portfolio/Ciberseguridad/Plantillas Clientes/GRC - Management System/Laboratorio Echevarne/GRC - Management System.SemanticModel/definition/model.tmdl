@@ -1,0 +1,58 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Paramethers
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup SRC
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Data Model'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Data Model\Dim'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Facts
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["p_rutaDatosExcel","p_nombreCliente","src_excel_customer","src_excel_tarea","dim_Task","dim_Phase","fact_Task Priority","fact_Activities","fact_Task Registry","fact_Progress","fact_Control de madurez","fact_CMM Plan SNSF Summary","fact_CMM Plan ISO27K Summary","src_excel_iniciativa","dim_Initiative","Medidas","src_excel_progress","src_excel_cmm","dim_Calendar","dim_Complexity","dim_Knowledge Area","dim_Risk","dim_Impact","dim_Probability","src_excel_activities","src_excel_SNSFSummary","src_excel_ISO27KSummary","src_excel_complexity","src_excel_phase","src_excel_knowledgeArea","src_excel_risk","src_excel_Impact","src_json_local_tema","src_excel_probability","aux_tasks","Medidas formato"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_Task
+ref table dim_Initiative
+ref table Medidas
+ref table 'fact_Task Registry'
+ref table fact_Progress
+ref table 'fact_Control de madurez'
+ref table dim_Calendar
+ref table fact_Activities
+ref table 'fact_CMM Plan SNSF Summary'
+ref table 'fact_CMM Plan ISO27K Summary'
+ref table dim_Complexity
+ref table dim_Phase
+ref table 'dim_Knowledge Area'
+ref table dim_Risk
+ref table dim_Impact
+ref table dim_Probability
+ref table 'fact_Task Priority'
+
+ref cultureInfo en-US
+

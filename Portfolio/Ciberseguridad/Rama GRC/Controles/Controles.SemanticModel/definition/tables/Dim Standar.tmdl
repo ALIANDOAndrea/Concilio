@@ -1,0 +1,22 @@
+table 'Dim Standar'
+	lineageTag: 7c3a728b-6e99-4563-b9ad-93b8d50c8a62
+
+	column Standar
+		dataType: string
+		lineageTag: cf517fa2-63c5-4260-9531-fef70772e489
+		summarizeBy: none
+		sourceColumn: Standar
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Standar' = m
+		mode: import
+		queryGroup: Dim
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8vMMDlGK1QEyXIOcwYzgcE83iFCwf4RSbCwA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Standar = _t])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

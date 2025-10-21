@@ -1,0 +1,56 @@
+table fp_Processes
+	lineageTag: ca9a383f-dd98-4742-ad18-ab16e2886950
+
+	column fp_Processes
+		lineageTag: 1be0a2e3-c6a5-4202-a8db-45ea34a350a3
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Processes Orden'
+
+		relatedColumnDetails
+			groupByColumn: fp_Processes_campos
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp_Processes_campos
+		lineageTag: 35b31892-6a27-4a1a-8453-dd7e573988ad
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Processes Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Processes Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 3fbb4fd4-a91a-488a-8404-4afce1d80738
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: 6322387f-24b7-4c80-80e7-4ef4266df1f9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Processes = calculated
+		mode: import
+		source =
+				{
+				    ("PROCESOS", NAMEOF('dim_Processes'[PROCESOS]), 0, 1),
+				    ("PROCESSES", NAMEOF('dim_Processes'[PROCESSES]), 1, 2)
+				}
+
+	annotation PBI_Id = e0022468c98a4880ab44736390d29527
+

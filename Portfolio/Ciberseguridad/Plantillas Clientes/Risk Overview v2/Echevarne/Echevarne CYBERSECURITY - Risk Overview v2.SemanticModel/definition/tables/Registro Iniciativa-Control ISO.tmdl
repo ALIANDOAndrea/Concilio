@@ -1,0 +1,35 @@
+table 'Registro Iniciativa-Control ISO'
+	lineageTag: d00d996e-1d3a-4d3a-8774-043141e81454
+
+	column CodIniciativas
+		dataType: string
+		lineageTag: 2c1d23e4-3287-467d-be3e-3fcc910e36db
+		summarizeBy: none
+		sourceColumn: CodIniciativas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CONTROL ISO'
+		dataType: string
+		lineageTag: 7a577fba-6b66-4c70-bf62-0ab639d964c0
+		summarizeBy: none
+		sourceColumn: CONTROL ISO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Registro Iniciativa-Control ISO-8fb285bb-b1ee-4976-acc3-eb892268a3fa' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_excel_CISO_iniciativaControlISO,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Encabezados promovidos", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"CodIniciativas", type text}, {"CONTROL ISO", type text}})
+				in
+				    #"Tipo cambiado1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

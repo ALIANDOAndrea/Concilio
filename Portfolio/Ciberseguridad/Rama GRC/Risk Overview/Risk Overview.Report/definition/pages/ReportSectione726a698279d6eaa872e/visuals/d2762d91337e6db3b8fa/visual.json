@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "d2762d91337e6db3b8fa",
+  "position": {
+    "x": 693.54581673306768,
+    "y": 168.28685258964143,
+    "z": 3000,
+    "height": 382.47011952191235,
+    "width": 564.78087649402391,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "charticulator58556A88422D44A99D9BF0052B958F87",
+    "query": {
+      "queryState": {
+        "primarykey": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tipo avance"
+                    }
+                  },
+                  "Property": "Fases"
+                }
+              },
+              "queryRef": "Tipo avance.Fases"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tipo avance"
+                    }
+                  },
+                  "Property": "Tipo valor"
+                }
+              },
+              "queryRef": "Tipo avance.Tipo valor"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tipo avance"
+                        }
+                      },
+                      "Property": "Valor"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Tipo avance.Valor)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tipo avance"
+                        }
+                      },
+                      "Property": "Eje x"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Tipo avance.Eje x)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Tipo avance"
+                  }
+                },
+                "Property": "Fases"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "chart": [
+        {
+          "properties": {
+            "columnMappings": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n \"Tipo valor\": \"Tipo valor\",\n \"Valor\": \"Valor\",\n \"FASES\": \"Fases\"\n}'"
+                }
+              }
+            },
+            "template": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"specification\":{\"_id\":\"gbc1n178t1a\",\"classID\":\"chart.rectangle\",\"properties\":{\"name\":\"Chart\",\"backgroundColor\":{\"r\":217,\"g\":217,\"b\":217},\"backgroundOpacity\":1,\"enableContextMenu\":true,\"exposed\":true},\"mappings\":{\"marginLeft\":{\"type\":\"value\",\"value\":20},\"marginRight\":{\"type\":\"value\",\"value\":32.257653213181435},\"marginTop\":{\"type\":\"value\",\"value\":20},\"marginBottom\":{\"type\":\"value\",\"value\":20},\"width\":{\"type\":\"value\",\"value\":607.7454847860445},\"height\":{\"type\":\"value\",\"value\":345.02712317139435}},\"glyphs\":[{\"_id\":\"fee6vbiiztn\",\"classID\":\"glyph.rectangle\",\"properties\":{\"name\":\"Glyph\"},\"table\":\"main\",\"marks\":[{\"_id\":\"juo4rf6c13\",\"classID\":\"mark.anchor\",\"properties\":{\"name\":\"Anchor\"},\"mappings\":{\"x\":{\"type\":\"parent\",\"parentAttribute\":\"icx\"},\"y\":{\"type\":\"parent\",\"parentAttribute\":\"icy\"}}},{\"_id\":\"rss8mryntdq\",\"classID\":\"mark.rect\",\"properties\":{\"enableTooltips\":true,\"enableContextMenu\":true,\"enableSelection\":true,\"exposed\":true,\"visible\":true,\"strokeStyle\":\"solid\",\"shape\":\"rectangle\",\"allowFlipping\":true,\"rx\":0,\"ry\":0,\"orientation\":\"vertical\",\"cometMark\":false,\"name\":\"Shape1\"},\"mappings\":{\"fill\":{\"type\":\"scale\",\"table\":\"main\",\"expression\":\"first(Fases)\",\"valueType\":\"string\",\"scale\":\"qn66wfc3pb\",\"attribute\":\"fill\",\"valueIndex\":null},\"strokeWidth\":{\"type\":\"value\",\"value\":1},\"opacity\":{\"type\":\"value\",\"value\":1},\"x1\":{\"type\":\"parent\",\"parentAttribute\":\"ix1\"},\"y1\":{\"type\":\"parent\",\"parentAttribute\":\"iy1\"},\"x2\":{\"type\":\"parent\",\"parentAttribute\":\"ix2\"},\"y2\":{\"type\":\"parent\",\"parentAttribute\":\"iy2\"},\"width\":{\"type\":\"scale\",\"table\":\"main\",\"expression\":\"sum(Valor)\",\"valueType\":\"number\",\"scale\":\"662ae041g1p\",\"attribute\":\"width\",\"valueIndex\":null}}},{\"_id\":\"fvxsga3whe7\",\"classID\":\"mark.text\",\"properties\":{\"enableTooltips\":true,\"enableContextMenu\":true,\"enableSelection\":true,\"exposed\":true,\"alignment\":{\"x\":\"middle\",\"y\":\"middle\",\"xMargin\":-18.205078125,\"yMargin\":-6.466324985439722},\"rotation\":0,\"visible\":true,\"name\":\"Text1\"},\"mappings\":{\"enableTooltips\":{\"type\":\"value\",\"value\":true},\"enableContextMenu\":{\"type\":\"value\",\"value\":true},\"enableSelection\":{\"type\":\"value\",\"value\":true},\"exposed\":{\"type\":\"value\",\"value\":true},\"text\":{\"type\":\"text\",\"table\":\"main\",\"textExpression\":\"${first(Fases)}\"},\"fontFamily\":{\"type\":\"value\",\"value\":\"Segoe UI\"},\"fontSize\":{\"type\":\"value\",\"value\":12},\"color\":{\"type\":\"value\",\"value\":{\"r\":0,\"g\":0,\"b\":0}},\"opacity\":{\"type\":\"value\",\"value\":1},\"visible\":{\"type\":\"value\",\"value\":true},\"x\":{\"type\":\"parent\",\"parentAttribute\":\"icx\"}}}],\"mappings\":{},\"constraints\":[]}],\"elements\":[{\"_id\":\"76u4pgj7u3d\",\"classID\":\"plot-segment.cartesian\",\"glyph\":\"fee6vbiiztn\",\"table\":\"main\",\"filter\":null,\"mappings\":{\"x1\":{\"type\":\"parent\",\"parentAttribute\":\"x1\"},\"y1\":{\"type\":\"parent\",\"parentAttribute\":\"y1\"},\"x2\":{\"type\":\"parent\",\"parentAttribute\":\"x2\"},\"y2\":{\"type\":\"parent\",\"parentAttribute\":\"y2\"}},\"properties\":{\"name\":\"PlotSegment1\",\"visible\":true,\"marginX1\":0,\"marginY1\":0,\"marginX2\":0,\"marginY2\":0,\"sublayout\":{\"type\":\"dodge-y\",\"order\":null,\"ratioX\":0.1,\"ratioY\":0,\"align\":{\"x\":\"start\",\"y\":\"start\"},\"grid\":{\"direction\":\"x\",\"xCount\":null,\"yCount\":null,\"gridStartPosition\":\"LT\"},\"packing\":{\"gravityX\":0.1,\"gravityY\":0.1}},\"xData\":{\"type\":\"categorical\",\"expression\":\"first(`Eje x`)\",\"rawExpression\":\"first(`Eje x`)\",\"valueType\":\"number\",\"gapRatio\":0,\"visible\":false,\"side\":\"default\",\"style\":{\"tickColor\":{\"r\":0,\"g\":0,\"b\":0},\"tickTextBackgroudColor\":null,\"tickTextBackgroudColorId\":null,\"showTicks\":true,\"showBaseline\":true,\"lineColor\":{\"r\":0,\"g\":0,\"b\":0},\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"tickSize\":5,\"wordWrap\":false,\"verticalText\":false,\"gridlineStyle\":\"none\",\"gridlineColor\":null,\"gridlineWidth\":1},\"numericalMode\":null,\"dataKind\":\"categorical\",\"order\":[\"2\",\"4\",\"6\",\"8\"],\"orderMode\":\"order\",\"autoDomainMax\":false,\"autoDomainMin\":false,\"tickFormat\":null,\"tickDataExpression\":null,\"tickFormatType\":\"none\",\"domainMin\":null,\"domainMax\":null,\"dataDomainMin\":null,\"dataDomainMax\":null,\"enablePrePostGap\":null,\"categories\":[\"2\",\"4\",\"6\",\"8\"],\"allCategories\":[\"2\",\"4\",\"6\",\"8\"],\"scrollPosition\":0,\"allowScrolling\":false,\"windowSize\":4,\"barOffset\":0,\"offset\":0,\"onTop\":false,\"enableSelection\":false,\"orderByCategories\":[\"2\",\"4\",\"6\",\"8\"],\"orderByExpression\":\"`Eje x`\",\"numberOfTicks\":10,\"autoNumberOfTicks\":true},\"yData\":{\"type\":\"categorical\",\"expression\":\"first(`Tipo valor`)\",\"rawExpression\":\"first(`Tipo valor`)\",\"valueType\":\"string\",\"gapRatio\":0.246566476404944,\"visible\":true,\"side\":\"default\",\"style\":{\"tickColor\":{\"r\":0,\"g\":0,\"b\":0},\"tickTextBackgroudColor\":null,\"tickTextBackgroudColorId\":null,\"showTicks\":true,\"showBaseline\":false,\"lineColor\":{\"r\":0,\"g\":0,\"b\":0},\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"tickSize\":10,\"wordWrap\":true,\"verticalText\":true,\"gridlineStyle\":\"none\",\"gridlineColor\":null,\"gridlineWidth\":1},\"numericalMode\":null,\"dataKind\":\"categorical\",\"order\":null,\"orderMode\":\"alphabetically\",\"autoDomainMax\":true,\"autoDomainMin\":true,\"tickFormat\":null,\"tickDataExpression\":null,\"tickFormatType\":\"none\",\"domainMin\":null,\"domainMax\":null,\"dataDomainMin\":null,\"dataDomainMax\":null,\"enablePrePostGap\":null,\"categories\":[\"AVANCE\",\"BASELINE\"],\"allCategories\":[\"AVANCE\",\"BASELINE\"],\"scrollPosition\":0,\"allowScrolling\":true,\"windowSize\":2,\"barOffset\":9,\"offset\":10,\"onTop\":true,\"enableSelection\":true,\"orderByCategories\":[\"AVANCE\",\"BASELINE\"],\"orderByExpression\":\"`Tipo valor`\",\"numberOfTicks\":10,\"autoNumberOfTicks\":true}}}],\"scales\":[{\"_id\":\"qn66wfc3pb\",\"classID\":\"scale.categorical<string,color>\",\"properties\":{\"enableTooltips\":true,\"enableContextMenu\":true,\"enableSelection\":true,\"exposed\":true,\"name\":\"Scale1\",\"autoDomainMin\":true,\"autoDomainMax\":true,\"mapping\":{\"PLAN\":{\"r\":158,\"g\":202,\"b\":225},\"DO\":{\"r\":116,\"g\":196,\"b\":118},\"CHECK\":{\"r\":253,\"g\":141,\"b\":60},\"ACT\":{\"r\":65,\"g\":171,\"b\":93}}},\"mappings\":{},\"inputType\":\"string\",\"outputType\":\"color\"},{\"_id\":\"662ae041g1p\",\"classID\":\"scale.linear<number,number>\",\"properties\":{\"autoDomainMin\":true,\"autoDomainMax\":true,\"name\":\"Scale2\",\"domainMin\":0,\"domainMax\":26},\"mappings\":{\"rangeMin\":{\"type\":\"value\",\"value\":0}},\"inputType\":\"number\",\"outputType\":\"number\"}],\"scaleMappings\":[{\"type\":\"scale\",\"table\":\"main\",\"expression\":\"first(FASES)\",\"valueType\":\"string\",\"scale\":\"qn66wfc3pb\",\"attribute\":\"fill\",\"valueIndex\":null},{\"type\":\"scale\",\"table\":\"main\",\"expression\":\"avg(Valor)\",\"valueType\":\"number\",\"scale\":\"662ae041g1p\",\"attribute\":\"width\",\"valueIndex\":null}],\"constraints\":[],\"resources\":[],\"exposed\":true},\"defaultAttributes\":{\"juo4rf6c13\":{\"x\":0,\"y\":0},\"rss8mryntdq\":{\"x1\":-4.6435310921732675,\"y1\":-5.7454415050771726,\"x2\":4.6435310921732675,\"y2\":5.7454415050771726,\"cx\":0,\"cy\":0,\"width\":9.287062184346535,\"height\":11.490883010154345,\"strokeWidth\":0.1,\"opacity\":0.1},\"fvxsga3whe7\":{\"x\":0,\"y\":0,\"fontSize\":3,\"opacity\":0.25}},\"tables\":[{\"name\":\"main\",\"type\":\"Main\",\"columns\":[{\"displayName\":\"Fases\",\"name\":\"Fases\",\"type\":\"string\",\"metadata\":{\"kind\":\"categorical\",\"orderMode\":\"alphabetically\"}},{\"displayName\":\"Tipo valor\",\"name\":\"Tipo valor\",\"type\":\"string\",\"metadata\":{\"kind\":\"categorical\",\"orderMode\":\"alphabetically\"}},{\"displayName\":\"Valor\",\"name\":\"Valor\",\"type\":\"number\",\"metadata\":{\"kind\":\"numerical\"}},{\"displayName\":\"Eje x\",\"name\":\"Eje x\",\"type\":\"number\",\"metadata\":{\"kind\":\"categorical\"}}]}],\"inference\":[{\"objectID\":\"76u4pgj7u3d\",\"dataSource\":{\"table\":\"main\"},\"axis\":{\"expression\":\"first(`Eje x`)\",\"type\":\"categorical\",\"style\":{\"tickColor\":{\"r\":0,\"g\":0,\"b\":0},\"tickTextBackgroudColor\":null,\"tickTextBackgroudColorId\":null,\"showTicks\":true,\"showBaseline\":true,\"lineColor\":{\"r\":0,\"g\":0,\"b\":0},\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"tickSize\":5,\"wordWrap\":false,\"verticalText\":false,\"gridlineStyle\":\"none\",\"gridlineColor\":null,\"gridlineWidth\":1},\"order\":[\"2\",\"4\",\"6\",\"8\"],\"orderMode\":\"order\",\"rawExpression\":\"first(`Eje x`)\",\"property\":\"xData\",\"defineCategories\":true},\"autoDomainMin\":false,\"autoDomainMax\":false},{\"objectID\":\"76u4pgj7u3d\",\"dataSource\":{\"table\":\"main\"},\"axis\":{\"expression\":\"first(`Tipo valor`)\",\"type\":\"categorical\",\"style\":{\"tickColor\":{\"r\":0,\"g\":0,\"b\":0},\"tickTextBackgroudColor\":null,\"tickTextBackgroudColorId\":null,\"showTicks\":true,\"showBaseline\":false,\"lineColor\":{\"r\":0,\"g\":0,\"b\":0},\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"tickSize\":10,\"wordWrap\":true,\"verticalText\":true,\"gridlineStyle\":\"none\",\"gridlineColor\":null,\"gridlineWidth\":1},\"order\":null,\"orderMode\":\"alphabetically\",\"rawExpression\":\"first(`Tipo valor`)\",\"property\":\"yData\",\"defineCategories\":true},\"autoDomainMin\":true,\"autoDomainMax\":true},{\"objectID\":\"qn66wfc3pb\",\"autoDomainMax\":true,\"autoDomainMin\":true,\"scale\":{\"classID\":\"scale.categorical<string,color>\",\"expressions\":[\"first(Fases)\"],\"properties\":{\"mapping\":\"mapping\"}},\"dataSource\":{\"table\":\"main\"}},{\"objectID\":\"662ae041g1p\",\"autoDomainMax\":true,\"autoDomainMin\":true,\"scale\":{\"classID\":\"scale.linear<number,number>\",\"expressions\":[\"sum(Valor)\"],\"properties\":{\"mapping\":\"mapping\"}},\"dataSource\":{\"table\":\"main\"}}],\"properties\":[{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"style\",\"subfield\":\"tickSize\"}},\"type\":\"number\",\"default\":5,\"displayName\":\"PlotSegment1/xData.style.tickSize\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"style\",\"subfield\":\"fontSize\"}},\"type\":\"number\",\"default\":12,\"displayName\":\"PlotSegment1/xData.style.fontSize\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"style\",\"subfield\":\"fontFamily\"}},\"type\":\"font-family\",\"default\":\"Segoe UI\",\"displayName\":\"PlotSegment1/xData.style.fontFamily\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"style\",\"subfield\":\"lineColor\"}},\"type\":\"color\",\"default\":\"#000000\",\"displayName\":\"PlotSegment1/xData.style.lineColor\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"style\",\"subfield\":\"tickColor\"}},\"type\":\"color\",\"default\":\"#000000\",\"displayName\":\"PlotSegment1/xData.style.tickColor\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"tickFormat\"}},\"type\":\"text\",\"default\":null,\"displayName\":\"PlotSegment1/xData.tickFormat\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"tickDataExpression\"}},\"type\":\"text\",\"default\":null,\"displayName\":\"PlotSegment1/xData.tickDataExpression\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"offset\"}},\"type\":\"number\",\"default\":0,\"displayName\":\"PlotSegment1/xData.offset\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"numberOfTicks\"}},\"type\":\"number\",\"default\":10,\"displayName\":\"PlotSegment1/xData.numberOfTicks\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"xData\",\"field\":\"autoNumberOfTicks\"}},\"type\":\"boolean\",\"default\":true,\"displayName\":\"PlotSegment1/xData.autoNumberOfTicks\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"style\",\"subfield\":\"tickSize\"}},\"type\":\"number\",\"default\":10,\"displayName\":\"PlotSegment1/yData.style.tickSize\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"style\",\"subfield\":\"fontSize\"}},\"type\":\"number\",\"default\":12,\"displayName\":\"PlotSegment1/yData.style.fontSize\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"style\",\"subfield\":\"fontFamily\"}},\"type\":\"font-family\",\"default\":\"Segoe UI\",\"displayName\":\"PlotSegment1/yData.style.fontFamily\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"style\",\"subfield\":\"lineColor\"}},\"type\":\"color\",\"default\":\"#000000\",\"displayName\":\"PlotSegment1/yData.style.lineColor\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"style\",\"subfield\":\"tickColor\"}},\"type\":\"color\",\"default\":\"#000000\",\"displayName\":\"PlotSegment1/yData.style.tickColor\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"tickFormat\"}},\"type\":\"text\",\"default\":null,\"displayName\":\"PlotSegment1/yData.tickFormat\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"tickDataExpression\"}},\"type\":\"text\",\"default\":null,\"displayName\":\"PlotSegment1/yData.tickDataExpression\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"offset\"}},\"type\":\"number\",\"default\":0,\"displayName\":\"PlotSegment1/yData.offset\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"numberOfTicks\"}},\"type\":\"number\",\"default\":10,\"displayName\":\"PlotSegment1/yData.numberOfTicks\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"autoNumberOfTicks\"}},\"type\":\"boolean\",\"default\":true,\"displayName\":\"PlotSegment1/yData.autoNumberOfTicks\"},{\"objectID\":\"76u4pgj7u3d\",\"target\":{\"property\":{\"property\":\"yData\",\"field\":\"categories\"}},\"type\":\"enum\",\"default\":\"ascending\",\"displayName\":\"PlotSegment1/yData.categories\"},{\"objectID\":\"rss8mryntdq\",\"target\":{\"attribute\":\"strokeWidth\"},\"type\":\"number\",\"default\":1,\"displayName\":\"Shape1/strokeWidth\"},{\"objectID\":\"rss8mryntdq\",\"target\":{\"property\":\"strokeStyle\"},\"type\":\"enum\",\"default\":\"solid\",\"displayName\":\"Shape1/strokeStyle\"},{\"objectID\":\"rss8mryntdq\",\"target\":{\"attribute\":\"opacity\"},\"type\":\"number\",\"default\":1,\"displayName\":\"Shape1/opacity\"},{\"objectID\":\"rss8mryntdq\",\"target\":{\"property\":\"rx\"},\"type\":\"number\",\"default\":0,\"displayName\":\"Shape1/rx\"},{\"objectID\":\"rss8mryntdq\",\"target\":{\"property\":\"ry\"},\"type\":\"number\",\"default\":0,\"displayName\":\"Shape1/ry\"},{\"objectID\":\"fvxsga3whe7\",\"target\":{\"attribute\":\"fontFamily\"},\"type\":\"font-family\",\"default\":\"Segoe UI\",\"displayName\":\"Text1/fontFamily\"},{\"objectID\":\"fvxsga3whe7\",\"target\":{\"attribute\":\"fontSize\"},\"type\":\"number\",\"default\":12,\"displayName\":\"Text1/fontSize\"},{\"objectID\":\"fvxsga3whe7\",\"target\":{\"attribute\":\"color\"},\"type\":\"color\",\"default\":\"#000000\",\"displayName\":\"Text1/color\"},{\"objectID\":\"fvxsga3whe7\",\"target\":{\"attribute\":\"visible\"},\"type\":\"boolean\",\"default\":true,\"displayName\":\"Text1/visible\"},{\"objectID\":\"fvxsga3whe7\",\"target\":{\"attribute\":\"opacity\"},\"type\":\"number\",\"default\":1,\"displayName\":\"Text1/opacity\"},{\"objectID\":\"662ae041g1p\",\"target\":{\"property\":\"domainMin\"},\"type\":\"number\",\"displayName\":\"Scale2/domainMin\"},{\"objectID\":\"662ae041g1p\",\"target\":{\"property\":\"domainMax\"},\"type\":\"number\",\"displayName\":\"Scale2/domainMax\"},{\"objectID\":\"662ae041g1p\",\"target\":{\"attribute\":\"rangeMin\"},\"type\":\"number\",\"default\":null,\"displayName\":\"Scale2/rangeMin\"},{\"objectID\":\"662ae041g1p\",\"target\":{\"attribute\":\"rangeMax\"},\"type\":\"number\",\"default\":null,\"displayName\":\"Scale2/rangeMax\"},{\"objectID\":\"gbc1n178t1a\",\"target\":{\"attribute\":\"marginLeft\"},\"type\":\"number\",\"default\":20,\"displayName\":\"Chart/marginLeft\"},{\"objectID\":\"gbc1n178t1a\",\"target\":{\"attribute\":\"marginRight\"},\"type\":\"number\",\"default\":32.257653213181435,\"displayName\":\"Chart/marginRight\"},{\"objectID\":\"gbc1n178t1a\",\"target\":{\"attribute\":\"marginTop\"},\"type\":\"number\",\"default\":20,\"displayName\":\"Chart/marginTop\"},{\"objectID\":\"gbc1n178t1a\",\"target\":{\"attribute\":\"marginBottom\"},\"type\":\"number\",\"default\":20,\"displayName\":\"Chart/marginBottom\"}],\"version\":\"2.2.0\"}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

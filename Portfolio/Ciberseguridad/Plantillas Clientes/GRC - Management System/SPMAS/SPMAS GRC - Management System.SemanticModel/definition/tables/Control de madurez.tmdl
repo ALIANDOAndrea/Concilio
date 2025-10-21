@@ -1,0 +1,45 @@
+table 'Control de madurez'
+	lineageTag: f067f495-3975-4cf9-a570-4d29ea67fa7d
+
+	column 'EVOLUCIÓN CMM'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c252682-d86c-440b-bae4-59241d53f90d
+		summarizeBy: none
+		sourceColumn: EVOLUCIÓN CMM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Spanish SNF:2022'
+		dataType: double
+		lineageTag: 4989050b-c277-460a-a914-5c1bb9b50608
+		summarizeBy: sum
+		sourceColumn: Spanish SNF:2022
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ISO27001:2022
+		dataType: double
+		lineageTag: 92f1e4cb-666f-4766-993e-ba4a34d6ce5f
+		summarizeBy: sum
+		sourceColumn: ISO27001:2022
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Control de madurez' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = src_excel_cmm
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

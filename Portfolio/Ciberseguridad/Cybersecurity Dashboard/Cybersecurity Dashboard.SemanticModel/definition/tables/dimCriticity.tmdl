@@ -1,0 +1,53 @@
+table dimCriticity
+	isHidden
+	lineageTag: 36a3e846-dfdb-49d1-b14c-d1003ca64318
+
+	column Criticity
+		dataType: string
+		isHidden
+		lineageTag: 6571ff19-10d4-47f1-83ea-e8808399a0e7
+		summarizeBy: none
+		sourceColumn: Criticity
+		sortByColumn: Order
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: double
+		isHidden
+		lineageTag: 66f186d7-8681-48dd-a4be-b76da22934a1
+		summarizeBy: sum
+		sourceColumn: Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dimCriticity = m
+		mode: import
+		queryGroup: 'Data Model\Dimensions'
+		source =
+				let
+				    Origen = src_sharepointExcel_ActionPlan_IVI,
+				    #"Action Plan v1 0_Sheet" = Origen{[Item="Action Plan v1.0",Kind="Sheet"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Action Plan v1 0_Sheet",{"Column9"}),
+				    #"Filas superiores quitadas" = Table.Skip(#"Otras columnas quitadas",7),
+				    #"Duplicados quitados" = Table.Distinct(#"Filas superiores quitadas"),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Duplicados quitados",{{"Column9", "Criticity"}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Criticity", type text}}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Tipo cambiado", "Order", each if [Criticity] = "Critical" then 1 else if [Criticity] = "Moderate" then 3 else if [Criticity] = "High" then 2 else if [Criticity] = "Low" then 4 else null, type number)
+				in
+				    #"Columna condicional agregada"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

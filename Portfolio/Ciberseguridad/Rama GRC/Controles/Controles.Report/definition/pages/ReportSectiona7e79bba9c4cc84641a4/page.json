@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSectiona7e79bba9c4cc84641a4",
+  "displayName": "NERC",
+  "displayOption": "FitToWidth",
+  "height": 1280,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterbc6b8bdda8a6887216ed",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Standar"
+              }
+            },
+            "Property": "Standar"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "Dim Standar",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "s"
+                          }
+                        },
+                        "Property": "Standar"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'NERC'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "pageBinding": {
+    "name": "Pod5",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "161d292d9c97f7cd7eba",
+      "target": "65a89346c2ec66d7327b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "161d292d9c97f7cd7eba",
+      "target": "6a7fe5afce608df53ae6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "65138c4c4c30cf8f1a6e",
+      "target": "0ff5fcb74f565697413b",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "161d292d9c97f7cd7eba",
+      "target": "0ff5fcb74f565697413b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "65a89346c2ec66d7327b",
+      "target": "65138c4c4c30cf8f1a6e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6a7fe5afce608df53ae6",
+      "target": "65138c4c4c30cf8f1a6e",
+      "type": "HighlightFilter"
+    }
+  ]
+}

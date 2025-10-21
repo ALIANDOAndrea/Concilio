@@ -1,0 +1,52 @@
+table 'fact_Task Priority'
+	lineageTag: b79e2f47-d14d-43d7-8fbc-31ead48ddf97
+
+	column 'Knowledge Area'
+		dataType: string
+		lineageTag: f73baf79-153f-47c7-b3a7-09ad85908786
+		summarizeBy: none
+		sourceColumn: Knowledge Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: 60595797-410d-450a-ae0f-21fed2cfea9e
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Id'
+		dataType: string
+		lineageTag: edf20265-6eff-4eda-ae6f-3bad22dd8613
+		summarizeBy: none
+		sourceColumn: Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fact_Task Priority' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = aux_tasks,
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(Source, {"PHASE", "Task Id", "TASK", "INITIATIVE", "COMPLEXITY", "% COMPLETED"}, "Knowledge Area", "Priority"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Unpivoted Columns",each [Priority],each if [Priority] = "P" then "Main" else "Secondary"
+				,Replacer.ReplaceText,{"Priority"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Priority", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Task Id", "Priority", "Knowledge Area"}),
+				    #"Texto limpio" = Table.TransformColumns(#"Removed Other Columns",{{"Priority", Text.Clean, type text}}),
+				    #"Texto recortado" = Table.TransformColumns(#"Texto limpio",{{"Priority", Text.Trim, type text}}),
+				    #"Texto limpio1" = Table.TransformColumns(#"Texto recortado",{{"Knowledge Area", Text.Clean, type text}}),
+				    #"Texto recortado1" = Table.TransformColumns(#"Texto limpio1",{{"Knowledge Area", Text.Trim, type text}}),
+				    #"Valor reemplazado Main - Principal" = Table.ReplaceValue(#"Texto recortado1","Main","Principal",Replacer.ReplaceText,{"Priority"}),
+				    #"Valor reemplazado Secondary - Secundario" = Table.ReplaceValue(#"Valor reemplazado Main - Principal","Secondary","Secundario",Replacer.ReplaceText,{"Priority"}),
+				    #"Valor reemplazado Secundario - Secundaria" = Table.ReplaceValue(#"Valor reemplazado Secondary - Secundario","Secundario","Secundaria",Replacer.ReplaceText,{"Priority"})
+				in
+				    #"Valor reemplazado Secundario - Secundaria"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

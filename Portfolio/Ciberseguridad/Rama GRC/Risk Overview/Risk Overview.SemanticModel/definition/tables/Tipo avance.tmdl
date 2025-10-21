@@ -1,0 +1,50 @@
+table 'Tipo avance'
+	lineageTag: 364b3e77-6c47-4cb4-a5ae-abc4dff8a75d
+
+	column Fases
+		dataType: string
+		lineageTag: b1cd4f5c-dba2-45b7-87e9-7adc393f1379
+		summarizeBy: none
+		sourceColumn: Fases
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo valor'
+		dataType: string
+		lineageTag: 5c7c8c41-7675-40a9-b58a-31de9e2e20c0
+		summarizeBy: none
+		sourceColumn: Tipo valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 7d691b73-671f-406e-98af-e1251b52decb
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Eje x'
+		dataType: int64
+		formatString: 0
+		lineageTag: 38ec9f2e-eb1a-49da-ab0b-b9558f171b7c
+		summarizeBy: sum
+		sourceColumn: Eje x
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tipo avance-9e817eaa-05f4-4747-a3f2-3dd42a79d9a5' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_excel_CISO_tipoAvance,
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Fases", type text}, {"Tipo valor", type text}, {"Valor", type number}, {"Eje x", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

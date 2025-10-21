@@ -1,0 +1,69 @@
+table 'Fecha Referencia Auditoria'
+	lineageTag: 0e5b742e-aa2b-48f8-80fa-3130a233065e
+
+	column 'Fecha de referencia EOM'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ba17340-7056-4070-a7ae-c9b09d06477a
+		summarizeBy: none
+		sourceColumn: Fecha de referencia EOM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha referencia Mes-año'
+		dataType: string
+		lineageTag: fed09caa-c17d-4051-b88b-6a3d098aaa8b
+		summarizeBy: none
+		sourceColumn: Fecha referencia Mes-año
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha informe inicio'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 264b952a-2dfc-40e9-8220-ba2ae3faf000
+		summarizeBy: none
+		sourceColumn: Fecha informe inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de referencia'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8cc2c201-4fae-4e7c-b937-79a6fd5f5939
+		summarizeBy: none
+		sourceColumn: Fecha de referencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Mes Informe'
+		dataType: string
+		lineageTag: 92967549-984f-4e5a-b2f8-c31d2e78313c
+		summarizeBy: none
+		sourceColumn: Mes Informe
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fecha Referencia Auditoria-29dc67b1-065a-4e02-9a12-7f6761dcbf8a' = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = aux_fechaReferencia,
+				    #"Convertida en tabla" = #table({"Fecha de referencia"}, {{Origen}}),
+				    #"Calcular Fecha de referencia EOM" = Table.AddColumn(#"Convertida en tabla", "Fecha de referencia EOM", each Date.EndOfMonth([Fecha de referencia])),
+				    #"Calcular Fecha referencia Mes-año" = Table.AddColumn(#"Calcular Fecha de referencia EOM", "Fecha referencia Mes-año", each Text.Proper(Date.MonthName([Fecha de referencia])) & " " & Text.From(Date.Year([Fecha de referencia])), type text),
+				    #"Calcular Fecha informe inicio" = Table.AddColumn(#"Calcular Fecha referencia Mes-año", "Fecha informe inicio", each Date.StartOfMonth(Date.AddDays([Fecha de referencia],-15))),
+				    #"Calcular Mes Informe" = Table.AddColumn(#"Calcular Fecha informe inicio", "Mes Informe", each Date.MonthName([Fecha informe inicio]) & " " & Text.From(Date.Year([Fecha informe inicio]))),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calcular Mes Informe",{{"Fecha de referencia", type date}, {"Fecha de referencia EOM", type date}, {"Fecha informe inicio", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

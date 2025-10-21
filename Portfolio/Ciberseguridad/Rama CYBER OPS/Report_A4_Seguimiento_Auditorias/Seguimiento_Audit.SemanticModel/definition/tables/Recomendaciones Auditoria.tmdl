@@ -1,0 +1,419 @@
+table 'Recomendaciones Auditoria'
+	lineageTag: 40a60549-7f0d-4298-9323-0c3be74fb9ea
+
+	column Id
+		dataType: string
+		lineageTag: 7b74ebcf-178f-4a3d-a99c-565f9b7bab7e
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre Trabajo'
+		dataType: string
+		lineageTag: 1eef8fdc-585d-48dd-8ae2-c5ccbc95f290
+		summarizeBy: none
+		sourceColumn: Nombre Trabajo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Trabajo'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8113c101-0180-4873-a3c0-93275bdb8145
+		summarizeBy: sum
+		sourceColumn: Id Trabajo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan Anual'
+		dataType: int64
+		formatString: 0
+		lineageTag: cf70475e-6d30-4b38-b761-429d79e761f4
+		summarizeBy: sum
+		sourceColumn: Plan Anual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aspecto Detectado'
+		dataType: string
+		lineageTag: ed89b19d-c693-4419-acd4-089634e81ed2
+		summarizeBy: none
+		sourceColumn: Aspecto Detectado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recomendación
+		dataType: string
+		lineageTag: bee3ec76-5e46-4649-8185-19fa3dd9394c
+		summarizeBy: none
+		sourceColumn: Recomendación
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioridad
+		dataType: string
+		lineageTag: 2d6e1b90-fa7c-4581-9e66-65ada05ee01f
+		summarizeBy: none
+		sourceColumn: Prioridad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 7f1cf2c0-e1b9-4d17-a14d-6b35289a5a18
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Req Desarrollo Informático'
+		dataType: string
+		lineageTag: f3ed3a8d-d01b-4fcf-b5b4-9c943c02a159
+		summarizeBy: none
+		sourceColumn: Req Desarrollo Informático
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semáforo
+		dataType: string
+		lineageTag: 6b976128-7568-490b-8933-e1e81cd8e753
+		summarizeBy: none
+		sourceColumn: Semáforo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Responsable'
+		dataType: string
+		lineageTag: 301d57da-a8f3-4fa5-960e-3e4a6191f1cb
+		summarizeBy: none
+		sourceColumn: Area Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Responsable 2'
+		dataType: string
+		lineageTag: 984aa297-3b1b-4b6c-9dab-da178a93dbe8
+		summarizeBy: none
+		sourceColumn: Area Responsable 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Responsable 3'
+		dataType: string
+		lineageTag: 33b3bff1-66ed-4e4c-a055-1b917b777230
+		summarizeBy: none
+		sourceColumn: Area Responsable 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Responsable 4'
+		dataType: string
+		lineageTag: 591c51b0-195f-44a9-acac-e6db04797156
+		summarizeBy: none
+		sourceColumn: Area Responsable 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan Acción Válido'
+		dataType: string
+		lineageTag: 95fe9a81-259d-4499-a532-469c8aff6e98
+		summarizeBy: none
+		sourceColumn: Plan Acción Válido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha Emisión'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1ce8ea90-4607-4c69-b5a8-bd50331884bd
+		summarizeBy: none
+		sourceColumn: Fecha Emisión
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha Cierre'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 021b50b0-8177-4b30-b34e-1f279b208116
+		summarizeBy: none
+		sourceColumn: Fecha Cierre
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Número Replanificaciones'
+		dataType: int64
+		formatString: 0
+		lineageTag: 92131556-921b-4eff-93d3-a1096838525b
+		summarizeBy: sum
+		sourceColumn: Número Replanificaciones
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha Implantación Actual'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f348f215-e788-4d83-8757-817ff54ba83f
+		summarizeBy: none
+		sourceColumn: Fecha Implantación Actual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha Próximo Compromiso'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 846aa938-057e-46b4-9f5d-35fd5dfe5547
+		summarizeBy: none
+		sourceColumn: Fecha Próximo Compromiso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Auditor Seguimiento'
+		dataType: string
+		lineageTag: 5832c294-1b5a-4f40-b77c-4b7e653f09bb
+		summarizeBy: none
+		sourceColumn: Auditor Seguimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Oficina Seguimiento'
+		dataType: string
+		lineageTag: c10ffa6e-1773-48ea-8ea2-89020c2dff36
+		summarizeBy: none
+		sourceColumn: Oficina Seguimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supervisor
+		dataType: string
+		lineageTag: de226db7-c879-4c4d-9e59-8c75ea72d8aa
+		summarizeBy: none
+		sourceColumn: Supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Propietario
+		dataType: string
+		lineageTag: 6117cb0e-b9d0-4c8d-8b24-7ba291122cdf
+		summarizeBy: none
+		sourceColumn: Propietario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MES EMISION'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9db2fe4b-827e-4df0-aad8-73ad622c9848
+		summarizeBy: sum
+		sourceColumn: MES EMISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AÑO EMISION'
+		dataType: int64
+		formatString: 0
+		lineageTag: 986a7d4e-11a2-46de-a52c-408ca6a7780f
+		summarizeBy: sum
+		sourceColumn: AÑO EMISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MES CIERRE'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cd85240-d403-47d5-9582-1df708c33e0a
+		summarizeBy: sum
+		sourceColumn: MES CIERRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AÑO CIERRE'
+		dataType: int64
+		formatString: 0
+		lineageTag: ce5ed132-e882-4578-aa05-9894b0f21430
+		summarizeBy: sum
+		sourceColumn: AÑO CIERRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id2
+		dataType: int64
+		formatString: 0
+		lineageTag: 23c6a7a6-738e-42a5-9b42-d2c647439da0
+		summarizeBy: sum
+		sourceColumn: Id2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'años de antigüedad' = ```
+			
+			  VAR _refFecha = SELECTEDVALUE('Fecha Referencia Auditoria'[Fecha informe inicio])
+			  RETURN
+			  DATEDIFF('Recomendaciones Auditoria'[Fecha Emisión],_refFecha,MONTH)
+			```
+		formatString: 0
+		lineageTag: 8e7be87c-053c-4731-8563-ab7dd50c7070
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'id2 texto'
+		dataType: string
+		lineageTag: bdc4899b-e8e9-4260-8501-30cd128d44b1
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: id2 texto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha de referencia EOM'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 171fdfc7-d559-4f89-8ac8-add7f56808b5
+		summarizeBy: none
+		sourceColumn: Fecha de referencia EOM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha referencia Mes-año'
+		dataType: string
+		lineageTag: b4a76580-f870-4147-9054-030f5257b83e
+		summarizeBy: none
+		sourceColumn: Fecha referencia Mes-año
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha informe inicio'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8c5daaea-3c31-44ec-bcf7-e8050a3c252d
+		summarizeBy: none
+		sourceColumn: Fecha informe inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha implantación Mes-año'
+		dataType: string
+		lineageTag: 68c4a9fe-cd47-4a58-98c6-2fda82bae11d
+		summarizeBy: none
+		sourceColumn: Fecha implantación Mes-año
+		sortByColumn: 'Fecha implantación Mes-año orden'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column idFilaResponsableEstadoMes
+		dataType: int64
+		formatString: 0
+		lineageTag: f7247634-2381-4dca-9f16-8013f0978f9a
+		summarizeBy: none
+		sourceColumn: idFilaResponsableEstadoMes
+
+		annotation SummarizationSetBy = User
+
+	column idFilaResponsableEstadoMesEspacios = ```
+			
+			 IF(
+			     NOT 'Recomendaciones Auditoria'[idFilaResponsableEstadoMes] = -1,
+			     REPT(" ", 'Recomendaciones Auditoria'[idFilaResponsableEstadoMes])
+			 )
+			```
+		lineageTag: fec8f96e-d266-4e49-bea5-2b22b149090f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha implantación Mes-año orden'
+		dataType: int64
+		formatString: 0
+		lineageTag: 80760eef-5287-43aa-bb04-208a70a353bf
+		summarizeBy: sum
+		sourceColumn: Fecha implantación Mes-año orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column skEstadoImplantacion
+		dataType: int64
+		formatString: 0
+		lineageTag: d493c681-8624-4c3c-84a9-701200d0faea
+		summarizeBy: none
+		sourceColumn: skEstadoImplantacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsable
+		dataType: string
+		lineageTag: 788e5589-b7ad-400c-9a71-e90d9d948eed
+		summarizeBy: none
+		sourceColumn: Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column '> un año abierta'
+		dataType: string
+		lineageTag: a708d179-375d-47bc-a529-dbaadca75e1d
+		summarizeBy: none
+		sourceColumn: > un año abierta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan Acción Válido2'
+		dataType: string
+		lineageTag: c6142e7d-5136-414d-8492-d7121dec60a4
+		summarizeBy: none
+		sourceColumn: Plan Acción Válido2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan de acción'
+		dataType: string
+		lineageTag: 2f642083-cb5e-4642-a970-0facbb4d4170
+		summarizeBy: none
+		sourceColumn: Plan de acción
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fuera plazo o sin plan'
+		dataType: string
+		lineageTag: 409e2fac-e636-44f8-a3e6-d0d4e4a067c2
+		summarizeBy: none
+		sourceColumn: fuera plazo o sin plan
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Recomendaciones Auditoria-701d9a65-15ca-4ac7-9bf1-3504abd5cfe9' = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = aux_registrosAuditoria,
+				    #"Calcular id2 texto" = Table.AddColumn(Origen, "id2 texto", each [Id2]),
+				    #"Calcular Fecha de ferencia EOM" = Table.AddColumn(#"Calcular id2 texto", "Fecha de referencia EOM", each Date.EndOfMonth(aux_fechaReferencia)),
+				    #"Calcular Fecha referencia Mes-año" = Table.AddColumn(#"Calcular Fecha de ferencia EOM", "Fecha referencia Mes-año", each Text.Proper(Date.MonthName(aux_fechaReferencia)) & " " & Text.From(Date.Year(aux_fechaReferencia)), type text),
+				    #"Calcular Fecha implantación Mes-año orden" = Table.AddColumn(#"Calcular Fecha referencia Mes-año", "Fecha implantación Mes-año orden", each Date.Year([Fecha Implantación Actual]) * 100 + Date.Month([Fecha Implantación Actual])),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Calcular Fecha implantación Mes-año orden",{{"id2 texto", type text}, {"Fecha informe inicio", type date}, {"Fecha de referencia EOM", type date}, {"Fecha implantación Mes-año orden", Int64.Type}, {"skEstadoImplantacion", Int64.Type}}),
+				    #"Merge aux_auditorias_resonsable-estado-mes" = Table.NestedJoin(#"Tipo cambiado1", {"Id2"}, #"aux_auditorias_responsable-estado-mes", {"Id2"}, "aux_auditorias_responsable-estado-mes", JoinKind.LeftOuter),
+				    #"Se expandió aux_auditorias_responsable-estado-mes" = Table.ExpandTableColumn(#"Merge aux_auditorias_resonsable-estado-mes", "aux_auditorias_responsable-estado-mes", {"idFilaResponsableEstadoMes"}, {"idFilaResponsableEstadoMes"}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Se expandió aux_auditorias_responsable-estado-mes",null,-1,Replacer.ReplaceValue,{"idFilaResponsableEstadoMes"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Valor reemplazado",{{"idFilaResponsableEstadoMes", Int64.Type}, {"Id", type text}, {"Nombre Trabajo", type text}, {"Id Trabajo", Int64.Type}, {"Plan Anual", Int64.Type}, {"Aspecto Detectado", type text}, {"Recomendación", type text}, {"Estado", type text}, {"Req Desarrollo Informático", type text}, {"Semáforo", type text}, {"Area Responsable", type text}, {"Area Responsable 2", type text}, {"Area Responsable 3", type text}, {"Area Responsable 4", type text}, {"Plan Acción Válido", type text}, {"Fecha Emisión", type date}, {"Fecha Cierre", type date}, {"Fecha Próximo Compromiso", type date}, {"Número Replanificaciones", Int64.Type}, {"Auditor Seguimiento", type text}, {"Oficina Seguimiento", type text}, {"Supervisor", type text}, {"Propietario", type text}, {"MES EMISION", Int64.Type}, {"AÑO EMISION", Int64.Type}, {"MES CIERRE", Int64.Type}, {"AÑO CIERRE", Int64.Type}, {"Id2", Int64.Type}, {"> un año abierta", type text}, {"Plan Acción Válido2", type text}}),
+				    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Tipo cambiado",{{"Fecha Próximo Compromiso", type datetime}}),
+				    #"Calcular fuera de plazo o sin plan" = Table.AddColumn(#"Tipo cambiado2", "fuera plazo o sin plan", each if ([Fecha Implantación Actual] = null) then "Sin plan de acción" else if [Fecha Próximo Compromiso]<>null and Date.From([Fecha Próximo Compromiso]) > aux_fechaReferencia then "Fuera de plazo" else "Otros")
+				in
+				    #"Calcular fuera de plazo o sin plan"
+
+	annotation PBI_ResultType = Table
+

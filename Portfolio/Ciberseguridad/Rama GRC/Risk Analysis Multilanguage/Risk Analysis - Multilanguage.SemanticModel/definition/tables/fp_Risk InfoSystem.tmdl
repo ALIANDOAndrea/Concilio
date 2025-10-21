@@ -1,0 +1,56 @@
+table 'fp_Risk InfoSystem'
+	lineageTag: 89729b81-0b4a-47c3-984e-da7b01a7def5
+
+	column 'fp_Risk InfoSystem'
+		lineageTag: 20d19002-cba1-417e-bd40-7dbc4e378810
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Risk InfoSystem Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Risk InfoSystem Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Risk InfoSystem Campos'
+		lineageTag: fc2505b4-0f90-4740-9253-b0298b11be73
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Risk InfoSystem Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Risk InfoSystem Orden'
+		isHidden
+		formatString: 0
+		lineageTag: bf0d2211-7463-4d6b-8452-eb0f733ede89
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: 490f7a69-ff14-46df-a609-7ce49999e897
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Risk InfoSystem' = calculated
+		mode: import
+		source =
+				{
+				    ("INFORMACIÓN DEL SISTEMA", NAMEOF('Risk'[INFORMACIÓN DEL SISTEMA]), 0,1),
+				    ("INFORMATION SYSTEM", NAMEOF('Risk'[INFORMATION SYSTEM]), 1,2)
+				}
+
+	annotation PBI_Id = be04488e95b849eab82807e20ecd789a
+

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "6909ec31258f2a336dca",
+  "position": {
+    "x": 901.91082802547771,
+    "y": 96.815286624203821,
+    "z": 4000,
+    "height": 91.71974522292993,
+    "width": 338.85350318471336,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riesgo"
+                    }
+                  },
+                  "Property": "Codigo y nombre riesgo"
+                }
+              },
+              "queryRef": "Riesgos.Codigo y nombre riesgo",
+              "active": true,
+              "displayName": "Risk"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

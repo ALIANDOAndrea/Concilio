@@ -1,0 +1,60 @@
+table 'Registro indicadores'
+	lineageTag: 2f7c2340-580b-4282-b06f-ba251948a3b9
+
+	column Indicador
+		dataType: string
+		lineageTag: b74e2978-5d03-4b29-b6e6-1e4d2f2f70fc
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9fa49670-8b4b-45f4-ad09-25f0b71f905b
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: double
+		formatString: 0.00
+		lineageTag: 165a2e9d-d441-44a3-9d61-d04bb02e41b3
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentario
+		dataType: string
+		lineageTag: 627e0830-7d4f-426d-b73b-bd0edabee784
+		summarizeBy: none
+		sourceColumn: Comentario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Registro indicadores-614fe2f5-e7fc-4ff5-846a-a94039fa928c' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_excel_seguimientoRAF,
+				    #"Filtro Kind" = Table.SelectRows(Origen, each ([Kind] = "Sheet")),
+				    #"Filtro Item" = Table.SelectRows(#"Filtro Kind", each Text.StartsWith([Item], "Valores_")),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Filtro Item",{"Data"}),
+				    #"LeerPestañas Valores" = Table.AddColumn(#"Otras columnas quitadas", "LeerPestaña", each Table.SelectRows(Table.PromoteHeaders([Data]), each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))),
+				    #"Se expandió LeerPestaña" = Table.ExpandTableColumn(#"LeerPestañas Valores", "LeerPestaña", {"Indicador", "Fecha", "Valor", "Comentario"}),
+				    #"Otras columnas quitadas1" = Table.SelectColumns(#"Se expandió LeerPestaña",{"Indicador", "Fecha", "Valor", "Comentario"}),
+				    #"Texto recortado" = Table.TransformColumns(Table.TransformColumnTypes(#"Otras columnas quitadas1", {{"Comentario", type text}}, "es-ES"),{{"Indicador", Text.Trim, type text}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Texto recortado",{{"Fecha", type date}, {"Valor", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

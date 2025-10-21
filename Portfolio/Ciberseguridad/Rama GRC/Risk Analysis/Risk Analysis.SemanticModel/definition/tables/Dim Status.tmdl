@@ -1,0 +1,23 @@
+table 'Dim Status'
+	lineageTag: c5500241-319b-458d-9694-693ed7d9cf62
+
+	column Status
+		dataType: string
+		lineageTag: b3703aea-c1a7-45e0-af2c-5e2a7060fbac
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Status' = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcg4NCnL1C1GK1YlWCnIN9nQJdfRRio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Status = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

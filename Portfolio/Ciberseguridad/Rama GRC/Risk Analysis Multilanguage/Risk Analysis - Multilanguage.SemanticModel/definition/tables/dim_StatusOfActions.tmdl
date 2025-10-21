@@ -1,0 +1,47 @@
+table dim_StatusOfActions
+	lineageTag: 5983ccaf-65e6-4102-a952-36fa8703018d
+
+	column Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 27061f07-2a77-427e-8323-b07e584fc00b
+		summarizeBy: none
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPTIONS
+		dataType: string
+		lineageTag: 2e9bfe69-0c20-4a7e-9605-11d9ea67a7fb
+		summarizeBy: none
+		sourceColumn: OPTIONS
+		sortByColumn: Score
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPCIONES
+		dataType: string
+		lineageTag: c3152db6-fa8f-441c-88aa-60ba227032e4
+		summarizeBy: none
+		sourceColumn: OPCIONES
+		sortByColumn: Score
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_StatusOfActions = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_statusActions
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "822a99922c6b7aa639d5",
+  "position": {
+    "x": 284.31226765799261,
+    "y": 0,
+    "z": 0,
+    "height": 719.70260223048331,
+    "width": 521.04089219330854
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activo"
+                    }
+                  },
+                  "Property": "dns"
+                }
+              },
+              "queryRef": "Activo.dns"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cantidad controles incumplidos"
+                }
+              },
+              "queryRef": "Medidas.Cantidad controles incumplidos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Criticidad maxima incumplimientos"
+                }
+              },
+              "queryRef": "Medidas.Criticidad maxima incumplimientos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

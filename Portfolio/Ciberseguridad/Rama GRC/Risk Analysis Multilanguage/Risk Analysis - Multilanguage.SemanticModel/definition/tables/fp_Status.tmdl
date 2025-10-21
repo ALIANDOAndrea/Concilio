@@ -1,0 +1,56 @@
+table fp_Status
+	lineageTag: 90241932-eb08-43e3-bd54-f7aa7efb3d22
+
+	column fp_Status
+		lineageTag: 8f9d209d-0c89-4d2e-bcd4-2e7daa5c4e24
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Status Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Status Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Status Campos'
+		lineageTag: 4a31bc16-f2a9-4de7-857d-b7537d0586b1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Status Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Status Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 731bb136-1421-4ec9-b2bd-6772b1b2ff94
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: 241fa36b-9e67-488e-bc27-7eb718610f2a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Status = calculated
+		mode: import
+		source =
+				{
+				    ("Estado", NAMEOF('dim_Status'[Estado]), 0,1),
+				    ("Status", NAMEOF('dim_Status'[Status]), 1,2)
+				}
+
+	annotation PBI_Id = e2f55b09ca1a491aab2ce60a6c85ff46
+

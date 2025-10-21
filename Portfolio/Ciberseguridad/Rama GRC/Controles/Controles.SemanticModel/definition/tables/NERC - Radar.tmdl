@@ -1,0 +1,69 @@
+table 'NERC - Radar'
+	lineageTag: 88739087-272e-4765-a0a4-546d41b4c05f
+
+	column value
+		lineageTag: 90f0e33d-c83e-4ff4-a823-9934f3c4f3c1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [value]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Medida
+		lineageTag: bfef3fed-154e-4004-9b01-56074a9c51ed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Medida]
+
+		annotation SummarizationSetBy = Automatic
+
+	column maxValue
+		formatString: 0
+		lineageTag: 75352884-fe4c-4cd2-be8b-e05a3dd542b4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [maxValue]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: 1070dd0e-6f8d-4e19-be31-bb52b55e35c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Dim NERC[Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Short' = LEFT('NERC - Radar'[Category], 10)&"..."
+		lineageTag: da4f3aff-0bef-4e0d-b395-469f7a12f7ed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'NERC - Radar' = calculated
+		mode: import
+		source = ```
+				
+				VAR OLIRAverage = 
+				    SUMMARIZE(
+				        'Dim NERC','Dim NERC'[Category],
+				        "value", [AVG CMMi by OLIR],
+				        "Medida", "OLIR Average",
+				        "maxValue", 5
+				    )
+				VAR NISTMapping =
+				SUMMARIZE(
+				        'Dim NERC','Dim NERC'[Category],
+				        "value", [Maturity Level by NIST Intersection],
+				        "Medida", "NIST Mapping",
+				        "maxValue", 5
+				    )
+				RETURN
+				UNION(OLIRAverage,NISTMapping)
+				
+				```
+
+	annotation PBI_Id = c7e35cef02c242e79fbeb94d9acb9782
+

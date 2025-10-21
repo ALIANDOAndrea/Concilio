@@ -1,0 +1,83 @@
+table 'Dim Threat'
+	lineageTag: 66360664-d963-43a6-b738-142fb70cc85a
+
+	column Type
+		dataType: string
+		lineageTag: 02a090d2-d3f2-45ce-ac24-701aff9bfba8
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Threat
+		dataType: string
+		lineageTag: f82bef8f-7d33-459f-a2e1-0103dd3a2844
+		summarizeBy: none
+		sourceColumn: Threat
+		sortByColumn: Index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 0260f814-e001-4f3b-84a2-09e217a1fc8a
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column D
+		dataType: string
+		lineageTag: cf953c08-8838-479b-b5ae-63dff5ed0f75
+		summarizeBy: none
+		sourceColumn: D
+
+		annotation SummarizationSetBy = Automatic
+
+	column I
+		dataType: string
+		lineageTag: eb827a7e-638d-42f2-b51a-2597af0f6a2b
+		summarizeBy: none
+		sourceColumn: I
+
+		annotation SummarizationSetBy = Automatic
+
+	column C
+		dataType: string
+		lineageTag: fd08f8d8-35ad-4783-8a0a-18d11addf076
+		summarizeBy: none
+		sourceColumn: C
+
+		annotation SummarizationSetBy = Automatic
+
+	column A
+		dataType: string
+		lineageTag: c83ced53-e3a8-42d3-b613-075fb0d95ed4
+		summarizeBy: none
+		sourceColumn: A
+
+		annotation SummarizationSetBy = Automatic
+
+	column T
+		dataType: string
+		lineageTag: 1c35b325-d072-430e-a137-11e1f4e6f277
+		summarizeBy: none
+		sourceColumn: T
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Threat' = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_threat,
+				    #"Added Index" = Table.AddIndexColumn(Source, "Index", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Table
+

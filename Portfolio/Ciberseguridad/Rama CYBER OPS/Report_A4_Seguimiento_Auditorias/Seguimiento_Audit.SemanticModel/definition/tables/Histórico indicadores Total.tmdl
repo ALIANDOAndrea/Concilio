@@ -1,0 +1,50 @@
+table 'Histórico indicadores Total'
+	lineageTag: d8b8083b-8370-4819-98a2-4d4e05b8c2dd
+
+	column 'Codigo indicador'
+		dataType: string
+		lineageTag: bef23317-a09a-47ae-9dc3-a29c38026a05
+		summarizeBy: none
+		sourceColumn: Codigo indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f4a70908-8504-4a1a-8ffd-61243949eb61
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Criticidad
+		dataType: string
+		lineageTag: ba3ad9aa-6e56-4aab-afaf-2ef4a8631f54
+		summarizeBy: none
+		sourceColumn: Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: b7354971-7400-4866-aad6-084353a816df
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Histórico indicadores Total-696052d5-63aa-4262-8b33-96241a3e484f' = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = Table.Combine({#"Historico indicadores Rec Auditoria", #"Historico indicadores Rev Tecnicas"})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

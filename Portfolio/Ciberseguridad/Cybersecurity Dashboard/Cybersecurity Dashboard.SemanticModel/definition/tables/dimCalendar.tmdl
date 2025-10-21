@@ -1,0 +1,149 @@
+table dimCalendar
+	lineageTag: e2aa9eeb-0953-4253-8465-5422dfdf8a63
+	dataCategory: Time
+
+	column Dates
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: f893e8fe-6345-4d64-8873-76fdd8620122
+		summarizeBy: none
+		sourceColumn: Dates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ff1964c-c4bb-420f-aa3c-be32d278223c
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: e97d5db3-ef1b-44f5-a160-79359f10ebec
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 9915700b-7c12-4280-bc1e-03becd46c187
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: ed651041-d993-411b-a8d4-79d6a28cefb6
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: 69a7e011-c542-4f65-b89f-c8b08a080332
+		summarizeBy: sum
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDay
+		dataType: string
+		lineageTag: 025850ac-f972-4a22-8e17-619869ba3b76
+		summarizeBy: none
+		sourceColumn: WeekDay
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear = 'dimCalendar'[Year]*100+'dimCalendar'[Month]
+		formatString: 0
+		lineageTag: 966ac3cb-dab5-4001-a4b9-c2452fe7b80d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MonthName Short'
+		dataType: string
+		lineageTag: 25ac7026-15cf-4b5f-b73c-5ed01f74169a
+		summarizeBy: none
+		sourceColumn: MonthName Short
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MonthName Year'
+		dataType: string
+		lineageTag: 59d09793-2dcd-4beb-8b99-5aa70a009271
+		summarizeBy: none
+		sourceColumn: MonthName Year
+		sortByColumn: MonthYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearInt
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fb680bf-83f2-4eb7-9cb9-d4153947c76a
+		summarizeBy: sum
+		sourceColumn: MonthYearInt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimCalendar = m
+		mode: import
+		queryGroup: 'Data Model\Dimensions'
+		source =
+				let
+				    Origen = src_sharepointExcel_ActionPlan_IVI,
+				    #"Action Plan v1 0_Sheet" = Origen{[Item="Action Plan v1.0",Kind="Sheet"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Action Plan v1 0_Sheet",{"Column12", "Column13", "Column17"}),
+				    #"Filas en blanco eliminadas" = Table.SelectRows(#"Otras columnas quitadas", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Filas superiores quitadas" = Table.Skip(#"Filas en blanco eliminadas",1),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas superiores quitadas",{{"Column13", type date}, {"Column17", type date}}),
+				    #"Filas ordenadas" = Table.Sort(#"Tipo cambiado",{{"Column13", Order.Descending}}),
+				    Column1 = #"Filas ordenadas"{0}[Column13],
+				    #"Convertida en tabla" = #table(1, {{Column1}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Convertida en tabla",{{"Column1", "EndDate"}}),
+				    #"Personalizada agregada" = Table.AddColumn(#"Columnas con nombre cambiado", "StartDate", each Date.From("2024-04-01")),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Personalizada agregada",{{"StartDate", type date}}),
+				    #"Personalizada agregada1" = Table.AddColumn(#"Tipo cambiado1", "Dates", each {Number.From([StartDate])..Number.From(Date.AddMonths( Date.EndOfYear([EndDate]),1))}),
+				    #"Se expandió Dates" = Table.ExpandListColumn(#"Personalizada agregada1", "Dates"),
+				    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Se expandió Dates",{{"Dates", type date}}),
+				    #"Otras columnas quitadas1" = Table.SelectColumns(#"Tipo cambiado2",{"Dates"}),
+				    #"Personalizada agregada2" = Table.AddColumn(#"Otras columnas quitadas1", "Year", each Date.Year([Dates])),
+				    #"Personalizada agregada3" = Table.AddColumn(#"Personalizada agregada2", "Month", each Date.Month([Dates])),
+				    #"Personalizada agregada4" = Table.AddColumn(#"Personalizada agregada3", "MonthName", each Date.MonthName([Dates], "en-US")),
+				    #"Poner En Mayúsculas Cada Palabra" = Table.TransformColumns(#"Personalizada agregada4",{{"MonthName", Text.Proper, type text}}),
+				    #"Personalizada agregada5" = Table.AddColumn(#"Poner En Mayúsculas Cada Palabra", "Day", each Date.Day([Dates])),
+				    #"Personalizada agregada6" = Table.AddColumn(#"Personalizada agregada5", "Week", each Date.WeekOfYear([Dates])),
+				    #"Personalizada agregada7" = Table.AddColumn(#"Personalizada agregada6", "WeekDay", each Date.DayOfWeekName([Dates], "en-US")),
+				    #"Tipo cambiado3" = Table.TransformColumnTypes(#"Personalizada agregada7",{{"WeekDay", type text}, {"Week", Int64.Type}, {"Day", Int64.Type}, {"MonthName", type text}, {"Month", Int64.Type}, {"Year", Int64.Type}}),
+				    #"Primeros caracteres insertados" = Table.AddColumn(#"Tipo cambiado3", "MonthName Short", each Text.Start(Text.Upper([MonthName]), 3), type text),
+				    #"Columna combinada insertada" = Table.AddColumn(#"Primeros caracteres insertados", "MonthName Year", each Text.Combine({[MonthName Short], " ", Text.From([Year], "es-ES")}), type text),
+				    #"Personalizada agregada8" = Table.AddColumn(#"Columna combinada insertada", "MonthYearInt", each [Year]*100+[Month]),
+				    #"Tipo cambiado4" = Table.TransformColumnTypes(#"Personalizada agregada8",{{"MonthYearInt", Int64.Type}})
+				in
+				    #"Tipo cambiado4"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

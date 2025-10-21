@@ -1,0 +1,624 @@
+table Medidas
+	excludeFromModelRefresh
+	lineageTag: 831a64a3-f6de-49e0-9f33-a263af27ba51
+
+	measure 'Título cabecera' = "Indicadores RAF"
+		displayFolder: Diseño Informe
+		lineageTag: d62aca51-4069-4015-a7ff-50d90e8756b0
+
+	measure 'Valor Indicador layout' = ```
+			
+			VAR _indicador = SELECTEDVALUE(Indicador[Codigo indicador])
+			RETURN
+			 SWITCH( 
+			     _indicador,
+			     "T2",  IF( NOT ISBLANK([T2]), FORMAT([T2],"#,##0;(#,##0)")),
+			     "T5",  IF( NOT ISBLANK([T5]), FORMAT([T5],"#,##0;(#,##0)")),
+			     "T10", IF( NOT ISBLANK([T10]), FORMAT([T10],"Percent")),
+			     "T6",  IF( NOT ISBLANK([T6]), FORMAT([T6],"Percent")),
+			     "T7",  IF( NOT ISBLANK([T7]), FORMAT([T7],"Percent")),
+			     "T11", IF( NOT ISBLANK([T11]), FORMAT([T11],"Percent")),
+			     "T8",  IF( NOT ISBLANK([T8]), FORMAT([T8],"Percent")),
+			     "T9",  IF( NOT ISBLANK([T9]), FORMAT([T9],"Percent")),
+			     "T12", IF( NOT ISBLANK([T12]), FORMAT([T12],"Percent")),
+			     "T20", IF( NOT ISBLANK([T20]), FORMAT([T20],"Percent")),
+			     "Pendiente"
+			 )
+			```
+		displayFolder: Graficos colores + etiquetas
+		lineageTag: a4ecfc7d-8ada-4de2-9afb-d14326dec235
+
+	measure 'Color estado indicador' =
+			
+			VAR estadoIndicador = [Estado indicador actual]
+			RETURN
+			SWITCH(
+			    estadoIndicador,
+			    "BAU", "#3399A1",
+			    "EWI", "#D9B300",
+			    "AL", "#D64550",
+			    "#783502"
+			)
+		displayFolder: Graficos colores + etiquetas
+		lineageTag: 74d46e7b-9729-4f55-88a0-05503470bba1
+
+	measure 'Estado indicador actual' =
+			
+			VAR valorIndicador = [Valor Indicador]
+			RETURN
+			SWITCH(
+			    SELECTEDVALUE(Indicador[Codigo indicador]),
+			    "T2",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador <=2  , "BAU" , valorIndicador  < 5  , "EWI", "AL"),
+			    "T5",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador > 740, "BAU" , valorIndicador  > 640, "EWI", "AL"),
+			    "T10", SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador > 90 , "BAU" , valorIndicador  > 80 , "EWI", "AL"),
+			    "T6",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 5  , "BAU" , valorIndicador  < 10 , "EWI", "AL"),
+			    "T7",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 10 , "BAU" , valorIndicador  < 20 , "EWI", "AL"),
+			    "T11", SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 2  , "BAU" , valorIndicador  < 5  , "EWI", "AL"),
+			    "T8",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 5  , "BAU" , valorIndicador  < 10 , "EWI", "AL"),
+			    "T9",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 10 , "BAU" , valorIndicador  < 20 , "EWI", "AL"),
+			    "T12", SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 10 , "BAU" , valorIndicador  < 20 , "EWI", "AL"),
+			    "T20", SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 1 , "BAU" , valorIndicador  < 1.5 , "EWI", "AL"),
+			    "Pendiente"
+			)
+		displayFolder: Indicadores\General
+		lineageTag: 2f0d6629-71d0-486c-8185-4f1987504aeb
+
+	measure 'Valor Indicador' = ```
+			
+			VAR _indicador = SELECTEDVALUE(Indicador[Codigo indicador])
+			RETURN
+			 SWITCH( 
+			     _indicador,
+			     "T2",  [T2],
+			     "T5",  [T5],
+			     "T10", [T10]*100.00,
+			     "T6",  [T6]*100.00, 
+			     "T7",  [T7]*100.00,
+			     "T11", [T11]*100.00,
+			     "T8",  [T8]*100.00,
+			     "T9",  [T9]*100.00,
+			     "T12", [T12]*100.00,
+			     "T20", [T20]*100.00,
+			     "Pendiente"
+			 )
+			```
+		displayFolder: Indicadores\General
+		lineageTag: 73600fa7-23b9-4b95-aa9b-0087668f6c65
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure T2 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T2"
+			)
+		displayFolder: Indicadores\T2
+		lineageTag: bdec906c-7d1c-487f-aa9c-16cd32cb5116
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure T5 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T5"
+			)
+		formatString: 0
+		displayFolder: Indicadores\T5
+		lineageTag: 07866d30-d461-40ad-924e-35d10cda0e5a
+
+		changedProperty = FormatString
+
+	measure T10 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T10"
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Indicadores\T10
+		lineageTag: c33067bd-a4f5-4806-aea0-cd397d368622
+
+		changedProperty = FormatString
+
+	measure T6 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T6"
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Indicadores\T6
+		lineageTag: b7cee815-9d0f-4d49-b120-f2346bc8907f
+
+		changedProperty = FormatString
+
+	measure T8 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] in { "T8"}
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Indicadores\T8
+		lineageTag: 273753cb-843e-4b53-92e2-c23f1da9843e
+
+		changedProperty = FormatString
+
+	measure T11 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T11"
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Indicadores\T11
+		lineageTag: 71405492-c6fd-454a-ab52-f3d547070a3a
+
+		changedProperty = FormatString
+
+	measure T9 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T9"
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Indicadores\T9
+		lineageTag: 3f36fc9d-0478-48f2-819c-856a1d040af9
+
+		changedProperty = FormatString
+
+	measure T12 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T12"
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Indicadores\T12
+		lineageTag: bafcf3b3-3a8f-45ee-a1fc-70300a56f780
+
+		changedProperty = FormatString
+
+	measure 'T2 PM' = ```
+			
+			CALCULATE( 
+			    [T2], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T2
+		lineageTag: 4c084b90-2352-4931-b82c-25e458b587d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T5 PM' = ```
+			
+			CALCULATE( 
+			    [T5], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T5
+		lineageTag: 98033a21-52f5-4bec-96e4-6421bbfe6f68
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T6 PM' = ```
+			
+			CALCULATE( 
+			    [T6], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T6
+		lineageTag: caceb8f7-71ce-4098-8229-7f84ba115666
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T8 PM' = ```
+			
+			CALCULATE( 
+			    [T8], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T8
+		lineageTag: 2e69b33f-3969-4da7-babc-b116664bbe31
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T9 PM' = ```
+			
+			CALCULATE( 
+			    [T9], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T9
+		lineageTag: 343b4f73-360f-4fa1-9937-421e25f503d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T10 PM' = ```
+			
+			CALCULATE( 
+			    [T10], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T10
+		lineageTag: 36171a6a-71e1-455c-9d59-5f3e7e64a010
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T11 PM' = ```
+			
+			CALCULATE( 
+			    [T11], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		formatString: 0.0000
+		displayFolder: Indicadores\T11
+		lineageTag: f1522a44-ce34-470f-a801-d1d05acb5ecd
+
+		changedProperty = FormatString
+
+	measure 'T12 PM' = ```
+			
+			CALCULATE( 
+			    [T12], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T12
+		lineageTag: 4bd5ae76-464b-4bbb-be4e-b65b4bcca8cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T2 diff' = [T2] - [T2 PM]
+		displayFolder: Indicadores\T2
+		lineageTag: b7bed527-640a-45d7-b58e-69438ea03158
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T5 diff' = [T5] - [T5 PM]
+		displayFolder: Indicadores\T5
+		lineageTag: 0ced1d4e-ec3f-4fa4-ae94-46bb6bae452c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T10 diff' = ```
+			[T10] - [T10 PM] 
+			```
+		displayFolder: Indicadores\T10
+		lineageTag: 0342f309-7f66-4ef0-ba60-e2b8c273f4a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T6 diff' = [T6] - [T6 PM]
+		displayFolder: Indicadores\T6
+		lineageTag: dac067f8-a137-4e85-bfb4-cfd20ad901b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T7 diff' = ```
+			[T7] - [T7 PM] 
+			```
+		displayFolder: Indicadores\T7
+		lineageTag: b61486cc-dc47-4226-84cf-d5c6498d578e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure T7 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T7"
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Indicadores\T7
+		lineageTag: 5c7b2b70-7dba-4bec-9a11-69c99e186203
+
+		changedProperty = FormatString
+
+	measure 'T7 PM' = ```
+			
+			CALCULATE( 
+			    [T7], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T7
+		lineageTag: 0e504b82-681c-40b7-b3f5-f9cabaadaa39
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T11 diff' = [T11] - [T11 PM]
+		formatString: 0.0000
+		displayFolder: Indicadores\T11
+		lineageTag: eeea4a81-60df-4a30-abce-16eaaa836a6d
+
+		changedProperty = FormatString
+
+	measure 'T8 diff' = [T8] - [T8 PM]
+		displayFolder: Indicadores\T8
+		lineageTag: c777d282-3632-4cbe-8ea2-0af88f0b8865
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T9 diff' = [T9] - [T9 PM]
+		displayFolder: Indicadores\T9
+		lineageTag: 4cd632b4-1100-49a7-8c3e-6eca6f4bdbee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T12 diff' = [T12] - [T12 PM]
+		displayFolder: Indicadores\T12
+		lineageTag: 815723b5-afe0-4e27-967e-1c050b9d036a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Indicador PM' = ```
+			
+			VAR _indicador = SELECTEDVALUE(Indicador[Codigo indicador])
+			RETURN
+			 SWITCH( 
+			     _indicador,
+			     "T2",  [T2 PM],
+			     "T5",  [T5 PM],
+			     "T10", [T10 PM]*100,
+			     "T6",  [T6 PM]*100,
+			     "T7",  [T7 PM]*100,
+			     "T11", [T11 PM]*100,
+			     "T8",  [T8 PM]*100,
+			     "T9",  [T9 PM]*100,
+			     "T12", [T12 PM]*100,
+			     "T20", [T20 PM]*100,
+			     "Pendiente"
+			)
+			```
+		displayFolder: Indicadores\General
+		lineageTag: cdfb3120-e477-4405-a7bc-463496a9758d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estado indicador PM' =
+			
+			VAR valorIndicador = [Valor Indicador PM]
+			RETURN
+			SWITCH(
+			    SELECTEDVALUE(Indicador[Codigo indicador]),
+			    "T2",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador <=2  , "BAU" , valorIndicador  < 5  , "EWI", "AL"),
+			    "T5",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador > 740, "BAU" , valorIndicador  > 640, "EWI", "AL"),
+			    "T10", SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador > 90 , "BAU" , valorIndicador  > 80 , "EWI", "AL"),
+			    "T6",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 5  , "BAU" , valorIndicador  < 10 , "EWI", "AL"),
+			    "T7",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 10 , "BAU" , valorIndicador  < 20 , "EWI", "AL"),
+			    "T11", SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 2  , "BAU" , valorIndicador  < 5  , "EWI", "AL"),
+			    "T8",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 5  , "BAU" , valorIndicador  < 10 , "EWI", "AL"),
+			    "T9",  SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 10 , "BAU" , valorIndicador  < 20 , "EWI", "AL"),
+			    "T12", SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 10 , "BAU" , valorIndicador  < 20 , "EWI", "AL"),
+			    "T20", SWITCH(TRUE, ISBLANK(valorIndicador), "Pendiente", valorIndicador < 1 , "BAU" , valorIndicador  < 1.5 , "EWI", "AL"),
+			    "Pendiente"
+			)
+		displayFolder: Indicadores\General
+		lineageTag: e2b618b1-c51e-415f-a9ad-fd2856384816
+
+	measure 'Color estado indicador PM' =
+			
+			VAR estadoIndicador = [Estado indicador PM]
+			RETURN
+			SWITCH(
+			    estadoIndicador,
+			    "BAU", "#3399A1",
+			    "EWI", "#D9B300",
+			    "AL", "#D64550",
+			    "#783502"
+			)
+		displayFolder: Graficos colores + etiquetas
+		lineageTag: 72aed7b3-0483-4484-b23f-9987a995359c
+
+	measure 'Valor Indicador layout PM' = ```
+			
+			VAR _indicador = SELECTEDVALUE(Indicador[Codigo indicador])
+			RETURN
+			 SWITCH( 
+			     _indicador,
+			     "T2",  Format([T2 PM],"#,##0;(#,##0)"),
+			     "T5",  Format([T5 PM],"#,##0;(#,##0)"),
+			     "T10", Format([T10 PM],"Percent"),
+			     "T6",  Format([T6 PM],"Percent"),
+			     "T7",  Format([T7 PM],"Percent"),
+			     "T11", Format([T11 PM],"Percent"),
+			     "T8",  Format([T8 PM],"Percent"),
+			     "T9",  Format([T9 PM],"Percent"),
+			     "T12", Format([T12 PM],"Percent"),
+			     "T20", Format([T20 PM],"Percent"),
+			     "Pendiente"
+			 )
+			```
+		displayFolder: Graficos colores + etiquetas
+		lineageTag: 2c9f1ead-a347-43a4-924f-7ffc59cfef69
+
+	measure 'Valor Indicador diff' = ```
+			
+			VAR _indicador = SELECTEDVALUE(Indicador[Codigo indicador])
+			RETURN
+			 SWITCH( 
+			     _indicador,
+			     "T2",  [T2 diff],
+			     "T5",  [T5 diff],
+			     "T10", [T10 diff],
+			     "T6",  [T6 diff],
+			     "T7",  [T7 diff],
+			     "T11", [T11 diff],
+			     "T8",  [T8 diff],
+			     "T9",  [T9 diff],
+			     "T12", [T12 diff],
+			     "T20", [T20 diff],
+			     "Pendiente"
+			)
+			```
+		displayFolder: Indicadores\General
+		lineageTag: 22cba0cd-c4b0-432f-ad66-87492fb33c99
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Indicador layout diff' = ```
+			
+			VAR _indicador = SELECTEDVALUE(Indicador[Codigo indicador])
+			RETURN
+			 SWITCH( 
+			     _indicador,
+			     "T2",  Format([T2 diff],"#,##0;(#,##0)"),
+			     "T5",  Format([T5 diff],"#,##0;(#,##0)"),
+			     "T10", Format([T10 diff],"Percent"),
+			     "T6",  Format([T6 diff],"Percent"),
+			     "T7",  Format([T7 diff],"Percent"),
+			     "T11", Format([T11 diff],"Percent"),
+			     "T8",  Format([T8 diff],"Percent"),
+			     "T9",  Format([T9 diff],"Percent"),
+			     "T12", Format([T12 diff],"Percent"),
+			     "T20", Format([T20 diff],"Percent"),
+			     "Pendiente"
+			 )
+			```
+		displayFolder: Graficos colores + etiquetas
+		lineageTag: b216b267-3811-4330-82bb-c4320c234824
+
+	measure 'T2 Descripción' =
+			
+			CALCULATE(
+			    MAX(Indicador[Descripción ]),
+			    Indicador[Codigo indicador] = "T2"
+			)
+		displayFolder: Indicadores\T2
+		lineageTag: 3023c50f-ff45-4e6c-bda8-7a25f07701d6
+
+	measure BAU = "BAU"
+		displayFolder: Diseño Informe
+		lineageTag: 28b43f50-9260-4cb3-bb4f-349b1b7d7463
+
+	measure EWI = "EWI"
+		displayFolder: Diseño Informe
+		lineageTag: 1748a0ac-81c0-47ae-bcd6-b9d8a32caf12
+
+	measure AL = "AL"
+		displayFolder: Diseño Informe
+		lineageTag: f138a68b-fcf4-49e4-b8d3-9404e9ff3fe4
+
+	measure 'Dates -12 Month' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Calendario[Month Year]),
+			    EDATE(Calendario[Date], -12)
+			)
+		lineageTag: 5b9b3915-f42b-40f6-8da5-da4613ae67f8
+
+		changedProperty = FormatString
+
+	measure 'Valor Datos mes layout' =
+			
+			VAR _indicador = SELECTEDVALUE(Indicador[Codigo indicador])
+			RETURN
+			IF(
+			    _indicador = "T10",
+			    FORMAT([Valor indicadores mes],"Percent"),
+			    FORMAT([Valor indicadores mes],"#,##0;(#,##0)")
+			)
+		lineageTag: d2f68099-c262-4028-9ed7-14cd7ed22f7b
+
+	measure 'Valor indicadores mes' = ```
+			SUM('Metricas ratio'[Valor Metrica]) 
+			```
+		lineageTag: c2d46f8d-168e-43ff-8dd6-488a9da93dbc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Datos auxiliares' =
+			
+			VAR indicadorSeleccionado = SELECTEDVALUE('Datos auxiliares'[Codigo indicador])
+			VAR valorIndicador = SUM('Registro indicadores auxiliares'[Valor indicador auxiliar])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    indicadorSeleccionado = "T5", "-",
+			    ISBLANK(valorIndicador), BLANK(),
+			    indicadorSeleccionado = "T20",  FORMAT(valorIndicador,"Percent"),
+			    FORMAT(valorIndicador,"###,#")
+			)
+		lineageTag: 1588cdad-c36f-412b-b904-ad834ae78e47
+
+		changedProperty = FormatString
+
+	measure T20 =
+			
+			CALCULATE(
+			    SUM('Registro indicadores'[Valor]),
+			    Indicador[Codigo indicador] = "T20"
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Indicadores\T20
+		lineageTag: 7b7a2900-23a2-437e-8427-036bae4bff20
+
+		changedProperty = FormatString
+
+	measure 'T20 PM' = ```
+			
+			CALCULATE( 
+			    [T20], 
+			    DATEADD(Calendario[Date], -1, MONTH)
+			)
+			```
+		displayFolder: Indicadores\T20
+		lineageTag: 5a62edbd-5610-4e8b-ae4e-73e45d183719
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'T20 diff' = [T20] - [T20 PM]
+		displayFolder: Indicadores\T20
+		lineageTag: e8128fb4-3c10-4118-a43c-67548bccbf3c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Indicador formato' = ```
+			
+			VAR _indicador = SELECTEDVALUE(Indicador[Codigo indicador])
+			RETURN
+			 SWITCH( 
+			     _indicador,
+			     "T2",  [T2],
+			     "T5",  FORMAT([T5], "###0"),
+			     "T10", FORMAT([T10], "###0"),
+			     "T6",  FORMAT([T6],"Percent"), 
+			     "T7",  FORMAT([T7],"Percent"),
+			     "T11", FORMAT([T11],"Percent"),
+			     "T8",  FORMAT([T8],"Percent"),
+			     "T9",  FORMAT([T9],"Percent"),
+			     "T12", FORMAT([T12],"Percent"),
+			     "T20", FORMAT([T20],"Percent"),
+			     "Pendiente"
+			 )
+			```
+		lineageTag: 7d9d7178-0afc-4114-88a7-579f348dbd01
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas-3479c40d-43bc-49ff-aeee-87f36b2a5c11 = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

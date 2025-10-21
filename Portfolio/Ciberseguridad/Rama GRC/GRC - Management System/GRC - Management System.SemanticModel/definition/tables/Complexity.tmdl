@@ -1,0 +1,34 @@
+table Complexity
+	lineageTag: 330932a9-59cb-47ce-9c09-b7dbf0c332f6
+
+	column 'Complexity Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4df69245-939e-4896-a844-7fd4b0f4cbd0
+		summarizeBy: none
+		sourceColumn: Complexity Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Complexity
+		dataType: string
+		lineageTag: b1fbbb45-54ec-4190-aea1-de19554455a4
+		summarizeBy: none
+		sourceColumn: Complexity
+		sortByColumn: 'Complexity Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Complexity = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_complexity
+				in
+				    Source
+
+	annotation PBI_ResultType = Exception
+

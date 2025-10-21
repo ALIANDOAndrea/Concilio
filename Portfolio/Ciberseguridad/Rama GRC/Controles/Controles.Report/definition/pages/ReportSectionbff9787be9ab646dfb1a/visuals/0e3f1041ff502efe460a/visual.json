@@ -1,0 +1,305 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "0e3f1041ff502efe460a",
+  "position": {
+    "x": 0.6124241556996266,
+    "y": 282.85836292503524,
+    "z": 2000,
+    "height": 272.22222222222223,
+    "width": 400,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NERC - Radar"
+                    }
+                  },
+                  "Property": "Category"
+                }
+              },
+              "queryRef": "NERC - Radar.Category",
+              "nativeQueryRef": "keyShort",
+              "displayName": "keyShort"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NERC - Radar"
+                    }
+                  },
+                  "Property": "Category Short"
+                }
+              },
+              "queryRef": "NERC - Radar.Category Short",
+              "nativeQueryRef": "key",
+              "displayName": "key"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Template measures"
+                    }
+                  },
+                  "Property": "NERC Radar Value"
+                }
+              },
+              "queryRef": "Template measures.NERC Radar Value",
+              "nativeQueryRef": "value",
+              "displayName": "value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Template measures"
+                    }
+                  },
+                  "Property": "NERC Radar maxValue"
+                }
+              },
+              "queryRef": "Template measures.NERC Radar maxValue",
+              "nativeQueryRef": "maxValue",
+              "displayName": "maxValue"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "NERC - Radar"
+                  }
+                },
+                "Property": "Category"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ],
+      "display": [
+        {
+          "properties": {}
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.2'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"description\": \"NERC\",\r\n  \"signals\": [\r\n    {\"name\": \"radius\", \"update\": \"width/6\"}\r\n  ],\r\n\r\n  \"data\": [\r\n    {\r\n      \"name\": \"dataset\"\r\n    },\r\n    {\r\n      \"name\": \"keys\",\r\n      \"source\": \"dataset\",\r\n      \"transform\": [\r\n        {\r\n          \"type\": \"aggregate\",\r\n          \"groupby\": [\"key\"]\r\n        }\r\n      ]\r\n    }\r\n  ],\r\n\r\n  \"scales\": [\r\n    {\r\n      \"name\": \"angular\",\r\n      \"type\": \"point\",\r\n      \"range\": {\"signal\": \"[-PI-1.5, PI-1.6]\"},\r\n      \"padding\": 0.5,\r\n      \"domain\": {\"data\": \"dataset\", \"field\": \"key\"}\r\n    },\r\n    {\r\n      \"name\": \"radial\",\r\n      \"type\": \"linear\",\r\n      \"range\": {\"signal\": \"[0, radius]\"},\r\n      \"zero\": true,\r\n      \"nice\": true,\r\n      \"domain\": {\"data\": \"dataset\", \"field\": \"value\"},\r\n      \"domainMin\": 0\r\n    },\r\n    {\r\n      \"name\": \"color\",\r\n      \"type\": \"ordinal\",\r\n      \"domain\": {\"data\": \"dataset\", \"field\": \" \"},\r\n      \"range\": {\"scheme\": \"category10\"}\r\n    }\r\n  ],\r\n\r\n  \"encode\": {\r\n    \"enter\": {\r\n      \"x\": {\"signal\": \"0\"},\r\n      \"y\": {\"signal\": \"0\"}\r\n    }\r\n  },\r\n\r\n  \"marks\": [\r\n    {\r\n      \"type\": \"group\",\r\n      \"name\": \"categories\",\r\n      \"zindex\": 1,\r\n      \"from\": {\r\n        \"facet\": {\"data\": \"dataset\", \"name\": \"facet\", \"groupby\": [\" \"]}\r\n      },\r\n      \"marks\": [\r\n        {\r\n          \"type\": \"line\",\r\n          \"name\": \"category-line-5\",\r\n          \"from\": {\"data\": \"facet\"},\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"interpolate\": {\"value\": \"linear-closed\"},\r\n              \"x\": {\"signal\": \"scale(''radial'', datum.maxValue) * cos(scale(''angular'', datum.key))\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', datum.maxValue) * sin(scale(''angular'', datum.key))\"},\r\n              \"stroke\": {\"scale\": \"color\", \"field\": \" \"},\r\n              \"strokeWidth\": {\"value\": 0},\r\n              \"fill\": {\"value\": \"#8cdb74\"},\r\n              \"fillOpacity\": {\"value\": 1}\r\n              ,\r\n       \"tooltip\": {\r\n            \"signal\": \"{''Category'': datum[''key''], ''Value'': datum[''value'']}\"\r\n          }\r\n            }\r\n          }\r\n        },\r\n         {\r\n          \"type\": \"line\",\r\n          \"name\": \"category-line-4\",\r\n          \"from\": {\"data\": \"facet\"},\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"interpolate\": {\"value\": \"linear-closed\"},\r\n              \"x\": {\"signal\": \"scale(''radial'', datum.maxValue-1) * cos(scale(''angular'', datum.key))\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', datum.maxValue-1) * sin(scale(''angular'', datum.key))\"},\r\n              \"stroke\": {\"scale\": \"color\", \"field\": \" \"},\r\n              \"strokeWidth\": {\"value\": 0},\r\n              \"fill\": {\"value\": \"#b4e1a5\"},\r\n              \"fillOpacity\": {\"value\": 0.5}\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"line\",\r\n          \"name\": \"category-line-3\",\r\n          \"from\": {\"data\": \"facet\"},\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"interpolate\": {\"value\": \"linear-closed\"},\r\n              \"x\": {\"signal\": \"scale(''radial'', datum.maxValue-2) * cos(scale(''angular'', datum.key))\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', datum.maxValue-2) * sin(scale(''angular'', datum.key))\"},\r\n              \"stroke\": {\"scale\": \"color\", \"field\": \" \"},\r\n              \"strokeWidth\": {\"value\": 0},\r\n              \"fill\": {\"value\": \"#e4f4e0\"},\r\n              \"fillOpacity\": {\"value\": 0.5}\r\n            }\r\n          }\r\n        },\r\n          {\r\n          \"type\": \"line\",\r\n          \"name\": \"category-line-2\",\r\n          \"from\": {\"data\": \"facet\"},\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"interpolate\": {\"value\": \"linear-closed\"},\r\n              \"x\": {\"signal\": \"scale(''radial'', datum.maxValue-3) * cos(scale(''angular'', datum.key))\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', datum.maxValue-3) * sin(scale(''angular'', datum.key))\"},\r\n              \"stroke\": {\"scale\": \"color\", \"field\": \" \"},\r\n              \"strokeWidth\": {\"value\": 0},\r\n              \"fill\": {\"value\": \"#f5fcf2\"},\r\n              \"fillOpacity\": {\"value\": 0.5}\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"line\",\r\n          \"name\": \"category-line-1\",\r\n          \"from\": {\"data\": \"facet\"},\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"interpolate\": {\"value\": \"linear-closed\"},\r\n              \"x\": {\"signal\": \"scale(''radial'', datum.maxValue-4) * cos(scale(''angular'', datum.key))\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', datum.maxValue-4) * sin(scale(''angular'', datum.key))\"},\r\n              \"stroke\": {\"scale\": \"color\", \"field\": \" \"},\r\n              \"strokeWidth\": {\"value\": 0},\r\n              \"fill\": {\"value\": \"#ffffff\"},\r\n              \"fillOpacity\": {\"value\": 0.5}\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"line\",\r\n          \"name\": \"category-line\",\r\n          \"from\": {\"data\": \"facet\"},\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"interpolate\": {\"value\": \"linear-closed\"},\r\n              \"x\": {\"signal\": \"scale(''radial'', datum.value) * cos(scale(''angular'', datum.key))\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', datum.value) * sin(scale(''angular'', datum.key))\"},\r\n              \"stroke\": {\"value\": \"red\"},\r\n              \"strokeWidth\": {\"value\": 2.5},\r\n              \"fill\": {\"scale\": \"color\", \"field\": \" \"},\r\n              \"fillOpacity\": {\"value\": 0},\r\n              \"tooltip\": {\r\n              \"signal\": \"{''Category'': datum.keyShort, ''Value'': datum.value}\"\r\n              }\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"text\",\r\n          \"name\": \"label-zero\",\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"fill\": {\"value\": \"black\"},\r\n              \"text\": {\"signal\": \"0\"},\r\n              \"x\": {\"signal\": \"0\"},\r\n              \"y\": {\"signal\": \"0\"},\r\n              \"align\": {\"value\": \"center\"},\r\n              \"baseline\": {\"value\": \"middle\"}\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"text\",\r\n          \"name\": \"label-one\",\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"fill\": {\"value\": \"black\"},\r\n              \"text\": {\"signal\": \"1\"},\r\n              \"x\": {\"signal\": \"0\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', 1) *-1\"},\r\n              \"align\": {\"value\": \"center\"},\r\n              \"baseline\": {\"value\": \"middle\"}\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"text\",\r\n          \"name\": \"label-two\",\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"fill\": {\"value\": \"black\"},\r\n              \"text\": {\"signal\": \"2\"},\r\n              \"x\": {\"signal\": \"0\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', 2) *-1\"},\r\n              \"align\": {\"value\": \"center\"},\r\n              \"baseline\": {\"value\": \"middle\"}\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"text\",\r\n          \"name\": \"label-three\",\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"fill\": {\"value\": \"black\"},\r\n              \"text\": {\"signal\": \"3\"},\r\n              \"x\": {\"signal\": \"0\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', 3) *-1\"},\r\n              \"align\": {\"value\": \"center\"},\r\n              \"baseline\": {\"value\": \"middle\"}\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"text\",\r\n          \"name\": \"label-four\",\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"fill\": {\"value\": \"black\"},\r\n              \"text\": {\"signal\": \"4\"},\r\n              \"x\": {\"signal\": \"0\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', 4)*-1\"},\r\n              \"align\": {\"value\": \"center\"},\r\n              \"baseline\": {\"value\": \"middle\"}\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"type\": \"text\",\r\n          \"name\": \"label-five\",\r\n          \"encode\": {\r\n            \"enter\": {\r\n              \"fill\": {\"value\": \"black\"},\r\n              \"text\": {\"signal\": \"5\"},\r\n              \"x\": {\"signal\": \"0\"},\r\n              \"y\": {\"signal\": \"scale(''radial'', 5)*-1\"},\r\n              \"align\": {\"value\": \"center\"},\r\n              \"baseline\": {\"value\": \"middle\"}\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"type\": \"text\",\r\n      \"name\": \"key-label\",\r\n      \"from\": {\"data\": \"keys\"},\r\n      \"zindex\": 1,\r\n      \"encode\": {\r\n        \"enter\": {\r\n          \"x\": {\"signal\": \"(radius + (radius*0.5)) * cos(scale(''angular'', datum.key))\"},\r\n          \"y\": {\"signal\": \"(radius + (radius*0.5)) * sin(scale(''angular'', datum.key))\"},\r\n          \"text\": {\"field\": \"key\"},\r\n          \"align\": [\r\n            {\r\n              \"test\": \"abs(scale(''angular'', datum.key)) > PI / 2\",\r\n              \"value\": \"right\"\r\n            },\r\n            {\r\n              \"value\": \"left\"\r\n            }\r\n          ],\r\n          \"baseline\": [\r\n            {\r\n              \"test\": \"scale(''angular'', datum.key) > 0\", \"value\": \"top\"\r\n            },\r\n            {\r\n              \"test\": \"scale(''angular'', datum.key) == 0\", \"value\": \"middle\"\r\n            },\r\n            {\r\n              \"value\": \"bottom\"\r\n            }\r\n          ],\r\n          \"fill\": {\"value\": \"black\"},\r\n          \"fontSize\":{\"value\": 8}\r\n        }\r\n      }\r\n    }\r\n  ]\r\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"autosize\": {\r\n    \"contains\": \"padding\",\r\n    \"type\": \"fit\"\r\n  }\r\n}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "previewScrollbars": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showViewportMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "override": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "262.22222222222223D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "390D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Madurity Level NERC-OLIR'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "19732bc7915cc8e9f5dc",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterc2e2bf75065ffa0e9040",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim NERC"
+              }
+            },
+            "Property": "Category"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

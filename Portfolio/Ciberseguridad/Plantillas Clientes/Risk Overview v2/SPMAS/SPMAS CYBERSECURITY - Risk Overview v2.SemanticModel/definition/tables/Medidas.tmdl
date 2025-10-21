@@ -1,0 +1,170 @@
+table Medidas
+	lineageTag: ae8b0ef8-6cee-429d-b1d0-cbd5e9a67ef2
+
+	measure 'Cantidad riesgos criticos' = ```
+			
+			VAR __cantidadRiesgos = [Cantidad de riesgos]
+			VAR __cantidadRiesgosCriticidad = 
+			CALCULATE(
+			    [Cantidad de riesgos],
+			    Riesgo[Criticidad] = "VERY HIGH"
+			)
+			RETURN
+			IF(
+			    NOT ISBLANK(__cantidadRiesgos),
+			    __cantidadRiesgosCriticidad+0
+			)
+			```
+		formatString: 0
+		displayFolder: Riesgos
+		lineageTag: 76cdb27c-6748-42bf-8b52-752574901114
+
+	measure 'Cantidad de riesgos' = COUNTROWS(Riesgo)
+		formatString: 0
+		displayFolder: Riesgos
+		lineageTag: d4624b54-7961-429b-8cdf-7a56f5b5f8af
+
+	measure 'Concatenacion Riesgos' = ```
+			
+			VAR stringRiesgos = 
+			CONCATENATEX(
+			    DISTINCT('Riesgo'[CodRiesgo]), 
+			    [CodRiesgo], 
+			    ", "
+			)
+			RETURN 
+			IF(
+			    NOT ISBLANK(SELECTEDVALUE(Impacto[Impacto Score])) && NOT ISBLANK(SELECTEDVALUE(Probabilidad[Probabilidad Score])),
+			    COALESCE(stringRiesgos, "")
+			)
+			```
+		displayFolder: Riesgos
+		lineageTag: 90c9c12e-761e-40ee-8f46-7f57b161a865
+
+	measure 'Puntuación media riesgo' = SELECTEDVALUE(Impacto[Impacto Score]) * SELECTEDVALUE(Probabilidad[Probabilidad Score])
+		formatString: 0
+		displayFolder: Riesgos
+		lineageTag: f5163753-e3bf-4093-b348-6c20a56f0b28
+
+	measure 'Cantidad riesgos altos' =
+			
+			CALCULATE(
+			    [Cantidad de riesgos],
+			    Riesgo[Criticidad] = "HIGH"
+			)+0
+		formatString: 0
+		displayFolder: Riesgos
+		lineageTag: a1d6305f-921e-42e9-b9ed-a80369f2a844
+
+	measure 'Cantidad riesgos medios' =
+			
+			CALCULATE(
+			    [Cantidad de riesgos],
+			    Riesgo[Criticidad] = "MEDIUM"
+			)+0
+		formatString: 0
+		displayFolder: Riesgos
+		lineageTag: a249d02f-bee0-4b5e-ba40-5dc9444ba985
+
+	measure 'Cantidad riesgos bajos' =
+			
+			CALCULATE(
+			    [Cantidad de riesgos],
+			    Riesgo[Criticidad] = "LOW"
+			)+0
+		formatString: 0
+		displayFolder: Riesgos
+		lineageTag: 2cbb13e4-5ae2-4bcf-a547-b99a56cf303f
+
+	measure 'Iniciativas activas (nb)' = ```
+			
+			CALCULATE(
+			    [Cantidad de iniciativas], 
+			    Iniciativa[Estado] = "Active"
+			)+0
+			```
+		formatString: 0
+		lineageTag: 751f7a19-b1b4-47f4-be57-9d92eae80b34
+
+	measure 'Total iniciativas' = 18
+		formatString: 0
+		lineageTag: 6d795ee9-b6f8-4dc1-b429-59e3498f6688
+
+	measure 'Cantidad de iniciativas' = COUNTROWS(Iniciativa)
+		formatString: 0
+		lineageTag: 3e7bc450-1d8d-48ac-8dd4-d5b8e87ec887
+
+	measure 'Texto Boton Drillthrought iniciativa' = ```
+			
+			 IF(
+			    HASONEVALUE(Iniciativa[CodIniciativas]),
+			    "GO TO INITIATIVE DETAILS",
+			    "SELECT A INITIATIVE FOR MORE DETAILS"
+			 )
+			```
+		lineageTag: 86b0d424-2c17-46ca-aa2a-3c724615ff0a
+
+	measure 'TIT Risk by Control Type' = "Risky by Control Type"
+		displayFolder: Titulos
+		lineageTag: 2e7eb20e-75a9-484e-88d6-56445e60636d
+
+	measure 'TIT Risks Detail' = "Risks Detail"
+		displayFolder: Titulos
+		lineageTag: a41b58c8-feab-4b98-85e8-8ec5017fded7
+
+	measure 'TIT Risk by Criticity' = "Risk by Criticity"
+		displayFolder: Titulos
+		lineageTag: 267bf2d1-4f3f-4bc1-adec-fc3716d37af2
+
+	measure 'TIT Risk by Cybersecurity Dimension' = "Risk by Cybersecurity Dimension"
+		displayFolder: Titulos
+		lineageTag: 5dcf5a88-5cf8-4e9c-a220-9c0f18512a61
+
+	measure 'TIT Risk by Domain' = "Risk by Domain"
+		displayFolder: Titulos
+		lineageTag: 008f6aa1-2eb1-44ef-8c88-d0c8f0f77c3c
+
+	measure 'TIT Risk Matrix' = "Risk Matrix"
+		displayFolder: Titulos
+		lineageTag: 46bc7b5a-9cf4-42ae-8b39-a82ba7e270c6
+
+	measure 'TIT Very High Risks' = "Very High Risks"
+		displayFolder: Titulos
+		lineageTag: 6d326a77-b16b-47dc-ae06-3fc1c95a9d2f
+
+	measure Logo = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 305.3 104.74'><g data-name='Capa 2'><path d='M22 58.49V23.54l24.29 17.54a1.13 1.13 0 001.31 0l24.52-17.59v35.05a2.18 2.18 0 002.19 2.18h17.61a2.17 2.17 0 002.18-2.18V3.31A3.25 3.25 0 0090.85.05H73.77a3.34 3.34 0 00-2 .63Q59.42 9.58 46.94 18.5 34.63 9.56 22.24.68a3.4 3.4 0 00-2-.63h-17A3.26 3.26 0 000 3.31v55.18a2.23 2.23 0 002.23 2.23h17.52A2.23 2.23 0 0022 58.49m215.25-41.95C250.37 20 285 28.31 285 28.31c7 1.82 14.61 3.24 18.32 9.4a14.68 14.68 0 011.22 12.17 15.76 15.76 0 01-8.33 9c-4.16 1.88-8.9 1.91-13.47 1.9l-64.79-.08c-.79 0-1.71-.07-2.12-.74a2.34 2.34 0 01-.23-1.23V47.1a2.84 2.84 0 01.35-1.68 2.92 2.92 0 012.49-.81l64.62.22-49.56-12.4a47 47 0 01-9.16-3.15 22.06 22.06 0 01-7.34-6.34 5.46 5.46 0 01-.39-.59 14.79 14.79 0 01-1.05-11.94c1.4-4.1 4.65-6.83 8.62-8.56a22.74 22.74 0 019.11-1.78h68.82c.79 0 1.71.08 2.12.75a2.64 2.64 0 01.23 1.31v12.14a2.84 2.84 0 01-.35 1.68 2.9 2.9 0 01-2.49.82c-18.86-.08-64.41-.23-64.41-.23M161.57 0h-11.14a7 7 0 00-6 3.44l-32.71 54.91a1.5 1.5 0 001.36 2.23l21.3.19a1.65 1.65 0 001.47-.79c.61-1 20.15-35.37 20.15-35.37L176.17 60a1.61 1.61 0 001.4.79l21.35-.19a1.5 1.5 0 001.36-2.23L167.62 3.44A7.05 7.05 0 00161.57 0M9.11 91.78a3.39 3.39 0 100-6.78h-4v6.78zM.25 102.22v-19a2.46 2.46 0 012.47-2.46h6.42c5 0 8.47 3.07 8.47 7.6S14.11 96 9.14 96H5.07v6.29a2.39 2.39 0 01-2.59 2.46 2.49 2.49 0 01-2.23-2.52m35.67-10.48h4A3.38 3.38 0 1040 85h-4zm12.59 12.65a1.93 1.93 0 01-1.06.34 2.55 2.55 0 01-2.14-1.25L40 96h-4.1v6.29a2.39 2.39 0 01-2.6 2.46 2.49 2.49 0 01-2.22-2.52v-19a2.36 2.36 0 012.46-2.42H40c5 0 8.46 3.07 8.46 7.57a7.28 7.28 0 01-3.68 6.5l4.22 5.83c.94 1.41 1 2.65-.51 3.69m15.13-2.48V83.14A2.39 2.39 0 0166 80.75h11.55a2.13 2.13 0 012.21 2.18 2.16 2.16 0 01-2.21 2.17h-9.11v4.79h6.25a2.06 2.06 0 110 4.11h-6.25v6H78a2.15 2.15 0 012.21 2.15 2.27 2.27 0 01-2.31 2.21H66a2.4 2.4 0 01-2.39-2.4m49.85-19.32a2.72 2.72 0 01-.28 1.28l-8 19.18a2.41 2.41 0 01-4.57 0L92.5 83.92a3.14 3.14 0 01-.28-1.28 2.33 2.33 0 012.39-2.32A2.38 2.38 0 0196.86 82l6 14.75 6-14.75a2.45 2.45 0 012.29-1.71 2.3 2.3 0 012.35 2.32m13.5 19.31V83.14a2.39 2.39 0 012.39-2.39H141a2.13 2.13 0 012.22 2.18A2.17 2.17 0 01141 85.1h-9.1v4.79h6.25a2.06 2.06 0 110 4.11h-6.25v6h9.53a2.16 2.16 0 012.22 2.15 2.28 2.28 0 01-2.31 2.21h-11.92a2.4 2.4 0 01-2.39-2.4m50.16-19.18v19.52a2.42 2.42 0 01-2.47 2.44 3 3 0 01-2.28-1.46l-10.5-13.5v12.5a2.39 2.39 0 01-2.59 2.46 2.49 2.49 0 01-2.23-2.52V82.75a2.37 2.37 0 012.36-2.43c1.21 0 1.75.68 2.46 1.57l10.46 13.39v-12.5a2.41 2.41 0 114.82 0m13.68 9.75a12.24 12.24 0 0112.57-12.21 11.84 11.84 0 019.1 4.07 2.63 2.63 0 01.75 1.78 2.23 2.23 0 01-2.25 2.18 2.46 2.46 0 01-1.85-.92 7.27 7.27 0 00-5.75-2.65 7.75 7.75 0 000 15.5 7.29 7.29 0 005.71-2.64 2.54 2.54 0 011.89-.93 2.2 2.2 0 012.22 2.18 2.75 2.75 0 01-.75 1.78 11.76 11.76 0 01-9.11 4.07 12.21 12.21 0 01-12.53-12.21m36.7 9.75v-19.5a2.38 2.38 0 012.51-2.46 2.44 2.44 0 012.31 2.46v19.5a2.44 2.44 0 01-2.31 2.46 2.37 2.37 0 01-2.51-2.46m23.49-9.75a7.57 7.57 0 107.57-7.75 7.36 7.36 0 00-7.57 7.75m20.1 0a12.53 12.53 0 11-12.57-12.21 12.28 12.28 0 0112.57 12.21M305 82.78v19.52a2.42 2.42 0 01-2.47 2.44 3 3 0 01-2.28-1.46l-10.5-13.5v12.5a2.39 2.39 0 01-2.6 2.46 2.49 2.49 0 01-2.22-2.52V82.75a2.37 2.37 0 012.35-2.43c1.22 0 1.76.68 2.47 1.57l10.46 13.39v-12.5a2.41 2.41 0 114.82 0m-45.91-9.27l1-1.32c1.09-1.38 2.72-1.83 3.84-1s1 2.55-.05 3.94l-1 1.32c-1.09 1.39-2.72 1.83-3.82 1s-1.06-2.57 0-4' fill='#fff' data-name='Capa 1'/></g></svg>"
+		lineageTag: 8a38e69e-b6a6-4d0e-8cce-1f65310b69ce
+		dataCategory: ImageUrl
+
+	measure 'TIT Initiative Details' = "INITIATIVE DETAILS"
+		displayFolder: Titulos
+		lineageTag: a53b35f7-a4e1-4d56-8244-25bfabb34a90
+
+	measure 'TIT RiskManagement' = "RISK MANAGEMENT"
+		displayFolder: Titulos
+		lineageTag: 49ee5e62-f5db-4022-ac2f-e0b0afbde565
+
+	measure 'SubTIT Cibersec' = "CIBERSECURITY - RISK OVERWIEW"
+		displayFolder: Titulos
+		lineageTag: d25f4198-ec3e-45a3-8e0c-215480b27c72
+
+	measure 'TIT Cibersecurity Risk' = "CIBERSECURITY RISK"
+		lineageTag: e7011a1c-b99f-4df9-99be-7d28ecc5ca7f
+
+	measure 'TIT Initiative Planning' = "INITIATIVE PLANNING"
+		displayFolder: Titulos
+		lineageTag: 15106ade-9638-4605-b57c-e214c680e65e
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

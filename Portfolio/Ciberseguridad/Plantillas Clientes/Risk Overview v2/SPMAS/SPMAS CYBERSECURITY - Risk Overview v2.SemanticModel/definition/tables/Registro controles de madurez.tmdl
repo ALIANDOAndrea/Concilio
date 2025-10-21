@@ -1,0 +1,44 @@
+table 'Registro controles de madurez'
+	lineageTag: d93c1553-4f75-4645-bb04-b211dccc09cc
+
+	column Detalle
+		dataType: string
+		lineageTag: 25cdf2d0-3c64-41f3-a4cb-21e587520376
+		summarizeBy: none
+		sourceColumn: Detalle
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CMM MEDIO'
+		dataType: double
+		lineageTag: 1815d474-730c-4066-89d7-a94c2b146053
+		summarizeBy: none
+		sourceColumn: CMM MEDIO
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CMM OBJETIVO'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ae83b82-7fe3-4976-a54d-161fb63babda
+		summarizeBy: none
+		sourceColumn: CMM OBJETIVO
+
+		annotation SummarizationSetBy = User
+
+	partition 'Registro controles de madurez-036a0e16-ff76-4ec9-a2ad-bdb1c829419e' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hVG7bsMwDPwVwbOXPtC9yNJOLdDRyMDSTExAohRSCuB+fWUbiOvCaAct4t3x7th1zaucogbIHMUZYVHOo0vRMzJZ0zZ39T02x7Zr3vQMwl8LNJ4c7zA3hJcSQJySxaJIPzH3N8yzGWVXcXCmQJKnYfuwjhHJHEbJGn39XScHHVOOZ4U0zIrtuvd9GI0RvAPpHcmVNcqkDX6bJ5HO7m3f2iGGUKQK/YH5GC1TcICXwsZzFdPSnq7kY7oFeloJJSXPpLUWvwgPnGyTbPciLMj9IvcPEiwRZpsu9FmMhcx+lVqDVQ8gSGsfx28=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Detalle = _t, #"CMM MEDIO" = _t, #"CMM OBJETIVO" = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Detalle", type text}, {"CMM MEDIO", type number}, {"CMM OBJETIVO", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

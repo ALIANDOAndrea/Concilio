@@ -1,0 +1,50 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup SRC
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Modelo datos'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Parametros
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Calendario","Registro incidentes","Criticidad revisada","Horario trabajo","Severidad","fnLeerExcelSoar","fnExtraerDuraciónSegundos","Medidas","fnTextContainsList","Categorias Motivo cierre","fnReemplazarPorTareaOperativa","Origen_excel","src_sharepoint_carpetaTicketsSOAR","scr_tsv_CTI -MISPeventos_loc","CTI","scr_excel_KPI_Auto_loc","Automatización","Carpeta_sharepoint","scr_excel_KPI_Auto_Tareas","Tareas finalizadas","scr_excel_Definicion_KPI_SOC","Definición KPIs SOC","scr_excel_QRadar_Fuentes","QRadar Fuentes","Reglas","scr_excel_QRadar_Reglas","Registro Reglas","fnMapeoReglas","scr_excel_CU_Hunting","scr_excel_CU_TareasExternas","scr_excel_CU_Tecnicas_Mitre","Tecnicas Mitre","src_manual_festivos","Tabla SLAs"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Registro incidentes'
+ref table Medidas
+ref table Calendario
+ref table 'Criticidad revisada'
+ref table CTI
+ref table Automatización
+ref table 'Tareas finalizadas'
+ref table 'Definición KPIs SOC'
+ref table 'QRadar Fuentes'
+ref table Reglas
+ref table 'Registro Reglas'
+ref table 'Tecnicas Mitre'
+ref table 'Tabla SLAs'
+ref table 'Horario trabajo'
+ref table Severidad
+
+ref cultureInfo es-ES
+ref cultureInfo en-US
+

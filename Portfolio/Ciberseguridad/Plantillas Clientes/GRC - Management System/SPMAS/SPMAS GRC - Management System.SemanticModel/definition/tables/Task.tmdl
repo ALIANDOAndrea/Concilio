@@ -1,0 +1,36 @@
+table Task
+	lineageTag: 10b9cfb0-cab0-4757-a919-ad2f729739bf
+
+	column 'Task Id'
+		dataType: string
+		lineageTag: 99956d11-f126-441b-8648-c2875be92aef
+		summarizeBy: none
+		sourceColumn: Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 59779088-f615-4d89-8c77-414c95db3c09
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Task = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = aux_tasks,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"TASK", "Task Id"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each ([TASK] <> null)),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"TASK", "Description"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

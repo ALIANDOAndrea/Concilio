@@ -1,0 +1,52 @@
+table dim_Glosario
+	lineageTag: 5b0fb10d-55a3-4331-af6f-677eb2991948
+
+	column IdCategoría
+		dataType: string
+		lineageTag: 5eb6eedc-986f-4a04-bb12-5ec09c14a70e
+		summarizeBy: none
+		sourceColumn: IdCategoría
+
+		annotation SummarizationSetBy = Automatic
+
+	column DES_EN
+		dataType: string
+		lineageTag: ad356909-e881-4a04-b745-93ddd4be716b
+		summarizeBy: none
+		sourceColumn: DES_EN
+
+		annotation SummarizationSetBy = Automatic
+
+	column DES_ES
+		dataType: string
+		lineageTag: af35dae8-05b2-4be9-8dfa-497fc4fb2754
+		summarizeBy: none
+		sourceColumn: DES_ES
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: c6cbef02-ae6a-42e8-8ff0-ad7b6c7c5a2e
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Glosario = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\MarioGarcíaReyes\myCloudDoor\mSI - BizzApps - Desarrollos internos\ENTORNO DEMO POWER BI\CYBERSECURITY\Risk analisis\Glosario.xlsx"), null, true),
+				    Sheet1_Sheet = Origen{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"IdCategoría", type text}, {"DES_EN", type text}, {"DES_ES", type text}, {"Sort", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+table 'Template measures'
+	excludeFromModelRefresh
+	lineageTag: 1813fa4c-f54d-4601-82e6-b43dabcdf586
+
+	measure 'Color fondo cabeceras' = "#144689"
+		lineageTag: 8fec2843-fcef-4066-9565-4c1a472932a6
+
+	measure 'Color criticidad' =
+			
+			VAR __criticidadSeleccionada = SELECTEDVALUE(Riesgo[Criticidad])
+			RETURN
+			SWITCH(
+			    __criticidadSeleccionada,
+			    "VERY HIGH", [Color VERY HIGH],
+			    "HIGH","#F4B084",
+			    "MEDIUM","#FFE699",
+			    "LOW","#C6E0B4",
+			    BLANK()
+			)
+		lineageTag: 8e56e453-bcad-43fb-952c-e78b81f1d29d
+
+	measure 'Color VERY HIGH' = "#FF7C80"
+		lineageTag: c6fbe1c3-069e-42f2-8caf-944cdf0059e6
+
+	measure 'Color HIGH' = "F4B084"
+		lineageTag: 30173aa6-8d15-4430-a45c-3d85abc18b21
+
+	measure 'Color LOW' = "#C6E0B4"
+		lineageTag: 994e1df6-1536-497e-b528-ac511e3ea991
+
+	partition 'Template measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

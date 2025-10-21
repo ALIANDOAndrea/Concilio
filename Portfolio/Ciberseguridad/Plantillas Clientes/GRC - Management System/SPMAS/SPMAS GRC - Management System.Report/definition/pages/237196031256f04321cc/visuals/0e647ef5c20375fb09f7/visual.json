@@ -1,0 +1,260 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "0e647ef5c20375fb09f7",
+  "position": {
+    "x": 120.00000000000001,
+    "y": 52.892416225749592,
+    "z": 2000,
+    "height": 324.28571428571433,
+    "width": 425.71428571428572,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "radarChart",
+    "query": {
+      "queryState": {
+        "measure": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CMM Plan ISO27K Summary"
+                        }
+                      },
+                      "Property": "CMM OBJECTIVE"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(CMM Plan ISO27K Summary.CMM OBJECTIVE)",
+              "nativeQueryRef": "CMM OBJECTIVE",
+              "displayName": "CMM OBJECTIVE"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CMM Plan ISO27K Summary"
+                        }
+                      },
+                      "Property": "CURRENT CMM"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(CMM Plan ISO27K Summary.CURRENT CMM)",
+              "nativeQueryRef": "CURRENT CMM",
+              "displayName": "CURRENT CMM"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CMM Plan ISO27K Summary"
+                        }
+                      },
+                      "Property": "INITIAL CMM"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(CMM Plan ISO27K Summary.INITIAL CMM)",
+              "nativeQueryRef": "INITIAL CMM",
+              "displayName": "INITIAL CMM"
+            }
+          ]
+        },
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CMM Plan ISO27K Summary"
+                    }
+                  },
+                  "Property": "OPERATIONAL CAPABILITIES"
+                }
+              },
+              "queryRef": "CMM Plan ISO27K Summary.OPERATIONAL CAPABILITIES",
+              "nativeQueryRef": "OPERATIONAL CAPABILITIES"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "CMM Plan ISO27K Summary"
+                      }
+                    },
+                    "Property": "CMM OBJECTIVE"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "radarC": [
+        {
+          "properties": {
+            "radarColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            },
+            "radarColor2": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radarColor3": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radarThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "radarTypeLine": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "radarAreaOpacity": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.6D"
+                }
+              }
+            },
+            "split": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "Shapes": [
+        {
+          "properties": {
+            "shapeIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "shapeSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CMM PLAN ISO/IEC 27001: 2022'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "980180243d6639aea1ac"
+}

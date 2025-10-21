@@ -1,0 +1,442 @@
+expression src_excel_ayuda_tipoEntornosCPD =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Archivo Ayuda.xlsx"), null, true),
+		    #"Tipo Entornos_Sheet" = Origen{[Item="Tipo Entornos",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Tipo Entornos_Sheet", [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+	lineageTag: 71aec3bd-35d9-45f7-95b0-9448635852cb
+	queryGroup: SRC\Excel
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_ayuda_tipoEntornosEndpoints =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Archivo Ayuda.xlsx"), null, true),
+		    #"Tipo Entornos Endpoints_Sheet" = Origen{[Item="Tipo Entornos Endpoints",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Tipo Entornos Endpoints_Sheet", [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+	lineageTag: 8c3d618d-2d6b-4e48-a70f-c3cdd1ae2f2c
+	queryGroup: SRC\Excel
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosQualys =
+		let
+		    Origen = src_sqlqualys_hosts,
+		    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"dns", "ip", "last_vuln_scan_datetime", "last_vm_scanned_date", "last_vm_auth_scanned_date", "last_compliance_scan_datetime", "last_scap_scan_datetime", "last_vm_scanned_duration", "last_vm_auth_scanned_duration", "host_id"}),
+		    #"Calcular dns normalizado" = Table.AddColumn(#"Otras columnas quitadas", "dns normalizado", each Text.Lower(Text.BeforeDelimiter([dns],".")), type text),
+		    #"Calcular last_qualys_scan_datetime" = Table.AddColumn(#"Calcular dns normalizado", "last_qualys_scan_datetime", each List.Max({[last_vuln_scan_datetime],[last_vm_scanned_date],[last_vm_auth_scanned_date],[last_compliance_scan_datetime],[last_scap_scan_datetime]}), type datetime),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Calcular last_qualys_scan_datetime",{{"last_compliance_scan_datetime", "last_report_scan_datetime"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 93351ac1-eb2b-49bf-b0d0-8d9da43c2ff5
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosListaCPD =
+		let
+		    Origen = src_excel_cmdb,
+		    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"CI Name", "Rol de Sistema", "Estado", "Entorno", "Conectividad", "IP Gestión", "Modelo", "Versión", "Sistema Operativo", "Responsable Técnico", "Normativa"}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"CI Name", type text}, {"IP Gestión", type text}, {"Normativa", type text}}),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","","Intranet",Replacer.ReplaceValue,{"Normativa"}),
+		    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado",null,"Intranet",Replacer.ReplaceValue,{"Normativa"}),
+		    #"Valor reemplazado2" = Table.ReplaceValue(#"Valor reemplazado1","false;","Intranet",Replacer.ReplaceText,{"Normativa"}),
+		    #"Valor reemplazado3" = Table.ReplaceValue(#"Valor reemplazado2","NO;","Intranet",Replacer.ReplaceText,{"Normativa"}),
+		    #"Valor reemplazado4" = Table.ReplaceValue(#"Valor reemplazado3","","Sin responsable asignado",Replacer.ReplaceValue,{"Responsable Técnico"}),
+		    #"Valor reemplazado6" = Table.ReplaceValue(#"Valor reemplazado4",null,"No",Replacer.ReplaceValue,{"Conectividad"}),
+		    #"Merge src_excel_ayuda_tipoEntornos" = Table.NestedJoin(#"Valor reemplazado6", {"Normativa"}, src_excel_ayuda_tipoEntornosCPD, {"Normativas"}, "src_excel_ayuda_tipoEntornos", JoinKind.LeftOuter),
+		    #"Se expandió src_excel_ayuda_tipoEntornos" = Table.ExpandTableColumn(#"Merge src_excel_ayuda_tipoEntornos", "src_excel_ayuda_tipoEntornos", {"Normativas(3)*", "Normativas(2)*"}, {"Normativas(3)*", "Normativas(2)*"}),
+		    #"Consultas combinadas" = Table.NestedJoin(#"Se expandió src_excel_ayuda_tipoEntornos", {"Responsable Técnico"}, src_excel_mapeoTecnicoEmpresaResponsables, {"Responsable Técnico"}, "src_excel_Mapeo", JoinKind.LeftOuter),
+		    #"Se expandió src_excel_Mapeo" = Table.ExpandTableColumn(#"Consultas combinadas", "src_excel_Mapeo", {"Empresa responsable"}, {"Empresa responsable"}),
+		    #"Valor reemplazado5" = Table.ReplaceValue(#"Se expandió src_excel_Mapeo",null,"DxC",Replacer.ReplaceValue,{"Empresa responsable"}),
+		    #"Calcular Tipo activo" = Table.AddColumn(#"Valor reemplazado5", "Tipo activo", each "CPD", type text),
+		    #"Calcular dns normalizado" = Table.AddColumn(#"Calcular Tipo activo", "dns normalizado", each Text.Lower(Text.BeforeDelimiter(Text.Trim([CI Name]),".")), type text),
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Calcular dns normalizado",{{"Normativas(3)*", type text}, {"Normativas(2)*", type text}, {"Estado", type text}, {"Conectividad", type text}}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado1",{{"CI Name", "dns"}, {"IP Gestión", "ip"}, {"Normativa", "Entorno L1"}, {"Normativas(3)*", "Entorno L3"}, {"Normativas(2)*", "Entorno L2"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 649902f8-bd99-4e1c-ac0c-2d20c3e4a208
+	queryGroup: AUX
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression aux_activosListaEndpoints =
+		let
+		    Origen = src_excel_ad,
+		    #"Filtro Tipo" = Table.SelectRows(Origen, each ([Tipo] <> "")),
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Filtro Tipo",{"Nombre", "Tipo", "Estado AD"}),
+		    #"Merge src_excel_ayuda_tipoEntornosEndpoints" = Table.NestedJoin(#"Otras columnas quitadas", {"Tipo"}, src_excel_ayuda_tipoEntornosEndpoints, {"Tipo 1"}, "src_tipoEntornosEndpoints", JoinKind.LeftOuter),
+		    #"Se expandió src_tipoEntornosEndpoints" = Table.ExpandTableColumn(#"Merge src_excel_ayuda_tipoEntornosEndpoints", "src_tipoEntornosEndpoints", {"Tipo 2", "Tipo 3"}, {"Tipo 2", "Tipo 3"}),
+		    #"Calcular dns normalizado" = Table.AddColumn(#"Se expandió src_tipoEntornosEndpoints", "dns normalizado", each Text.Lower(Text.Trim([Nombre])), type text),
+		    #"Calcular Tipo activo" = Table.AddColumn(#"Calcular dns normalizado", "Tipo activo", each "Endpoint", type text),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calcular Tipo activo",{{"Tipo 2", type text}, {"Tipo 3", type text}, {"Nombre", type text}, {"Tipo", type text}, {"Estado AD", type text}}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Nombre", "dns"}, {"Tipo", "Entorno L1"}, {"Tipo 2", "Entorno L2"}, {"Tipo 3", "Entorno L3"}, {"Estado AD", "Estado"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 816af6b1-9235-4571-ad7f-097881fc671a
+	queryGroup: AUX
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression src_sqlqualys_hosts =
+		let
+		    Origen = Sql.Databases("CARACOLAMAD.CAJAMAR.INT\MADRID"),
+		    MADRID = Origen{[Name="MADRID"]}[Data],
+		    GestVuln_Qualys_Hosts_T = MADRID{[Schema="GestVuln",Item="Qualys_Hosts_T"]}[Data]
+		in
+		    GestVuln_Qualys_Hosts_T
+	lineageTag: 8a43ae06-7f22-47ab-828c-97c6320c435d
+	queryGroup: 'SRC\SQL Qualys'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_cmdb =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Informe%20CPDs%20-%20newversion.xlsx"), null, true),
+		    CPDS_Sheet = Origen{[Item="CPDS",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(CPDS_Sheet, [PromoteAllScalars=true]),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Encabezados promovidos",{{"Rol", "Rol de Sistema"}, {"Resp. Técnico", "Responsable Técnico"}}),
+		    #"Filas en blanco eliminadas" = Table.SelectRows(#"Columnas con nombre cambiado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: 20d5e82d-008e-40fd-acc0-9e2868626996
+	queryGroup: SRC\Excel
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_sqlqualys_compliance =
+		let
+		    Origen = Sql.Databases("CARACOLAMAD.CAJAMAR.INT\MADRID"),
+		    MADRID = Origen{[Name="MADRID"]}[Data],
+		    GestVuln_Qualys_Compliance_T = MADRID{[Schema="GestVuln",Item="Qualys_Compliance_T"]}[Data]
+		in
+		    GestVuln_Qualys_Compliance_T
+	lineageTag: aff3a29e-d4e9-4d15-b5df-f54220b21b3f
+	queryGroup: 'SRC\SQL Qualys'
+
+	annotation PBI_ResultType = Table
+
+expression src_sqlqualys_policy =
+		let
+		    Origen = Sql.Databases("CARACOLAMAD.CAJAMAR.INT\MADRID"),
+		    MADRID = Origen{[Name="MADRID"]}[Data],
+		    GestVuln_Qualys_Policy_T = MADRID{[Schema="GestVuln",Item="Qualys_Policy_T"]}[Data]
+		in
+		    GestVuln_Qualys_Policy_T
+	lineageTag: e859abe3-48e7-49e7-a7a9-35bce16e9b40
+	queryGroup: 'SRC\SQL Qualys'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_fechaReferencia =
+		let
+		    Origen = if #"Fecha referencia" = "Última fecha procesado" then List.Max(src_sqlqualys_compliance[evaluation_date]) else #"Fecha manual"
+		in
+		    Origen
+	lineageTag: 0aa1fd04-2e6f-4ccd-9e2e-ba3f836c5a39
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = DateTime
+
+expression 'Fecha referencia' = "Última fecha procesado" meta [IsParameterQuery=true, List={"Última fecha procesado", "Fecha manual"}, DefaultValue="Última fecha procesado", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5e87e5fe-b5d3-4dfd-8398-d235dfd15219
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Text
+
+expression 'Fecha manual' = #date(2021, 12, 1) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=false]
+	lineageTag: 20c5c795-be49-4c02-ba73-dddb3fa174d2
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Date
+
+expression src_csv_ad =
+		let
+		    Origen = Csv.Document(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/AD.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Usar la primera fila como encabezado" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true])
+		in
+		    #"Usar la primera fila como encabezado"
+	lineageTag: 10965f79-8e7a-48e1-8904-fdc5faec465d
+	queryGroup: SRC\CSV
+
+	annotation PBI_ResultType = Table
+
+expression fnTextStartsWithList =
+		let fnTextStartsWithList = (textoSoftware, listaPrefijos as list) as logical =>
+		    let
+		        ListStartsWith = List.Transform(listaPrefijos, each Text.StartsWith(textoSoftware, _)),
+		        Return = List.AnyTrue(ListStartsWith)
+		in
+		    Return
+		in
+		    fnTextStartsWithList
+	lineageTag: 616d251f-1456-4181-aede-71cd38b2bea4
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression aux_activosListaCPD_noRepetidos =
+		let
+		    Origen = aux_activosListaCPD,
+		    #"Filas agrupadas" = Table.Group(Origen, {"dns normalizado"}, {{"dns", each List.Max([dns]), type nullable text}, {"ip", each List.Max([ip]), type nullable text}, {"Tipo activo", each List.Max([Tipo activo]), type text}, {"Estado", each List.Max([Estado]), type nullable text}, {"Entorno L1", each List.Max([Entorno L1]), type nullable text}, {"Entorno L2", each List.Max([Entorno L2]), type nullable text}, {"Entorno L3", each List.Max([Entorno L3]), type nullable text}, {"Recuento", each Table.RowCount(_), Int64.Type}, {"Conectividad", each List.Max([Conectividad]), type nullable text}, {"Responsable Técnico", each List.Max([Responsable Técnico]), type text}, {"Empresa responsable", each List.Max([Empresa responsable]), type any}, {"Entorno", each List.Max([Entorno]), type text}, {"Modelo", each List.Max([Modelo]), type text}, {"Versión", each List.Max([Versión]), type text}, {"Sistema Operativo", each List.Max([Sistema Operativo]), type text}, {"Rol de Sistema", each List.Max([Rol de Sistema]), type text}}),
+		    #"Filtro Recuento" = Table.SelectRows(#"Filas agrupadas", each [Recuento] = 1),
+		    #"Merge aux_ultimoRegistroActivoQualys" = Table.NestedJoin(#"Filtro Recuento", {"dns normalizado"}, aux_activosQualys_ultimoRegistro_dns, {"dns normalizado"}, "aux_ultimoRegistroactivosQualys", JoinKind.LeftOuter),
+		    #"Se expandió aux_ultimoRegistroactivosQualys" = Table.ExpandTableColumn(#"Merge aux_ultimoRegistroActivoQualys", "aux_ultimoRegistroactivosQualys", {"last_host_id", "last_report_scan_datetime", "last_qualys_scan_datetime"}, {"host_id", "last_report_scan_datetime", "last_qualys_scan_datetime"}),
+		    #"Filtro dns qualys" = Table.SelectRows(#"Se expandió aux_ultimoRegistroactivosQualys", each [host_id] <> null),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Filtro dns qualys",{"Recuento"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: 5162fa37-28fe-4c1a-9027-90f5633005b0
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosListaCPD_repetidos =
+		let
+		    Origen = aux_activosListaCPD,
+		    #"Duplicados conservados" = let columnNames = {"dns normalizado"}, addCount = Table.Group(Origen, columnNames, {{"Count", Table.RowCount, type number}}), selectDuplicates = Table.SelectRows(addCount, each [Count] > 1), removeCount = Table.RemoveColumns(selectDuplicates, "Count") in Table.Join(Origen, columnNames, removeCount, columnNames, JoinKind.Inner),
+		    #"Merge aux_activosQualys_ultimoRegistro_dns+IP" = Table.NestedJoin(#"Duplicados conservados", {"dns normalizado", "ip"}, #"aux_activosQualys_ultimoRegistro_dns+IP", {"dns normalizado", "ip"}, "aux_activosQualys_ultimoRegistro_dns+IP", JoinKind.LeftOuter),
+		    #"Se expandió aux_activosQualys" = Table.ExpandTableColumn(#"Merge aux_activosQualys_ultimoRegistro_dns+IP", "aux_activosQualys_ultimoRegistro_dns+IP", {"last_host_id", "last_report_scan_datetime", "last_qualys_scan_datetime"}, {"host_id", "last_report_scan_datetime", "last_qualys_scan_datetime"})
+		in
+		    #"Se expandió aux_activosQualys"
+	lineageTag: 7299b422-0097-4951-a936-4a45ebdd0650
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosListaCPD_dnsNone =
+		let
+		    Origen = aux_activosListaCPD,
+		    #"Merge aux_activosQualys" = Table.NestedJoin(Origen, {"dns normalizado"}, aux_activosQualys, {"dns normalizado"}, "aux_activosQualys", JoinKind.LeftAnti),
+		    #"Merge aux_activosQualys_dnsNone" = Table.NestedJoin(#"Merge aux_activosQualys", {"ip"}, aux_activosQualys_dnsNone, {"ip"}, "aux_activosQualys_dnsNone", JoinKind.LeftOuter),
+		    #"Se expandió aux_activosQualys_dnsNone" = Table.ExpandTableColumn(#"Merge aux_activosQualys_dnsNone", "aux_activosQualys_dnsNone", {"last_host_id", "last_report_scan_datetime", "last_qualys_scan_datetime"}, {"host_id", "last_report_scan_datetime", "last_qualys_scan_datetime"}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Se expandió aux_activosQualys_dnsNone",{"aux_activosQualys"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: 135095a6-1993-476e-a0f1-ff3dca67b695
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosListaEndpoints_noRepetidos =
+		let
+		    Origen = aux_activosListaEndpoints,
+		    #"Filas agrupadas" = Table.Group(Origen, {"dns normalizado"}, {{"dns", each List.Max([dns]), type nullable text}, {"Tipo activo", each List.Max([Tipo activo]), type text}, {"Entorno L1", each List.Max([Entorno L1]), type nullable text}, {"Entorno L2", each List.Max([Entorno L2]), type nullable text}, {"Entorno L3", each List.Max([Entorno L3]), type nullable text}, {"Estado", each List.Max([Estado]), type nullable text}}),
+		    #"Merge aux_activosQualys_ultimoRegistro_dns" = Table.NestedJoin(#"Filas agrupadas", {"dns normalizado"}, aux_activosQualys_ultimoRegistro_dns, {"dns normalizado"}, "aux_activosQualys_ultimoRegistro_dns", JoinKind.LeftOuter),
+		    #"Se expandió aux_activosQualys_ultimoRegistro_dns" = Table.ExpandTableColumn(#"Merge aux_activosQualys_ultimoRegistro_dns", "aux_activosQualys_ultimoRegistro_dns", {"last_host_id", "last_report_scan_datetime","last_qualys_scan_datetime"}, {"host_id", "last_report_scan_datetime","last_qualys_scan_datetime"})
+		in
+		    #"Se expandió aux_activosQualys_ultimoRegistro_dns"
+	lineageTag: 737fd66d-f813-4c66-857e-2f2ad2014fa4
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosLista_unificado =
+		let
+		    Origen = Table.Combine({aux_activosListaCPD_noRepetidos, aux_activosListaCPD_repetidos, aux_activosListaCPD_dnsNone, aux_activosListaEndpoints_noRepetidos})
+		in
+		    Origen
+	lineageTag: 68e7404a-7312-44be-8851-0773de405668
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosQualys_ultimoRegistro_dns =
+		let
+		    Origen = aux_activosQualys,
+		    #"Filtro dns" = Table.SelectRows(Origen, each [dns] <> "None"),
+		    #"Filas agrupadas" = Table.Group(#"Filtro dns", {"dns normalizado"}, {{"last_host_id", each List.Max([host_id]), type nullable number}, {"last_report_scan_datetime", each List.Max([last_report_scan_datetime]), type nullable datetime}, {"last_qualys_scan_datetime", each List.Max([last_qualys_scan_datetime]), type datetime}})
+		in
+		    #"Filas agrupadas"
+	lineageTag: dd285198-3924-4b4c-a3cf-9515bea9764f
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosQualys_ultimoRegistro_dns+IP =
+		let
+		    Origen = aux_activosQualys,
+		    #"Filtro dns" = Table.SelectRows(Origen, each [dns] <> "None"),
+		    #"Filas agrupadas" = Table.Group(#"Filtro dns", {"dns normalizado", "ip"}, {{"last_host_id", each List.Max([host_id]), type nullable number}, {"last_report_scan_datetime", each List.Max([last_report_scan_datetime]), type nullable datetime}, {"last_qualys_scan_datetime", each List.Max([last_qualys_scan_datetime]), type datetime}})
+		in
+		    #"Filas agrupadas"
+	lineageTag: 55fe4c3f-2db2-4f58-8411-61c9849a1f23
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosQualys_dnsNone =
+		let
+		    Origen = aux_activosQualys,
+		    #"Filtro dns" = Table.SelectRows(Origen, each List.Contains({"None", "apl-api-p-04a995.cajamar.int", "apl-api-p-03a995.cajamar.int"}, [dns])),
+		    #"Filas agrupadas" = Table.Group(#"Filtro dns", {"ip"}, {{"last_host_id", each List.Max([host_id]), type nullable number}, {"last_report_scan_datetime", each List.Max([last_report_scan_datetime]), type nullable datetime}, {"last_qualys_scan_datetime", each List.Max([last_qualys_scan_datetime]), type datetime}})
+		in
+		    #"Filas agrupadas"
+	lineageTag: 4b50998e-703a-4ad2-8f21-5a6dfd9aad51
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_activosQualys_noCMDB/AD =
+		let
+		    Origen = aux_activosQualys,
+		    #"Filas filtradas" = Table.SelectRows(Origen, each [dns] <> "None"),
+		    #"Merge aux_listaCPDEndpoint_unificada" = Table.NestedJoin(#"Filas filtradas", {"dns normalizado"}, aux_activosLista_unificado, {"dns normalizado"}, "aux_listaCPDEndpoint_unificada", JoinKind.LeftAnti),
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Merge aux_listaCPDEndpoint_unificada",{"dns", "ip", "last_report_scan_datetime", "host_id", "dns normalizado", "last_qualys_scan_datetime"})
+		in
+		    #"Otras columnas quitadas"
+	lineageTag: 6c21c95e-a2a5-48f5-8665-fc022f7610de
+	queryGroup: AUX
+
+	annotation PBI_ResultType = Table
+
+expression src_sqlqualys_tecnology =
+		let
+		    Origen = Sql.Databases("CARACOLAMAD.CAJAMAR.INT\MADRID"),
+		    MADRID = Origen{[Name="MADRID"]}[Data],
+		    GestVuln_Qualys_Technology_T = MADRID{[Schema="GestVuln",Item="Qualys_Technology_T"]}[Data]
+		in
+		    GestVuln_Qualys_Technology_T
+	lineageTag: 46112b92-6cf4-4d98-90b3-5be68751a4e0
+	queryGroup: 'SRC\SQL Qualys'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_historicoBaseline =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Hist%C3%B3ricos%20informe%20baseline/Hist%C3%B3rico%20indicadores%20baseline.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+		    #"Filas en blanco eliminadas" = Table.SelectRows(Hoja1_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: 7b077377-9d23-43d7-beb1-5ef295d873bb
+	queryGroup: SRC\Excel
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression p_limite_dias_escaneo = 30 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: b8e2de56-cf96-4525-86d7-5ba2359dd7b9
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Number
+
+expression p_limite_dias_escaneo_bajas = 7 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: c63b26ec-0219-4886-aca9-ba242a49697d
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Number
+
+expression src_excel_ad =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/AD.xlsx"), null, true),
+		    CPDS_Sheet = Origen{[Item="Listado_AD",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(CPDS_Sheet, [PromoteAllScalars=true]),
+		    #"Filas en blanco eliminadas" = Table.SelectRows(#"Encabezados promovidos", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: 322b17c2-d699-4fd2-9a87-e1ec75a34396
+	queryGroup: SRC\Excel
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression scr_excel_ControlesFallidosBastionado =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Controles%20fallidos%20bastionado.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+	lineageTag: 3ba105cf-c963-4058-8331-fb0e5ed36dd5
+	queryGroup: SRC\Excel
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression scr_csv_data =
+		let
+		    Origen = Csv.Document(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/data.csv"),[Delimiter=";", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Encabezados promovidos",{{"", "Familia tech"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: b4b07865-c1f5-4b70-8284-62d92bc74047
+	queryGroup: SRC\CSV
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_TecnologiasControlesFallidosBastionado =
+		let
+		    Origen = scr_excel_ControlesFallidosBastionado,
+		    #"Filtro controles bastionados totales" = Table.SelectRows(Origen, each ([controles bastionado totales] <> 0)),
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Filtro controles bastionados totales",{"Tecnología", "Familia tecnológica"}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"Tecnología", type text}, {"Familia tecnológica", type text}}),
+		    #"Duplicados quitados" = Table.Distinct(#"Tipo cambiado"),
+		    #"Índice agregado" = Table.AddIndexColumn(#"Duplicados quitados", "Índice", 99999999, 100, Int64.Type),
+		    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Índice agregado",{{"Índice", "tecnology_id"}, {"Tecnología", "Tecnologia"}, {"Familia tecnológica", "Familia Tecnologica"}})
+		in
+		    #"Columnas con nombre cambiado1"
+	lineageTag: 063a3703-2bd9-4019-9428-4c33ce4eb053
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_mapeoTecnicoEmpresaResponsables =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Area_responsable_activos.xlsx"), null, true),
+		    Mapeo_Sheet = Origen{[Item="Mapeo",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Mapeo_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+	lineageTag: 09d63800-e25c-4a61-8247-d69de3087304
+	queryGroup: SRC\Excel
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

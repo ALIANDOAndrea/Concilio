@@ -1,0 +1,50 @@
+table dim_Language
+	lineageTag: 535dd985-7f90-49d9-b122-5bf102a4d438
+
+	column Language
+		dataType: string
+		lineageTag: 62eeaad6-3f1a-4144-b340-458acd21757a
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Language'
+		dataType: string
+		lineageTag: 8e99e679-ccc6-4cc1-bcd3-377655d477a7
+		summarizeBy: none
+		sourceColumn: Id Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: 88915a15-1a85-4998-960f-387832568f3e
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column LAISO
+		dataType: string
+		lineageTag: 2197ca1d-af0e-4974-9a98-57da9d5803fe
+		summarizeBy: none
+		sourceColumn: LAISO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Language = m
+		mode: import
+		queryGroup: Paramethers
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wci0uSDy8MT9HSUcptRhIGAKxa7BSrA5QKi89J7M4AySTBySMQDJ+SrGxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Language = _t, #"Id Language" = _t, SortOrder = _t, LAISO = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Language", type text}, {"Id Language", type text}, {"SortOrder", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

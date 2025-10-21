@@ -1,0 +1,28 @@
+relationship 0790e2d2-faa2-4a13-a368-dd9f56f39693
+	fromColumn: 'Registro indicadores'.Fecha
+	toColumn: Calendario.Date
+
+relationship c17e592a-6db6-4ec8-9d07-65d8e3d73c97
+	fromColumn: 'Registro indicadores'.Indicador
+	toColumn: Indicador.'Codigo indicador'
+
+relationship 574199e1-fcc3-4f2b-a22d-ec117c81d32f
+	fromColumn: 'Metricas ratio'.'Codigo indicador'
+	toColumn: Indicador.'Codigo indicador'
+
+relationship 244f1f40-4455-4938-8733-091bf68c8383
+	fromColumn: 'Metricas ratio'.Fecha
+	toColumn: Calendario.Date
+
+relationship 178eb8c3-be23-472c-8580-cfa42386a0ab
+	fromColumn: 'Datos auxiliares'.'Codigo indicador'
+	toColumn: Indicador.'Codigo indicador'
+
+relationship 542cdf41-cf58-4fd3-88b2-7b23aab455a0
+	fromColumn: 'Registro indicadores auxiliares'.'Código indicador auxiliar'
+	toColumn: 'Datos auxiliares'.'Código indicador auxiliar'
+
+relationship 26493f40-749b-47a6-9865-03c7594100d7
+	fromColumn: 'Registro indicadores auxiliares'.Fecha
+	toColumn: Calendario.Date
+

@@ -1,0 +1,61 @@
+table 'Risk Matrix'
+	lineageTag: 47ca4053-43cd-4b84-ac0a-baa391b85fec
+
+	column PROBABILIDAD
+		dataType: int64
+		formatString: 0
+		lineageTag: 084500e5-0000-4111-a08c-59b1463ff5a2
+		summarizeBy: none
+		sourceColumn: PROBABILIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column IMPACTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 7644a08c-b1d7-4e1a-a109-19255f762848
+		summarizeBy: none
+		sourceColumn: IMPACTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTEO
+		dataType: int64
+		formatString: 0
+		lineageTag: 547e4c1e-6e9c-4721-8906-81a4d5c864ee
+		summarizeBy: sum
+		sourceColumn: CONTEO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: d46f7895-8e27-480f-9e01-6ef509adcee1
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: e1f94934-1c08-4a72-b146-b51204c4d8bd
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Risk Matrix' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = Table.Combine({aux_currentRisks, aux_residualRiks}),
+				    #"Trimmed Text" = Table.TransformColumns(Source,{{"DATA", Text.Trim, type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Trimmed Text",{{"DATA", "ID"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

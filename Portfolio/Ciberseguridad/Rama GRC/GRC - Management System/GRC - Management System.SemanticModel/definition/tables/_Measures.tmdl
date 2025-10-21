@@ -1,0 +1,495 @@
+table _Measures
+	lineageTag: c0714b23-ecd6-450b-87de-0bf7c31cad41
+
+	measure 'Progress Value' = AVERAGE(Progress[Value])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Progress
+		lineageTag: 5139cd63-0d14-4db6-ad56-8812c376b596
+
+	measure 'Progress Value Text' = ""&FORMAT(ROUND([Progress Value]*100,3),"0.#")&" %"
+		displayFolder: Progress
+		lineageTag: 88f8b225-6f7f-4b92-a39d-e9c77fb344ae
+
+	measure 'Spanish SNF: 2022' = SUM('Control de madurez'[Spanish SNF:2022])
+		displayFolder: CMM
+		lineageTag: a3233557-a00c-43b0-867d-0af0ebd2aeaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ISO 27001:2022' = SUM('Control de madurez'[ISO27001:2022])
+		displayFolder: CMM
+		lineageTag: fd55e1ce-dcbb-408b-a7c3-5afa4ec063c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Nivel de madurez según avance de tareas' =
+			
+			CALCULATE(
+			    AVERAGE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities] = "Nivel de madurez actual según avance de tareas"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: bba74c97-0a9d-4c3d-b6b6-7a411c0517c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CMM Minin Value' = 0
+		formatString: 0
+		displayFolder: _Configuration
+		lineageTag: a3c56210-7461-426f-8588-6d23d8e86b64
+
+	measure 'CMM Maxim Value' = 5
+		formatString: 0
+		displayFolder: _Configuration
+		lineageTag: 41bd1a97-2e0d-47d2-8fa4-59e0618f1ad9
+
+	measure 'Tachometer Range2' = 1
+		formatString: 0
+		displayFolder: _Configuration
+		lineageTag: 398927bc-d641-4a86-97a4-24d73bb64e83
+
+	measure 'Tachometer Range3' = 2
+		formatString: 0
+		displayFolder: _Configuration
+		lineageTag: ab23ce72-c340-4dd3-aaf8-426040169884
+
+	measure 'Tachometer Range4' = 3
+		formatString: 0
+		displayFolder: _Configuration
+		lineageTag: 126fbc33-d791-4722-90ce-a7f20cc2d9f5
+
+	measure 'Tachometer Range5' = 4
+		formatString: 0
+		displayFolder: _Configuration
+		lineageTag: 7d7baa57-db73-4d9a-91c5-fa3eae8b6221
+
+	measure 'Medidas evaluadas ENS' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities]="Medidas evaluadas" &&
+			        Activities[Regulations] = "ENS"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: 4732254a-ce6e-4b33-af2c-86d824a47ae8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Medidas evaluadas ISO27K' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities]="Medidas evaluadas" &&
+			        Activities[Regulations] = "ISO27K"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: 17de8a58-d332-4618-8017-834bed859e5f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Medidas no evaluadas ENS' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities]="Medidas no evaluadas (N/E)" &&
+			        Activities[Regulations] = "ENS"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: f57c3f82-c29d-4e24-a6c3-45792687dcf5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Medidas no evaluadas ISO27K' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities]="Medidas no evaluadas (N/E)" &&
+			        Activities[Regulations] = "ISO27K"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: 84e37b63-a71b-4ca1-a618-a6adc901027f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Global evaluated controles' =
+			
+			DIVIDE(
+			    [Medidas evaluadas ENS] + [Medidas evaluadas ISO27K],
+			    [Medidas evaluadas ENS] + [Medidas evaluadas ISO27K] + [Medidas no evaluadas ENS] + [Medidas no evaluadas ISO27K]
+			)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: CMM
+		lineageTag: 8ca48efa-9f13-4a5a-9f54-00de61f3c999
+
+	measure 'Medidas evaluadas ENS %' =
+			
+			DIVIDE(
+			    [Medidas evaluadas ENS],
+			    [Medidas evaluadas ENS] + [Medidas no evaluadas ENS]
+			)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: CMM
+		lineageTag: 642ddeaf-f35d-4983-88fb-5317fa53115f
+
+	measure 'Medidas evaluadas ISO27K %' =
+			
+			DIVIDE(
+			    [Medidas evaluadas ISO27K],
+			    [Medidas evaluadas ISO27K] + [Medidas no evaluadas ISO27K]
+			)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: CMM
+		lineageTag: 2ce5e846-6f0c-49cd-8d4d-b433473ed01b
+
+	measure 'Medidas evaluadas ENS % Target' = ```
+			
+			DIVIDE(
+			    1 - [Medidas evaluadas ENS %],
+			    1
+			)
+			
+			
+			```
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: CMM
+		lineageTag: 2ffd5fa3-89f4-4a10-b364-b14e2c6f3bc0
+
+	measure 'Medidas evaluadas ISO27K % Target' = ```
+			
+			DIVIDE(
+			    1 - [Medidas evaluadas ISO27K %],
+			    1
+			)
+			
+			
+			```
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: CMM
+		lineageTag: c1bd2b38-bf70-4388-b533-1a11d53cdfe3
+
+	measure 'SNSF - Average CMM Objective' = AVERAGE('CMM Plan SNSF Summary'[CMM OBJECTIVE])
+		formatString: 0.0
+		displayFolder: CMM Plan
+		lineageTag: 3e15445a-ecbc-4f0e-bf0b-b4b7ab5e607d
+
+	measure 'SNSF - Current CMM Average' = AVERAGE('CMM Plan SNSF Summary'[CURRENT CMM])
+		formatString: 0.0
+		displayFolder: CMM Plan
+		lineageTag: 4a17d0cc-297d-4934-a9bb-66f2783055b5
+
+	measure 'SNSF - Initial CMM Average' = AVERAGE('CMM Plan SNSF Summary'[INITIAL CMM])
+		formatString: 0.0
+		displayFolder: CMM Plan
+		lineageTag: 743ea722-24cf-4648-a68b-7b45dc573ff0
+
+	measure 'ISO27K - Average CMM Objective' = AVERAGE('CMM Plan ISO27K Summary'[CMM OBJECTIVE])
+		formatString: 0.0
+		displayFolder: CMM Plan
+		lineageTag: 7898e60c-3318-4b04-8181-dfe54f78a27e
+
+	measure 'ISO27K - Current CMM Average' = AVERAGE('CMM Plan ISO27K Summary'[CURRENT CMM])
+		formatString: 0.0
+		displayFolder: CMM Plan
+		lineageTag: b0d6d44f-1fc7-4a07-8631-42f18c257afa
+
+	measure 'ISO27K - Initial CMM Average' = AVERAGE('CMM Plan ISO27K Summary'[INITIAL CMM])
+		formatString: 0.0
+		displayFolder: CMM Plan
+		lineageTag: f52d41b8-70a5-41d5-87ff-b822933a2b9d
+
+	measure 'Controles tratados con acciones planificadas ENS' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities] = "Controles tratados con acciones planificadas" &&
+			        Activities[Regulations] = "ENS"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: 35f86a62-3aa8-4b06-afcb-41abc69b45a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Controles tratados con acciones planificadas ISO27K' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities] = "Controles tratados con acciones planificadas" &&
+			        Activities[Regulations] = "ISO27K"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: 08a01aad-0be9-40fe-b7a8-0d8686a1849c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Controles sin tratar ISO27K' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities] = "Controles sin tratar" &&
+			        Activities[Regulations] = "ISO27K"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: 410d5365-e63b-45dd-8dc6-0654c1af9cef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Controles sin tratar ENS' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Activities[Value]),
+			    FILTER(
+			        Activities,
+			        Activities[Activities] = "Controles sin tratar" &&
+			        Activities[Regulations] = "ENS"
+			    )
+			)
+		displayFolder: CMM
+		lineageTag: 66a5f025-94d6-43d4-bd38-8757ecb24b81
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Controles tratados ENS %' =
+			
+			DIVIDE(
+			    [Controles tratados con acciones planificadas ENS],
+			    [Controles tratados con acciones planificadas ENS] + [Controles sin tratar ENS]
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: CMM
+		lineageTag: 089baa61-338f-40b6-b3b3-5c14ca2455ce
+
+	measure 'Controles tratados ISO27K %' =
+			
+			DIVIDE(
+			    [Controles tratados con acciones planificadas ISO27K],
+			    [Controles tratados con acciones planificadas ISO27K] + [Controles sin tratar ISO27K]
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: CMM
+		lineageTag: fc58afe9-9e01-46ba-8de6-57d50481d3b1
+
+	measure 'Controles tratados ENS % Target' =
+			
+			DIVIDE(
+			    1 - [Controles tratados ENS %],
+			    1
+			)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: CMM
+		lineageTag: 1e35c0fd-2179-4275-8d10-57b679cff1ff
+
+	measure 'Controles tratados ISO27K % Target' =
+			
+			DIVIDE(
+			    1 - [Controles tratados ISO27K %],
+			    1
+			)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: CMM
+		lineageTag: 05a0abe2-4c48-4d35-973b-7f46420d92ba
+
+	measure 'Global controls with planned tasks' =
+			
+			DIVIDE(
+			    [Controles tratados con acciones planificadas ENS] + [Controles tratados con acciones planificadas ISO27K],
+			    [Controles tratados con acciones planificadas ENS] + [Controles sin tratar ENS] + [Controles tratados con acciones planificadas ISO27K] + [Controles sin tratar ISO27K]
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: CMM
+		lineageTag: afa71d33-b83e-45bc-aa2a-e9def36e2432
+
+	measure 'Low Complexity Task' =
+			
+			CALCULATE(
+			    [Complexity Task],
+			    FILTER(
+			        Complexity,
+			        Complexity[Complexity Sort] = 1
+			    )
+			)
+		formatString: 0
+		displayFolder: Task
+		lineageTag: d92f61c9-c085-401d-b66f-c1dc4a27b20c
+
+	measure 'Medium Complexity Task' =
+			
+			CALCULATE(
+			    [Complexity Task],
+			    FILTER(
+			        Complexity,
+			        Complexity[Complexity Sort] = 2
+			    )
+			)
+		formatString: 0
+		displayFolder: Task
+		lineageTag: a20036d9-17f8-4630-8dba-476e772c23b6
+
+	measure 'High Complexity Task' =
+			
+			CALCULATE(
+			    [Complexity Task],
+			    FILTER(
+			        Complexity,
+			        Complexity[Complexity Sort] = 3
+			    )
+			)
+		formatString: 0
+		displayFolder: Task
+		lineageTag: 54d1d2c7-bea9-47c2-bc10-57f67e11f959
+
+	measure 'Complexity Task' = COUNT('Task Registry'[COMPLEXITY])
+		formatString: 0
+		displayFolder: Task
+		lineageTag: 9fefd16b-4d13-477e-bc83-c112ba6ecbc2
+
+	measure 'Task Priority Total' = COUNT('Task Priority'[Priority])
+		formatString: 0
+		displayFolder: Task
+		lineageTag: 95a2381a-cb4d-4f0d-bad7-8f97758a6f8e
+
+	measure 'Completed Task %' = AVERAGE('Task Registry'[% COMPLETED])
+		displayFolder: Task
+		lineageTag: 6bcffbb4-5b79-42b7-b001-939cd0452c6a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Main Task Completed %' =
+			
+			CALCULATE(
+			    [Completed Task %],
+			    FILTER(
+			        'Task Priority',
+			        'Task Priority'[Priority] = "Main"
+			    )
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Task
+		lineageTag: bd8a7cc8-6a58-455e-8f89-ad4452ced3c6
+
+	measure 'Main Task Remaining %' = 1 - [Main Task Completed %]
+		displayFolder: Task
+		lineageTag: 9e6b8876-1460-4a64-b902-50cf10a5877b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Main Task Completed' =
+			
+			CALCULATE(
+			    [Task Priority Total],
+			    FILTER(
+			        'Task Priority',
+			        'Task Priority'[Priority] = "Main"
+			    )
+			) * [Main Task Completed %]
+		formatString: 0
+		displayFolder: Task
+		lineageTag: 29092b80-3645-4c28-8718-8b4eb7e6d552
+
+	measure 'Main Task Remaining' =
+			
+			CALCULATE(
+			    [Task Priority Total],
+			    FILTER(
+			        'Task Priority',
+			        'Task Priority'[Priority] = "Main"
+			    )
+			) * [Main Task Remaining %]
+		displayFolder: Task
+		lineageTag: a51e37d6-a3ec-4312-bb59-bbb38a5de396
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Width Column' = REPT( "|", 40)
+		displayFolder: _Configuration
+		lineageTag: 1f336eaa-d682-4e1a-84be-febf31142393
+
+	measure 'Risk Concatetanation' = ```
+			
+			var risks = CALCULATETABLE(VALUES('Risk'[Risk Id]))
+			var stringRisks = 
+			CONCATENATEX(
+			    risks, 
+			    [Risk Id], 
+			    ", "
+			)
+			RETURN 
+			IF(
+			    NOT ISBLANK(
+			        SELECTEDVALUE(Impact[Impact Score])
+			    ) && 
+			    NOT ISBLANK(
+			        SELECTEDVALUE('Probability'[Probability Score])
+			    ),
+			    COALESCE(stringRisks, "")
+			)
+			```
+		displayFolder: Risk
+		lineageTag: 6ef1062f-b18d-43e6-8a70-db92c85d0de0
+
+	measure 'Quantity Risks' = COUNTROWS(Risk)
+		formatString: 0
+		displayFolder: Risk
+		lineageTag: acce43eb-1617-4e40-b20e-6c392ab5aae4
+
+	measure 'Average Risk Score' = SELECTEDVALUE(Impact[Impact Score]) * SELECTEDVALUE('Probability'[Probability Score])
+		formatString: 0
+		displayFolder: Risk
+		lineageTag: 333a1408-fc27-4454-b990-f18a38d49666
+
+	measure 'Identified Tasks' =
+			
+			CALCULATE(
+			    COUNT('Task Registry'[PHASE]),
+			    FILTER(
+			        'Task Registry',
+			        'Task Registry'[PHASE] IN {"PLAN", "DO"}
+			    )
+			)
+		formatString: 0
+		displayFolder: Task
+		lineageTag: 2455595e-34d7-4b62-9d3b-288d92ed7308
+
+	measure Iteration = "1ª"
+		displayFolder: _Configuration
+		lineageTag: 6a14c8fe-22ab-4cd2-9c29-fe262d1c21d3
+
+	measure 'Width Column Dashboard' = REPT( "|", 16)
+		displayFolder: _Configuration
+		lineageTag: b351c7b9-d0b2-42f2-a6b9-3a1c26fc182b
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

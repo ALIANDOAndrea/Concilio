@@ -1,0 +1,689 @@
+table _Measures
+	excludeFromModelRefresh
+	lineageTag: b06d3a86-bdb6-49b8-a5b4-0bc7b385b415
+
+	measure 'Check filtered Findings' = ISFILTERED('facts_Initiatives_Records'[Initiatives Category]) || ISFILTERED('facts_Initiatives_Records'[Initiatives])
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: 05. Findings Details Format
+		lineageTag: ac96d0c9-71f6-4f17-ab49-427073f07506
+
+	measure 'Filtro tabla detalle Findings' = ```
+			
+			VAR __fechaMinSeleccionada = MIN('dimCalendar'[Dates])
+			VAR __fechaMaxSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __task = 
+			CALCULATETABLE(
+			    'facts_Initiatives_Records',
+			    REMOVEFILTERS('dimCalendar')
+			)
+			RETURN
+			SUMX(
+			    __task,
+			    IF(
+			        (
+			            (__fechaMinSeleccionada <= [Planned END] && __fechaMaxSeleccionada >= [Planned END])
+			            ||
+			            (__fechaMinSeleccionada <= [Reschedule END] && __fechaMaxSeleccionada >= [Reschedule END])
+			        )
+			        && NOT ISBLANK([Planned END]) , 
+			        1, 
+			        BLANK()
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: 05. Findings Details Format
+		lineageTag: dfe2255d-7049-4b69-bebc-e504298c6f30
+
+	measure 'Hide Visual Findings' =
+			
+			IF(
+			    ISFILTERED('facts_Initiatives_Records'[Initiatives Category]) || ISFILTERED('facts_Initiatives_Records'[Initiatives]),
+			    1,
+			    0
+			)
+		formatString: 0
+		displayFolder: 05. Findings Details Format
+		lineageTag: 1d8254b0-d417-4ab6-99d0-5425dff7f7bb
+
+	measure 'Make transparent Findings' =
+			
+			IF(
+			    [Check filtered Findings],
+			    "White",
+			    "#FFFFFF00"
+			)
+		displayFolder: 05. Findings Details Format
+		lineageTag: d3bc8e44-6fad-4d36-83d0-1061982da95b
+
+	measure 'Action Plan' = SUM('facts_Initiatives_Records'[NUMBER OF TASKS])
+		formatString: 0
+		displayFolder: 02. KPI
+		lineageTag: 292cae54-1329-4223-9bfc-32c270dcb178
+
+	measure 'Complete vs Total Controls' = IF(ISBLANK([Recount Completed Controls]), 0, [Recount Completed Controls]) & " | " & [Recount Controls]
+		displayFolder: 02. KPI\CIS
+		lineageTag: c9a89970-7907-4bba-a278-d8595cda64e3
+
+	measure 'Controls TBD' = ```
+			
+			CALCULATE(
+			    COUNTROWS('facts_CIS_Records'), 
+			    'facts_CIS_Records'[Current Status] <> "Complete", 
+			    'facts_CIS_Records'[IG1+ (KKR Baseline)] = "Yes"
+			    )
+			```
+		formatString: 0
+		displayFolder: 02. KPI\CIS
+		lineageTag: 45d9f6cb-334c-44dd-b32b-2bdaed651a83
+
+	measure 'IG1+ Status' = ```
+			
+			CALCULATE(
+			    DIVIDE(
+			        CALCULATE(COUNTROWS('facts_CIS_Records'), 'facts_CIS_Records'[Current Status] = "Complete"), 
+			        COUNTROWS('facts_CIS_Records')
+			    ),
+			    'facts_CIS_Records'[IG1+ (KKR Baseline)] = "Yes"
+			)
+			```
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: 02. KPI\CIS
+		lineageTag: bc5760b2-ad2c-42f0-9ba8-fd23a458a849
+
+	measure '% Tasks' = AVERAGE('facts_CIS_Records'[Current Status %])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: 02. KPI\CIS
+		lineageTag: 94bd6f54-e63b-4dd0-b974-0e76cc5cb2b9
+
+	measure 'Complete vs Total Findings' = ```
+			
+			IF(
+			    ISBLANK([Recount Completed Findings]),
+			    0, 
+			    [Recount Completed Findings]
+			) & " / " & [Recount Findings sin Status]
+			```
+		displayFolder: 02. KPI\Findings
+		lineageTag: 3c066ce5-6192-46ac-a71b-5e28fea05a7d
+
+	measure 'Findings Status' = ```
+			
+			DIVIDE(
+			    [Recount Completed Findings], 
+			    [Recount Findings]
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: 02. KPI\Findings
+		lineageTag: cb5bf912-1c83-4323-b1f5-75013284e08a
+
+	measure 'Findings TBD' = [Recount Findings] - [Recount Completed Findings]
+		formatString: 0
+		displayFolder: 02. KPI\Findings
+		lineageTag: 0166ff1f-edb5-44b7-8afe-0103f3496767
+
+	measure 'Tasks Findings' = AVERAGE('facts_Initiatives_Records'[% IMPLEMENTATION])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: 02. KPI\Findings
+		lineageTag: a5065dd7-9ef8-4e29-ba61-d9bb16ede2de
+
+	measure Iteration = "1st"
+		displayFolder: 02. KPI
+		lineageTag: 0d00fe7e-a906-4e1b-bb7d-d52eb51e4b32
+
+	measure 'Recount Completed Findings' = ```
+			
+			CALCULATE(
+			    COUNTROWS('facts_Initiatives_Records'), 
+			    'facts_Initiatives_Records'[STATUS] = "Completed"
+			)
+			```
+		formatString: 0
+		displayFolder: 03. Findings
+		lineageTag: edfb192c-6d34-4b79-ab39-daed5764a6aa
+
+	measure 'Recount Findings' = COUNTROWS('facts_Initiatives_Records')
+		formatString: 0
+		displayFolder: 03. Findings
+		lineageTag: 00a13838-5b0c-48c5-b8e0-90470292c3bd
+
+	measure 'Recount In progress Findings' = ```
+			
+			CALCULATE(
+			    COUNTROWS('facts_Initiatives_Records'), 
+			    'facts_Initiatives_Records'[STATUS] = "In progress"
+			)
+			```
+		formatString: 0
+		displayFolder: 03. Findings
+		lineageTag: 7d48f3f3-f2a4-49bc-9117-c87a736ef9eb
+
+	measure 'Recount Not started Findings' = ```
+			
+			CALCULATE(
+			    COUNTROWS('facts_Initiatives_Records'), 
+			    'facts_Initiatives_Records'[STATUS] = "Not started"
+			)
+			```
+		formatString: 0
+		displayFolder: 03. Findings
+		lineageTag: d009a6ce-0857-4b6a-a634-5596f7dc74a6
+
+	measure 'FINDINGS Planned' = ```
+			
+			VAR __fechaSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __resultado = CALCULATE(
+			    SUMX(
+			        'facts_Initiatives_Records', 
+			        IF(
+			            __fechaSeleccionada >= 'facts_Initiatives_Records'[PLANNED END], 
+			            1, 
+			            0
+			        )
+			    ),
+			    ALL('dimCalendar')
+			)
+			RETURN 
+			IF(
+			    __fechaSeleccionada >= DATE(2024,4,1),
+			    __resultado, 
+			    BLANK()
+			) 
+			```
+		formatString: 0
+		displayFolder: 04. Findings Evolution
+		lineageTag: 07e16541-587d-40ec-b6c1-a39fa345252f
+
+	measure 'FINDINGS Real' = ```
+			
+			VAR __fechaSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __fechaMaxRealEnd = 
+			CALCULATE(
+			    MAX('facts_Initiatives_Records'[REAL END]), 
+			    USERELATIONSHIP(
+			        'facts_Initiatives_Records'[REAL END], 
+			        'dimCalendar'[Dates]
+			    )
+			)
+			VAR __resultado = CALCULATE(
+			    SUMX(
+			        'facts_Initiatives_Records', 
+			        IF(
+			           IF(
+			             'facts_Initiatives_Records'[REAL END] >= facts_Initiatives_Records[RESCHEDULE END],
+			             __fechaSeleccionada >= 'facts_Initiatives_Records'[REAL END] && not ISBLANK('facts_Initiatives_Records'[REAL END]),
+			             __fechaSeleccionada >= 'facts_Initiatives_Records'[RESCHEDULE END] && not ISBLANK('facts_Initiatives_Records'[RESCHEDULE END])
+			           ),
+			            1, 
+			            0
+			        )
+			    ),
+			    ALL('dimCalendar'),
+			    'facts_Initiatives_Records'[STATUS] = "Completed",
+			    NOT ISBLANK('facts_Initiatives_Records'[REAL END])
+			)
+			RETURN 
+			IF(
+			    __fechaSeleccionada > __fechaMaxRealEnd 
+			    && __fechaSeleccionada < date(YEAR(TODAY()),MONTH(TODAY())+1,1),  
+			    __resultado, 
+			    BLANK()
+			)
+			```
+		formatString: 0
+		displayFolder: 04. Findings Evolution
+		lineageTag: 6606f4fa-0249-4105-bbc5-df6cd9a40fd1
+
+	measure 'FINDINGS Reschedule' = ```
+			
+			VAR __fechaSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __resultado = CALCULATE(
+			    SUMX(
+			        'facts_Initiatives_Records', 
+			        IF(
+			            __fechaSeleccionada >= 'facts_Initiatives_Records'[RESCHEDULE END] && NOT ISBLANK('facts_Initiatives_Records'[RESCHEDULE END]), 
+			            1, 
+			            0
+			        )
+			    ),
+			    ALL('dimCalendar')
+			)
+			RETURN 
+			IF(
+			    __fechaSeleccionada >= TODAY(),
+			    __resultado, 
+			    BLANK()
+			)
+			```
+		formatString: 0
+		displayFolder: 04. Findings Evolution
+		lineageTag: 83ba7947-ea94-49cb-9ee8-a2e076672cef
+
+	measure 'Suma Initiatives' =
+			
+			AVERAGE('facts_Initiatives_Records'[% IMPLEMENTATION])
+		displayFolder: 04. Findings Evolution
+		lineageTag: fcdd59fd-0b1e-4292-a0c7-1bd1636f418c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recount Completed Controls' = CALCULATE(COUNTROWS('facts_CIS_Records'), 'facts_CIS_Records'[IG1+ (KKR Baseline)] = "Yes", 'facts_CIS_Records'[Current Status] = "Complete")
+		formatString: 0
+		displayFolder: 07. CIS
+		lineageTag: 63113b0d-35ab-4b61-96cb-38eed1c48de2
+
+	measure 'Recount Controls' = CALCULATE(COUNTROWS('facts_CIS_Records'), 'facts_CIS_Records'[IG1+ (KKR Baseline)] = "Yes")
+		formatString: 0
+		displayFolder: 07. CIS
+		lineageTag: 615a778e-0c2b-4a5d-a489-fc4c3df8c29c
+
+	measure 'CIS Planned' = ```
+			
+			VAR __fechaSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __resultado = CALCULATE(
+			    SUMX(
+			        'facts_CIS_Records', 
+			        IF(
+			            __fechaSeleccionada >= 'facts_CIS_Records'[PLANNED END], // esto da error && not ISBLANK('facts_CIS_Records'[PLANNED END]),
+			            1, 
+			            0
+			        )
+			    ),
+			    ALL('dimCalendar')
+			)
+			RETURN 
+			IF(
+			    __fechaSeleccionada >= DATE(2024,4,1),
+			    __resultado, 
+			    BLANK()
+			) 
+			```
+		formatString: 0
+		displayFolder: 08. CIS Evolution
+		lineageTag: 78dbb2ba-5db6-4b62-8c8b-7ce5d553d2d7
+
+	measure 'CIS Real' = ```
+			
+			VAR __sociedadSeleccionada = SELECTEDVALUE(dimSociety[Society])
+			VAR __valorInicial = 
+			SWITCH(
+			    __sociedadSeleccionada,
+			    "Company 1", 31,
+			    0
+			)
+			VAR __fechaSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __fechaMaxRealEnd = 
+			CALCULATE(
+			    MAX('facts_CIS_Records'[REAL END]), 
+			    USERELATIONSHIP(
+			        'facts_CIS_Records'[REAL END] , 
+			        'dimCalendar'[Dates]
+			    )
+			)
+			VAR __resultado = 
+			CALCULATE(
+			    COUNTROWS('facts_CIS_Records'),
+			    __fechaSeleccionada > 'facts_CIS_Records'[REAL END] &&
+			    NOT ISBLANK('facts_CIS_Records'[REAL END]),
+			    ALL('dimCalendar')
+			)
+			RETURN 
+			IF(
+			    __fechaSeleccionada > __fechaMaxRealEnd 
+			    && __fechaSeleccionada < date(YEAR(TODAY()),MONTH(TODAY())+1,1), 
+			    __resultado+__valorInicial, 
+			    BLANK()
+			)
+			```
+		formatString: 0
+		displayFolder: 08. CIS Evolution
+		lineageTag: a132575e-86aa-4e0d-8474-cfcd86e249de
+
+	measure 'CIS Reschedule' = ```
+			
+			VAR __fechaSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __resultado = CALCULATE(
+			    SUMX(
+			        'facts_CIS_Records', 
+			        IF(
+			            __fechaSeleccionada >= 'facts_CIS_Records'[RESHEDULE END], // esto da error && NOT ISBLANK('facts_CIS_Records'[RESHEDULE END]), 
+			            1, 
+			            0
+			        )
+			    ),
+			    ALL('dimCalendar')
+			)
+			RETURN 
+			IF(
+			    __fechaSeleccionada >= TODAY(),
+			    __resultado, 
+			    BLANK()
+			)
+			```
+		formatString: 0
+		displayFolder: 08. CIS Evolution
+		lineageTag: 337ff602-2bdb-44a6-9f40-d996a9b9dc64
+
+	measure 'Filtro tabla detalle' = ```
+			
+			VAR __fechaMinSeleccionada = MIN('dimCalendar'[Dates])
+			VAR __fechaMaxSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __task = 
+			CALCULATETABLE(
+			    'facts_CIS_Records',
+			    REMOVEFILTERS('dimCalendar')
+			)
+			RETURN
+			    SUMX(
+			        __task,
+			        IF(
+			            ((__fechaMinSeleccionada <= [PLANNED END] && __fechaMaxSeleccionada >= [PLANNED END])
+			            ||
+			            (__fechaMinSeleccionada <= [RESHEDULE END] && __fechaMaxSeleccionada >= [RESHEDULE END]))
+			            && NOT ISBLANK([PLANNED END]) , 
+			            1, 
+			            BLANK()
+			        )
+			    )
+			```
+		formatString: 0
+		displayFolder: 08. CIS Evolution
+		lineageTag: 57ec299c-b759-41a1-9007-c414bcaaa5ff
+
+	measure 'Suma CIS' = ```
+			
+			SUMX(
+			    facts_CIS_Records,
+			    IF(facts_CIS_Records[Current Status] = "Complete", 1, facts_CIS_Records[Current Status %])
+			)
+			/*CALCULATE(
+			    IF(
+			        SELECTEDVALUE('facts_CIS_Records'[Current Status]) = "Complete",
+			        1, 
+			        SUM('facts_CIS_Records'[Current Status %])
+			    ), 
+			    ALLEXCEPT('facts_CIS_Records', 'facts_CIS_Records'[CIS Control ], facts_CIS_Records[Society])
+			)*/
+			```
+		displayFolder: 08. CIS Evolution
+		lineageTag: 0642d8e4-ce1c-4062-851b-e6c4eef4e53a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Check filtered' = ISFILTERED('facts_CIS_Records'[CIS Control Category])
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: 09. CIS v8 Details Format
+		lineageTag: 71188ec9-5376-4088-8b6e-a3e48f8fe8eb
+
+	measure 'Hide Visual' =
+			
+			IF(
+			    [Check filtered],
+			    1,
+			    0
+			)
+		formatString: 0
+		displayFolder: 09. CIS v8 Details Format
+		lineageTag: 6dc185aa-7182-4699-a13b-17a3edce1d64
+
+	measure 'Make transparent' =
+			
+			IF(
+			    [Check filtered],
+			    "White",
+			    "#FFFFFF00"
+			)
+		displayFolder: 09. CIS v8 Details Format
+		lineageTag: b8a1c808-6d7e-49ce-8738-59ac57f73293
+
+	measure 'Aux Legend BCG' =
+			
+			VAR __society = SELECTEDVALUE(dimSociety[Society])
+			RETURN
+			SWITCH(
+			    __society,
+			    "IVI", "BCG Status 2023",
+			    "RMA", "Status Assessment 2024",
+			    "Initial Status"
+			)
+		displayFolder: 10. Format\Titles
+		lineageTag: 113bf346-f544-4802-b176-24021a938791
+
+	measure 'Aux Legend Current' = "Current Status"
+		displayFolder: 10. Format\Titles
+		lineageTag: 98cb7eee-e98d-4c22-8641-5f811a299b2b
+
+	measure Message =
+			
+			IF(
+			    [Check filtered],
+			    "",
+			    "-- Select a CIS v8 Category to see more details --"
+			)
+		displayFolder: 09. CIS v8 Details Format
+		lineageTag: f42a6c8d-dd8e-4da2-af87-d8a8e970a354
+
+	measure 'TIT CIS Overview' = SELECTEDVALUE(dimSociety[Society]) & "- Cybersecurity CIS IG1+"
+		displayFolder: 10. Format\Titles
+		lineageTag: 71b4f82e-37f4-4a4e-8d1a-e58d988fa7dc
+
+	measure 'Aux Complete vs Total' = "COMPLETE CONTROLS IG1+ | TOTAL"
+		displayFolder: 10. Format\Titles
+		lineageTag: 42ccfb4d-9b66-4329-8178-24b38ad83505
+
+	measure 'Aux Complete vs Total Findings' = "COMPLETE FINDINGS | TOTAL"
+		displayFolder: 10. Format\Titles
+		lineageTag: 3c49a322-e3fb-41bf-8605-f38e0919cfdf
+
+	measure 'TIT Findings follow up' = "Findings follow up"
+		displayFolder: 10. Format\Titles
+		lineageTag: e9bcf4d3-aa5b-4f5f-af54-2bfff81ca761
+
+	measure 'Aux IG1 +' = "IG1 +"
+		displayFolder: 10. Format\Titles
+		lineageTag: 20c1ddef-498d-412a-886f-bed0568238d3
+
+	measure 'TIT Tooltip' = ```
+			
+			IF(
+			    HASONEVALUE('facts_CIS_Records'[CIS CONTROL 1]), 
+			    SELECTEDVALUE('facts_CIS_Records'[CIS Control Category]), "Tasks"
+			)
+			```
+		displayFolder: 10. Format\Titles
+		lineageTag: 81f6fe4e-1a0a-43e2-b8f4-59f4909c8180
+
+	measure 'TIT Tooltip 2' = ```
+			
+			IF(
+			    HASONEVALUE('facts_CIS_Records'[TITLE 2]), 
+			    SELECTEDVALUE( 'facts_CIS_Records'[CIS CONTROL 2]) & " - " & SELECTEDVALUE('facts_CIS_Records'[TITLE 2]), "Tasks"
+			)
+			```
+		displayFolder: 10. Format\Titles
+		lineageTag: 66e8de19-a2c4-4ecc-a75c-f1168e4864bb
+
+	measure 'Recount Initiatives' = COUNTROWS('facts_Initiatives_Records')
+		formatString: 0
+		isHidden
+		displayFolder: 11. Borrar?
+		lineageTag: a8995aae-abf7-4825-95af-bf46e22b6005
+
+	measure 'Recount Tooltip' = CALCULATE(COUNTROWS('facts_CIS_Records'), ALL('facts_CIS_Records'[Current Status]), 'facts_CIS_Records'[IG1+ (KKR Baseline)] = "Yes")
+		formatString: 0
+		isHidden
+		displayFolder: 11. Borrar?
+		lineageTag: 8f9c4177-35c1-47b4-8b4c-d39ac29fc067
+
+	measure 'TIT Table evolution CIS controls' =
+			
+			VAR __fechaMinSeleccionada = MIN('dimCalendar'[Dates])
+			VAR __fechaMaxSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __numeroMeses = DISTINCTCOUNT('dimCalendar'[MonthYear])
+			RETURN
+			IF(
+			    __numeroMeses = 1,
+			    "Planned Controls in " & FORMAT(__fechaMinSeleccionada, "mmmm YYYY","en-US"),
+			    "Planned Controls from " & FORMAT(__fechaMinSeleccionada, "mmmm YYYY","en-US") & " to " & FORMAT(__fechaMaxSeleccionada, "mmmm YYYY","en-US")
+			)
+		displayFolder: 10. Format\Titles
+		lineageTag: 22e83c2a-bdc3-4030-8a85-158101a40193
+
+	measure 'Color condicional Status CIS' =
+			
+			VAR __status = SELECTEDVALUE('facts_CIS_Records'[Current Status])
+			RETURN
+			SWITCH(
+			    __status,
+			    "Complete",CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 6),
+			    "Partial",CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 7),
+			    "Absent",CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 8)
+			)
+		displayFolder: 10. Format\Color
+		lineageTag: 295a4450-140a-423e-a50d-cece97dc3f78
+
+	measure 'TIT Table evolution findings' =
+			
+			VAR __fechaMinSeleccionada = MIN('dimCalendar'[Dates])
+			VAR __fechaMaxSeleccionada = MAX('dimCalendar'[Dates])
+			VAR __numeroMeses = DISTINCTCOUNT('dimCalendar'[MonthYear])
+			RETURN
+			IF(
+			    __numeroMeses = 1,
+			    "Status Findings from " & FORMAT(__fechaMinSeleccionada, "mmmm YYYY", "en-US"),
+			    "Planned Findings from " & FORMAT(__fechaMinSeleccionada, "mmmm YYYY", "en-US") & " to " & FORMAT(__fechaMaxSeleccionada, "mmmm YYYY", "en-US")
+			)
+		displayFolder: 10. Format\Titles
+		lineageTag: 5fc4e23a-c13e-4b0a-9660-e4fd614a35f9
+
+	measure 'Message Findings' =
+			
+			IF(
+			    [Check filtered Findings],
+			    "",
+			    "-- Select a Initiative to see more details --"
+			)
+		displayFolder: 05. Findings Details Format
+		lineageTag: 545a9ed5-5605-495b-aafd-27da3182d906
+
+	measure 'Color condicional Status Findings' = ```
+			
+			VAR __status = SELECTEDVALUE('facts_Initiatives_Records'[STATUS])
+			RETURN
+			SWITCH(
+			    __status,
+			    "Completed", CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 6),
+			    "In progress", CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 7),
+			    "Not started", CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 8)
+			)    
+			```
+		displayFolder: 10. Format\Color
+		lineageTag: 73a3a2e9-4284-4264-a7ff-d1ee37ff4792
+
+	measure 'TIT Master Plan' = SELECTEDVALUE(dimSociety[Society]) & "- Cybersecurity Master Plan"
+		displayFolder: 10. Format\Titles
+		lineageTag: 0f100068-e95d-4d32-86b2-28a44d0135c1
+
+	measure 'CIS Complete' = ```
+			
+			CALCULATE(
+			    COUNTROWS('facts_CIS_Records'), 
+			    'facts_CIS_Records'[Current Status] = "Complete",
+			    'facts_CIS_Records'[IG1+ (KKR Baseline)] = "Yes"
+			)
+			```
+		formatString: 0
+		displayFolder: 02. KPI\CIS
+		lineageTag: 665b23e5-bc63-438f-91fd-63d0359977a2
+
+	measure 'TIT Implementation Schedule' = SELECTEDVALUE(dimSociety[Society]) & "- Cybersecurity Implementation Schedule"
+		displayFolder: 10. Format\Titles
+		lineageTag: ceeca752-497e-4d81-b622-704c2d2cfa5e
+
+	measure 'But Implementation Schedule' = "Implementation Schedule"
+		displayFolder: 10. Format\Titles
+		lineageTag: 37be13f5-de9c-433b-b043-d8389d3cff45
+
+	measure 'TIT Action Plan' = SELECTEDVALUE(dimSociety[Society]) & "- Action Plan"
+		displayFolder: 10. Format\Titles
+		lineageTag: 297d6b80-04a1-42ce-bc09-c93cd1645d1b
+
+	measure 'TIT Status CIS v8' = SELECTEDVALUE(dimSociety[Society]) & "- Status CIS v8"
+		displayFolder: 10. Format\Titles
+		lineageTag: e47fddcd-13cd-449e-b346-b046e11da62e
+
+	measure 'PLANNED END Date' =
+			
+			var _date = MAX('facts_CIS_Records'[PLANNED END])
+			RETURN
+			IF(ISBLANK(_date), BLANK(), FORMAT(_date, "mmmm - yyyy", "en-us"))
+		displayFolder: 10. Format
+		lineageTag: b9853650-fec9-4a3c-b240-71bd365c3a1d
+
+	measure 'RESHEDULE END Date' =
+			
+			var _date = MAX('facts_CIS_Records'[RESHEDULE END])
+			RETURN
+			IF(ISBLANK(_date), BLANK(), FORMAT(_date, "mmmm - yyyy", "en-us"))
+		displayFolder: 10. Format
+		lineageTag: f961dac4-322c-40ca-8793-aa9a8d27c982
+
+	measure 'TIT Global Roadmap' = "Global Roadmap"
+		displayFolder: 10. Format\Titles
+		lineageTag: de0c9c99-c47d-4c61-b912-96c511c51283
+
+	measure 'Color condicional Implementation Schedule' = ```
+			
+			VAR __status = SELECTEDVALUE('facts_Initiatives_Records'[PRIORITY])
+			RETURN
+			SWITCH(
+			    __status,
+			    "Very Low", CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 6),
+			    "Low", CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 5),
+			    "High", CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 3),
+			    "Moderate", CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 7),
+			    "Critical", CALCULATE(MAX(vizTheme[dataColors]), vizTheme[ID] = 8)
+			)   
+			```
+		displayFolder: 10. Format\Color
+		lineageTag: 75735187-e6cf-4f0d-8ec5-988ae12d2ba7
+
+	measure Measure
+		displayFolder: 03. Findings
+		lineageTag: 55bbe6b5-534e-4604-b214-231c21de3192
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Recount Findings sin Status' = CALCULATE(COUNTROWS('facts_Initiatives_Records'), REMOVEFILTERS(facts_Initiatives_Records[STATUS]), NOT(ISBLANK(facts_Initiatives_Records[STATUS])))
+		formatString: 0
+		displayFolder: 03. Findings
+		lineageTag: cf859c59-3e8e-4258-8a95-da42e6615e65
+
+	measure DCountCat = CALCULATE(DISTINCTCOUNT(facts_Initiatives_Records[Initiatives Category]), ALL(facts_Initiatives_Records), NOT(ISBLANK(facts_Initiatives_Records[STATUS])))
+		formatString: 0
+		displayFolder: 02. KPI\Findings
+		lineageTag: 036e0466-49db-46bc-a8ca-b66d67a7b2dd
+
+	measure 'TIT Iniciative selected' = SELECTEDVALUE(facts_Initiatives_Records[Initiatives], "")
+		displayFolder: 10. Format\Titles
+		lineageTag: e90e3bd6-3bd8-4899-b850-a5dbd495c7bf
+
+	measure 'TIT CIS Control selected' = SELECTEDVALUE(facts_CIS_Records[CIS Control Category], "")
+		displayFolder: 10. Format\Titles
+		lineageTag: eb115c89-dc25-477b-b1b7-9c7639628492
+
+	partition _Measures = m
+		mode: import
+		queryGroup: 'Data Model\Measures'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Medidas = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Medidas"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

@@ -1,0 +1,39 @@
+table 'Tiempo de resolucion'
+	lineageTag: 098e48a3-aa29-4ead-9352-92ff86951553
+
+	column 'Tiempo resolucion 50%'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 4771f701-c714-4f8b-a90b-26bbb69a99a2
+		summarizeBy: none
+		sourceColumn: Tiempo resolucion 50%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Tiempo resolucion 90%'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 387d17dd-5da4-481d-8c5a-fea7ac3f6634
+		summarizeBy: none
+		sourceColumn: Tiempo resolucion 90%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	partition 'Tiempo de resolucion-19da6811-9e99-4070-a218-7aa01a675a98' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMrAyMVbSUTK0MjRSio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Tiempo resolucion 50%" = _t, #"Tiempo resolucion 90%" = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Tiempo resolucion 50%", type time}, {"Tiempo resolucion 90%", type time}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

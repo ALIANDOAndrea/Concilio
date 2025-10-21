@@ -1,0 +1,29 @@
+table '% Cumplimiento treshold'
+	lineageTag: 06204e02-9200-4b8f-9ec1-4e5c1b0b412d
+
+	measure 'Valor % Cumplimiento treshold' = SELECTEDVALUE('% Cumplimiento treshold'[% Cumplimiento treshold], 90)
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 64e8171f-f2f2-45dc-b0f1-7efeb77cc7f0
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	column '% Cumplimiento treshold'
+		lineageTag: 21f23ccb-3009-4010-9c3d-445b9a92cb3f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition '% Cumplimiento treshold-4736107a-fc40-46dc-acb2-5a55cc7520a3' = calculated
+		mode: import
+		source = GENERATESERIES(CURRENCY(0), CURRENCY(1), CURRENCY(0.05))
+
+	annotation PBI_Id = cb081a32e8604121af32ce6e7488120f
+

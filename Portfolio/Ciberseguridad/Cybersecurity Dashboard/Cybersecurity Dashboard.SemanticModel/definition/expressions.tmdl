@@ -1,0 +1,286 @@
+expression src_sharepointExcel_ActionPlan_IVI =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://equipoivi.sharepoint.com/sites/TEAMSEQPCyberManagement/Documentos%20compartidos/General/Phase%204.%20Full%20service/IVI/Action%20Plan.xlsx"), null, true)
+		in
+		    Origen
+	lineageTag: cc427356-7caa-43ec-83b4-ce2ef5551cf8
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression ejemploIniciativa =
+		let
+		    Origen = src_sharepointExcel_ActionPlan_IVI,
+		    #"Initiative #2_Sheet" = Origen{[Item="Initiative #2",Kind="Sheet"]}[Data],
+		    #"Removed Top Rows" = Table.Skip(#"Initiative #2_Sheet",8),
+		    #"Filtered Rows" = Table.SelectRows(#"Removed Top Rows", each [Column2] <> null and [Column2] <> "" and [Column3] <> null and [Column3] <> ""),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Filtered Rows", [PromoteAllScalars=true]),
+		    #"Filtered Rows1" = Table.SelectRows(#"Promoted Headers", each ([Task ID] <> "Task ID")),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filtered Rows1",{{"Task ID", type text}, {"Finding ID", type text}, {"Task", type text}, {"IG", type text}, {"PRIORITY", type text}, {"RESPONSIBLE", type text}, {"SUPPORT", type text}, {"ACCOUNTABLE", type text}, {"CONSULTED", type text}, {"INFORMED", type text}, {"OBSERVATIONS", type text}, {"STATUS", type text}, {"ESTIMATION TIME", type number}, {"IMPLEMENTATION %", type number}}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Task ID", "Subtask ID"}, {"Task", "Subtask"}}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Columnas con nombre cambiado", "Task ID", each if Text.Contains([Subtask ID], ".") then null else [Subtask ID]),
+		    #"Personalizada agregada1" = Table.AddColumn(#"Personalizada agregada", "Task", each if [Task ID] = null then null else [Subtask]),
+		    #"Rellenar hacia abajo" = Table.FillDown(#"Personalizada agregada1",{"Task ID", "Task"}),
+		    #"Filas filtradas" = Table.SelectRows(#"Rellenar hacia abajo", each Text.Contains([Subtask ID], ".")),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"Filas filtradas",{"Task ID", "Task", "Subtask ID", "Finding ID", "Subtask", "IG", "PRIORITY", "RESPONSIBLE", "SUPPORT", "ACCOUNTABLE", "CONSULTED", "INFORMED", "OBSERVATIONS", "STATUS", "ESTIMATION TIME", "IMPLEMENTATION %"}),
+		    #"Filas filtradas1" = Table.SelectRows(#"Columnas reordenadas", each ([PRIORITY] = "High"))
+		in
+		    #"Filas filtradas1"
+	lineageTag: b605f082-8c15-4009-8b00-4118d55b4360
+	queryGroup: AUX\fn_readSheet_initiative
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression fn_readSheet_initiative = ```
+		let
+		    Origen = (excelsheet as table) as table=> 
+		    let
+		        #"Removed Top Rows" = Table.Skip(excelsheet,8),
+		        #"Filtered Rows" = Table.SelectRows(#"Removed Top Rows", each [Column2] <> null and [Column2] <> "" and [Column3] <> null and [Column3] <> ""),
+		        #"Promoted Headers" = Table.PromoteHeaders(#"Filtered Rows", [PromoteAllScalars=true]),
+		        #"Filtered Rows1" = Table.SelectRows(#"Promoted Headers", each ([Task ID] <> "Task ID")),
+		        #"Tipo cambiado" = Table.TransformColumnTypes(#"Filtered Rows1",{{"Task ID", type text}, {"Finding ID", type text}, {"Task", type text}, {"IG", type text}, {"PRIORITY", type text}, {"RESPONSIBLE", type text}, {"SUPPORT", type text}, {"ACCOUNTABLE", type text}, {"CONSULTED", type text}, {"INFORMED", type text}, {"OBSERVATIONS", type text}, {"STATUS", type text}, {"ESTIMATION TIME", type number}, {"IMPLEMENTATION %", type number}}),
+		        #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Task ID", "Subtask ID"}, {"Task", "Subtask"}}),
+		        #"Personalizada agregada" = Table.AddColumn(#"Columnas con nombre cambiado", "Task ID", each if Text.Contains([Subtask ID], ".") then null else [Subtask ID]),
+		        #"Personalizada agregada1" = Table.AddColumn(#"Personalizada agregada", "Task", each if [Task ID] = null then null else [Subtask]),
+		        #"Rellenar hacia abajo" = Table.FillDown(#"Personalizada agregada1",{"Task ID", "Task"}),
+		        #"Filas filtradas" = Table.SelectRows(#"Rellenar hacia abajo", each Text.Contains([Subtask ID], ".")),
+		        #"Columnas reordenadas" = Table.ReorderColumns(#"Filas filtradas",{"Task ID", "Task", "Subtask ID", "Finding ID", "Subtask", "IG", "PRIORITY", "RESPONSIBLE", "SUPPORT", "ACCOUNTABLE", "CONSULTED", "INFORMED", "OBSERVATIONS", "STATUS", "ESTIMATION TIME", "IMPLEMENTATION %"}),
+		        #"Filas filtradas1" = Table.SelectRows(#"Columnas reordenadas", each ([PRIORITY] = "High"))
+		    in
+		        #"Filas filtradas1"
+		in
+		    Origen
+		```
+	lineageTag: 05b7af02-3387-42ec-b136-de2de931fc35
+	queryGroup: AUX\fn_readSheet_initiative
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression Initiatives =
+		let
+		    Origen = src_sharepointExcel_ActionPlan_IVI,
+		    #"Filas filtradas" = Table.SelectRows(Origen, each Text.StartsWith([Name], "Initiative")),
+		    #"Added Custom" = Table.AddColumn(#"Filas filtradas", "Invocar funcion", each fn_readSheet_initiative([Data]))
+		in
+		    #"Added Custom"
+	lineageTag: 31867124-b069-4e5a-8175-024d2a2900c7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Ruta Sharepoint Excel Global Roadmap' = "https://myclouddoor.sharepoint.com/sites/myCDSIGlobal-OPERACIONES/Shared%20Documents/OPERACIONES/IVI/Cybersecurity%20Dashboard/Anon/Global%20Roadmap.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d0e925e2-4082-4b55-a647-7097b73ad753
+	queryGroup: SRC
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Ruta Sharepoint Tema' = "https://equipoivi.sharepoint.com/sites/TEAMSEQPCyberManagement/Documentos%20compartidos/General/Phase%204.%20Full%20service/Dashboard/Media/Tema.json" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 83e57679-0a17-4a6c-a045-4e1b2bb96276
+	queryGroup: SRC
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression src_sharepointExcel_globalRoadmap =
+		let
+		    Origen = Excel.Workbook(Web.Contents(#"Ruta Sharepoint Excel Global Roadmap"), null, true)
+		in
+		    Origen
+	lineageTag: 77b907e5-4edb-4996-8e0f-34d3919d5849
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_sharepoint_tema =
+		let
+		    Origen = Json.Document(Web.Contents(#"Ruta Sharepoint Tema")),
+		    #"Convertida en tabla" = Table.FromRecords({Origen}),
+		    #"Se expandió dataColors" = Table.ExpandListColumn(#"Convertida en tabla", "dataColors")
+		in
+		    #"Se expandió dataColors"
+	lineageTag: 7fcbe453-6ade-4c19-84af-e3215ad6ab5c
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_sharepointExcel_ActionPlan_RMA =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://equipoivi.sharepoint.com/sites/TEAMSEQPCyberManagement/Documentos%20compartidos/General/Phase%204.%20Full%20service/RMA/Action%20Plan/Action%20Plan%20RMA.xlsx"), null, true)
+		in
+		    Origen
+	lineageTag: 2e15fc72-1442-4249-8d12-5dbc5c4fac76
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_CISv8_IVI =
+		let
+		    Origen = src_sharepointExcel_ActionPlan_IVI,
+		    #"CIS v8_Sheet" = Origen{[Item="CIS v8",Kind="Sheet"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"CIS v8_Sheet",{"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14"}),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Otras columnas quitadas", [PromoteAllScalars=true]),
+		    #"Calculate Society" = Table.AddColumn(#"Encabezados promovidos", "Society", each "Company 1", type text),
+		    #"Replaced Value" = Table.ReplaceValue(#"Calculate Society",#date(1899, 12, 31),null,Replacer.ReplaceValue,{"Planned END", "Reschedule", "Real END"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value",{{"Status BCG", "Status Assessment"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 066f17c6-9af9-43ea-93d3-4ec4d710b96c
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_CISv8_RMA =
+		let
+		    Origen = src_sharepointExcel_ActionPlan_RMA,
+		    #"CIS v8_Sheet" = Origen{[Item="CIS v8",Kind="Sheet"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"CIS v8_Sheet",{"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14"}),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Otras columnas quitadas", [PromoteAllScalars=true]),
+		    #"Calculate Society" = Table.AddColumn(#"Encabezados promovidos", "Society", each "Company 2", type text),
+		    #"Replaced Value" = Table.ReplaceValue(#"Calculate Society",#date(1899, 12, 31),null,Replacer.ReplaceValue,{"Planned END", "Reschedule", "Real END"})
+		in
+		    #"Replaced Value"
+	lineageTag: 9e1e04a7-7979-4c90-ba99-a1e649556d4b
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_initiativesRecords_IVI =
+		let
+		    Origen = src_sharepointExcel_ActionPlan_IVI,
+		    #"Action Plan v1 0_Sheet" = Origen{[Item="Action Plan v1.0",Kind="Sheet"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Action Plan v1 0_Sheet",{"Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17"}),
+		    #"Filas superiores quitadas" = Table.Skip(#"Otras columnas quitadas",6),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Filas superiores quitadas", [PromoteAllScalars=true]),
+		    #"Calcular Society" = Table.AddColumn(#"Encabezados promovidos", "Society", each "Company 1", type text)
+		in
+		    #"Calcular Society"
+	lineageTag: 353d8479-59fa-4353-ab25-65dd97b93446
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_initiativesRecords_RMA =
+		let
+		    Origen = src_sharepointExcel_ActionPlan_RMA,
+		    #"Action Plan v1 0_Sheet" = Origen{[Item="Action Plan v1.0",Kind="Sheet"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Action Plan v1 0_Sheet",{"Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17"}),
+		    #"Filas superiores quitadas" = Table.Skip(#"Otras columnas quitadas",6),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Filas superiores quitadas", [PromoteAllScalars=true]),
+		    #"Calcular Society" = Table.AddColumn(#"Encabezados promovidos", "Society", each "Company 2", type text)
+		in
+		    #"Calcular Society"
+	lineageTag: 1a53421b-634d-475a-a115-ef219e2e7fd4
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression viz_Initiatives_Gant_old =
+		let
+		    Origen = src_sharepointExcel_ActionPlan_IVI,
+		    #"Action Plan v1 0_Sheet" = Origen{[Item="Action Plan v1.0",Kind="Sheet"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Action Plan v1 0_Sheet",{"Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17"}),
+		    #"Filas superiores quitadas" = Table.Skip(#"Otras columnas quitadas",6),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Filas superiores quitadas", [PromoteAllScalars=true]),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Encabezados promovidos",{{"Column2", "Initiatives Category"}, {"INITIATIVES", "Initiatives Type"}, {"Column3", "Initiatives"}}),
+		    #"Rellenar hacia abajo" = Table.FillDown(#"Columnas con nombre cambiado",{"Initiatives Category", "Initiatives Type"}),
+		    #"Dividir columna por: transición de caracteres" = Table.SplitColumn(Table.TransformColumnTypes(#"Rellenar hacia abajo", {{"Initiatives Category", type text}}, "es-ES"), "Initiatives Category", Splitter.SplitTextByCharacterTransition({"0".."9"}, (c) => not List.Contains({"0".."9"}, c)), {"Initiatives Category.1", "Initiatives Category.2"}),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Dividir columna por: transición de caracteres",": ","",Replacer.ReplaceText,{"Initiatives Category.2"}),
+		    #"Rellenar hacia abajo1" = Table.FillDown(#"Valor reemplazado",{"Initiatives Category.2"}),
+		    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Rellenar hacia abajo1",{{"Initiatives Category.2", "Initiatives Category Description"}, {"Initiatives Category.1", "Initiatives Category"}}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Columnas con nombre cambiado1", "Initiatives Category.1", each if Text.StartsWith([Initiatives Category], "Initi") then [Initiatives Category] else null),
+		    #"Columnas con nombre cambiado3" = Table.RenameColumns(#"Personalizada agregada",{{"Initiatives Category", "Finding ID"}}),
+		    #"Rellenar hacia abajo2" = Table.FillDown(#"Columnas con nombre cambiado3",{"Initiatives Category.1"}),
+		    #"Columnas con nombre cambiado2" = Table.RenameColumns(#"Rellenar hacia abajo2",{{"Initiatives Category.1", "Initiatives Category"}}),
+		    #"Filas filtradas" = Table.SelectRows(#"Columnas con nombre cambiado2", each ([Initiatives] <> null)),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"NUMBER OF TASKS", Int64.Type}, {"PRIORITY BCG", type text}, {"PARTICIPANTS", type text}, {"PRIORITY IVI", type text}, {"STATUS", type text}, {"Initiatives Type", type text}, {"Initiatives Category", type text}, {"Initiatives Category Description", type text}, {"Initiatives", type text}, {"SOURCE", type text}, {"% IMPLEMENTATION ", type number}, {"PLANNED START", type date}, {"PLANNED END", type date}, {"RESCHEDULE START", type date}, {"RESCHEDULE END", type date}, {"REAL START", type date}, {"REAL END", type date}}),
+		    #"Personalizada agregada1" = Table.AddColumn(#"Tipo cambiado", "Date", each Date.FromText("2024/05/30")),
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Personalizada agregada1",{{"Date", type date}}),
+		    #"Texto insertado después del delimitador" = Table.AddColumn(#"Tipo cambiado1", "Texto después del delimitador", each Text.AfterDelimiter([Initiatives Category], "#"), type text),
+		    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Texto insertado después del delimitador",{{"Texto después del delimitador", Int64.Type}}),
+		    #"Columnas con nombre cambiado4" = Table.RenameColumns(#"Tipo cambiado2",{{"Texto después del delimitador", "Order Initiatives Category"}}),
+		    #"Filas ordenadas" = Table.Sort(#"Columnas con nombre cambiado4",{{"Order Initiatives Category", Order.Ascending}}),
+		    #"Índice agregado" = Table.AddIndexColumn(#"Filas ordenadas", "Índice", 1, 1, Int64.Type),
+		    #"Columnas con nombre cambiado5" = Table.RenameColumns(#"Índice agregado",{{"Índice", "Order"}, {"Initiatives", "Finding"}, {"% IMPLEMENTATION ", "% IMPLEMENTATION"}}),
+		    #"Added Custom1" = Table.AddColumn(#"Columnas con nombre cambiado5", "Society", each "IVI"),
+		    #"Otras columnas quitadas1" = Table.SelectColumns(#"Added Custom1",{"Initiatives Category Description", "PRIORITY IVI", "STATUS", "% IMPLEMENTATION", "PLANNED START", "PLANNED END", "RESCHEDULE START", "RESCHEDULE END", "Initiatives Category", "Order Initiatives Category", "Society"}),
+		    #"Calcular milestone" = Table.AddColumn(#"Otras columnas quitadas1", "milestone", each ""),
+		    #"Calcular dependencies" = Table.AddColumn(#"Calcular milestone", "dependencies", each ""),
+		    #"Tipo cambiado3" = Table.TransformColumnTypes(#"Calcular dependencies",{{"milestone", type logical}, {"dependencies", Int64.Type}}),
+		    #"Columnas con nombre cambiado7" = Table.RenameColumns(#"Tipo cambiado3",{{"PRIORITY IVI", "priority"}}),
+		    #"Calcular start" = Table.AddColumn(#"Columnas con nombre cambiado7", "start", each if [RESCHEDULE START] <> null then [RESCHEDULE START] else [PLANNED START], type date),
+		    #"Calcular end" = Table.AddColumn(#"Calcular start", "end", each if [RESCHEDULE END] <> null then [RESCHEDULE END] else [PLANNED END], type date),
+		    #"Calcular task" = Table.AddColumn(#"Calcular end", "task", each [Initiatives Category] & " " & [Initiatives Category Description]),
+		    #"Columna condicional agregada" = Table.AddColumn(#"Calcular task", "Personalizado", each if [priority] = "Critical" then 1 else if [priority] = "Moderate" then 3 else if [priority] = "High" then 2 else if [priority] = "Low" then 4 else null, type number),
+		    #"Filas agrupadas" = Table.Group(#"Columna condicional agregada", {"task"}, {{"end", each List.Max([end]), type date}, {"start", each List.Min([start]), type date}, {"completion", each List.Average([#"% IMPLEMENTATION"]), type nullable number}, {"milestone", each List.Max([milestone]), type nullable logical}, {"id", each List.Max([Order Initiatives Category]), type nullable number}, {"dependencies", each List.Max([dependencies]), type nullable number}, {"phase", each List.Max([Society]), type text}, {"priority", each List.Min([Personalizado]), type number}}),
+		    #"Columna condicional agregada1" = Table.AddColumn(#"Filas agrupadas", "Personalizado", each if [priority] = 1 then "Critical" else if [priority] = 2 then "High" else if [priority] = 3 then "Moderate" else "Low", type text),
+		    Redondeado1 = Table.TransformColumns(#"Columna condicional agregada1",{{"completion", each Number.Round(_*100, 2), type number}}),
+		    #"Tipo cambiado4" = Table.TransformColumnTypes(Redondeado1,{{"task", type text}}),
+		    #"Columnas con nombre cambiado6" = Table.RenameColumns(#"Tipo cambiado4",{{"Personalizado", "prio"}}),
+		    #"Sorted Rows" = Table.Sort(#"Columnas con nombre cambiado6",{{"prio", Order.Ascending}, {"start", Order.Ascending}, {"completion", Order.Ascending}}),
+		    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "OrderAux", 0, 1, Int64.Type),
+		    #"Calcular Initiative" = Table.AddColumn(#"Added Index", "Initiative", each Text.Range([task], 0, 14)),
+		    #"Calcular ID_Report" = Table.AddColumn(#"Calcular Initiative", "ID_Report", each "Cybersecurity Dashboard", type text)
+		in
+		    #"Calcular ID_Report"
+	lineageTag: c1c9a3d7-7bfa-45b7-9f80-90afc86028ce
+	queryGroup: 'Data Model\Viz'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_Initiatives_Records_total =
+		let
+		    Origen = Table.Combine({aux_initiativesRecords_IVI, aux_initiativesRecords_RMA}),
+		    #"Removed Other Columns" = Table.SelectColumns(Origen,{"INITIATIVES", "Column2", "Column3", "SOURCE", "NUMBER OF TASKS", "PRIORITY BCG", "PARTICIPANTS", "PRIORITY IVI", "STATUS", "% IMPLEMENTATION ", "PLANNED START", "PLANNED END", "RESCHEDULE START", "RESCHEDULE END", "REAL START", "REAL END", "Society", "PRIORITY"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Removed Other Columns",{{"Column2", "Initiatives Category"}, {"INITIATIVES", "Initiatives Type"}, {"Column3", "Initiatives"}}),
+		    #"Rellenar hacia abajo" = Table.FillDown(#"Columnas con nombre cambiado",{"Initiatives Category", "Initiatives Type"}),
+		    #"Dividir columna por: transición de caracteres" = Table.SplitColumn(Table.TransformColumnTypes(#"Rellenar hacia abajo", {{"Initiatives Category", type text}}, "es-ES"), "Initiatives Category", Splitter.SplitTextByCharacterTransition({"0".."9"}, (c) => not List.Contains({"0".."9"}, c)), {"Initiatives Category.1", "Initiatives Category.2"}),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Dividir columna por: transición de caracteres",": ","",Replacer.ReplaceText,{"Initiatives Category.2"}),
+		    #"Rellenar hacia abajo1" = Table.FillDown(#"Valor reemplazado",{"Initiatives Category.2"}),
+		    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Rellenar hacia abajo1",{{"Initiatives Category.2", "Initiatives Category Description"}, {"Initiatives Category.1", "Finding ID"}}),
+		    #"Calcular Initiatives Category.1" = Table.AddColumn(#"Columnas con nombre cambiado1", "Initiatives Category", each if Text.StartsWith([Finding ID], "Initi") then [Finding ID] else null, type text),
+		    #"Rellenar hacia abajo2" = Table.FillDown(#"Calcular Initiatives Category.1",{"Initiatives Category"}),
+		    #"Filtro Initiatives" = Table.SelectRows(#"Rellenar hacia abajo2", each ([Initiatives] <> null)),
+		    #"Calcular Order Initiatives Catgeory" = Table.AddColumn(#"Filtro Initiatives", "Order Initiatives Catgeory", each Text.AfterDelimiter([Initiatives Category], "#")),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calcular Order Initiatives Catgeory",{{"NUMBER OF TASKS", Int64.Type}, {"PRIORITY BCG", type text}, {"PARTICIPANTS", type text}, {"PRIORITY IVI", type text}, {"STATUS", type text}, {"Initiatives Type", type text}, {"Initiatives Category Description", type text}, {"Initiatives", type text}, {"SOURCE", type text}, {"% IMPLEMENTATION ", type number}, {"PLANNED START", type date}, {"PLANNED END", type date}, {"RESCHEDULE START", type date}, {"RESCHEDULE END", type date}, {"REAL START", type date}, {"REAL END", type date}, {"Order Initiatives Catgeory", Int64.Type}}),
+		    #"Filas ordenadas" = Table.Sort(#"Tipo cambiado",{{"Order Initiatives Catgeory", Order.Ascending}}),
+		    #"Índice agregado" = Table.AddIndexColumn(#"Filas ordenadas", "Order", 1, 1, Int64.Type),
+		    #"Calcular PLANNED END" = Table.AddColumn(#"Índice agregado", "PLANNED END ", each Date.MonthName([PLANNED END], "en-US") & " - " & Text.From(Date.Year([PLANNED END])), type text),
+		    #"Calcular RESCHEDULE END" = Table.AddColumn(#"Calcular PLANNED END", "RESCHEDULE END ", each Date.MonthName([RESCHEDULE END], "en-US") & " - " & Text.From(Date.Year([RESCHEDULE END])), type text),
+		    #"Clacular ID_Report" = Table.AddColumn(#"Calcular RESCHEDULE END", "ID_Report", each "Cybersecurity Dashboard", type text),
+		    #"Columnas con nombre cambiado5" = Table.RenameColumns(#"Clacular ID_Report",{{"Initiatives", "Finding"}, {"% IMPLEMENTATION ", "% IMPLEMENTATION"}})
+		in
+		    #"Columnas con nombre cambiado5"
+	lineageTag: e33ef30f-4209-43a1-9240-8d8675315b1e
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

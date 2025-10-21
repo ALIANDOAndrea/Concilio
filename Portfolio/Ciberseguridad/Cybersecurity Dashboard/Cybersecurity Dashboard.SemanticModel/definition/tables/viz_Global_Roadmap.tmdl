@@ -1,0 +1,137 @@
+table viz_Global_Roadmap
+	lineageTag: caffe522-40e7-441d-bb29-3d4a09785b66
+
+	column phase
+		dataType: string
+		lineageTag: 456d0f19-8952-41bb-a21f-c144996019d9
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column task
+		dataType: string
+		lineageTag: 5e481cca-9b1b-4d9a-952a-b40849afc8f4
+		summarizeBy: none
+		sourceColumn: task
+
+		annotation SummarizationSetBy = Automatic
+
+	column start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2b05dd13-5218-41fe-aa65-70cd902d52e3
+		summarizeBy: none
+		sourceColumn: start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 45bb40da-a4bf-4af1-82f7-1e4ddb1f2ad8
+		summarizeBy: none
+		sourceColumn: end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Logo
+		dataType: string
+		lineageTag: 3c3ccbf4-bd01-425b-947d-fc4ddaef1efa
+		summarizeBy: none
+		sourceColumn: Logo
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependencies
+		dataType: string
+		lineageTag: bf6e71c1-7b4e-48bd-9616-81e7bddcbdc9
+		summarizeBy: none
+		sourceColumn: dependencies
+
+		annotation SummarizationSetBy = Automatic
+
+	column milestone
+		dataType: int64
+		formatString: 0
+		lineageTag: 585237fb-c69c-4235-be57-7b4efb2dad47
+		summarizeBy: none
+		sourceColumn: milestone
+
+		annotation SummarizationSetBy = User
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d67c7ae-35bc-4089-9833-67ddb14b0382
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column completion
+		dataType: double
+		lineageTag: 978ee326-9641-455a-9684-2c1a73eea432
+		summarizeBy: none
+		sourceColumn: completion
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column desc
+		dataType: string
+		lineageTag: 12b1d9f1-aee7-4bf3-9656-f711d66489dd
+		summarizeBy: none
+		sourceColumn: desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Report
+		dataType: string
+		lineageTag: 90df4148-f0e1-4f40-9243-9203d6f5e172
+		summarizeBy: none
+		sourceColumn: ID_Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phase Anon'
+		dataType: string
+		lineageTag: 150e89a5-64cc-46dc-9f46-a8b694260a92
+		summarizeBy: none
+		sourceColumn: Phase Anon
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Global_Roadmap = m
+		mode: import
+		queryGroup: 'Data Model\Viz'
+		source =
+				let
+				    Origen = src_sharepointExcel_globalRoadmap,
+				    Facts_Sheet = Origen{[Item="Facts",Kind="Sheet"]}[Data],
+				    #"Filas superiores quitadas" = Table.Skip(Facts_Sheet,1),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Filas superiores quitadas", [PromoteAllScalars=true]),
+				    #"Replaced Value" = Table.ReplaceValue(#"Encabezados promovidos","CREATE Fertility","Create",Replacer.ReplaceText,{"Society"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","BOSTONIVF","BIVF",Replacer.ReplaceText,{"Society"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","9.baby","Tecnobios",Replacer.ReplaceText,{"Society"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","General Life","Genera",Replacer.ReplaceText,{"Society"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Replaced Value3",{{"Society", type text}, {"Task", type text}, {"Dependencies", type text}, {"Start Date", type date}, {"End Date", type date}, {"Logo", type text}, {"ID", Int64.Type}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each ([Society] <> null)),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Filas filtradas",{{"Society", "phase"}, {"Start Date", "start"}, {"End Date", "end"},  {"Dependencies", "dependencies"}, {"Task", "task"}}),
+				    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"milestone", Int64.Type}, {"completion", type number}}),
+				    #"Add task" = Table.AddColumn(#"Tipo cambiado2", "desc", each [phase] & " - " & [task], type text),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Add task",{{"ID", "id"}}),
+				    #"Calcular ID_Report" = Table.AddColumn(#"Columnas con nombre cambiado1", "ID_Report", each "Cybersecurity Dashboard", type text),
+				    #"Calcular Phase Anon" = Table.AddColumn(#"Calcular ID_Report", "Phase Anon", each "Company " & Text.From([id]), type text)
+				in
+				    #"Calcular Phase Anon"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,63 @@
+relationship AutoDetected_91b98390-2dc7-4898-a135-5d27f4eea487
+	fromColumn: Records.Standar
+	toColumn: 'Dim Standar'.Standar
+
+relationship 22f0b013-3eeb-42b2-883b-c0445a94c930
+	toCardinality: many
+	fromColumn: 'Config - Color Settings'.Function
+	toColumn: 'Dim NIST'.Function
+
+relationship AutoDetected_05c1117f-3f61-47a6-87e7-72593aa8a263
+	toCardinality: many
+	fromColumn: 'Config - Color Settings'.Sub-Process
+	toColumn: 'Dim SOX'.Sub-Process
+
+relationship 45198e89-6bb4-4bd1-9cda-1701f6454c6b
+	toCardinality: many
+	fromColumn: 'Config - Color Settings'.Domain
+	toColumn: 'Dim NERC'.'CIP Domain'
+
+relationship 17714107-e529-42f7-af0e-5b6daaf22637
+	fromColumn: Records.'Master Key'
+	toColumn: 'Dim NIST'.SK
+
+relationship 6ffb19c7-7910-4b80-9c7e-b51f8fae9cb6
+	fromColumn: Records.'Master Key'
+	toColumn: 'Dim SOX'.'Id SOX'
+
+relationship 50bbb8e6-57f3-b44a-ac25-c86250db9c05
+	toCardinality: many
+	fromColumn: Records.'Master Key'
+	toColumn: 'Dim NERC'.'Reference Document Element'
+
+relationship 14d849d7-5c6c-45e5-8b16-b09bbe88c3c9
+	fromColumn: Records.'Master Key'
+	toColumn: 'Dim SWIFT'.'Id SWIFT'
+
+relationship dd055af5-9848-4913-9735-c0ca3c706aad
+	toCardinality: many
+	fromColumn: 'Config - Color Settings'.Category
+	toColumn: 'Dim SWIFT'.'CSCF Control Objective (2024)'
+
+relationship AutoDetected_4dce4c00-5097-4b07-8041-e3c3422194f7
+	fromColumn: 'Config - MAX Maturity Value'.Standar
+	toColumn: 'Dim Standar'.Standar
+
+relationship 94387d01-b490-47f5-be25-71f931a27430
+	fromColumn: 'Config - MAX Maturity Value'.'Master Key'
+	toColumn: 'Dim NIST'.SK
+
+relationship 65634b25-8c5b-4402-88e3-7d555b671c8b
+	fromColumn: 'Config - MAX Maturity Value'.'Master Key'
+	toColumn: 'Dim SWIFT'.'Id SWIFT'
+
+relationship ecf41bb9-e882-43f7-ad06-4686aaa0f771
+	fromColumn: 'Config - MAX Maturity Value'.'Master Key'
+	toColumn: 'Dim SOX'.'Id SOX'
+
+relationship cf06b39b-9364-1f7f-722b-a29c74b0cec0
+	isActive: false
+	toCardinality: many
+	fromColumn: 'Config - MAX Maturity Value'.'Master Key'
+	toColumn: 'Dim NERC'.'CIP Domain'
+

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "82dea004e7b587400579",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 694.72118959107809,
+    "width": 1250.2602230483271
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activo"
+                    }
+                  },
+                  "Property": "dns"
+                }
+              },
+              "queryRef": "Activo.dns"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activo"
+                    }
+                  },
+                  "Property": "Tipo activo"
+                }
+              },
+              "queryRef": "Activo.Tipo activo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activo"
+                    }
+                  },
+                  "Property": "Entorno L2"
+                }
+              },
+              "queryRef": "Activo.Entorno L2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activo"
+                    }
+                  },
+                  "Property": "Entorno L3"
+                }
+              },
+              "queryRef": "Activo.Entorno L3"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activo"
+                    }
+                  },
+                  "Property": "last_report_scan_datetime"
+                }
+              },
+              "queryRef": "Activo.last_report_scan_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Control de politicas"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "Control de politicas.title"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Activo"
+                  }
+                },
+                "Property": "dns"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,197 @@
+expression src_excel_cmCISOv2_origenDatosGenerico =
+		let
+		    Origen = src_excel_cmCISOv2,
+		    #"origen de datos generico_Sheet" = Origen{[Item="origen de datos generico",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"origen de datos generico_Sheet", [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"CLIENTE  ", type text}, {"AÑO", Int64.Type}, {"TIPO", type text}, {"ID", type text}, {"Estado", type any}, {"Tipologia", type text}, {"Column7", type any}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: bbf17c2d-317c-40cb-9e19-5a9a6f89899b
+	queryGroup: src
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression src_excel_cmCISOv2_avance =
+		let
+		    Origen = src_excel_cmCISOv2,
+		    Avance_Sheet = Origen{[Item="Avance",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Avance_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"FASES", type text}, {"BASELINE", Int64.Type}, {"AVANCE", type number}, {"PORCENTAJE FASE", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 4a8ef872-dd13-4f00-8712-9e4c1537f159
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression p_rutaDatosExcel = "https://myclouddoor.sharepoint.com/sites/mSI-BizzApps/Shared%20Documents/Desarrollos%20internos/Ciberseguridad/Power%20BI%20-%20GRC/Datos%20Excel/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 39ef4e63-6d09-4646-b20a-1b0a10574952
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression src_excel_CISO_evolucionRiesgos =
+		let
+		    Origen = src_excel_CISO,
+		    #"Evolución riesgos_Sheet" = Origen{[Item="Evolución riesgos",Kind="Sheet"]}[Data]
+		in
+		    #"Evolución riesgos_Sheet"
+	lineageTag: ab5e293e-620f-44ec-9baf-6520973343ad
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_iniciativa =
+		let
+		    Origen = src_excel_CISO,
+		    Iniciativa_Sheet = Origen{[Item="Iniciativa",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Iniciativa_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Iniciativas", type text}, {"CodIniciativas", type text}, {"Estado", type text}, {"Fecha Inicio", type date}, {"Fecha Fin", type date}, {"Desarrolla", type text}, {"revisa", type text}, {"Consultado", type text}, {"Informado", type text}, {"Aprueba", type text}, {"Coste", Int64.Type}, {"Beneficio", Int64.Type}, {"Progreso", type number}, {"Nivel de Riesgo", type text}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 76910bbe-1727-4cd3-941c-b014d45d779a
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_accionesIniciativa =
+		let
+		    Origen = src_excel_CISO,
+		    #"Acciones iniciativa_Sheet" = Origen{[Item="Acciones iniciativa",Kind="Sheet"]}[Data]
+		in
+		    #"Acciones iniciativa_Sheet"
+	lineageTag: ff186633-95e9-43b3-8575-3360f3f79666
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_riesgoIniciativa =
+		let
+		    Origen = src_excel_CISO,
+		    #"Riesgo-Iniciativa_Sheet" = Origen{[Item="Riesgo-Iniciativa",Kind="Sheet"]}[Data]
+		in
+		    #"Riesgo-Iniciativa_Sheet"
+	lineageTag: ec18d6cf-e650-4ad1-a715-24acc14a9532
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_riesgos =
+		let
+		    Origen = src_excel_CISO,
+		    Riesgos_Sheet = Origen{[Item="Riesgos",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Riesgos_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"CodRiesgo", type text}, {"Descripción", type text}, {"Dominio", type text}, {"Dimension ciberseguridad", type text}, {"Control type", type text}, {"Impacto", Int64.Type}, {"PROBABILIDAD", Int64.Type}, {"Criticidad", type text}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 31a1f574-df6d-4385-a25a-f9a3206828ac
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_cmCISOv2 =
+		let
+		    Origen = Excel.Workbook(Web.Contents(p_rutaDatosExcel & "CM CISO v2.xlsx"), null, true)
+		in
+		    Origen
+	lineageTag: 10493ca3-fc62-4726-88de-9a8e61596dda
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO =
+		let
+		    Origen = Excel.Workbook(Web.Contents(p_rutaDatosExcel & "CISO.xlsx"), null, true)
+		in
+		    Origen
+	lineageTag: 89f00607-b91e-4c15-98f0-0906cca438ad
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_tipoAvance =
+		let
+		    Source = src_excel_CISO,
+		    #"Tipo avance_Sheet" = Source{[Item="Tipo avance",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Tipo avance_Sheet", [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 4c06e751-049c-47ee-b081-8da22abfec9b
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'src_excel_CISO_riesgoIniciativa (2)' =
+		let
+		    Origen = src_excel_CISO,
+		    #"Riesgo-Iniciativa_Sheet" = Origen{[Item="Riesgo-Iniciativa",Kind="Sheet"]}[Data]
+		in
+		    #"Riesgo-Iniciativa_Sheet"
+	lineageTag: a0141317-bb98-487d-ab32-277a34b86ab2
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_iniciativaControlISO =
+		let
+		    Source = src_excel_CISO,
+		    #"INICIATIVA-CONTROL ISO_Sheet" = Source{[Item="INICIATIVA-CONTROL ISO",Kind="Sheet"]}[Data]
+		in
+		    #"INICIATIVA-CONTROL ISO_Sheet"
+	lineageTag: 3e0cd48a-4406-4361-b0c4-976806b1d10b
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_manual_impacto =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfItrVRISszKV4rViVYyAgo4wTjGINnUlEwIzwTIc8wpgXBMgRznosNrSzKTgQKxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Impacto Score" = _t, Impacto = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Impacto Score", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 18f512af-c3ca-4185-b05d-867caa1c30d1
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_manual_probabilidad =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfItrVRISsxKVIrViVYyAgo4wTjGINnUlEwIzwTIc8wpgXBMgRznosNrSzKTgQKxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Probabilidad Score" = _t, Probabilidad = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Probabilidad Score", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: c95bd401-906c-4c97-87bc-c5041f0924da
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

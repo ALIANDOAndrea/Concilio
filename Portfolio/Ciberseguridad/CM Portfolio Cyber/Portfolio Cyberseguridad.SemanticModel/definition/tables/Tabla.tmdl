@@ -1,0 +1,88 @@
+table Tabla
+	lineageTag: db2e9c9c-8a6f-45a7-8e96-84d92c01660c
+
+	measure 'URL 1' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Tabla[URL]),
+			    Tabla[ID_INFORME] = "1"
+			)
+		lineageTag: 979b9d50-451b-4e0b-849c-36f8b4f20c0b
+
+	measure 'INFORME 1' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Tabla[INFORME]),
+			    Tabla[ID_INFORME] = "1"
+			)
+		lineageTag: 70cd38c5-907b-4cd1-8c1f-39770637136d
+
+	measure 'INFORME 2' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Tabla[INFORME]),
+			    Tabla[ID_INFORME] = "2"
+			)
+		lineageTag: 389a712b-4470-4c03-a194-7abc4650faf1
+
+	measure 'INFORME 3' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Tabla[INFORME]),
+			    Tabla[ID_INFORME] = "3"
+			)
+		lineageTag: 54299af8-a279-4c52-b7c5-256f4d5822ff
+
+	measure 'URL 2' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Tabla[URL]),
+			    Tabla[ID_INFORME] = "2"
+			)
+		lineageTag: 86458da0-de0f-48fd-aa5f-0a1fa319ede8
+
+	measure 'URL 3' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Tabla[URL]),
+			    Tabla[ID_INFORME] = "3"
+			)
+		lineageTag: 702fbe25-aee2-4d78-9706-89206be398c9
+
+	column INFORME
+		dataType: string
+		lineageTag: 8fbb8c94-e7f5-45c9-9943-eedb476f69e1
+		summarizeBy: none
+		sourceColumn: INFORME
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: 4f2687af-b3fb-4593-a28f-5a7d4ceac53b
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_INFORME
+		dataType: string
+		lineageTag: b3d726fe-6c35-4d31-8fa5-b27e0664658e
+		summarizeBy: none
+		sourceColumn: ID_INFORME
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tabla = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("tdJLSwQxDAfwr7LM2Thpm76ERVA8eBJWPYjuoWlTHWR3hpn18fGt3kSPes6D/H/k/r47vzu72FxfnN9uLm/uVqurV5lfB3nrjrqnw2FaTvo+TdPxNL7JzMNxHnf94zy+TEu/k8/K0gsHTEY8eCwIJFUgskJI3hZ20WpC088yjfNh6YPoYFWIoCg7IOcDJF0DeF88k6aSve83X83Xkg/DuM/W1eSSFioaLfqi2Zy2SlkXpx1HjhB1YiBbcttVCCIqVyrnHB0/vCBqJ++TzIPss6y/ggAPLZ/qtkc/8m+G5fm/EViZgJUCoEm5IVgLSSUNPiWkWov3or4jWKGWNUclXoz2xjSLv0HQvyFc7us472TVRtoN/6Qg2qqUYmsh0UDGmnY5IwSH0n6imBD5u0JbSpmYS3VMmC0aV/5GwXTb7Qc=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [INFORME = _t, URL = _t, ID_INFORME = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"INFORME", type text}, {"URL", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,183 @@
+expression 'Origen Audiotria' = "https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Informes%20PBI/PBI%20Recomendaciones%20de%20Auditor%C3%ADa/Excels/V.1.Rec%20Auditor%C3%ADa%20-%2022'Septiembre.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3b47ae08-b2ee-4783-95e9-da9c398082b6
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Exception
+
+expression 'Origen Tecnicas' = "https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Informes%20PBI/PBI%20Recomendaciones%20de%20Auditor%C3%ADa/Excels/V.1.Rev%20Tecnicas%20-%2022'Septiembre.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2c680d42-d875-4134-8caa-b203cfd881ef
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Text
+
+expression scr_excel_RecAuditoria =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Recomendaciones%20de%20Auditor%C3%ADa/Rec%20Auditor%C3%ADa.xlsx"), null, true),
+		    FUENTE_Table = Origen{[Item="FUENTE",Kind="Table"]}[Data],
+		    #"Filas en blanco eliminadas" = Table.SelectRows(FUENTE_Table, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+		    #"Errores reemplazados" = Table.ReplaceErrorValues(#"Filas en blanco eliminadas", {{"MES CIERRE", null},{"AÑO CIERRE", null}}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Errores reemplazados",{{"Fecha Implantación Actual", type date}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 91621b0c-f3a4-471e-8e11-dfbb7e58ee76
+	queryGroup: SCR
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression scr_excel_RevTecnicas =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Recomendaciones%20de%20Auditor%C3%ADa/Rev%20Tecnicas.xlsx"), null, true),
+		    FUENTE_Table = Origen{[Item="FUENTE",Kind="Table"]}[Data],
+		    #"Errores reemplazados" = Table.ReplaceErrorValues(FUENTE_Table, {{"MES CIERRE", null}, {"AÑO CIERRE", null}, {"Area organizativa", "N/A"}}),
+		    #"Filas en blanco eliminadas" = Table.SelectRows(#"Errores reemplazados", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: 2a10e1fb-eb4b-4ed5-9cdb-f982e774520b
+	queryGroup: SCR
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression scr_excel_historicoIndicadoresRecAuditoria =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Recomendaciones%20de%20Auditor%C3%ADa/Datos%20hist%C3%B3ricos/Hist%C3%B3rico%20Indicadores%20Rec.%20Auditoria.xlsx"), null, true)
+		in
+		    Origen
+	lineageTag: ee5b817a-66b7-4049-b15d-8c200537ef96
+	queryGroup: SCR
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression scr_excel_historicoIndicadoresRevTecnicas =
+		let
+		    Origen = Excel.Workbook(Web.Contents("https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Datos%20Excels/Recomendaciones%20de%20Auditor%C3%ADa/Datos%20hist%C3%B3ricos/Hist%C3%B3rico%20Indicadores%20Rev.%20T%C3%A9cnicas.xlsx"), null, true)
+		in
+		    Origen
+	lineageTag: b43819d3-dfc2-4990-a9b9-feb2d3a4578d
+	queryGroup: SCR
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_indicadoresRecAuditoria =
+		let
+		    Origen = scr_excel_historicoIndicadoresRecAuditoria,
+		    Indicadores_Sheet = Origen{[Item="Indicadores",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Indicadores_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Codigo Indicador", type text}, {"Indicador", type text}, {"Nombre corto", type text}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 8e55942b-f32a-4267-8495-0230f27139f2
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_indicadoresRevTecnicas =
+		let
+		    Origen = scr_excel_historicoIndicadoresRevTecnicas,
+		    Indicadores_Sheet = Origen{[Item="Indicadores",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Indicadores_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Codigo Indicador", type text}, {"Indicador", type text}, {"Nombre corto", type text}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: aa3562c6-12f6-41a2-9fa6-44d925f553a4
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_auditorias_responsable-estado-mes =
+		let
+		    Origen = aux_registrosAuditoria,
+		    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Fecha Implantación Actual", "Id2", "Responsable", "Fecha implantación Mes-año", "skEstadoImplantacion"}),
+		    #"Filtro Estado implantación" = Table.SelectRows(#"Otras columnas quitadas", each ([skEstadoImplantacion] <> 0)),
+		    #"Filas agrupadas" = Table.Group(#"Filtro Estado implantación", {"Responsable", "Fecha implantación Mes-año", "skEstadoImplantacion"}, {{"Tabla trabajos", each _, type table [Id Trabajo=nullable number, Fecha Implantación Actual=nullable date, #"Responsable "=text, Estado recomendación=text, #"Fecha implantación Mes-año"=text]}}),
+		    #"Calcular Tabla con índice" = Table.AddColumn(#"Filas agrupadas", "Tabla trabajos con índice", each Table.AddIndexColumn([Tabla trabajos], "idFilaResponsableEstadoMes", 1, 1, Int64.Type)),
+		    #"Se expandió Tabla trabajos con índice" = Table.ExpandTableColumn(#"Calcular Tabla con índice", "Tabla trabajos con índice", {"Id2", "idFilaResponsableEstadoMes"}, {"Id2", "idFilaResponsableEstadoMes"}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Se expandió Tabla trabajos con índice",{{"Id2", Int64.Type}, {"idFilaResponsableEstadoMes", Int64.Type}}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Tabla trabajos"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: 02eafc5d-014b-409f-aaac-bab348933b62
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_fechaReferencia =
+		let
+		    Origen = if #"Tipo fecha referencia" = "Actual" then Date.EndOfMonth(Date.AddDays(Date.From(DateTime.LocalNow()),-15)) else #"Fecha referencia manual"
+		in
+		    Origen
+	lineageTag: 1c87dd66-e5b1-4a02-a866-d49b9b009ae7
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Date
+
+/// En esta consulta realizaremos las transformaciones comunes para los datos de Auditorias y el auxiliar para el indice de responsable-estado-mes
+expression aux_registrosAuditoria =
+		let
+		    Origen = scr_excel_RecAuditoria,
+		    #"Valor reemplazado" = Table.ReplaceValue(Origen,"",null,Replacer.ReplaceValue,{"Propietario", "Supervisor"}),
+		    #"Calcular Responsable" = Table.AddColumn(#"Valor reemplazado", "Responsable", each if [Propietario] = null and [Supervisor] = null then "SIN RESPONSABLE" else if [Propietario]<> null then [Propietario] else [Supervisor] , type text),
+		    #"Calcular Fecha informe inicio" = Table.AddColumn(#"Calcular Responsable", "Fecha informe inicio", each Date.StartOfMonth(Date.AddDays(aux_fechaReferencia,-15)), type date),
+		    #"Calcular Fecha implantación Mes-año" = Table.AddColumn(#"Calcular Fecha informe inicio", "Fecha implantación Mes-año", each if [Fecha Implantación Actual] = null then "Sin fecha" else Text.PadStart(Text.From(Date.Month([Fecha Implantación Actual])),2, "0") & "/" & Text.End(Text.From(Date.Year([Fecha Implantación Actual])),2), type text),
+		    #"Calcular skEstadoImplantación" = Table.AddColumn(#"Calcular Fecha implantación Mes-año", "skEstadoImplantacion", each if [Estado] <> "EN CURSO" then 0 else if [Fecha Implantación Actual] = null then 3 else if [Fecha informe inicio] > [Fecha Implantación Actual] then 1 else if [Fecha informe inicio] <= [Fecha Implantación Actual] then 2 else "Error"),
+		    #"Poner En Mayúsculas Cada Palabra" = Table.TransformColumns(#"Calcular skEstadoImplantación",{{"Prioridad", Text.Proper, type text}, {"Responsable", Text.Proper, type text}}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Poner En Mayúsculas Cada Palabra",{{"Id2", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 68d97c0f-5d20-49f0-95d6-e1b3588caf0a
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Tipo fecha referencia' = "Actual" meta [IsParameterQuery=true, List={"Manual", "Actual"}, DefaultValue="Actual", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3a03ef70-16af-417f-b788-6b35d99ed060
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Text
+
+expression 'Fecha referencia manual' = #date(2023, 4, 30) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: e8df06e5-e83f-435f-bd2e-9d68282fe75a
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Date
+
+expression 'Errores en Recomendaciones Auditoria' =
+		let
+		Origen = #"Recomendaciones Auditoria",
+		  #"Errores de coincidencia detectados" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Origen, Table.ColumnsOfType(Origen, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "El tipo del valor no coincide con el tipo de la columna.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Origen, pairs),
+		  #"Índice agregado" = Table.AddIndexColumn(#"Errores de coincidencia detectados", "Número de fila" ,1),
+		  #"Conservar errores" = Table.SelectRowsWithErrors(#"Índice agregado", {"Id", "Nombre Trabajo", "Id Trabajo", "Plan Anual", "Aspecto Detectado", "Recomendación", "Prioridad", "Estado", "Req Desarrollo Informático", "Semáforo", "Area Responsable", "Area Responsable 2", "Area Responsable 3", "Area Responsable 4", "Plan Acción Válido", "Fecha Emisión", "Fecha Cierre", "Número Replanificaciones", "Fecha Implantación Actual", "Fecha Próximo Compromiso", "Auditor Seguimiento", "Oficina Seguimiento", "Supervisor", "Propietario", "MES EMISION", "AÑO EMISION", "MES CIERRE", "AÑO CIERRE", "Id2", "> un año abierta", "Plan de acción", "Plan Acción Válido2", "Responsable", "Fecha informe inicio", "Fecha implantación Mes-año", "skEstadoImplantacion", "id2 texto", "Fecha de referencia EOM", "Fecha referencia Mes-año", "Fecha implantación Mes-año orden", "idFilaResponsableEstadoMes", "fuera plazo o sin plan"}),
+		  #"Columnas reordenadas" = Table.ReorderColumns(#"Conservar errores", {"Número de fila", "Id", "Nombre Trabajo", "Id Trabajo", "Plan Anual", "Aspecto Detectado", "Recomendación", "Prioridad", "Estado", "Req Desarrollo Informático", "Semáforo", "Area Responsable", "Area Responsable 2", "Area Responsable 3", "Area Responsable 4", "Plan Acción Válido", "Fecha Emisión", "Fecha Cierre", "Número Replanificaciones", "Fecha Implantación Actual", "Fecha Próximo Compromiso", "Auditor Seguimiento", "Oficina Seguimiento", "Supervisor", "Propietario", "MES EMISION", "AÑO EMISION", "MES CIERRE", "AÑO CIERRE", "Id2", "> un año abierta", "Plan de acción", "Plan Acción Válido2", "Responsable", "Fecha informe inicio", "Fecha implantación Mes-año", "skEstadoImplantacion", "id2 texto", "Fecha de referencia EOM", "Fecha referencia Mes-año", "Fecha implantación Mes-año orden", "idFilaResponsableEstadoMes", "fuera plazo o sin plan"})
+		in
+		  #"Columnas reordenadas"
+	lineageTag: f219311d-be5d-43b6-92b5-54b5f349a1eb
+	queryGroup: 'Errores en las consultas: 30/06/2023 15:08:31'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

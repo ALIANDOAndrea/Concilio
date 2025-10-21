@@ -1,0 +1,56 @@
+table fp_StatusOfActions
+	lineageTag: 38eef49c-1bb1-4ccd-a0f4-fd2cf8f23650
+
+	column fp_StatusOfActions
+		lineageTag: d4b99f49-1c25-43ff-a078-02c7d7e51353
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_StatusOfActions Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_StatusOfActions Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_StatusOfActions Campos'
+		lineageTag: fd9dbb78-c918-45be-8160-0e6e0c42882d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_StatusOfActions Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_StatusOfActions Orden'
+		isHidden
+		formatString: 0
+		lineageTag: b1f95e26-9cf6-4d99-8837-96b5751044de
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: d6b84868-3394-4c22-852e-5827745f4e0a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_StatusOfActions = calculated
+		mode: import
+		source =
+				{
+				    ("OPCIONES", NAMEOF('dim_StatusOfActions'[OPCIONES]), 0,1),
+				    ("OPTIONS", NAMEOF('dim_StatusOfActions'[OPTIONS]), 1,2)
+				}
+
+	annotation PBI_Id = 349503f760584ede95f8094109e77b85
+

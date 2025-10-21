@@ -1,0 +1,35 @@
+table 'Horario trabajo'
+	lineageTag: 9cc08820-cbec-4eed-abe3-1a12e31c8658
+
+	column IsWorkingHours
+		dataType: string
+		lineageTag: 5711f5aa-a5f4-4353-90c4-683a9711c85f
+		summarizeBy: none
+		sourceColumn: IsWorkingHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo hora'
+		dataType: string
+		lineageTag: 4a6ee7d9-d542-4162-8491-e81681f9b399
+		summarizeBy: none
+		sourceColumn: Tipo hora
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Horario trabajo-9442b70a-0ed9-4d83-83bb-2621fa51b8ce' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = #"Registro incidentes",
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"IsWorkingHours"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Otras columnas quitadas", each ([IsWorkingHours] <> null)),
+				    #"Duplicados quitados" = Table.Distinct(#"Filas filtradas"),
+				    #"Calcular Tipo hora" = Table.AddColumn(#"Duplicados quitados", "Tipo hora", each if [IsWorkingHours] = "true" then "Generada en Horario laboral" else if [IsWorkingHours] = "false" then "Generada en Horario No laboral" else "N/A", type text),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calcular Tipo hora",{{"IsWorkingHours", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

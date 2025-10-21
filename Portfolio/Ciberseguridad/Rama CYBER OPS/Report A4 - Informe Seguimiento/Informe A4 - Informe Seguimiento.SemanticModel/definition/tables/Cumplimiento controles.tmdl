@@ -1,0 +1,127 @@
+table 'Cumplimiento controles'
+	lineageTag: f79c7987-c6ec-44ef-9ffb-28e3d0f9f8f1
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: d05b443a-fb0e-41f6-9c3c-b299ad118906
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column host_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b1c338e0-fb53-4f82-b6c2-5cc95c5025a4
+		summarizeBy: none
+		sourceColumn: host_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column control_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a9e90c6a-ca13-43e3-a045-9cc05d60854c
+		summarizeBy: none
+		sourceColumn: control_id
+
+		annotation SummarizationSetBy = User
+
+	column instance
+		dataType: string
+		lineageTag: 9f068ae6-21de-4e9a-b60c-04448c5d1fe6
+		summarizeBy: none
+		sourceColumn: instance
+
+		annotation SummarizationSetBy = Automatic
+
+	column skPolicy
+		dataType: int64
+		formatString: 0
+		lineageTag: d97b71ce-50e2-4dc6-bb84-4780310a0dc9
+		summarizeBy: none
+		sourceColumn: skPolicy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias antigüedad'
+		dataType: int64
+		formatString: 0
+		lineageTag: 50c67772-c4d7-471d-b2a0-632edaaae09a
+		summarizeBy: sum
+		sourceColumn: Dias antigüedad
+
+		annotation SummarizationSetBy = Automatic
+
+	column skControlStatus
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a15bce0-de87-4f61-a379-2dbf9a4a8864
+		summarizeBy: none
+		sourceColumn: skControlStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Días ultimo escaneo'
+		dataType: int64
+		formatString: 0
+		lineageTag: 97c77429-d0ff-46f9-973e-d4073a788339
+		summarizeBy: sum
+		sourceColumn: Días ultimo escaneo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tecnology_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ab80b566-e8a2-4cdc-bfe7-bfca12718e85
+		summarizeBy: none
+		sourceColumn: tecnology_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column evaluation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 472ab244-bd0d-42e4-9867-61e1f8692f0a
+		summarizeBy: none
+		sourceColumn: evaluation_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column date = FORMAT('Cumplimiento controles'[evaluation_date], "dd/mm/yyyy")
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3587fb1d-3c04-4e16-881e-cff76abd0e74
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Cumplimiento controles-5bf1242e-5b5d-47d3-a076-f940fca5c9d8' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = src_sqlqualys_compliance,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"id", "host_id", "control_id", "status", "evaluation_date", "tecnology_id", "instance", "posture_modified_date"}),
+				    #"Calcular skControlStatus" = Table.AddColumn(#"Otras columnas quitadas", "skControlStatus", each if [status] = "Failed" then 0 else 1),
+				    #"Calcular Dias antigüedad" = Table.AddColumn(#"Calcular skControlStatus", "Dias antigüedad", each Duration.Days(DateTime.From(DateTimeZone.UtcNow()) - [posture_modified_date])),
+				    #"Calcular Días ultimo escaneo" = Table.AddColumn(#"Calcular Dias antigüedad", "Días ultimo escaneo", each Duration.Days(DateTime.From(DateTimeZone.UtcNow()) - [evaluation_date])),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Calcular Días ultimo escaneo",{"status", "posture_modified_date"}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Columnas quitadas", {"id", "control_id"}, #"Control de politicas", {"id", "control_id"}, "Política", JoinKind.LeftOuter),
+				    #"Se expandió Política" = Table.ExpandTableColumn(#"Consultas combinadas", "Política", {"skPolicy"}, {"skPolicy"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Se expandió Política",{{"skControlStatus", Int64.Type}, {"Dias antigüedad", Int64.Type}, {"Días ultimo escaneo", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

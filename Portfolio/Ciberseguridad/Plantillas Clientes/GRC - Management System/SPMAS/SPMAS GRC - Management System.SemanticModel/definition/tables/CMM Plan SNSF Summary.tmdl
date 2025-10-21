@@ -1,0 +1,100 @@
+table 'CMM Plan SNSF Summary'
+	lineageTag: cb39a969-7490-4b09-a136-bbee14d27d64
+
+	column DOMAIN
+		dataType: string
+		lineageTag: 28b99839-9ef2-4e3a-a965-61edb66e0124
+		summarizeBy: none
+		sourceColumn: DOMAIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'INITIAL CMM'
+		dataType: double
+		lineageTag: bc36edbf-9af1-4e0b-99dc-9c2ed76f1c2d
+		summarizeBy: sum
+		sourceColumn: INITIAL CMM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'LEVEL CMM'
+		dataType: double
+		lineageTag: 2f672a9b-4a69-497f-8222-dda2ee19b667
+		summarizeBy: sum
+		sourceColumn: LEVEL CMM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CURRENT CMM'
+		dataType: double
+		lineageTag: 67a8acc7-773f-4d45-91c3-05d9c52de9b2
+		summarizeBy: sum
+		sourceColumn: CURRENT CMM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID
+		dataType: string
+		lineageTag: dafa1955-7c56-43d2-835c-b809df4837c6
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CMM OBJECTIVE'
+		dataType: double
+		lineageTag: 20adbcee-febf-4863-aeec-2f85383468f5
+		summarizeBy: sum
+		sourceColumn: CMM OBJECTIVE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maxValue
+		dataType: int64
+		formatString: 0
+		lineageTag: 27a44bbe-de8b-48b2-93a0-34bd03018dc3
+		summarizeBy: sum
+		sourceColumn: maxValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column keyShort = ```
+			
+			VAR _value = 'CMM Plan SNSF Summary'[DOMAIN]
+			VAR lenghtValue = LEN(_value)
+			VAR shortValue = LEFT(_value, 15)
+			RETURN
+			IF(
+			    lenghtValue > 15,
+			    shortValue & "...",
+			    _value
+			)
+			
+			```
+		lineageTag: e571e18d-8110-43a4-836f-b134caf23f4a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CMM Plan SNSF Summary' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = src_excel_SNSFSummary,
+				    #"Added Custom" = Table.AddColumn(Source, "maxValue", each 5, Int64.Type)
+				in
+				    #"Added Custom"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

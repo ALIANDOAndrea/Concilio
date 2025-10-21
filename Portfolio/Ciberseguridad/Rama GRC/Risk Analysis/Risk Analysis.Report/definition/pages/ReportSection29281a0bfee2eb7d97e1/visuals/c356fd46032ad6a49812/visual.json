@@ -1,0 +1,212 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "c356fd46032ad6a49812",
+  "position": {
+    "x": 3.333333333333333,
+    "y": 1246.802469553953,
+    "z": 18000,
+    "height": 356.66666666666669,
+    "width": 491.11111111111109,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "SunburstDD4B4E19938B4CDD9D3EFC2221D4DCF7",
+    "query": {
+      "queryState": {
+        "parentcategory": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Threat"
+                    }
+                  },
+                  "Property": "Type"
+                }
+              },
+              "queryRef": "Dim Threat.Type",
+              "nativeQueryRef": "Type"
+            }
+          ]
+        },
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Threat"
+                    }
+                  },
+                  "Property": "Threat"
+                }
+              },
+              "queryRef": "Dim Threat.Threat",
+              "nativeQueryRef": "Threat"
+            }
+          ]
+        },
+        "measure": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Threat Count"
+                }
+              },
+              "queryRef": "_Measures.Threat Count",
+              "nativeQueryRef": "Threat Count"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "colorPersistence": [
+        {
+          "properties": {
+            "colorString": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Ataques deliberados\":\"#118DFF\",\"Cloud\":\"#E66C37\",\"De origen industrial\":\"#E19E81\",\"Errores y fallos no intencionados\":\"#F4B484\",\"Protección de datos personales\":\"#EC9C9C\",\"undefined\":\"#118DFF\"}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "centralLabel": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#e6e6e6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filtere681d136b8795805e422",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Status"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dim Status",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Status"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'CURRENT'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

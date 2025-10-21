@@ -1,0 +1,259 @@
+expression fnExtraerDuraciónSegundos = ```
+		let fnExtraerDuraciónSegundos = (textoInput as nullable text) as nullable number=> 
+		    let
+		        Origen = textoInput,
+		        #"Añadir operaciones +" = Text.Replace(Origen, " ", " + "),
+		        #"Equivalencia semanas-segundos" = Text.Replace(#"Añadir operaciones +","w", "*604600"),
+		        #"Equivalencia dias-segundos" = Text.Replace(#"Equivalencia semanas-segundos","d", "*86400"),
+		        #"Equivalencia horas-segundos" = Text.Replace(#"Equivalencia dias-segundos","h", "*3600"),
+		        #"Equivalencia minutos-segundos" = Text.Replace(#"Equivalencia horas-segundos","m", "*60"),
+		        #"Equivalencia segundos" = Text.Replace(#"Equivalencia minutos-segundos", "s", ""),
+		        #"Evaluar expression" = Expression.Evaluate(#"Equivalencia segundos")
+		    in
+		        try #"Evaluar expression" otherwise null
+		in fnExtraerDuraciónSegundos
+		```
+	lineageTag: 5213d5ef-08f4-49df-9783-408cd089cb87
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression fnTextContainsList = ```
+		let fnTextContainsList = (textValue, listValues as list) as logical => 
+		    let
+		        Value = textValue,
+		        ListPrefix = listValues,
+		        ListStartsWith = List.Transform(listValues, each Text.Contains(textValue, _)),
+		        Return = List.AnyTrue(ListStartsWith)
+		in
+		    Return
+		in
+		    fnTextContainsList
+		```
+	lineageTag: 0c0dde51-c750-4b55-bfe7-22d860c99a43
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Categorias Motivo cierre' =
+		let
+		    Origen = #"Registro incidentes",
+		    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Motivo cierre"}),
+		    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas")
+		in
+		    #"Duplicados quitados"
+	lineageTag: 4c8959c7-f282-4238-8610-f2c7585ec585
+	queryGroup: 'Modelo datos'
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression fnReemplazarPorTareaOperativa = ```
+		let fnReemplazarPorTareaOperativa = (textValue as nullable text, tipoRegistro as text) as nullable text => 
+		    let
+		        Value = textValue,
+		        ReemplazarTexto = if tipoRegistro = "Tarea operativa" and textValue = "N/A" then "Tareas Operativas" else textValue
+		in
+		    ReemplazarTexto
+		in
+		    fnReemplazarPorTareaOperativa
+		```
+	lineageTag: 72a9e114-dd28-425e-87d1-5d7a25f417dd
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression Origen_excel = "https://grupocajamar.sharepoint.com/sites/InformesPowerBI2/Documentos%20compartidos/General/Informes%20PBI/PBI%20SOC/Tickets_SOAR_2022.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 900512d9-3d79-4e91-b50c-b60825682626
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression 'scr_tsv_CTI -MISPeventos_loc' =
+		let
+		    Origen = Csv.Document(Web.Contents(Carpeta_sharepoint & "\CTI - MISP eventos.tsv"),[Delimiter="#(tab)", Columns=12, Encoding=1252]),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+	lineageTag: 3e0618cc-e16e-44d4-adef-36a41f1d840e
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression scr_excel_KPI_Auto_loc =
+		let
+		    Origen = Excel.Workbook(Web.Contents(Carpeta_sharepoint&"\KPI_Auto.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+		    #"Filas en blanco eliminadas" = Table.SelectRows(Hoja1_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: f77d15f9-8708-4954-bf9f-93f0dd582944
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression Carpeta_sharepoint = "https://grupocajamar.sharepoint.com/sites/CIBER/Documentos%20compartidos/2.%20Centro%20de%20Operaciones%20de%20Seguridad/Para revisar/Gobierno/Informes/Informes%20y%20m%C3%A9tricas%20SOC/KPI%20-%20SOC/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 56fa3b11-ce50-4361-af64-fb8f1cfed7d1
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression scr_excel_KPI_Auto_Tareas =
+		let
+		    Origen = Excel.Workbook(Web.Contents(Carpeta_sharepoint&"\KPI_Auto_Tareas.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+		    #"Filas en blanco eliminadas" = Table.SelectRows(Hoja1_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: 2d1f5c91-40c7-4800-896a-9b08f119758a
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression scr_excel_Definicion_KPI_SOC =
+		let
+		    Origen = Excel.Workbook(Web.Contents(Carpeta_sharepoint & "/PowerBI-KPI-SOC.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data]
+		in
+		    Hoja1_Sheet
+	lineageTag: 24202cb1-f9bd-4787-b0bc-fbe36ef44c57
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression scr_excel_QRadar_Fuentes =
+		let
+		    Origen = Excel.Workbook(Web.Contents(Carpeta_sharepoint & "/QRadar-Fuentes.xlsx"), null, true),
+		    Hoja2_Sheet = Origen{[Item="Hoja2",Kind="Sheet"]}[Data]
+		in
+		    Hoja2_Sheet
+	lineageTag: 8c8ebd33-8787-4507-9619-97c29be58901
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression scr_excel_QRadar_Reglas =
+		let
+		    Origen = Excel.Workbook(Web.Contents(Carpeta_sharepoint & "/QRadar-Reglas.xlsx"), null, true),
+		    Hoja2_Sheet = Origen{[Item="Hoja2",Kind="Sheet"]}[Data]
+		in
+		    Hoja2_Sheet
+	lineageTag: 710f9c3d-f3a7-4c21-ba6b-5f4f4f0eb19a
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression fnMapeoReglas = ```
+		let fnMapeoReglas = (Tactic as nullable text, Tecnic as nullable text)=> 
+		    let
+		        
+		        Mapeo = 
+		            if Tactic <> "" and Tecnic <> "None" then "Mapeada" 
+		            else if Tactic = "" and Tecnic <> "None" then "Falta Táctica"
+		            else if Tactic <> "" and Tecnic = "None" then "Falta Técnica"
+		            else "No Mapeada"
+		    in
+		        Mapeo
+		in
+		    fnMapeoReglas
+		```
+	lineageTag: 3d87b9a8-4110-49f9-aa0b-9813b26cd4e3
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression scr_excel_CU_Hunting =
+		let
+		    Origen = Excel.Workbook(Web.Contents(Carpeta_sharepoint & "/KPI_CU_Planificación_Hunting.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+	lineageTag: 14140242-1a4a-428b-bf88-d776e2ad905d
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression scr_excel_CU_TareasExternas =
+		let
+		    Origen = Excel.Workbook(Web.Contents(Carpeta_sharepoint & "/KPI_CU_Tareas_Externas.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="Planificación Tareas Externas",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Caso de uso", type text}, {"¿Quién lo solicita?", type text}, {"Reportar a", type text}, {"Estado", type text}, {"Fecha inico", type date}, {"Fecha entrega", type date}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 8904c904-f3ba-41e4-bcb1-cdf743fdf1df
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression scr_excel_CU_Tecnicas_Mitre =
+		let
+		    Origen = Excel.Workbook(Web.Contents(Carpeta_sharepoint & "/KPI_CU_Técnicas_Mitre.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="KPI_CUs",Kind="Sheet"]}[Data],
+		    #"Filas en blanco eliminadas" = Table.SelectRows(Hoja1_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: 0e5e6fbe-5c51-4d5e-8fc5-bf95b36af347
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_sharepoint_carpetaTicketsSOAR =
+		let
+		    Origen = SharePoint.Files("https://grupocajamar.sharepoint.com/sites/CIBER/", [ApiVersion = 15]),
+		    #"Filas filtradas" = Table.SelectRows(Origen, each [Folder Path] = "https://grupocajamar.sharepoint.com/sites/CIBER/Documentos compartidos/2. Centro de Operaciones de Seguridad/Para revisar/Gobierno/Informes/Informes y métricas SOC/KPI - SOC/Tickets_SOAR/"),
+		    #"Calcular LeerExcelSoar" = Table.AddColumn(#"Filas filtradas", "LeerExcelSoar", each fnLeerExcelSoar([Content])),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Calcular LeerExcelSoar",{{"Name", "Fichero Origen"}}),
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Columnas con nombre cambiado",{"Fichero Origen", "LeerExcelSoar"}),
+		    #"Se expandió LeerExcelSoar" = Table.ExpandTableColumn(#"Otras columnas quitadas", "LeerExcelSoar", {"ID", "Name", "Status", "Close Reason", "Open Duration", "Source Brand", "Categoria IRP Dos", "Categoria IRP Tres", "Criticidad revisada", "Fraude Consumado", "Gestiona", "IsSLABreached", "TipoBuzonEri", "Occurred", "Type", "SOCRadar Incident Sub Type", "IsSLABreachedAssigned", "Workingduration", "Owner", "Scaled", "IsWorkingHours", "Severity"}, {"ID", "Name", "Status", "Close Reason", "Open Duration", "Source Brand", "Categoria IRP Dos", "Categoria IRP Tres", "Criticidad revisada", "Fraude Consumado", "Gestiona", "IsSLABreached", "TipoBuzonEri", "Occurred", "Type", "SOCRadar Incident Sub Type", "IsSLABreachedAssigned", "Workingduration", "Owner", "Scaled", "IsWorkingHours", "Severity"})
+		in
+		    #"Se expandió LeerExcelSoar"
+	lineageTag: 2a4a1062-bbbc-4a3f-bd3b-8e7844bb74e5
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression fnLeerExcelSoar = ```
+		let fnLeerExcelSoar = (ficheroExcel as binary) => 
+		    let
+		        Origen = Excel.Workbook(ficheroExcel,null, true),
+		        Hoja2_Sheet = Origen{[Item="Hoja2",Kind="Sheet"]}[Data],
+		        #"Encabezados promovidos" = Table.PromoteHeaders(Hoja2_Sheet, [PromoteAllScalars=true]),
+		        #"Filas en blanco eliminadas" = Table.SelectRows(#"Encabezados promovidos", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		    in
+		        #"Filas en blanco eliminadas"
+		in
+		    fnLeerExcelSoar
+		```
+	lineageTag: 824f16b3-77c2-47c9-9dff-80cad7bd49dc
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression src_manual_festivos =
+		let
+		    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Vc1bCsAwCETRveS74GNqm72E7H8bFdLWDPhzQL1jNDXJcXVv80heRAvRk9k3uphutybGr3Kh2Jn3+xnfrUbxD4FD4BA4BA4tehTnAw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Fecha = _t]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Fecha", type date}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 2994c232-b943-4ad6-aec3-b2952f01f03f
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

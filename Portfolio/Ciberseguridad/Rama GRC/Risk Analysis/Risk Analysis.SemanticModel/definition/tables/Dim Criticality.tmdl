@@ -1,0 +1,52 @@
+table 'Dim Criticality'
+	lineageTag: 04636125-81b8-4ca1-a9ad-4aacd71dcd86
+
+	column Level
+		dataType: string
+		lineageTag: 5a79da91-dd97-4cb2-8efe-0f5fb709f6de
+		summarizeBy: none
+		sourceColumn: Level
+		sortByColumn: Index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a011412-aae4-407a-aa33-c1ab7614af03
+		summarizeBy: sum
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 1355e529-544c-4647-8c50-d96c38fbd19a
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 1765a563-419c-4674-98de-2db686353564
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Criticality' = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_criticality,
+				    #"Added Index" = Table.AddIndexColumn(Source, "Index", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Table
+

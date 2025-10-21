@@ -1,0 +1,1075 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Radar NERC-OLIR",
+  "name": "Bookmark7490329b8b3a2d2871f4",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "eb01ce46ea99fc62f8f1",
+      "0e3f1041ff502efe460a"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSectionbff9787be9ab646dfb1a",
+    "sections": {
+      "ReportSectionbff9787be9ab646dfb1a": {
+        "visualContainers": {
+          "1153d0b5f2b626b83458": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "45c2121f23bcc6a6ff0c": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "ab219ac85caa0cff16bf": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "0837e4a2f789d77f5bf9": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "0f4606a4f5f4a67d55ba": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "593f35e2b6b5e3b73034": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter5dcf1dfffc8225e3a390",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim SOX"
+                        }
+                      },
+                      "Property": "Sub-Process"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f83a9a8d5ef42332f3e2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Maturity AVG"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ef77d317a075f690d081",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "MAX Maturity AVG"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+              "objects": {}
+            }
+          },
+          "0472ef6de76e07018077": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3e8b5ae1b9e5ab07206a",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "Dim Standar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "s"
+                                    }
+                                  },
+                                  "Property": "Standar"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'SOX'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "98e12f1c8e65ca386dfd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Controls Quantity"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Controls Quantity"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "adeaf8e6b5df9183f1d8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3e8b5ae1b9e5ab07206a",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "Dim Standar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "s"
+                                    }
+                                  },
+                                  "Property": "Standar"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'SOX'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "5b60f0764545a8caed20",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Dinamic CMMI Text"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Dinamic CMMI Text"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "b54a6dde743b8d71037e": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "cbdebae2fc82a4c82bb1": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "8f621dad39d20b22886d": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "2dd3a89fa00c8995b616": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3e8b5ae1b9e5ab07206a",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "Dim Standar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "s"
+                                    }
+                                  },
+                                  "Property": "Standar"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'NIST'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "03586694e3cee855ffd6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Controls Quantity"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Controls Quantity"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "95f82eaef6d16963bdbb": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3e8b5ae1b9e5ab07206a",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "Dim Standar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "s"
+                                    }
+                                  },
+                                  "Property": "Standar"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'NIST'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "5168c0d67961c59db283",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Dinamic CMMI Text"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Dinamic CMMI Text"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "443a82b6fa6a9996fad5": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "0e3f1041ff502efe460a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filterfbddb7f43236f35523f2",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "Dim Standar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "s"
+                                    }
+                                  },
+                                  "Property": "Standar"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'NERC'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "7b818287372a70bb3609",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "AVG CMMi by OLIR"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterc2e2bf75065ffa0e9040",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim NERC"
+                        }
+                      },
+                      "Property": "Category"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c9631e3682a7d86f0f41",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "MAX Maturity AVG"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "AVG CMMi by OLIR"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "5d8db9e89ad943665eea": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "7909874f3e7828ae4f4a": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "c7018576f110e6ec69fe": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3e8b5ae1b9e5ab07206a",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "Dim Standar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "s"
+                                    }
+                                  },
+                                  "Property": "Standar"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'NERC'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "2590fdb7a085783001b2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Controls Quantity"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Controls Quantity"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "93cc52f541e0061d645f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3e8b5ae1b9e5ab07206a",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "Dim Standar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "s"
+                                    }
+                                  },
+                                  "Property": "Standar"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'NERC'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "9a1cf81061232734456f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Dinamic CMMI Text"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Dinamic CMMI Text"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "885f8df2fb24e1d5f4a0": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "594c04ad2bf35047ee6a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "0d7a7a9ca5e1e4ffe0aa": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "7b4c1330f9b7ccea4a4d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3e8b5ae1b9e5ab07206a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "f5f8de5c10a28c2f002e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Controls Quantity"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "86417b681bfbe622e52f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3e8b5ae1b9e5ab07206a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Standar"
+                        }
+                      },
+                      "Property": "Standar"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "4f5d41ea16e3811678f6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Dinamic CMMI Text"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "e7db7bdda26e208582aa": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "c97400927bcbdf7579ad": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "bee8c925375891fe7810",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Maturity AVG"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "36652c68145a8fc05294",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "MAX Maturity AVG"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterc5aafef2e1f3bd80951c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim NIST"
+                        }
+                      },
+                      "Property": "Function"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+              "objects": {}
+            }
+          },
+          "e66f3b74093f0c46ea1b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "21c02661e74ea65c2117",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "Maturity AVG"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5ae54eb8d7d64ca8c6dd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Template measures"
+                        }
+                      },
+                      "Property": "MAX Maturity AVG"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter02f9104fd91f8458ef37",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim SWIFT"
+                        }
+                      },
+                      "Property": "CSCF Control Objective (2024)"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "bffc05e290ebd35b2a28": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

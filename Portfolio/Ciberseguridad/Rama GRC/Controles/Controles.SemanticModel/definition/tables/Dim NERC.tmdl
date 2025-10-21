@@ -1,0 +1,73 @@
+table 'Dim NERC'
+	lineageTag: 5e777275-e360-404b-a1a3-2505315ab48b
+
+	column 'Reference Document Element'
+		dataType: string
+		lineageTag: 0b3a8baf-733c-4c0c-8fb5-9a077dfd84f9
+		summarizeBy: none
+		sourceColumn: Reference Document Element
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CIP Domain'
+		dataType: string
+		lineageTag: 52b0fda4-0cbc-4ed2-8ff8-789e677f381a
+		summarizeBy: none
+		sourceColumn: CIP Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reference
+		dataType: string
+		lineageTag: efc5bf9c-d40d-4bec-8553-7d59bff15e36
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 08e2ae6c-e5d8-416f-b48d-9647af3f1241
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: 0e5b8aae-ee86-413c-a58b-b694ab23fd75
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Edited'
+		dataType: string
+		lineageTag: a2088370-1cc4-445f-868d-44e19331958d
+		summarizeBy: none
+		sourceColumn: Category Edited
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim NERC' = m
+		mode: import
+		queryGroup: Dim
+		source =
+				let
+				    Origen = aux_NERCRecords,
+				    #"Added Reference" = Table.AddColumn(Origen, "Reference", each Text.End([Reference Document Element], 2), type text),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Reference",{"Reference Document Element", "CIP Domain", "Reference"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"Reference Document Element", type text}, {"CIP Domain", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type"),
+				    #"Trimmed Text" = Table.TransformColumns(#"Removed Duplicates",{{"Reference Document Element", Text.Trim, type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Trimmed Text", {"CIP Domain"}, aux_NERC_mapping, {"Domain_1"}, "aux_NERC_mapping", JoinKind.LeftOuter),
+				    #"Expanded aux_NERC_mapping" = Table.ExpandTableColumn(#"Merged Queries", "aux_NERC_mapping", {"Domain_2", "Domain"}, {"Category", "Domain"}),
+				    #"Added Custom" = Table.AddColumn(#"Expanded aux_NERC_mapping", "Category Edited", each Text.Split([Category], " ")),
+				    #"Extracted Values" = Table.TransformColumns(#"Added Custom", {"Category Edited", each if List.Count(_) < 4 then Text.Combine(List.Transform(_, Text.From), " ") else Text.Combine(List.Transform(List.RemoveLastN(_,List.Count(_)-3), Text.From), " ") & "  " & Text.Combine(List.Transform(List.RemoveFirstN(_,3), Text.From), " ") , type text})
+				in
+				    #"Extracted Values"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,38 @@
+table Criticidad
+	lineageTag: 9cbc2dae-7017-49a5-964b-0a72df31ac2d
+
+	column 'Orden criticidad'
+		dataType: int64
+		formatString: 0
+		lineageTag: d99a81be-efea-491d-a20a-ed1cf40dfa78
+		summarizeBy: sum
+		sourceColumn: Orden criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticidad
+		dataType: string
+		lineageTag: 8cf60245-fe09-4674-ad18-bd5925177f86
+		summarizeBy: none
+		sourceColumn: Criticidad
+		sortByColumn: 'Orden criticidad'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Criticidad-904c57f1-ed63-488e-82e2-0fac48c15657 = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = scr_excel_RevTecnicas,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Criticidad"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas"),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Duplicados quitados", "Orden criticidad", each if [Criticidad] = "Bajo" then 4 else if [Criticidad] = "Medio" then 3 else if [Criticidad] = "Crítico" then 1 else if [Criticidad] = "Alto" then 2 else null, type number),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columna condicional agregada",{{"Orden criticidad", Int64.Type}, {"Criticidad", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

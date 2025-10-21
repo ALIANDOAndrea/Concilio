@@ -1,0 +1,56 @@
+table fp_Probability
+	lineageTag: 63955912-bead-4e7b-9403-1fc4ee57c0ef
+
+	column fp_Probability
+		lineageTag: 5b23f44e-6d95-425f-b51d-ace4fc56fa3b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Probability Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Probability Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Probability Campos'
+		lineageTag: 128f147d-4b13-4c6a-99f0-c8c43f8b298a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Probability Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Probability Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 9086b003-3f9a-492c-9be1-4ca9625f0397
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: 6424ee8e-1e98-4462-80ac-ee64b855dd04
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Probability = calculated
+		mode: import
+		source =
+				{
+				    ("Probabilidad", NAMEOF('dim_Probability'[Probabilidad]), 0,1),
+				    ("Probability", NAMEOF('dim_Probability'[Probability]), 1,2)
+				}
+
+	annotation PBI_Id = c2fc6ebb929a4fa8a9d5ee9a6196d9de
+

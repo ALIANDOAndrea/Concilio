@@ -1,0 +1,101 @@
+table 'Registro Reglas'
+	lineageTag: 983d3bbd-7ba2-4b36-8248-274b3238fa54
+
+	column uuid
+		dataType: string
+		lineageTag: 2c4b4810-4001-4b01-aecb-6a6e50099877
+		summarizeBy: none
+		sourceColumn: uuid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Response
+		dataType: string
+		lineageTag: 24336aa5-8dd5-4740-8e38-ee902c176db1
+		summarizeBy: none
+		sourceColumn: Response
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Creation date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2ec97d28-c6dc-439a-8a2f-29e496a72ddf
+		summarizeBy: none
+		sourceColumn: Creation date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Modification date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8d59b0f9-8a80-4917-b921-0a911ff05e74
+		summarizeBy: none
+		sourceColumn: Modification date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tactic
+		dataType: string
+		lineageTag: a2ff2567-5be3-45fa-8b02-1a5f7662eb39
+		summarizeBy: none
+		sourceColumn: Tactic
+
+		annotation SummarizationSetBy = Automatic
+
+	column Technique
+		dataType: string
+		lineageTag: f4c6a12f-b44c-4263-aa04-67fb1420418e
+		summarizeBy: none
+		sourceColumn: Technique
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Coincidencia de fechas Reglas' = ```
+			IF('Registro Reglas'[Creation date] = 'Registro Reglas'[Modification date], "Coincide", "No coincide") 
+			```
+		lineageTag: eeec1d95-8e18-45f8-921c-e306587bc221
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado Mapeo'
+		dataType: string
+		lineageTag: 0cf4c545-f46b-473a-a107-1bda1f1d4930
+		summarizeBy: none
+		sourceColumn: Estado Mapeo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-technique
+		dataType: string
+		lineageTag: db552f55-8994-4ead-b33a-4875c0eeabc4
+		summarizeBy: none
+		sourceColumn: Sub-technique
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Registro Reglas-fbe0da0c-95d4-462e-8c47-5159f9642a66' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = scr_excel_QRadar_Reglas,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"uuid","Response", "Creation date", "Modification date", "Tactic", "Technique", "Sub-technique"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"Response", type text}, {"Creation date", type datetime}, {"Modification date", type datetime}, {"Tactic", type text}, {"Technique", type text}, {"Sub-technique", type text}, {"uuid", type text}}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Tipo cambiado",{{"Modification date", type date}, {"Creation date", type date}}),
+				    #"Calcular Mapeo" = Table.AddColumn(#"Tipo cambiado1", "Estado Mapeo", each fnMapeoReglas([Tactic], [Technique]), type text)
+				in
+				    #"Calcular Mapeo"
+
+	annotation PBI_ResultType = Table
+

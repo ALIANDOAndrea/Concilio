@@ -1,0 +1,138 @@
+expression p_rutaDatosExcel = "https://myclouddoor.sharepoint.com/sites/myCDSIGlobal-OPERACIONES/Shared%20Documents/OPERACIONES/MN8/05.%20PBI%20CISO/Datos%20CM%20An%C3%A1lisis%20de%20riesgos.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 39ef4e63-6d09-4646-b20a-1b0a10574952
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression src_excel_CISO_evolucionRiesgos =
+		let
+		    Origen = src_excel_CISO,
+		    #"Evolución riesgos_Sheet" = Origen{[Item="Evolución riesgos",Kind="Sheet"]}[Data]
+		in
+		    #"Evolución riesgos_Sheet"
+	lineageTag: ab5e293e-620f-44ec-9baf-6520973343ad
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_iniciativa =
+		let
+		    Origen = src_excel_CISO,
+		    Iniciativa_Sheet = Origen{[Item="Iniciativa",Kind="Sheet"]}[Data]
+		in
+		    Iniciativa_Sheet
+	lineageTag: 76910bbe-1727-4cd3-941c-b014d45d779a
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_accionesIniciativa =
+		let
+		    Origen = src_excel_CISO,
+		    #"Acciones iniciativa_Sheet" = Origen{[Item="Acciones iniciativa",Kind="Sheet"]}[Data]
+		in
+		    #"Acciones iniciativa_Sheet"
+	lineageTag: ff186633-95e9-43b3-8575-3360f3f79666
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_riesgoIniciativa =
+		let
+		    Origen = src_excel_CISO,
+		    #"Riesgo-Iniciativa_Sheet" = Origen{[Item="Riesgo-Iniciativa",Kind="Sheet"]}[Data]
+		in
+		    #"Riesgo-Iniciativa_Sheet"
+	lineageTag: ec18d6cf-e650-4ad1-a715-24acc14a9532
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_riesgos =
+		let
+		    Origen = src_excel_CISO,
+		    Riesgos_Sheet = Origen{[Item="Riesgos",Kind="Sheet"]}[Data]
+		in
+		    Riesgos_Sheet
+	lineageTag: 31a1f574-df6d-4385-a25a-f9a3206828ac
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO =
+		let
+		    Origen = Excel.Workbook(Web.Contents(p_rutaDatosExcel), null, true)
+		in
+		    Origen
+	lineageTag: 89f00607-b91e-4c15-98f0-0906cca438ad
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_tipoAvance =
+		let
+		    Source = src_excel_CISO,
+		    #"Tipo avance_Sheet" = Source{[Item="Tipo avance",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Tipo avance_Sheet", [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 4c06e751-049c-47ee-b081-8da22abfec9b
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_iniciativaControlISO =
+		let
+		    Source = src_excel_CISO,
+		    #"INICIATIVA-CONTROL ISO_Sheet" = Source{[Item="INICIATIVA-CONTROL ISO",Kind="Sheet"]}[Data]
+		in
+		    #"INICIATIVA-CONTROL ISO_Sheet"
+	lineageTag: 3e0cd48a-4406-4361-b0c4-976806b1d10b
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_manual_impacto =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfItrVRISszKV4rViVYyAgo4wTjGINnUlEwIzwTIc8wpgXBMgRznosNrSzKTgQKxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Impacto Score" = _t, Impacto = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Impacto Score", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 18f512af-c3ca-4185-b05d-867caa1c30d1
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_manual_probabilidad =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfItrVRISsxKVIrViVYyAgo4wTjGINnUlEwIzwTIc8wpgXBMgRznosNrSzKTgQKxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Probabilidad Score" = _t, Probabilidad = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Probabilidad Score", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: c95bd401-906c-4c97-87bc-c5041f0924da
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

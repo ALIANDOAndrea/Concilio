@@ -1,0 +1,56 @@
+table 'fp_Theart Type'
+	lineageTag: 1cb9f575-cc1a-4a4a-bccb-c0bcf539fd28
+
+	column 'fp_Theart Type'
+		lineageTag: f5deb63d-2423-44ef-b915-f2876830fccd
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Theart Type Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Theart Type Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Theart Type Campos'
+		lineageTag: 822b08dc-cc32-4167-9f57-5fc6f0f4acf1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Theart Type Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Theart Type Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 67a094db-0d21-4008-b78d-16226eb6e741
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: c3897bf4-2045-438a-9787-03f30880deab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Theart Type' = calculated
+		mode: import
+		source =
+				{
+				    ("Tipo", NAMEOF('dim_Threat'[Tipo]), 0,1),
+				    ("Type", NAMEOF('dim_Threat'[Type]), 1,2)
+				}
+
+	annotation PBI_Id = 66313950dcfa463083d687d00a43d326
+

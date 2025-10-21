@@ -1,0 +1,232 @@
+expression p_rutaDatosExcel = "https://myclouddoor.sharepoint.com/sites/mSI-BizzApps/Shared%20Documents/Desarrollos%20internos/ENTORNO%20DEMO%20POWER%20BI/Controles/Modelado%20Controles.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 39ef4e63-6d09-4646-b20a-1b0a10574952
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression src_excel_CISO_Controles =
+		let
+		    Origen = Excel.Workbook(Web.Contents(p_rutaDatosExcel), null, true)
+		in
+		    Origen
+	lineageTag: 1845f5f3-9cc7-4dae-abe4-74f80e88dd44
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_Controles_RegistrosNIST =
+		let
+		    Origen = src_excel_CISO_Controles,
+		    #"Registros NIST_Sheet" = Origen{[Item="Registros NIST",Kind="Sheet"]}[Data]
+		in
+		    #"Registros NIST_Sheet"
+	lineageTag: 3c290cc2-feda-4815-9add-f02f28edaaf2
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_Controles_NIST =
+		let
+		    Origen = src_excel_CISO_Controles,
+		    NIST_Sheet = Origen{[Item="NIST",Kind="Sheet"]}[Data]
+		in
+		    NIST_Sheet
+	lineageTag: 9ed00ca2-dcb4-436b-a3a5-eb487125fbf6
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_Controles_SOX =
+		let
+		    Origen = src_excel_CISO_Controles,
+		    SOX_Sheet = Origen{[Item="SOX",Kind="Sheet"]}[Data]
+		in
+		    SOX_Sheet
+	lineageTag: 94640d08-9a98-4fc6-a484-783f52412752
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_Controles_SWIFT =
+		let
+		    Origen = src_excel_CISO_Controles,
+		    Swift_Sheet = Origen{[Item="SWIFT",Kind="Sheet"]}[Data]
+		in
+		    Swift_Sheet
+	lineageTag: 21d21e5e-0c4d-466d-9883-dbc1246d3a20
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_Controles_NISRTCSF1-1vsNERC =
+		let
+		    Origen = src_excel_CISO_Controles,
+		    #"NISRT CSF 1 1 vs NERC_Sheet" = Origen{[Item="NISRT CSF 1.1 vs NERC",Kind="Sheet"]}[Data]
+		in
+		    #"NISRT CSF 1 1 vs NERC_Sheet"
+	lineageTag: 8435096e-f97d-46a4-b0b4-5930f147d854
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'NIST Records' =
+		let
+		    Origen = src_excel_CISO_Controles_RegistrosNIST,
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Subcategory", type text}, {"AVG Maturity Category", type number}, {"AVG Maturity Subategory", type number}, {"Maturity Value", type number}, {"Comments", type text}}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Subcategory", "Id NIST"}}),
+		    #"Merged Queries" = Table.NestedJoin(#"Columnas con nombre cambiado", {"Id NIST"}, #"Dim NIST", {"Id NIST"}, "NIST", JoinKind.LeftOuter),
+		    #"Expanded NIST" = Table.ExpandTableColumn(#"Merged Queries", "NIST", {"SK"}, {"Master Key"}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Expanded NIST",{"Maturity Value", "Master Key"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Other Columns", "Standar", each "NIST", type text)
+		in
+		    #"Added Custom"
+	lineageTag: 17ec1930-cd86-45bc-ade7-9adeec5da42a
+	queryGroup: 'AUX\aux - facts'
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression src_excel_CISO_Controles_NERC =
+		let
+		    Origen = src_excel_CISO_Controles,
+		    SOX_Sheet = Origen{[Item="NERC",Kind="Sheet"]}[Data]
+		in
+		    SOX_Sheet
+	lineageTag: 1e49204f-294c-4f2c-a3fe-2d5d215e4bbf
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'NERC Records' =
+		let
+		    Origen = #"aux_NERCRecords",
+		    #"Removed Other Columns" = Table.SelectColumns(Origen,{"Maturity Value", "promedio NM SoR", "Reference Document Element"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Other Columns", "Standar", each "NERC", type text),
+		    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"Reference Document Element", "Master Key"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 65388440-0d1f-4488-abfe-efeb77d2497c
+	queryGroup: 'AUX\aux - facts'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_CISO_Controles_RegistrosSOX =
+		let
+		    Origen = src_excel_CISO_Controles,
+		    #"Registros NIST_Sheet" = Origen{[Item="Registros SOX",Kind="Sheet"]}[Data]
+		in
+		    #"Registros NIST_Sheet"
+	lineageTag: 6f08e899-8d77-4bcc-a327-a7302b9e5f28
+	queryGroup: src
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'SOX Records' =
+		let
+		    Source = src_excel_CISO_Controles_RegistrosSOX,
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Promoted Headers",{"New Control Ref.", "Maturity Value"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"New Control Ref.", type text}, {"Maturity Value", Int64.Type}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([#"New Control Ref."] <> null)),
+		    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"New Control Ref.", "Master Key"}}),
+		    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Standar", each "SOX", type text)
+		in
+		    #"Added Custom"
+	lineageTag: bfdf307c-4a21-4b68-8c47-b1def0ebff14
+	queryGroup: 'AUX\aux - facts'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_NERCRecords =
+		let
+		    Origen = #"src_excel_CISO_Controles_NISRTCSF1-1vsNERC",
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+		    #"Filtered Rows" = Table.SelectRows(#"Encabezados promovidos", each ([Reference Document Element] <> null)),
+		    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Filtered Rows", {"Nivel de madurez relacion NIST CSF 1,1 vs 2.0"}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Removed Errors",{"Reference Document Element", "CIP Domain", "promedio NM SoR", "Nivel de madurez relacion NIST CSF 1,1 vs 2.0", "Reference Document Element Description"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"Nivel de madurez relacion NIST CSF 1,1 vs 2.0", "Maturity Value"}}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Reference Document Element", type text}, {"CIP Domain", type text}, {"promedio NM SoR", type number}, {"Maturity Value", type number}, {"Reference Document Element Description", type text}}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Reference Document Element", Text.Trim, type text}})
+		in
+		    #"Trimmed Text"
+	lineageTag: 0c57f9c8-9c62-4a59-b392-77ba607c8829
+	queryGroup: AUX
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'SWIFT Records' =
+		let
+		    Origen = aux_SWIFTRecords,
+		    #"Merged Queries" = Table.NestedJoin(Origen, {"CSCF Control Objective (2024) desc"}, #"Dim SWIFT", {"CSCF Control Objective (2024) desc"}, "SWIFT", JoinKind.LeftOuter),
+		    #"Expanded SWIFT" = Table.ExpandTableColumn(#"Merged Queries", "SWIFT", {"Id SWIFT"}, {"Master Key"}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Expanded SWIFT",{"Valor", "NIST 1.1 Short", "Master Key"}),
+		    #"Grouped Rows" = Table.Group(#"Removed Other Columns", {"Master Key", "NIST 1.1 Short"}, {{"Maturity Value", each List.Average([Valor]), type nullable number}}),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Grouped Rows",{"Maturity Value", "Master Key"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Other Columns1", "Standar", each "SWIFT", type text)
+		in
+		    #"Added Custom"
+	lineageTag: c0471762-841c-4749-81d6-0b4847b44613
+	queryGroup: 'AUX\aux - facts'
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression aux_SWIFTRecords =
+		let
+		    Origen = src_excel_CISO_Controles_SWIFT,
+		    #"Promoted Headers" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Promoted Headers",{"Valor", "NIST 1.1", "CSCF Control Objective (2024) desc", "CSCF Control Objective (2024)"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"Valor", type number}, {"NIST 1.1", type text}, {"CSCF Control Objective (2024) desc", type text}, {"CSCF Control Objective (2024)", type text}}),
+		    #"Added NIST Short" = Table.AddColumn(#"Changed Type", "NIST 1.1 Short", each Text.Start([#"NIST 1.1"], 5), type text)
+		in
+		    #"Added NIST Short"
+	lineageTag: 126b98d8-8e11-44c4-85c9-e931a52b3377
+	queryGroup: AUX
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression aux_NERC_mapping =
+		let
+		    Source = src_excel_CISO_Controles_NERC,
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Domain", type text}, {"Domain_2", type text}}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Domain", "Domain_1"}}),
+		    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Domain", each [Domain_1]&"-"&[Domain_2], type text)
+		in
+		    #"Added Custom"
+	lineageTag: c2a509f0-b6b9-4f64-8b3b-994adad9997b
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

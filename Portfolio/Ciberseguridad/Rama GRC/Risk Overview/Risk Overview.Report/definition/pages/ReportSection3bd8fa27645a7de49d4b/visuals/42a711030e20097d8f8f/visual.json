@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "42a711030e20097d8f8f",
+  "position": {
+    "x": 666.34037819799778,
+    "y": 234.92769744160177,
+    "z": 1000,
+    "height": 485.51724137931029,
+    "width": 613.65962180200222,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Impacto"
+                    }
+                  },
+                  "Property": "Impacto Score"
+                }
+              },
+              "queryRef": "Impacto.Impacto Score",
+              "nativeQueryRef": "Impacto Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Probabilidad"
+                    }
+                  },
+                  "Property": "Probabilidad Score"
+                }
+              },
+              "queryRef": "Probabilidad.Probabilidad Score",
+              "nativeQueryRef": "Probabilidad Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cantidad de riesgos"
+                }
+              },
+              "queryRef": "Medidas.Cantidad de riesgos",
+              "nativeQueryRef": "Cantidad de riesgos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Puntuación media riesgo"
+                }
+              },
+              "queryRef": "Medidas.Puntuación media riesgo",
+              "nativeQueryRef": "Puntuación media riesgo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Concatenacion Riesgos"
+                }
+              },
+              "queryRef": "Medidas.Concatenacion Riesgos",
+              "nativeQueryRef": "Concatenacion Riesgos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

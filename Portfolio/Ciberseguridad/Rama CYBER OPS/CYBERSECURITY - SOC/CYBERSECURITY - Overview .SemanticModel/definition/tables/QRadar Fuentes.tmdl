@@ -1,0 +1,58 @@
+table 'QRadar Fuentes'
+	lineageTag: 1a82b3da-79e4-471f-81c0-db54f676ac70
+
+	column Name
+		dataType: string
+		lineageTag: 896278b9-c244-41ae-9b60-e8cc82c8d27c
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Enabled
+		dataType: string
+		lineageTag: aec61f76-0388-4474-bafe-eff9f6ae0f2c
+		summarizeBy: none
+		sourceColumn: Enabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Log Source Type'
+		dataType: string
+		lineageTag: 45aca087-229b-48fb-a2d9-10b4cac93584
+		summarizeBy: none
+		sourceColumn: Log Source Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: a268e873-18a5-4467-92fc-32764f9c45b3
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Messages'
+		dataType: string
+		lineageTag: 7c864781-1282-424b-860e-92aaf95a458d
+		summarizeBy: none
+		sourceColumn: Status Messages
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'QRadar Fuentes-4c816b27-a13d-44c9-8c65-5ac20ade3038' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = scr_excel_QRadar_Fuentes,
+				    #"Tabla transpuesta - Detectar columnas vacias" = Table.Transpose(Origen),
+				    #"Tabla transpuesta1- Revertir la tabla Original filtrad" = Table.Transpose(#"Tabla transpuesta - Detectar columnas vacias"),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Tabla transpuesta1- Revertir la tabla Original filtrad", [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Name", type text}, {"Enabled", type text}, {"Log Source Type", type text}, {"Status", type text}, {"Status Messages", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+table '_Measures Format'
+	lineageTag: 9613adf7-b6e3-476e-9ace-3fa09d71362c
+
+	measure Glosario_ES = MAX(dim_Glosario[DES_ES])
+		lineageTag: b451db6f-7ff0-4e72-aa32-57eddfb5735b
+
+	measure Glosario_EN = ```
+			MAX(dim_Glosario[DES_EN])
+			
+			```
+		lineageTag: de7764cb-bf3f-4601-a34b-4a3b425e8a4e
+
+	measure CategoryDinamicImpact =
+			
+			CALCULATE(
+			    [Category_Dinamic_Language],
+			    dim_Glosario[Sort]= 4
+			)
+		lineageTag: fcadd3f7-3e35-48d5-96ce-46e3f289ebf0
+
+	measure Category_Dinamic_Language =
+			
+			VAR _selection = MAX(fp_Glosario[fp_glosario])
+			VAR _result =
+			SWITCH(
+			    _selection,
+			    "DES_EN", [Glosario_EN],
+			    "DES_ES", [Glosario_ES]
+			)
+			RETURN  _result
+		lineageTag: d97293d2-d95d-4b5d-91b7-0c3b56f4bd3f
+
+	measure CategoryDinamicProbability =
+			
+			CALCULATE(
+			    [Category_Dinamic_Language],
+			    dim_Glosario[Sort]= 5
+			)
+		lineageTag: 1efc347f-c5be-4ad1-99d8-1e38dfdf5da4
+
+	measure Static =
+			
+			VAR _selection = MIN(dim_Language[LAISO])
+			VAR _result =
+			SWITCH(
+			    _selection,
+			    "EN", MAX(dim_Glosario[DES_EN]),
+			    "ES", MAX(dim_Glosario[DES_ES]),
+			    BLANK()
+			)
+			RETURN IF (NOT ISBLANK([CategoryDinamicProbability]), _result)
+		lineageTag: 5e2f8bb8-6592-4b28-9302-287bdb4b3e57
+
+	partition '_Measures Format' = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

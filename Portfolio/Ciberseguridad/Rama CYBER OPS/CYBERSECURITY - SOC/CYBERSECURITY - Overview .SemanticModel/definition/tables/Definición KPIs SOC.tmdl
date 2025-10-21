@@ -1,0 +1,88 @@
+table 'Definición KPIs SOC'
+	lineageTag: efc4a74e-30b2-412e-b5f5-7bdbdc06523a
+
+	column Indicadores
+		dataType: string
+		lineageTag: 10e1e738-931f-4293-971a-7d3c586d41b9
+		summarizeBy: none
+		sourceColumn: Indicadores
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre
+		dataType: string
+		lineageTag: da81af32-6cdd-4841-98f0-0a139d1817a4
+		summarizeBy: none
+		sourceColumn: Nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Gráfico'
+		dataType: string
+		lineageTag: e5a1c382-87fb-4585-a12a-0deffb2e29e5
+		summarizeBy: none
+		sourceColumn: Tipo Gráfico
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Series de datos'
+		dataType: string
+		lineageTag: 07ff79a2-fa9c-4e11-9c8a-d00b72d38f42
+		summarizeBy: none
+		sourceColumn: Series de datos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eje X'
+		dataType: string
+		lineageTag: 279f30b5-6a94-417f-b376-99ecd1a4c4c9
+		summarizeBy: none
+		sourceColumn: Eje X
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eje Y'
+		dataType: string
+		lineageTag: 1667e12f-6cf2-4f91-924f-b6e32747be15
+		summarizeBy: none
+		sourceColumn: Eje Y
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tiempo
+		dataType: string
+		lineageTag: c6c53ba0-bd86-439f-bffa-3907346c320d
+		summarizeBy: none
+		sourceColumn: Tiempo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vista
+		dataType: string
+		lineageTag: 1efcdb1b-a7ce-469c-adc0-64205bf74fc7
+		summarizeBy: none
+		sourceColumn: Vista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filtro Excel'
+		dataType: string
+		lineageTag: fe7259b0-74df-414f-8f8b-5bff038a50e7
+		summarizeBy: none
+		sourceColumn: Filtro Excel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Definición KPIs SOC-a332102a-dee7-4899-8945-39680c6c93f9' = m
+		mode: import
+		source =
+				let
+				    Origen = scr_excel_Definicion_KPI_SOC,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Filas filtradas" = Table.SelectRows(#"Encabezados promovidos", each [Indicadores] <> null and [Indicadores] <> ""),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"Indicadores", type text}, {"Nombre", type text}, {"Tipo Gráfico", type text}, {"Series de datos", type text}, {"Eje X", type text}, {"Eje Y", type text},  {"Tiempo", type text}, {"Vista", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

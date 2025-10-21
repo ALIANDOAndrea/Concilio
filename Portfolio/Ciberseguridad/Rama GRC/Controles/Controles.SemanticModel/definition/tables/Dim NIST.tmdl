@@ -1,0 +1,104 @@
+table 'Dim NIST'
+	lineageTag: 3aa4e0a7-7c0c-4d8c-b7d1-bc60861cd231
+
+	column Function
+		dataType: string
+		lineageTag: 7dd65e06-dbaa-4fe7-a0bc-0d15f0980d84
+		summarizeBy: none
+		sourceColumn: Function
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Function description'
+		dataType: string
+		lineageTag: 2576ab39-bc58-4c27-bba2-731bc6ec990e
+		summarizeBy: none
+		sourceColumn: Function description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category '
+		dataType: string
+		lineageTag: d8185475-49c3-469c-8be0-7b1a5f5259f1
+		summarizeBy: none
+		sourceColumn: "Category "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category _1'
+		dataType: string
+		lineageTag: 95124ccf-448e-4d4b-9a8e-c2f846dfa270
+		summarizeBy: none
+		sourceColumn: Category _1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id NIST'
+		dataType: string
+		lineageTag: 0a95ec9e-0702-42e4-ac53-9223d3a5efbd
+		summarizeBy: none
+		sourceColumn: Id NIST
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 7ffd59f1-4888-446a-8606-d840e66f56a6
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Maturity Level'
+		dataType: string
+		lineageTag: e756d871-b72e-4d6c-8753-e7d5dcae6e25
+		summarizeBy: none
+		sourceColumn: Maturity Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK
+		dataType: string
+		lineageTag: a9233f07-6658-4730-9dab-578a02d1a044
+		summarizeBy: none
+		sourceColumn: SK
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Function Short'
+		dataType: string
+		lineageTag: cf68f366-c6f8-49cc-a1be-9007f6bb1537
+		summarizeBy: none
+		sourceColumn: Function Short
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Short'
+		dataType: string
+		lineageTag: 23284214-8754-4177-b6cd-e554bef367b7
+		summarizeBy: none
+		sourceColumn: Category Short
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim NIST' = m
+		mode: import
+		queryGroup: Dim
+		source =
+				let
+				    Origen = src_excel_CISO_Controles_NIST,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Function", type text}, {"Function description", type text}, {"Category ", type text}, {"Category _1", type text}, {"Subcategory", type text}, {"Maturity Level", type text}, {"Description", type text}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each ([Subcategory] <> null)),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Filas filtradas",{{"Subcategory", "Id NIST"}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Columnas con nombre cambiado", "SK", 1000, 1, Int64.Type),
+				    #"Added Function Short" = Table.AddColumn(#"Added Index", "Function Short", each Text.BetweenDelimiters([Function], "(", ")"), type text),
+				    #"Added Category Sort" = Table.AddColumn(#"Added Function Short", "Category Short", each Text.BetweenDelimiters([#"Category "], ".", ")"), type text),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Category Sort",{{"SK", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

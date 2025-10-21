@@ -1,0 +1,43 @@
+table Processes
+	lineageTag: 9645c041-70bc-4aa8-a6e1-51ee03be025e
+
+	column PROCESSES
+		dataType: string
+		lineageTag: 33c6d686-ecdd-4e71-8c6e-ee09142984e9
+		summarizeBy: none
+		sourceColumn: PROCESSES
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticality
+		dataType: string
+		lineageTag: b6bc303d-dd9d-4e05-80a7-71a668efac8b
+		summarizeBy: none
+		sourceColumn: Criticality
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c9199d8-4a6d-41c2-b8f5-bf07daf20037
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Processes = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = src_excel_processes,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"PROCESSES", "VERY LOW", "LOW", "MEDIUM", "HIGH", "CRITICAL"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each ([PROCESSES] <> null)),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Filtered Rows", {"PROCESSES"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Columns",{{"Attribute", "Criticality"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

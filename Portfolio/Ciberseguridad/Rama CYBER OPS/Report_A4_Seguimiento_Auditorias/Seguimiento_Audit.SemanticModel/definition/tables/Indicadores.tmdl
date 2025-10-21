@@ -1,0 +1,38 @@
+table Indicadores
+	lineageTag: e082e74b-b4e3-449f-ad2b-179d0c85ba85
+
+	column Indicador
+		dataType: string
+		lineageTag: 6065de43-39d5-48b5-adf5-cdd03ac6f508
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Codigo Indicador'
+		dataType: string
+		lineageTag: 10fe0a42-347a-42e7-af6a-0db99ae0eca6
+		summarizeBy: none
+		sourceColumn: Codigo Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre corto'
+		dataType: string
+		lineageTag: 901410b6-feb1-4778-9d8c-6c3d635f6ca7
+		summarizeBy: none
+		sourceColumn: Nombre corto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicadores-63101702-2793-472f-852c-245e3f4e8d35 = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = Table.Combine({aux_indicadoresRecAuditoria, aux_indicadoresRevTecnicas})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

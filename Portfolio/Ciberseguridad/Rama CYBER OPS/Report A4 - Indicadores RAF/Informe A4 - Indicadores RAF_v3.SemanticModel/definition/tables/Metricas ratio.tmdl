@@ -1,0 +1,75 @@
+/// Es una tabla con el resumen de los indicadores de donde se sacan los valores registrados, solo estar el valor de la métrica para el mes que toque . (no se almacena histórico).
+/// 
+/// 
+table 'Metricas ratio'
+	lineageTag: d2172ab2-8d51-4ac0-9f37-58b02a9a9a07
+
+	column 'Codigo indicador'
+		dataType: string
+		lineageTag: fc8938bb-0d3a-46be-ac71-b9df6d562cca
+		summarizeBy: none
+		sourceColumn: Codigo indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metrica Mes'
+		dataType: string
+		lineageTag: 3794f310-445f-4188-8027-045ee9d4ffb4
+		summarizeBy: none
+		sourceColumn: Metrica Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Metrica'
+		dataType: double
+		lineageTag: 17d3586a-8b10-4045-a4ce-3166218238e1
+		summarizeBy: sum
+		sourceColumn: Valor Metrica
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ratio
+		dataType: double
+		lineageTag: 427dbf1e-9bae-43ee-bc0a-0c85f6e59935
+		summarizeBy: sum
+		sourceColumn: Ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ec571dcb-4927-40de-b844-55fd847ac2ca
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Datos mes' = ```
+			if('Metricas ratio'[Codigo indicador] = "T10",FORMAT([Valor indicadores mes],"Percent"), 
+			    Format([Valor indicadores mes],"#,##0;(#,##0)"))
+			```
+		lineageTag: 411d279f-9c43-481b-8c3d-0099d8c2db0a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Metricas ratio-1aadc0cf-e467-4131-a0dc-8c898039184c' = m
+		mode: import
+		source =
+				let
+				    Origen = src_excel_seguimientoRAF_metricasMes,
+				    #"Texto limpio" = Table.TransformColumns(Origen,{{"Codigo indicador", Text.Clean, type text}})
+				in
+				    #"Texto limpio"
+
+	annotation PBI_ResultType = Table
+

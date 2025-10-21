@@ -1,0 +1,70 @@
+table 'Tareas finalizadas'
+	lineageTag: b171a221-df33-4c2c-862f-ad35d27ab7d1
+
+	column TEMATICA
+		dataType: string
+		lineageTag: 236c6db7-fe8a-47b6-8e6b-caa047802c44
+		summarizeBy: none
+		sourceColumn: TEMATICA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TAREA
+		dataType: string
+		lineageTag: 6914ac40-9aa8-4d29-9335-1a051b35ab9e
+		summarizeBy: none
+		sourceColumn: TAREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO
+		dataType: string
+		lineageTag: 54b460ab-5963-4c00-86b8-6f48c9ce47ee
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FECHA INICIO'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ac977180-d074-43aa-a1db-772dc43957ef
+		summarizeBy: none
+		sourceColumn: FECHA INICIO
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'FECHA FIN'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ea940585-3e2b-4ab4-af9f-f28acc720c8b
+		summarizeBy: none
+		sourceColumn: FECHA FIN
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Tareas finalizadas-dfee08eb-2112-4358-bfce-6b7b67bcb6c1' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = scr_excel_KPI_Auto_Tareas,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"FECHA INICIO", type date}, {"FECHA FIN", type date}, {"TEMATICA", type text}, {"ESTADO", type text}, {"TAREA", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

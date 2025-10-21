@@ -1,0 +1,55 @@
+table 'Datos auxiliares'
+	lineageTag: 4b1d6ebc-1859-4af4-8323-658fcda70bcd
+
+	column 'Codigo indicador'
+		dataType: string
+		lineageTag: e09e6616-31a6-4edd-a5cc-07b25dcdf298
+		summarizeBy: none
+		sourceColumn: Codigo indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: b216647b-84b7-4673-ab46-a844ea72b439
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Espacios
+		dataType: string
+		lineageTag: 34ee5fbc-8dd7-4c1b-9d1e-e54fdd5ce781
+		summarizeBy: none
+		sourceColumn: Espacios
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código indicador auxiliar'
+		dataType: string
+		lineageTag: e3d3e374-ea47-4173-b2ca-37070018fb6a
+		summarizeBy: none
+		sourceColumn: Código indicador auxiliar
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Datos auxiliares-248fe098-af68-4ee4-99b9-17b7e16cfc5b' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_excel_seguimientoRAF_datosAuxiliares,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"Codigo indicador", "Código indicador auxiliar", "Descripción"}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Otras columnas quitadas", "Índice", 1, 1, Int64.Type),
+				    #"Calcular Espacios" = Table.AddColumn(#"Índice agregado", "Espacios", each Text.Repeat(" ",[Índice]), type text),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Calcular Espacios",{"Índice"}),
+				    #"Texto recortado" = Table.TransformColumns(#"Columnas quitadas",{{"Codigo indicador", Text.Trim, type text}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Texto recortado",{{"Descripción", type text}, {"Codigo indicador", type text}, {"Código indicador auxiliar", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

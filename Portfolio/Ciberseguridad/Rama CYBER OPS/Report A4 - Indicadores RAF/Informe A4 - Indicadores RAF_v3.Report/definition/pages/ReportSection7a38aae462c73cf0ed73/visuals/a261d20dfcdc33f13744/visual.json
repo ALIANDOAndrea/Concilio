@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "a261d20dfcdc33f13744",
+  "position": {
+    "x": 30.21922428330523,
+    "y": 66.913996627318724,
+    "z": 0,
+    "height": 652.95109612141653,
+    "width": 1249.7807757166947
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Datos auxiliares"
+                    }
+                  },
+                  "Property": "Codigo indicador"
+                }
+              },
+              "queryRef": "Datos auxiliares.Codigo indicador"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Datos auxiliares"
+                    }
+                  },
+                  "Property": "Código indicador auxiliar"
+                }
+              },
+              "queryRef": "Datos auxiliares.Código indicador auxiliar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Datos auxiliares"
+                    }
+                  },
+                  "Property": "Descripción"
+                }
+              },
+              "queryRef": "Datos auxiliares.Descripción"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

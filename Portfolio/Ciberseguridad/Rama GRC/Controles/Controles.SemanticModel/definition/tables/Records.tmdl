@@ -1,0 +1,50 @@
+table Records
+	lineageTag: b09a8102-6862-4cab-a3db-578cb584562e
+
+	column 'Maturity Value'
+		dataType: double
+		lineageTag: fbde19ec-5645-496c-9f0c-686573e995fd
+		summarizeBy: sum
+		sourceColumn: Maturity Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Standar
+		dataType: string
+		lineageTag: af1c9450-ecca-4954-b15f-826536602309
+		summarizeBy: none
+		sourceColumn: Standar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'promedio NM SoR'
+		dataType: double
+		lineageTag: 15d6504e-2c64-4cd8-aee8-e2a346b87883
+		summarizeBy: sum
+		sourceColumn: promedio NM SoR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Master Key'
+		dataType: string
+		lineageTag: 7fdc1347-273b-45ad-a959-661803f8006b
+		summarizeBy: none
+		sourceColumn: Master Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Records = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = Table.Combine({#"NIST Records", #"NERC Records", #"SOX Records", #"SWIFT Records"})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

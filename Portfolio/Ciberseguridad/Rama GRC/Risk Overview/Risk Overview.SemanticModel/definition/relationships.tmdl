@@ -1,0 +1,91 @@
+relationship 6316b200-ae38-49d0-a39b-1c627ab4c3b4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Iniciativa.'Fecha Inicio'
+	toColumn: LocalDateTable_e97152b7-947c-4d81-a073-c9989875e86a.Date
+
+relationship 9c49d989-9263-4389-b529-429c724801c0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Iniciativa.'Fecha Fin'
+	toColumn: LocalDateTable_e23be4fb-8679-414a-874b-1fa54b3c07b6.Date
+
+relationship 9f0def6c-dfc0-4e1a-86e3-55b2818d7501
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Iniciativa.'Dias realizados'
+	toColumn: LocalDateTable_a26e7b39-8184-4d94-9cf2-16dbcb6ab2e7.Date
+
+relationship 9cd3d26e-c42a-43c4-9bc7-fb036b0efda1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Evolución riesgos'.Fecha
+	toColumn: LocalDateTable_c0f5f71d-ccc3-48ae-9de0-4c1a0959f1d3.Date
+
+relationship e282821b-7689-4e4f-99f3-ed38331206da
+	crossFilteringBehavior: bothDirections
+	fromColumn: Riesgo-Iniciativa.CodIniciativas
+	toColumn: Iniciativa.CodIniciativas
+
+relationship be0c8c7f-b506-490f-8cbf-f3e0cd9013d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.Date
+	toColumn: LocalDateTable_497a3f61-ae4a-42ec-ae3d-2ace15a8c428.Date
+
+relationship db7823c7-ea1e-42d6-8721-e812754a8caa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.'Start of Year'
+	toColumn: LocalDateTable_a3ea3149-42de-4e69-8fd8-b437f232327a.Date
+
+relationship e25c5725-9227-4915-893c-a4551e06adde
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.'End of Year'
+	toColumn: LocalDateTable_5cabd347-d5cd-457d-a9cc-cf7abc16a682.Date
+
+relationship 0671933f-bf45-4c69-a8bc-6501637e7e46
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.'Start of Month'
+	toColumn: LocalDateTable_663be81e-4605-4490-9cab-fba4c60a3b34.Date
+
+relationship 6416e598-1b16-4952-bd98-9db352d16059
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.'End of Month'
+	toColumn: LocalDateTable_2ee01a11-147c-45b6-b7db-71b3182cb910.Date
+
+relationship aae86766-058d-419e-b33d-b274a2d897d1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.'Start of Quarter'
+	toColumn: LocalDateTable_2f7ec86b-19fc-4b50-a9c2-b4ee488dc001.Date
+
+relationship 76f40f68-e723-4dcc-bf07-75cd2c742167
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.'End of Quarter'
+	toColumn: LocalDateTable_aff3a3d8-3119-4b11-bc1b-ddc450b4a779.Date
+
+relationship d5460d63-a7d0-496f-8f00-8a2cb0b5ab69
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.'Start of Week'
+	toColumn: LocalDateTable_d9ef6143-9b5b-4b17-943a-587677ac6ed8.Date
+
+relationship ca13d439-0c07-4f90-b45e-b6e329c5b352
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.'End of Week'
+	toColumn: LocalDateTable_f59cefe6-7b4f-4931-88ad-6b1696e9eaec.Date
+
+relationship 05c90c95-36a3-4ab2-bba4-9a0c74c30067
+	fromColumn: Riesgo-Iniciativa.CodRiesgo
+	toColumn: Riesgo.CodRiesgo
+
+relationship be7d62b1-68a1-48f7-8631-4fbb83ed1afa
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Acciones iniciativas'.CodIniciativas
+	toColumn: Iniciativa.CodIniciativas
+
+relationship ebe7506d-44a8-40a2-82c5-766ab7b83153
+	fromColumn: Iniciativa.CodIniciativas
+	toColumn: 'INICIATIVA-CONTROL ISO'.CodIniciativas
+
+relationship 54cffc36-f758-4687-a5f9-94802d681742
+	fromColumn: Riesgo.PROBABILIDAD
+	toColumn: Probabilidad.'Probabilidad Score'
+
+relationship 7ee65102-dfc5-4e55-ab9e-6612cf98b6e7
+	fromColumn: Riesgo.Impacto
+	toColumn: Impacto.'Impacto Score'
+

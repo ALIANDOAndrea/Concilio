@@ -1,0 +1,35 @@
+table 'Estado control'
+	excludeFromModelRefresh
+	lineageTag: 087709c9-ebcb-4682-ab0a-35831de150e5
+
+	column 'Estado control'
+		dataType: string
+		lineageTag: ca1934c5-8bc7-4177-863f-8c6b118fd01d
+		summarizeBy: none
+		sourceColumn: Estado control
+
+		annotation SummarizationSetBy = Automatic
+
+	column skControlStatus
+		dataType: int64
+		formatString: 0
+		lineageTag: a558a322-8fcc-47d7-8373-51019726ddc6
+		summarizeBy: none
+		sourceColumn: skControlStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Estado control-637a3cbe-3dd0-459c-9e88-c5de42d1c2b9' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlDSUXJLzMnJTMlXitWJVjIE8oNLC1KLEkECsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [skControlStatus = _t, #"Estado control" = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"skControlStatus", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

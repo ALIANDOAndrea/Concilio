@@ -1,0 +1,57 @@
+table dim_TreatmentOptions
+	lineageTag: 5faaaddd-0d68-46cd-910b-2e63233c7e28
+
+	column Score
+		dataType: int64
+		formatString: 0
+		lineageTag: fc9f9195-513a-4981-bc01-01b81bb84ff4
+		summarizeBy: none
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPTIONS
+		dataType: string
+		lineageTag: 72fff0d4-7f13-40d5-8de6-2ae7b30f675c
+		summarizeBy: none
+		sourceColumn: OPTIONS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TITLE OPTIONS'
+		dataType: string
+		lineageTag: 50ca245e-8c95-44b9-b327-9fad4b0d4c0e
+		summarizeBy: none
+		sourceColumn: TITLE OPTIONS
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPCIONES
+		dataType: string
+		lineageTag: 8852d0d8-6383-47a4-bbfd-bca59bb191c5
+		summarizeBy: none
+		sourceColumn: OPCIONES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TITULOS OPCIONES'
+		dataType: string
+		lineageTag: 7b565d9f-0c25-4b55-afca-1bdc7bd6b902
+		summarizeBy: none
+		sourceColumn: TITULOS OPCIONES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_TreatmentOptions = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_treatmentOptions
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

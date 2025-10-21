@@ -1,0 +1,108 @@
+relationship 78f20d93-b913-41ea-8333-fee5ed17efd4
+	fromColumn: 'Risk Matrix'.PROBABILIDAD
+	toColumn: dim_Probability.'Probability Score'
+
+relationship AutoDetected_e8ce29ef-9fc8-4873-a2f3-eaec11ad4893
+	fromColumn: Risk.ID
+	toColumn: dim_Risk.'Id Risk'
+
+relationship 6c809de4-1a92-d03a-d9d1-ca2446e75265
+	fromColumn: 'Risk Matrix'.IMPACTO
+	toColumn: dim_Impact.'Impact Score'
+
+relationship e917ff6e-125b-1f56-0727-2043cbbb2d9a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Glosario.Value4
+	toColumn: dim_Language.'Id Language'
+
+relationship AutoDetected_b47ec052-2b6f-4f0d-a5aa-569452da93db
+	fromColumn: Processes.PROCESSES
+	toColumn: dim_Processes.PROCESSES
+
+relationship e04eedfd-dc9e-61fc-29ef-02d354020ece
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Criticality.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship 5a42bed8-6b65-fa30-54a2-94dbccc490b4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Impact.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship 605ec220-5a08-f0c7-368e-4e1e097a792d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Probability.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship 235c4c0b-d2af-927d-fb4f-18b983464ccb
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Processes.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship 08c746f6-c7f6-1c53-fdc5-972f96d864d6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_StatusOfActions.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship 30994376-4c9d-760a-b36c-a01968dd4c7f
+	fromColumn: fp_treatmentOptions.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship AutoDetected_faa84308-f6a7-4598-8d93-9e5f7cc4f31e
+	fromColumn: 'Risk Matrix'.STATUS
+	toColumn: dim_Status.Status
+
+relationship AutoDetected_f7f8b88a-6815-4851-a1d0-262699ef0589
+	fromColumn: Risk.STATUS
+	toColumn: dim_Status.Status
+
+relationship 36a36300-0478-69ff-90f4-dbcf5536e382
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Status.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship c9bc2384-e267-31cc-0a9a-fc2b381dd272
+	fromColumn: Risk.'STATUS OF ACTIONS'
+	toColumn: dim_StatusOfActions.OPTIONS
+
+relationship f7ab9fce-0d79-a0e8-a50c-19f9a71449b1
+	fromColumn: Risk.'TREATMENT OPTION'
+	toColumn: dim_TreatmentOptions.OPTIONS
+
+relationship f87b89a1-32ef-d505-5090-bdd630c50ac5
+	fromColumn: Processes.Criticality
+	toColumn: dim_Criticality.Level
+
+relationship 6f5346e7-1cdc-6eba-d998-ac833b40e1ca
+	fromColumn: Risk.QUALIF
+	toColumn: dim_Criticality.Level
+
+relationship AutoDetected_45d4b623-6be7-4cea-9c51-7aa46cdd55e0
+	fromColumn: Risk.'Threat Id'
+	toColumn: dim_Threat.'Threat Id'
+
+relationship 4916ba1b-71f2-4935-64a6-9e7e37b5a6f6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'fp_Theart Type'.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship a40ad939-a397-1743-2c6c-78d9f7ef14ae
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Threat.Value4
+	toColumn: dim_Language.SortOrder
+
+relationship 5160a238-549b-500d-281a-66fb3b84e690
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'fp_Risk InfoSystem'.Value4
+	toColumn: dim_Language.SortOrder
+

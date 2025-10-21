@@ -1,0 +1,70 @@
+table 'Evolución riesgos'
+	lineageTag: 022dfd0e-88c4-4478-9425-38ca9e630e9d
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9e71c92-113b-4be9-98fe-da023d9217ee
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variación
+			isDefault
+			relationship: 9cd3d26e-c42a-43c4-9bc7-fb036b0efda1
+			defaultHierarchy: LocalDateTable_c0f5f71d-ccc3-48ae-9de0-4c1a0959f1d3.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Riesgo inicial'
+		dataType: int64
+		formatString: 0
+		lineageTag: c4eb2256-0e5e-445a-a5a7-f34c83b76f33
+		summarizeBy: none
+		sourceColumn: Riesgo inicial
+
+		annotation SummarizationSetBy = User
+
+	column 'Riesgo actual'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fbd6ebe-adf3-4537-bcb6-da04afcd796d
+		summarizeBy: none
+		sourceColumn: Riesgo actual
+
+		annotation SummarizationSetBy = User
+
+	column 'Riesgo aceptable'
+		dataType: double
+		lineageTag: 085caefd-ab53-4038-9bc8-bd759bf8a3e1
+		summarizeBy: none
+		sourceColumn: Riesgo aceptable
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Riesgo objetivo'
+		dataType: double
+		lineageTag: a86ebf43-9a70-40f0-b5d9-90fb1ce82fbb
+		summarizeBy: sum
+		sourceColumn: Riesgo objetivo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Evolución riesgos-6612ce16-7cdf-48c1-ad8e-52bc71998c8e' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_excel_CISO_evolucionRiesgos,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Fecha", type date}, {"Riesgo inicial", Int64.Type}, {"Riesgo actual", Int64.Type}, {"Riesgo aceptable", type number}, {"Riesgo objetivo", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

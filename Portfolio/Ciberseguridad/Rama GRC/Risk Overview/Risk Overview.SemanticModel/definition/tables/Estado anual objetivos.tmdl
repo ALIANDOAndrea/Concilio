@@ -1,0 +1,60 @@
+table 'Estado anual objetivos'
+	lineageTag: 1e89dcbb-0160-4bcc-abb5-e7a4d6312cdf
+
+	measure 'Contar lineas Niveles de riesgo' =
+			COUNTROWS(
+			    'Estado anual objetivos'
+			    )
+		formatString: 0
+		lineageTag: 01b5fc5d-e28f-4d12-9cac-d869dbc0ab95
+
+	column AÑO
+		dataType: int64
+		formatString: 0
+		lineageTag: f529ce29-d83d-4c98-8f23-ff7b326f2ad8
+		summarizeBy: sum
+		sourceColumn: AÑO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO
+		dataType: string
+		lineageTag: b4ea48ab-61b8-4ace-800a-f3a98497c121
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: 8bec70c9-a4db-4d1d-bebf-ed02966b086e
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 31979ab7-493f-4626-a379-dc64126e7896
+		summarizeBy: none
+		sourceColumn: Estado
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+	partition 'Estado anual objetivos-b50f8d76-8dfc-463d-8412-d7af12af08b4' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_excel_cmCISOv2_origenDatosGenerico,
+				    #"Filtro TIPO" = Table.SelectRows(Origen, each [TIPO] = "Objetivos de seguridad"),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Filtro TIPO",{"CLIENTE  ", "Tipologia", "Column7"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Columnas quitadas",{{"Estado", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

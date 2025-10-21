@@ -1,0 +1,67 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup src
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Parametros
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Modelo de datos'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Modelo de datos\Dimensiones'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Modelo de datos\Hechos'
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation PBI_QueryOrder = ["Calendario","Impacto","Probabilidad","Riesgo","Iniciativa","Accion de iniciativa","Tipos riesgo","Tipo avance","Registro tiempo de resolucion","Registro controles de madurez","Registro Iniciativa-Control ISO","Registro Riesgo-Iniciativa","Evolución riesgos","src_excel_CISO","Medidas old","p_rutaDatosExcel","src_excel_CISO_evolucionRiesgos","src_excel_CISO_iniciativa","src_excel_CISO_accionesIniciativa","src_excel_CISO_riesgoIniciativa","src_excel_CISO_riesgos","Template measures","src_excel_CISO_tipoAvance","src_excel_CISO_iniciativaControlISO","src_manual_impacto","src_manual_probabilidad","Medidas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_7e97a340-3f66-434f-a5d2-f7f3252ff879
+ref table 'Registro tiempo de resolucion'
+ref table 'Registro controles de madurez'
+ref table 'Medidas old'
+ref table Riesgo
+ref table 'Evolución riesgos'
+ref table Iniciativa
+ref table LocalDateTable_e97152b7-947c-4d81-a073-c9989875e86a
+ref table LocalDateTable_e23be4fb-8679-414a-874b-1fa54b3c07b6
+ref table 'Accion de iniciativa'
+ref table 'Registro Riesgo-Iniciativa'
+ref table LocalDateTable_c0f5f71d-ccc3-48ae-9de0-4c1a0959f1d3
+ref table Calendario
+ref table LocalDateTable_497a3f61-ae4a-42ec-ae3d-2ace15a8c428
+ref table LocalDateTable_a3ea3149-42de-4e69-8fd8-b437f232327a
+ref table LocalDateTable_5cabd347-d5cd-457d-a9cc-cf7abc16a682
+ref table LocalDateTable_663be81e-4605-4490-9cab-fba4c60a3b34
+ref table LocalDateTable_2ee01a11-147c-45b6-b7db-71b3182cb910
+ref table LocalDateTable_2f7ec86b-19fc-4b50-a9c2-b4ee488dc001
+ref table LocalDateTable_aff3a3d8-3119-4b11-bc1b-ddc450b4a779
+ref table LocalDateTable_d9ef6143-9b5b-4b17-943a-587677ac6ed8
+ref table LocalDateTable_f59cefe6-7b4f-4931-88ad-6b1696e9eaec
+ref table 'Tipos riesgo'
+ref table EjeX
+ref table 'Registro Iniciativa-Control ISO'
+ref table 'Tipo avance'
+ref table 'Template measures'
+ref table Impacto
+ref table Probabilidad
+ref table Medidas
+
+ref cultureInfo es-ES
+

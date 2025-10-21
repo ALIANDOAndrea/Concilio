@@ -1,0 +1,55 @@
+table fp_Glosario
+	lineageTag: 83a97a25-30da-46e9-a268-0f280dd850f5
+
+	column fp_glosario
+		lineageTag: ccc911c6-bc5a-46d9-bb33-af69c26b06e4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parámetro Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Parámetro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Campos'
+		lineageTag: 0f0c8787-bbee-45cb-9c07-10c12b10b09c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parámetro Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Orden'
+		isHidden
+		formatString: 0
+		lineageTag: be2bc48b-9291-4510-b045-95ef89cc7e8d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: 9d1e58f2-d9de-42f3-9e6c-40d28a79cbdc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Glosario = calculated
+		mode: import
+		source =
+				{
+				    ("DES_EN", NAMEOF('dim_Glosario'[DES_EN]), 0, "en"),
+				    ("DES_ES", NAMEOF('dim_Glosario'[DES_ES]), 1, "es")
+				}
+
+	annotation PBI_Id = fb6525f94f76469fa47fb8c47c0d8da1
+

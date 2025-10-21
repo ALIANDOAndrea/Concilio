@@ -1,0 +1,23 @@
+table 'Limite dias escaneo'
+	lineageTag: c4dfa6fe-3f79-4c6b-83d1-b0c91b35dd6b
+
+	column 'Limite dias escaneo'
+		dataType: double
+		lineageTag: 7c2c0ba9-9854-4269-a41c-0b62c0381a43
+		summarizeBy: sum
+		sourceColumn: Limite dias escaneo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Limite dias escaneo-e6c0911e-97f4-4e11-baaf-133ed967b728' = m
+		mode: import
+		source =
+				let
+				    Origen = Int64.From(p_limite_dias_escaneo)
+				in
+				    Origen
+
+	annotation PBI_ResultType = Number
+

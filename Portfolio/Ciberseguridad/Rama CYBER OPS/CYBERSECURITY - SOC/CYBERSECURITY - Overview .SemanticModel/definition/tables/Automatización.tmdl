@@ -1,0 +1,164 @@
+table Automatización
+	lineageTag: 76225d32-9875-4929-a330-e13ee29e8353
+
+	column Departamento
+		dataType: string
+		lineageTag: 008b639c-855a-4e22-9637-05be7d4d503e
+		summarizeBy: none
+		sourceColumn: Departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Plataforma
+		dataType: string
+		lineageTag: 6866def0-89fe-4684-b75c-f6779913358d
+		summarizeBy: none
+		sourceColumn: Plataforma
+
+		annotation SummarizationSetBy = Automatic
+
+	column Titulo
+		dataType: string
+		lineageTag: 68db7d5a-3adb-40a0-9754-f48e331e7da4
+		summarizeBy: none
+		sourceColumn: Titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: f12fd44e-57b6-42b3-be0b-4fe3c4626d28
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha de inicio'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3c511fcb-5114-46f4-b0a6-57e662bfeee1
+		summarizeBy: none
+		sourceColumn: Fecha de inicio
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de finalización'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 85800831-e664-482d-a494-4271f254863c
+		summarizeBy: none
+		sourceColumn: Fecha de finalización
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Column7
+		dataType: string
+		lineageTag: c7091d24-1e78-4098-a6a7-8c58d6bbe958
+		summarizeBy: none
+		sourceColumn: Column7
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column8
+		dataType: string
+		lineageTag: d256d7da-3633-417b-8153-db49a1f252dc
+		summarizeBy: none
+		sourceColumn: Column8
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column9
+		dataType: string
+		lineageTag: c811f6dd-ff7e-4043-b887-b4bcf263b0c1
+		summarizeBy: none
+		sourceColumn: Column9
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column10
+		dataType: string
+		lineageTag: 970114af-b814-4fe5-9a8e-408223969b08
+		summarizeBy: none
+		sourceColumn: Column10
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column11
+		dataType: string
+		lineageTag: 12df6f9f-9445-46f4-9199-672215464bd3
+		summarizeBy: none
+		sourceColumn: Column11
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column12
+		dataType: string
+		lineageTag: 505609d9-3ec0-4aad-8c7c-18d17a68955d
+		summarizeBy: none
+		sourceColumn: Column12
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column13
+		dataType: string
+		lineageTag: 1192916a-f083-41f7-915f-3253e69ae787
+		summarizeBy: none
+		sourceColumn: Column13
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column14
+		dataType: string
+		lineageTag: b757e06e-50ae-437c-b820-362ace7935d4
+		summarizeBy: none
+		sourceColumn: Column14
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column15
+		dataType: string
+		lineageTag: 116ab3e0-a0b4-416a-87b1-04e184d58c69
+		summarizeBy: none
+		sourceColumn: Column15
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column16
+		dataType: string
+		lineageTag: c122d2a8-1661-426e-8e4e-66dcfe126942
+		summarizeBy: none
+		sourceColumn: Column16
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column17
+		dataType: string
+		lineageTag: 650524c2-ca32-4eb3-94d3-df9313c1c392
+		summarizeBy: none
+		sourceColumn: Column17
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Automatización-97170391-bd65-441d-9498-5cc456195c64 = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = scr_excel_KPI_Auto_loc,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado3" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Fecha de inicio", type date}, {"Fecha de finalización", type date}, {"Departamento", type text}, {"Plataforma", type text}, {"Titulo", type text}, {"Estado", type text}}),
+				    #"Errores reemplazados1" = Table.ReplaceErrorValues(#"Tipo cambiado3", {{"Fecha de inicio", null}, {"Fecha de finalización", null}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Errores reemplazados1",{{"Fecha de finalización", "Fecha de finalización"}, {"Fecha de inicio", "Fecha de inicio"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Table
+

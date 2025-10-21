@@ -1,0 +1,56 @@
+table 'Config - Color Settings'
+	lineageTag: d36fa343-6c7f-48a4-893b-50424558a5c7
+
+	column Function
+		dataType: string
+		lineageTag: 13e4a288-57ad-4ecc-b25c-ce3602676a3b
+		summarizeBy: none
+		sourceColumn: Function
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 0abba52a-4b24-4464-84f1-845b7a88d2ff
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Process
+		dataType: string
+		lineageTag: 9f13a593-4719-4474-b092-c49950bb1981
+		summarizeBy: none
+		sourceColumn: Sub-Process
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: 111ece5a-1582-46aa-84eb-83613d2f4e71
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: d2bada10-4b6e-473d-a775-93e32a92e35f
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Config - Color Settings' = m
+		mode: import
+		queryGroup: Dim
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hVPBjpswEP2V0e4llZbKhiSEIwGz4tANgihStdqDSyYJKpjINivl72tMQsmmUoEDDM9v3ryZeX9/enp5ek6CxA1i83Z9Pl6G+MJb08h/jEdxxFjyGE/CtT+n9/GcFdnmLYZZXnyzGM+ny54zaptzp1HC5oyS66oV6p4Onld+zMIvfGnM3rZp8hNmaWwJ6WJJVu6AiNLMIcR1Ft8pN585Ki2rUkMqTCKBGsKyRKWAiz1kstVo/kWy0lXJayguSmOj4CDbBl5RGFU1pFtg4rOSrWhQaKsgZlsWbWEWM5ufBT71+vyG8Ch5A9GJiyOqUY7nrMx7jDZbKNqG122njBRdfVb6ArodU7cStpILxcveD8ixbOVejf7SJKRJNC117iynDfgXwL8BsnwzCM9yKzwk7jrweuGni7IODO6MZxf2bCbx05QOfb+MM5VCaA/GNdybaMVrdW1ztNmx3LQ5suSErMmCTFyJDUvdnq2LtwRLqz6ruYCDKT0VZdWTmrrV2YwD2j6lwvxr7IAAFCcuK3EcCzbNJksyLdgfOK8l1RcosOwkgj7hQyftLJP+mjKs7j2ds9B32RQQ3AP8pL8nAEqc+R2AeCScpqDUcf8H8G6A197XN5i97ob9SaJB73WUzfRcLR7GOuaajzSuQ+0a7LsSIdSal7+h6OSBl4O3u67ux/xXVZsdQDWpOVjEwVSQd684Sb64Rud/Fd/6n5BxdX9wwY8IqZ2ZPpVNX+CZm9VHU4FZhRr7rfn4+AM=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Function = _t, Color = _t, #"Sub-Process" = _t, Domain = _t, Category = _t])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

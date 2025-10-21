@@ -1,0 +1,127 @@
+table 'Medidas old'
+	excludeFromModelRefresh
+	lineageTag: f48bf77a-eb04-486f-ba70-1ecbcad319b7
+
+	measure 'Numero Intrusión' = CALCULATE(COUNTROWS(Cumplimiento),Cumplimiento[TIPO] = "Intrusión")
+		formatString: 0
+		lineageTag: d5f15276-8f9a-4060-9283-1d12733a604e
+
+	measure 'Contar Tipologia' = COUNT(Cumplimiento[Tipologia])
+		formatString: 0
+		lineageTag: 35bd6791-6f04-474a-97f7-86c160594279
+
+	measure 'Color_Fondo tabla riesgos' = ```
+			
+			SWITCH (
+			    TRUE (),
+			    SELECTEDVALUE ( Riesgo[Criticidad] ) = "CRÍTICO", "#FF8F00",
+			    SELECTEDVALUE ( Riesgo[Criticidad] ) = "ALTO", "#F16913",
+			    SELECTEDVALUE ( Riesgo[Criticidad] ) = "MEDIO", "#F4CD5A",
+			    SELECTEDVALUE ( Riesgo[Criticidad] ) = "BAJO", "#238B45"
+			)
+			
+			```
+		lineageTag: 4568daeb-d1dd-4658-8e93-0df24ea877f4
+
+	measure 'Numero contenido abusivo' = CALCULATE(COUNTROWS(Cumplimiento),Cumplimiento[TIPO] = "Contenido abusivo")
+		formatString: 0
+		lineageTag: cacd4c7b-0a50-42c1-8cfc-54ba7ae3ce87
+
+	measure 'Numero Obtención de la información' = CALCULATE(COUNTROWS(Cumplimiento),Cumplimiento[TIPO] = "Obtención de la información")
+		formatString: 0
+		lineageTag: 68f897d3-8247-4448-8d66-4f7c5330c97a
+
+	measure 'Total evolucion riesgos' = countrows('Evolución riesgos')
+		formatString: 0
+		lineageTag: 03b2b2df-d466-4626-a7d7-39fe0b3dd060
+
+	measure 'Color_Fondo Gant' = ```
+			
+			var _nivel=SELECTEDVALUE ( Iniciativa[Nivel de Riesgo] )
+			Return
+			SWITCH (
+			    _nivel,
+			    "CRÍTICO", "#F0A787",
+			    "ALTO", "#F5C4AF",
+			    "MEDIO", "#DDF4DF",
+			    "BAJO", "#93CCB0"
+			    
+			)
+			
+			```
+		lineageTag: 62f03e11-c005-47c7-9114-12e3a22e99d0
+
+	measure 'Concatenacion Iniciativa y codigo' = CONCATENATEX(Iniciativa, [CodIniciativas] &" . "& [Iniciativas])
+		lineageTag: a7d6f7ea-bff6-4208-84c2-68776f0813b1
+
+	measure 'Riesgo aceptable' = SUM('Evolución riesgos'[Riesgo aceptable])
+		lineageTag: a24206a8-2b8e-4d3b-8bae-df31b93e8118
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Título iniciativa' = SELECTEDVALUE ( Iniciativa[CodIniciativas] ) & " " & SELECTEDVALUE ( Iniciativa[Iniciativas] )
+		lineageTag: f0d6dffd-ab28-4aa6-aad3-b236deacca99
+
+	measure 'Columna añadida' = SUM('EVOLUCIÓN RIESGOS'[RIESGO ACTUAL])
+		formatString: 0
+		lineageTag: 8a06d1fa-200a-4873-a6d9-be2f919a2fc3
+
+	measure iniciativas = COUNT('Accion de iniciativa'[CodAccion])
+		formatString: 0
+		lineageTag: 07d9c48f-7da2-4c23-af4a-723095a0a4ed
+
+	measure 'Ancho de columna' = REPT("|", 100)
+		lineageTag: 1fcdbbe7-6515-45d8-815f-f20f0d3ef751
+
+	measure 'Titulo gráfica riesgos por eje' = CONCATENATEX(EjeX,"RISKS BY "& EjeX[EjeX], " " )
+		lineageTag: 6c24c494-b9b9-4b88-b9ab-1f4aebae7c3a
+
+	measure Medida = ```
+			Medida = 
+			```
+		lineageTag: e3e108be-f28d-4da5-9e18-949b1484015c
+
+	measure 'Color grafica progreso'
+		lineageTag: e86e4c57-f689-4318-b79f-6dcfc4004613
+
+	measure 'fecha iniciativas' =
+			CONCATENATEX(Iniciativa,"START DATE:  "& Iniciativa[Fecha Inicio], " " ) & CONCATENATEX(Iniciativa,"
+			END DATE:  "& Iniciativa[Fecha Fin], " " )
+		lineageTag: bad6206f-b70b-41e4-89a7-5ce756211b52
+
+	measure 'Color_Fuente tabla criticidad' = ```
+			
+			var _cambio=SELECTEDVALUE ( Riesgo[Criticidad] )
+			Return
+			SWITCH (
+			    _cambio,
+			    "CRÍTICO", "#FFFFFF",
+			    "ALTO", "#FFFFFF",
+			    "MEDIO", "#000000",
+			    "BAJO", "#FFFFFF"
+			    
+			)
+			
+			```
+		lineageTag: c0b0839c-6513-4e32-b2d7-41627488def6
+
+	measure 'Recuento CodRiesgo' = COUNT('Registro Riesgo-Iniciativa'[CodRiesgo])+"0"
+		formatString: 0
+		lineageTag: 835fc062-0461-4e7c-b11b-5304772b54eb
+
+	partition 'Medidas old-76982113-f669-439c-802d-169ad6015234' = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

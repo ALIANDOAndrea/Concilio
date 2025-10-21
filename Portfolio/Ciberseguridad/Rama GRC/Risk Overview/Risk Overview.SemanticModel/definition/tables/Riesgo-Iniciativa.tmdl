@@ -1,0 +1,33 @@
+table Riesgo-Iniciativa
+	lineageTag: 93c8254a-50ba-4c9d-8eb9-d8f51bb2b18d
+
+	column CodIniciativas
+		dataType: string
+		lineageTag: d3ebfe25-1ec2-4d7e-81b2-e909e94d6945
+		summarizeBy: none
+		sourceColumn: CodIniciativas
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodRiesgo
+		dataType: string
+		lineageTag: b83af9ec-f297-4a67-a2ba-7531c1da62ab
+		summarizeBy: none
+		sourceColumn: CodRiesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Riesgo-Iniciativa-f6d2156e-b4cb-4f24-9ab7-0ff36a87996e = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_excel_CISO_riesgoIniciativa,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Encabezados promovidos",{"CodIniciativas", "CodRiesgo"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"CodIniciativas", type text}, {"CodRiesgo", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

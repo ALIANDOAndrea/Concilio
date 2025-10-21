@@ -1,0 +1,356 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "7b75751ece608009b99d",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 350,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Impact"
+                    }
+                  },
+                  "Property": "Impact Score"
+                }
+              },
+              "queryRef": "dim_Impact.Impact Score",
+              "nativeQueryRef": "ImpactScore",
+              "displayName": "ImpactScore"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Probability"
+                    }
+                  },
+                  "Property": "Probability Score"
+                }
+              },
+              "queryRef": "dim_Probability.Probability Score",
+              "nativeQueryRef": "ProbabilityScore",
+              "displayName": "ProbabilityScore"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Quantity Risks"
+                }
+              },
+              "queryRef": "_Measures.Amount Risks",
+              "nativeQueryRef": "QuantityRisk",
+              "displayName": "QuantityRisk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Risk Concatetanation"
+                }
+              },
+              "queryRef": "_Measures.Risk Concatetanation",
+              "nativeQueryRef": "RiskConcatenation",
+              "displayName": "RiskConcatenation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average Risk Score"
+                }
+              },
+              "queryRef": "_Measures.Average Risk Score",
+              "nativeQueryRef": "AvgRiskScore",
+              "displayName": "AvgRiskScore"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures Format"
+                    }
+                  },
+                  "Property": "CategoryDinamicImpact"
+                }
+              },
+              "queryRef": "_Measures Format.Category_Dinamic_Impact",
+              "nativeQueryRef": "CategoryDinamicProbability",
+              "displayName": "CategoryDinamicProbability"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures Format"
+                    }
+                  },
+                  "Property": "CategoryDinamicProbability"
+                }
+              },
+              "queryRef": "_Measures Format.CategoryDinamicProbability",
+              "nativeQueryRef": "CategoryDinamicImpact",
+              "displayName": "CategoryDinamicImpact"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_Impact"
+                  }
+                },
+                "Property": "Impact Score"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "display": [
+        {
+          "properties": {}
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\r\n  \"title\": {\r\n    \"text\": \"\",\r\n    \"color\": \"#666660\"\r\n  },\r\n  \"width\": 475,\r\n  \"height\": 255,\r\n  \"data\": [\r\n    {\r\n      \"name\": \"dataset\"\r\n    },\r\n    {\r\n      \"name\": \"axisLabels\",\r\n      \"source\": \"dataset\",\r\n      \"transform\": [\r\n        {\r\n          \"type\": \"aggregate\",\r\n          \"fields\":[\r\n        \"CategoryDinamicImpact\",\r\n        \"CategoryDinamicProbability\"\r\n      ],\r\n      \"ops\":[\r\n        \"max\", \"max\"\r\n      ],\r\n      \"as\":[\r\n        \"title01\", \"title02\"\r\n      ]\r\n    }\r\n      ]\r\n    }\r\n  ],\r\n\r\n  \"scales\": [\r\n    {\r\n      \"name\": \"xscale\",\r\n      \"type\": \"band\",\r\n      \"domain\": {\"data\": \"dataset\", \"field\": \"ImpactScore\"},\r\n      \"range\": \"width\",\r\n      \"padding\": 0\r\n    },\r\n    {\r\n      \"name\": \"yscale\",\r\n      \"type\": \"band\",\r\n      \"domain\": {\"data\": \"dataset\", \"field\": \"ProbabilityScore\"},\r\n      \"range\": \"height\",\r\n      \"reverse\": false,\r\n      \"padding\": 0\r\n    },\r\n    {\r\n      \"name\": \"sizeScale\",\r\n      \"type\": \"linear\",\r\n      \"domain\": {\"data\": \"dataset\", \"field\": \"QuantityRisk\"},\r\n      \"range\": [0, 4500]\r\n    },\r\n    {\r\n      \"name\": \"colorScale\",\r\n      \"type\": \"linear\",\r\n      \"domain\": {\"data\": \"dataset\", \"field\": \"AvgRiskScore\"},\r\n      \"range\": [\"#41ab5d\", \"#ffecb3\", \"#ff7c80\"]\r\n    }\r\n  ],\r\n  \"axes\": [\r\n    {\r\n      \"scale\": \"xscale\",\r\n      \"orient\": \"bottom\",\r\n      //\"title\": \"PROBABILITY\",\r\n      \"titleColor\": \"#666660\",\r\n      \"labelAngle\": 0\r\n    },\r\n    {\r\n      \"scale\": \"yscale\",\r\n      \"orient\": \"left\",\r\n      //\"title\": \"IMPACT\",\r\n      \"titleColor\": \"#666660\",\r\n      \"labelAngle\": 0\r\n    }\r\n  ],\r\n  \"marks\": [\r\n    {\r\n      \"type\": \"rect\",\r\n      \"from\": {\"data\": \"dataset\"},\r\n      \"encode\": {\r\n        \"enter\": {\r\n          \"x\": {\"scale\": \"xscale\", \"field\": \"ImpactScore\"},\r\n          \"y\": {\"scale\": \"yscale\", \"field\": \"ProbabilityScore\"},\r\n          \"width\": {\"scale\": \"xscale\", \"band\": 1},\r\n          \"height\": {\"scale\": \"yscale\", \"band\": 1},\r\n          \"fill\": {\"scale\": \"colorScale\", \"field\": \"AvgRiskScore\"}\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"type\": \"symbol\",\r\n      \"from\": {\"data\": \"dataset\"},\r\n      \"encode\": {\r\n        \"enter\": {\r\n          \"tooltip\": {\r\n            \"signal\": \"{''Quantity Risks'': datum[''QuantityRisk'']}\"\r\n          },\r\n          \"x\": {\"scale\": \"xscale\", \"field\": \"ImpactScore\", \"band\": 0.5},\r\n          \"y\": {\"scale\": \"yscale\", \"field\": \"ProbabilityScore\", \"band\": 0.5},\r\n          \"size\": {\"scale\": \"sizeScale\", \"field\": \"QuantityRisk\"},\r\n          \"fill\": {\"value\": \"#D49A4C\"},\r\n          \"opacity\": {\"value\": 1}\r\n        },\r\n        \"update\": {\r\n          \"opacity\": {\"signal\": \"datum[''QuantityRisk''] == null ? 0 : 1\"}\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"type\": \"text\",\r\n      \"from\": {\"data\": \"dataset\"},\r\n      \"encode\": {\r\n        \"enter\": {\r\n          \"x\": {\"scale\": \"xscale\", \"field\": \"ImpactScore\", \"band\": 0.5},\r\n          \"y\": {\"scale\": \"yscale\", \"field\": \"ProbabilityScore\", \"band\": 0.5},\r\n          \"text\": {\"field\": \"RiskConcatenation\"},\r\n          \"fill\": {\"value\": \"white\"},\r\n          \"fontSize\": {\"value\": 10},\r\n          \"align\": {\"value\": \"center\"},\r\n          \"baseline\": {\"value\": \"middle\"}\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"name\": \"titX\",\r\n      \"type\": \"text\",\r\n       \"from\": {\"data\": \"axisLabels\"},\r\n      \"encode\": {\r\n        \"update\": {\r\n           \"text\": {\"signal\":  \"datum[''title02'']\"},\r\n          \"lineBreak\":{\"value\": \" \"},\r\n          \"fontSize\": {\"value\": 12},\r\n          \"x\": {\"value\": 280},\r\n          \"y\" : {\"value\": 280},\r\n          \"align\": {\"value\": \"right\"},\r\n          \"baseline\": {\"value\": \"middle\"}\r\n        }\r\n      }\r\n    }\r\n    ,\r\n    {\r\n      \"name\": \"titY\",\r\n      \"type\": \"text\",\r\n       \"from\": {\"data\": \"axisLabels\"},\r\n      \"encode\": {\r\n        \"update\": {\r\n           \"text\": {\"signal\":  \"datum[''title01'']\"},\r\n          \"lineBreak\":{\"value\": \" \"},\r\n          \"fontSize\": {\"value\": 12},\r\n          \"x\": {\"value\": -25},\r\n          \"y\" : {\"value\": 110},\r\n          \"align\": {\"value\": \"right\"},\r\n          \"baseline\": {\"value\": \"middle\"},\r\n          \"angle\": {\"value\": -90}\r\n        }\r\n      }\r\n    }\r\n  ]\r\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.2'"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "340D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "590D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'229f197aae8ebbde6147'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "052b0f8991b1c3d80354",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterf09dd97dfce19acff4dc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Risk Matrix"
+              }
+            },
+            "Property": "STATUS"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "r",
+              "Entity": "Risk Matrix",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "r"
+                          }
+                        },
+                        "Property": "STATUS"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'RESIDUAL'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

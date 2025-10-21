@@ -1,0 +1,63 @@
+table 'Dim SWIFT'
+	lineageTag: 0bdcc35f-0f7d-4736-87a1-40cbf757b92c
+
+	column 'CSCF Control Objective (2024)'
+		dataType: string
+		lineageTag: 2419dff7-85a0-4b49-a094-daf489653983
+		summarizeBy: none
+		sourceColumn: CSCF Control Objective (2024)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CSCF Control Objective (2024) desc'
+		dataType: string
+		lineageTag: d3d70760-c9ff-4abf-96a5-8c213a778a21
+		summarizeBy: none
+		sourceColumn: CSCF Control Objective (2024) desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id SWIFT'
+		dataType: string
+		lineageTag: 0234b515-3f7b-481b-9082-c0c372d3379d
+		summarizeBy: none
+		sourceColumn: Id SWIFT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CSCF Control Objective (2024) desc Short'
+		dataType: string
+		lineageTag: d4afa6fc-52b1-453a-9a07-d24b2f1a2c73
+		summarizeBy: none
+		sourceColumn: CSCF Control Objective (2024) desc Short
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CSCF Control Objective (2024) Short' = LEFT([CSCF Control Objective (2024)], 10)& "..."
+		lineageTag: 7394bb7f-5e39-40e0-967a-4379da168f99
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim SWIFT' = m
+		mode: import
+		queryGroup: Dim
+		source =
+				let
+				    Origen = aux_SWIFTRecords,
+				    #"Removed Other Columns" = Table.SelectColumns(Origen,{"CSCF Control Objective (2024)", "CSCF Control Objective (2024) desc"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Id SWIFT", 3000, 1, Int64.Type),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Index",{{"Id SWIFT", type text}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type", "CSCF Control Objective (2024) desc", "CSCF Control Objective (2024) desc - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "CSCF Control Objective (2024) desc - Copy", Splitter.SplitTextByEachDelimiter({"#(lf)"}, QuoteStyle.Csv, false), {"CSCF Control Objective (2024) desc - Copy.1", "CSCF Control Objective (2024) desc - Copy.2"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Split Column by Delimiter",{{"CSCF Control Objective (2024) desc - Copy.1", "CSCF Control Objective (2024) desc Short"}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns",{"CSCF Control Objective (2024)", "CSCF Control Objective (2024) desc", "Id SWIFT", "CSCF Control Objective (2024) desc Short"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Removed Other Columns1",{{"CSCF Control Objective (2024)", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,53 @@
+table fact_Activities
+	lineageTag: dd756836-b994-46c1-8750-bb44da7b86d8
+
+	column Phase
+		dataType: string
+		lineageTag: 975c1dc5-501f-4745-a7dc-7f4755dd9fcc
+		summarizeBy: none
+		sourceColumn: Phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column Activities
+		dataType: string
+		lineageTag: 7c22e6c2-ae32-4fcd-badd-5369013dc39e
+		summarizeBy: none
+		sourceColumn: Activities
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regulations
+		dataType: string
+		lineageTag: 39480c91-ddf9-4cce-850c-a54824d90cf1
+		summarizeBy: none
+		sourceColumn: Regulations
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 3f8ca3e4-7aa9-48f8-9c78-387283d24d7a
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_Activities = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = src_excel_activities,
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(Source, {"Phase", "Activities"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Columns",{{"Attribute", "Regulations"}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Renamed Columns",{{"Phase", type text}, {"Value", type number}, {"Activities", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

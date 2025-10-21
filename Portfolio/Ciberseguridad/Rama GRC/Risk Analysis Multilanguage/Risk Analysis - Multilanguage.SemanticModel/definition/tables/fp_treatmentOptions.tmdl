@@ -1,0 +1,58 @@
+table fp_treatmentOptions
+	lineageTag: 4994b58f-85d4-47d7-9fa2-23629e926456
+
+	column fp_treatmentOptions
+		lineageTag: 77d51f58-e32c-4e7c-b5ee-b1073ef04e32
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_treatmentOptions Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_treatmentOptions Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_treatmentOptions Campos'
+		lineageTag: 1d7ca38a-2754-43da-a4c4-636a2f6ca847
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_treatmentOptions Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_treatmentOptions Orden'
+		isHidden
+		formatString: 0
+		lineageTag: ca43f947-4a25-4c9f-b9ff-751aacbd7cf1
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: 044ea49f-94c0-45f9-b90a-ef49ea607237
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_treatmentOptions = calculated
+		mode: import
+		source =
+				{
+				    ("OPCIONES", NAMEOF('dim_TreatmentOptions'[OPCIONES]), 0,1),
+				    ("OPTIONS", NAMEOF('dim_TreatmentOptions'[OPTIONS]), 1,2),
+				    ("TITLE OPTIONS", NAMEOF('dim_TreatmentOptions'[TITLE OPTIONS]), 2,2),
+				    ("TITULOS OPCIONES", NAMEOF('dim_TreatmentOptions'[TITULOS OPCIONES]), 3,1)
+				}
+
+	annotation PBI_Id = c148f787f5164b1faa0822e9e981f690
+

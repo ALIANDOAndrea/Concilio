@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "9b8d65a608088447e370",
+  "displayName": "Tooltip",
+  "displayOption": "ActualSize",
+  "height": 170,
+  "width": 320,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter572dc04d996ab8144d91",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "facts_CIS_Records"
+              }
+            },
+            "Property": "Finding"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter33f084bf160ad0b9a6da",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "facts_Initiatives_Records"
+              }
+            },
+            "Property": "% IMPLEMENTATION"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter7b960543ab2b4bdc6650",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "facts_Initiatives_Records"
+              }
+            },
+            "Property": "PRIORITY COMPANY"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "db3ce94f6ab8082b5e1e",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "Param_Filter572dc04d996ab8144d91",
+        "boundFilter": "Filter572dc04d996ab8144d91",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "facts_CIS_Records"
+              }
+            },
+            "Property": "Finding"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter33f084bf160ad0b9a6da",
+        "boundFilter": "Filter33f084bf160ad0b9a6da",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "facts_Initiatives_Records"
+              }
+            },
+            "Property": "% IMPLEMENTATION"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter7b960543ab2b4bdc6650",
+        "boundFilter": "Filter7b960543ab2b4bdc6650",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "facts_Initiatives_Records"
+              }
+            },
+            "Property": "PRIORITY COMPANY"
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

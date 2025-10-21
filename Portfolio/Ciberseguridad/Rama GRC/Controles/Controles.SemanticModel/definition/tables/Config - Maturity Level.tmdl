@@ -1,0 +1,34 @@
+table 'Config - Maturity Level'
+	lineageTag: b11d2142-525c-48d2-9607-7f41dec004e8
+
+	column 'Maturity Level'
+		dataType: string
+		lineageTag: ade83871-8a94-4499-ac76-308af11d0b88
+		summarizeBy: none
+		sourceColumn: Maturity Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: eee8ac1f-d426-47fb-b1b5-6d6301f750e7
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Config - Maturity Level' = m
+		mode: import
+		queryGroup: Dim
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8jFU0lEyVIrVATKNgEwjCNMYyDSGME2ATBMI0xTINFWKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Maturity Level" = _t, Value = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Value", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,37 @@
+table dim_Initiative
+	lineageTag: 1f00adc6-0880-4161-a22d-4b51374d5c8d
+
+	column 'Initiative Id'
+		dataType: string
+		lineageTag: c2882d7f-7b81-4bc5-aa24-d4917a373664
+		summarizeBy: none
+		sourceColumn: Initiative Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: c7d8d1e9-ce24-4f04-832e-51b32cf668bc
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Initiative = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_iniciativa,
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"INITIATIVE", "Initiative Id"}, {"INITIATIVE DESCRIPTION", "Description"}}),
+				    #"Filas en blanco eliminadas" = Table.SelectRows(#"Renamed Columns", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas en blanco eliminadas",{{"Description", type text}, {"Initiative Id", type text}}),
+				    #"Texto limpio" = Table.TransformColumns(#"Tipo cambiado",{{"Initiative Id", Text.Clean, type text}, {"Description", Text.Clean, type text}}),
+				    #"Texto recortado" = Table.TransformColumns(#"Texto limpio",{{"Initiative Id", Text.Trim, type text}, {"Description", Text.Trim, type text}})
+				in
+				    #"Texto recortado"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegación
+

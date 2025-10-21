@@ -1,0 +1,164 @@
+table viz_Initiatives_Gant
+	lineageTag: b7a0879d-80cc-49c0-bb30-4917bbec16ca
+
+	column task
+		dataType: string
+		lineageTag: 91045f48-b616-444e-bc70-df31bf04d80d
+		summarizeBy: none
+		sourceColumn: task
+
+		annotation SummarizationSetBy = Automatic
+
+	column completion
+		dataType: double
+		lineageTag: 894af1f4-741c-42bd-9932-22093a7ff12c
+		summarizeBy: sum
+		sourceColumn: completion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column priority
+		dataType: double
+		lineageTag: 79badaa4-a205-4441-9429-a274ca897a76
+		summarizeBy: sum
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 63a04929-7bd0-4fbb-83f0-3dfe09c25eac
+		summarizeBy: none
+		sourceColumn: end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e2ea3a3e-8839-4080-8952-28ea492e91f0
+		summarizeBy: none
+		sourceColumn: start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID_Report
+		dataType: string
+		lineageTag: 79638c0b-2534-438e-89fe-4f2d94bcc4d3
+		summarizeBy: none
+		sourceColumn: ID_Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column milestone
+		dataType: string
+		lineageTag: 01bf8080-4d99-4eaa-b488-692bee6cb8df
+		summarizeBy: none
+		sourceColumn: milestone
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependencies
+		dataType: string
+		lineageTag: fc83cfe3-fb01-4be8-8e6d-4341a8d76184
+		summarizeBy: none
+		sourceColumn: dependencies
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1852466e-ee65-4be7-abe0-7bae8918df29
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column prio
+		dataType: string
+		lineageTag: 925cfdcd-5719-46f3-a73d-0fb1903a1805
+		summarizeBy: none
+		sourceColumn: prio
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderAux
+		dataType: int64
+		formatString: 0
+		lineageTag: eeeca151-0d04-403a-a95d-40441e7f2daf
+		summarizeBy: sum
+		sourceColumn: OrderAux
+
+		annotation SummarizationSetBy = Automatic
+
+	column InitiativePhase
+		dataType: string
+		lineageTag: 32bf82fb-c480-4a8e-81f9-bbf0f7550832
+		summarizeBy: none
+		sourceColumn: InitiativePhase
+		sortByColumn: OrderAux
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initiative
+		dataType: string
+		lineageTag: 176c02f6-5ae1-41ca-835d-05f6c4fb1c90
+		summarizeBy: none
+		sourceColumn: Initiative
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase
+		dataType: string
+		lineageTag: 09a3c7ca-29f6-4cf0-90d3-87e41d66ad84
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Initiatives_Gant = m
+		mode: import
+		queryGroup: 'Data Model\Viz'
+		source =
+				let
+				    Source = aux_Initiatives_Records_total,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Initiatives Type", "Finding ID", "Finding", "SOURCE", "NUMBER OF TASKS", "PARTICIPANTS", "STATUS", "Order Initiatives Catgeory", "Order"}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Removed Columns", {{"% IMPLEMENTATION", null}}),
+				    #"calcular start" = Table.AddColumn(#"Replaced Errors", "start", each if [RESCHEDULE START] <> null then [RESCHEDULE START] else [PLANNED START], type date),
+				    #"calcular end" = Table.AddColumn(#"calcular start", "end", each if [RESCHEDULE END] <> null then [RESCHEDULE END] else [PLANNED END], type date),
+				    #"calcular task" = Table.AddColumn(#"calcular end", "task", each [Initiatives Category] & " " & [Initiatives Category Description]),
+				    #"calcular priority" = Table.AddColumn(#"calcular task", "priority.1", each if [PRIORITY] is null then [PRIORITY IVI] else [PRIORITY], type text),
+				    #"Added Custom" = Table.AddColumn(#"calcular priority", "priority.2", each if [priority.1] = "Critical" then 1 else if [priority.1] = "Moderate" then 3 else if [priority.1] = "High" then 2 else if [priority.1] = "Low" then 4 else null, type number),
+				    #"Grouped Rows" = Table.Group(#"Added Custom", {"Initiatives Category", "Society"}, {{"task", each List.Max([task]), type text}, {"completion", each List.Average([#"% IMPLEMENTATION"]), type nullable number}, {"priority", each List.Min([priority.2]), type number}, {"end", each List.Max([end]), type date}, {"start", each List.Min([start]), type date}, {"ID_Report", each List.Max([ID_Report]), type text}}),
+				    #"calcular milestone" = Table.AddColumn(#"Grouped Rows", "milestone", each "", type text),
+				    #"calcular dependecies" = Table.AddColumn(#"calcular milestone", "dependencies", each "", type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"calcular dependecies",{{"Society", "phase"}, {"Initiatives Category", "Initiative"}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Renamed Columns", "Initiative", "Initiative - Copy"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Duplicated Column","Initiative #","",Replacer.ReplaceText,{"Initiative - Copy"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Initiative - Copy", Int64.Type}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{{"Initiative - Copy", "id"}}),
+				    #"Rounded Off" = Table.TransformColumns(#"Renamed Columns1",{{"completion", each Number.Round(_*100, 2), type number}}),
+				    #"Added Custom1" = Table.AddColumn(#"Rounded Off", "prio", each if [priority] = 1 then "Critical"
+				else if [priority] = 2 then "High" else if [priority] = 3 then "Moderate" else "Low", type text),
+				    #"Sorted Rows" = Table.Sort(#"Added Custom1",{{"phase", Order.Ascending},{"priority", Order.Ascending}, {"start", Order.Ascending}, {"completion", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "OrderAux", 0, 1, Int64.Type),
+				    #"Added Custom2" = Table.AddColumn(#"Added Index", "InitiativePhase", each [Initiative]&"-"&[phase])
+				in
+				    #"Added Custom2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

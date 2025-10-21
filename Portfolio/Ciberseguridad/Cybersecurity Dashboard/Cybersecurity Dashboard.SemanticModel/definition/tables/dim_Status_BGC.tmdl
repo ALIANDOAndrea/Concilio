@@ -1,0 +1,34 @@
+table dim_Status_BGC
+	lineageTag: 5e03e185-e055-467a-9bc4-3e44d4d6860a
+
+	column Status
+		dataType: string
+		lineageTag: 48279eb4-bcde-4e3c-9e95-d51173853770
+		summarizeBy: none
+		sourceColumn: Status
+		sortByColumn: Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: string
+		lineageTag: a7611820-04ca-48aa-b764-c9ab61b92973
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Status_BGC = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcs7PLchJLUlV0lEyVorViVYKSCwqyUzMAfKNwHzHpOLUvBIg11ApNhYA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Status = _t, Order = _t])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

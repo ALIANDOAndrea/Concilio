@@ -1,0 +1,57 @@
+table fp_Criticality
+	lineageTag: 0f78229f-ddce-4b9a-af61-069e4e59c1de
+
+	column fp_Criticality
+		lineageTag: ac394ff3-1e1c-4663-bdda-d196ad751648
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Criticality Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Criticality campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Criticality campos'
+		lineageTag: c16d2c61-943d-44dd-a0ac-a7437a69e7dd
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Criticality Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Criticality Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 95b1c0ee-08b7-408b-8dad-dcb5357692d2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: 5a72b45c-53bc-4369-9148-a31b7872586a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+		sortByColumn: 'fp_Criticality campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Criticality = calculated
+		mode: import
+		source =
+				{
+				    ("Level", NAMEOF('dim_Criticality'[Level]), 0,2),
+				    ("Nivel", NAMEOF('dim_Criticality'[Nivel]), 1,1)
+				}
+
+	annotation PBI_Id = ce73e24e297f4477bd08b3b8240b627a
+

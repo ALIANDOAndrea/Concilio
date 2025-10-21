@@ -1,0 +1,129 @@
+table Riesgo
+	lineageTag: 9593d447-95c3-4a38-b96f-a884e1f52b98
+
+	column CodRiesgo
+		dataType: string
+		lineageTag: 4295b30d-85dd-467c-ac53-c356481576b3
+		summarizeBy: none
+		sourceColumn: CodRiesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: 53872d3e-6635-4fa7-8d64-f0239f8d7659
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dominio
+		dataType: string
+		lineageTag: 3c95c756-47be-44b3-a203-2d527a7113fe
+		summarizeBy: none
+		sourceColumn: Dominio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dimension ciberseguridad'
+		dataType: string
+		lineageTag: f74b287e-6571-46ee-be7f-cccbac0d8bb7
+		summarizeBy: none
+		sourceColumn: Dimension ciberseguridad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Control type'
+		dataType: string
+		lineageTag: de8b45a1-f05b-4de1-b740-88c6f0a08fb8
+		summarizeBy: none
+		sourceColumn: Control type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impacto
+		dataType: int64
+		formatString: 0
+		lineageTag: ea2830b4-18e2-4341-a729-a7f9506d1b0f
+		summarizeBy: none
+		sourceColumn: Impacto
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROBABILIDAD
+		dataType: int64
+		formatString: 0
+		lineageTag: bb48fece-e47b-4079-a859-ac3eaa713176
+		summarizeBy: none
+		sourceColumn: PROBABILIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticidad
+		dataType: string
+		lineageTag: ac0b4045-bff2-41fc-b33d-d407b073f981
+		summarizeBy: none
+		sourceColumn: Criticidad
+		sortByColumn: 'Orden criticidad'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Concatenacion Riesgos' = ```
+			
+			var ConcatenacionRiesgos = CALCULATETABLE(VALUES('Riesgo'[CodRiesgo]))
+			var stringRiesgos = 
+			CONCATENATEX(
+			    ConcatenacionRiesgos, 
+			    [CodRiesgo], 
+			    ", "
+			)
+			RETURN stringRiesgos
+			```
+		lineageTag: 2563d1dc-5b23-4ebe-b42e-63bae12b54c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Codigo y nombre riesgo'
+		dataType: string
+		lineageTag: cb05b18d-df6c-454a-8abb-9fd8194ae587
+		summarizeBy: none
+		sourceColumn: Codigo y nombre riesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden criticidad'
+		dataType: int64
+		formatString: 0
+		lineageTag: fca27a62-c9a9-482e-aa9d-534cb2c124e9
+		summarizeBy: sum
+		sourceColumn: Orden criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Puntuación media'
+		dataType: int64
+		formatString: 0
+		lineageTag: 67881e7d-bd4b-4a12-9822-065cb9465066
+		summarizeBy: sum
+		sourceColumn: Puntuación media
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Riesgo-40e83663-36d9-464a-ad42-da0d33662c31 = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_excel_CISO_riesgos,
+				    #"Calcular Codigo y nombre riesgo" = Table.AddColumn(Origen, "Codigo y nombre riesgo", each [CodRiesgo]&"."&[Descripción], type text),
+				    #"Calcular Orden criticidad" = Table.AddColumn(#"Calcular Codigo y nombre riesgo", "Orden criticidad", each if [Criticidad] = "CRÍTICO" then 1 else if [Criticidad] = "ALTO" then 2 else if [Criticidad] = "MEDIO" then 3 else if [Criticidad] = "BAJO" then 4 else null),
+				    #"Calcular Puntuación media" = Table.AddColumn(#"Calcular Orden criticidad", "Puntuación media", each [Impacto] * [PROBABILIDAD]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calcular Puntuación media",{{"Orden criticidad", Int64.Type}, {"Puntuación media", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

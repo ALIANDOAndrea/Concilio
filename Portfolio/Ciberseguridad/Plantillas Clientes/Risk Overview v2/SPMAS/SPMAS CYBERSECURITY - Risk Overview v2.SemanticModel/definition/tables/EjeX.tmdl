@@ -1,0 +1,49 @@
+table EjeX
+	lineageTag: a52d302a-a240-496e-8aca-4b14b30b7490
+
+	column EjeX
+		lineageTag: 71559770-407a-4206-a81c-844cd7536cf6
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'EjeX Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'EjeX Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EjeX Campos'
+		isHidden
+		lineageTag: 92f1a8f0-188d-4806-afa7-5c35f63b5309
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'EjeX Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EjeX Orden'
+		isHidden
+		formatString: 0
+		lineageTag: e6b6f7ce-9375-46a9-bf24-1e21f193d0d8
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EjeX-c90dbf17-ff2b-4576-88ee-b4e8c92d3520 = calculated
+		mode: import
+		source =
+				{
+				    ("CYBERSECURITY DIMENSION", NAMEOF('Riesgo'[Dimension ciberseguridad]), 0),
+				    ("CONTROL TYPE", NAMEOF('Riesgo'[Control type]), 1),
+				    ("DOMAIN", NAMEOF('Riesgo'[Dominio]), 2)
+				}
+
+	annotation PBI_Id = 3ddc1cd6afb74144a352ae5c54938189
+

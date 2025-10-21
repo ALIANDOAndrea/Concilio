@@ -1,0 +1,44 @@
+relationship AutoDetected_3beedeac-8acf-4c3c-ae87-0f1a9c8a760b
+	fromColumn: 'Task Registry'.'Task Id'
+	toColumn: Task.'Task Id'
+
+relationship 56a031a4-2477-43f1-9e0c-7b04ff512c70
+	fromColumn: 'Control de madurez'.'EVOLUCIÓN CMM'
+	toColumn: Calendar.Date
+
+relationship AutoDetected_470f6c28-b349-4b3a-a938-51538e865276
+	fromColumn: 'Task Registry'.'Initiative Id'
+	toColumn: Initiative.'Initiative Id'
+
+relationship AutoDetected_3495d94a-c3d4-440d-8345-0f723227a603
+	fromColumn: 'Task Registry'.COMPLEXITY
+	toColumn: Complexity.Complexity
+
+relationship b9c94ff0-599f-bdbe-4f70-222600af628b
+	fromColumn: Risk.Impact
+	toColumn: Impact.'Impact Score'
+
+relationship 982393d6-a19d-dc7f-4829-8e8812f51798
+	fromColumn: Risk.Probability
+	toColumn: Probability.'Probability Score'
+
+relationship 362c7d7b-6ca1-49e0-b551-ae3cabf17519
+	fromColumn: 'Task Priority'.'Knowledge Area'
+	toColumn: 'Knowledge Area'.Area
+
+relationship e9fd0980-182b-443c-b132-e2a3ba7b06e6
+	fromColumn: 'Task Registry'.PHASE
+	toColumn: Phase.Phase
+
+relationship 0fc1c0f3-d7f1-74b3-b4c0-fca57844564b
+	fromColumn: Progress.Phase
+	toColumn: Phase.Phase
+
+relationship AutoDetected_2188bfbe-8ced-4c0d-a581-7925dd0aac31
+	fromColumn: 'Task Priority'.'Task Id'
+	toColumn: Task.'Task Id'
+
+relationship ae35853d-9f8d-45e9-a2d9-d97cc8049d75
+	fromColumn: Activities.Phase
+	toColumn: Phase.Phase
+

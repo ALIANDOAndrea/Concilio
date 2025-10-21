@@ -1,0 +1,50 @@
+table dim_Complexity
+	lineageTag: 330932a9-59cb-47ce-9c09-b7dbf0c332f6
+
+	column 'Complexity Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4df69245-939e-4896-a844-7fd4b0f4cbd0
+		summarizeBy: none
+		sourceColumn: Complexity Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Complexity
+		dataType: string
+		lineageTag: b1fbbb45-54ec-4190-aea1-de19554455a4
+		summarizeBy: none
+		sourceColumn: Complexity
+		sortByColumn: 'Complexity Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Complejidad
+		dataType: string
+		lineageTag: aa99075c-bf68-4833-9e20-e7af693c9144
+		summarizeBy: none
+		sourceColumn: Complejidad
+		sortByColumn: 'Complexity Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Complexity = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = src_excel_complexity,
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Source,{{"Complexity", type text}}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Tipo cambiado", "Personalizado", each if [Complexity Sort] = 1 then "BAJO" else if [Complexity Sort] = 2 then "MEDIO" else if [Complexity Sort] = 3 then "ALTO" else null, type text),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columna condicional agregada",{{"Personalizado", "Complejidad"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

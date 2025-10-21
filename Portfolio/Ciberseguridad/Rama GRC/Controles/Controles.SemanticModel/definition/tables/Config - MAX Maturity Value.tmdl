@@ -1,0 +1,44 @@
+table 'Config - MAX Maturity Value'
+	lineageTag: 44169c03-a856-45cc-9d1b-d88395399584
+
+	column 'Master Key'
+		dataType: string
+		lineageTag: 0810db41-4f5b-4968-85c8-ec8951aa6a35
+		summarizeBy: none
+		sourceColumn: Master Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standar
+		dataType: string
+		lineageTag: eaaf5410-9f6a-400f-928c-93da7564bcc8
+		summarizeBy: none
+		sourceColumn: Standar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Max Maturity Value'
+		dataType: int64
+		formatString: 0
+		lineageTag: c7f97689-6ae8-4cf1-8093-9b7abac65eb3
+		summarizeBy: sum
+		sourceColumn: Max Maturity Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Config - MAX Maturity Value' = m
+		mode: import
+		queryGroup: Dim
+		source =
+				let
+				    Source = Table.Combine({#"NIST Records", #"NERC Records", #"SOX Records", #"SWIFT Records"}),
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Master Key", "Standar"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Custom" = Table.AddColumn(#"Removed Duplicates", "Max Maturity Value", each 5, Int16.Type)
+				in
+				    #"Added Custom"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

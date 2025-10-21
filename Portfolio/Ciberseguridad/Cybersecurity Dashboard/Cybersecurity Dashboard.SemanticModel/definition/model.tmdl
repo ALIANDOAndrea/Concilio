@@ -1,0 +1,69 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup SRC
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Data Model'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup AUX\fn_readSheet_initiative
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Data Model\Dimensions'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Data Model\Facts'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Data Model\Viz'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Data Model\Measures'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Seguridad
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["_Measures","vizTheme","facts_CIS_Records","viz_Initiatives_Gant_old","viz_Global_Roadmap","Ruta Sharepoint Excel Global Roadmap","Ruta Sharepoint Tema","src_sharepointExcel_ActionPlan_IVI","src_sharepointExcel_ActionPlan_RMA","dimCalendar","dimSociety","dimCriticity","fn_readSheet_initiative","ejemploIniciativa","Initiatives","src_sharepointExcel_globalRoadmap","src_sharepoint_tema","aux_CISv8_IVI","aux_CISv8_RMA","aux_initiativesRecords_IVI","aux_Initiatives_Records_total","aux_initiativesRecords_RMA","dim_Status_current","dim_Status_BGC","facts_Initiatives_Records","viz_Initiatives_Gant"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table facts_CIS_Records
+ref table dimCalendar
+ref table _Measures
+ref table dimCriticity
+ref table vizTheme
+ref table viz_Global_Roadmap
+ref table dimSociety
+ref table dim_Status_current
+ref table dim_Status_BGC
+ref table facts_Initiatives_Records
+ref table viz_Initiatives_Gant
+
+ref cultureInfo es-ES
+

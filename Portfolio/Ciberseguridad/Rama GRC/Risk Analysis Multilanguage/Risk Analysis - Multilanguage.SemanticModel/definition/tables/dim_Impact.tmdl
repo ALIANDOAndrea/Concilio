@@ -1,0 +1,41 @@
+table dim_Impact
+	lineageTag: 1f49c24f-0239-486e-9294-96af6b55daab
+
+	column 'Impact Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fe176a7-dd9c-4a33-9fdc-e1e68ddcaa9a
+		summarizeBy: none
+		sourceColumn: Impact Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impact
+		dataType: string
+		lineageTag: 33f0e7bf-2dba-4996-88b8-cbc596b0112a
+		summarizeBy: none
+		sourceColumn: Impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impacto
+		dataType: string
+		lineageTag: 55212d6a-ceb0-436e-857c-acda641a0e31
+		summarizeBy: none
+		sourceColumn: Impacto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Impact = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = #"src_excel_Impact"
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

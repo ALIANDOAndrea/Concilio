@@ -1,0 +1,45 @@
+table fact_Progress
+	lineageTag: 04dec973-4b68-417d-ae77-3b7a5b0a4f6d
+
+	column Phase
+		dataType: string
+		lineageTag: d6f76a7c-922b-4a1b-87df-5c9c3363e12f
+		summarizeBy: none
+		sourceColumn: Phase
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baseline
+		dataType: int64
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 88b01789-b228-4a11-bdc9-14bf681261e5
+		summarizeBy: sum
+		sourceColumn: Baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 1028d79c-388f-436e-82ec-58d9876187aa
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Progress = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = src_excel_progress,
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Source,{{"Phase", type text}, {"Baseline", Int64.Type}, {"Value", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

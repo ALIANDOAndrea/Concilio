@@ -1,0 +1,50 @@
+relationship 9502d071-f167-4cee-8c03-0b768c2cbc68
+	fromColumn: 'Registro incidentes'.'Fecha Ocurrencia'
+	toColumn: Calendario.Date
+
+relationship b839ed0e-eb3f-4074-b899-5520483d6f13
+	fromColumn: 'Registro incidentes'.'Criticidad revisada'
+	toColumn: 'Criticidad revisada'.'Criticidad revisada'
+
+relationship f97f541b-7b25-4efa-bf09-55cf5dc23e73
+	fromColumn: CTI.Date
+	toColumn: Calendario.Date
+
+relationship eaabc695-f93a-4fa4-9395-8b38ed52f805
+	fromColumn: 'Tareas finalizadas'.'FECHA FIN'
+	toColumn: Calendario.Date
+
+relationship 52ece93f-2363-4a96-a07b-5f2b88b98e23
+	fromColumn: 'Registro Reglas'.'Modification date'
+	toColumn: Calendario.Date
+
+relationship aee77be9-f831-4f34-a514-55af08cc99af
+	isActive: false
+	fromColumn: 'Registro Reglas'.'Creation date'
+	toColumn: Calendario.Date
+
+relationship fd654e91-ca51-4aaa-928c-fa8f990156a0
+	fromColumn: 'Tecnicas Mitre'.'Fecha fin'
+	toColumn: Calendario.Date
+
+relationship 28c27698-62d1-490c-a5fa-4c34579481ad
+	fromColumn: 'Registro Reglas'.uuid
+	toColumn: Reglas.uuid
+
+relationship def0d403-42cf-4b0d-860b-8c2b1beef653
+	fromColumn: Automatización.'Fecha de inicio'
+	toColumn: Calendario.Date
+
+relationship 056455b1-ff5a-4c48-bf48-64c3928e3f7a
+	isActive: false
+	fromColumn: Automatización.'Fecha de finalización'
+	toColumn: Calendario.Date
+
+relationship b0f6c9c1-cd19-4fc8-ac75-959c380ee9db
+	fromColumn: 'Registro incidentes'.IsWorkingHours
+	toColumn: 'Horario trabajo'.IsWorkingHours
+
+relationship 5fc2527d-7aa4-4752-b246-79a7b4cd354c
+	fromColumn: 'Registro incidentes'.Severity
+	toColumn: Severidad.Severity
+

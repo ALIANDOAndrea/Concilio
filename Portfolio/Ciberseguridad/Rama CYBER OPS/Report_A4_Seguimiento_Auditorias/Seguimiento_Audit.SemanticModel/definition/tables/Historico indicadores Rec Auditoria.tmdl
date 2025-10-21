@@ -1,0 +1,57 @@
+table 'Historico indicadores Rec Auditoria'
+	lineageTag: 0aba7fa4-4afd-4857-ab44-7c015bb2e47b
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: 5754d3ca-5ebc-40a6-8468-22f10a4df842
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Codigo indicador'
+		dataType: string
+		lineageTag: da33c584-7e18-4868-af6f-0bc819f3a99d
+		summarizeBy: none
+		sourceColumn: Codigo indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6d49be36-1a1d-4305-ba99-5a09b8dd2da3
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Criticidad
+		dataType: string
+		lineageTag: 543cf7e1-3a8f-4642-8ff3-fa7361632d3c
+		summarizeBy: none
+		sourceColumn: Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Historico indicadores Rec Auditoria-5ee2d22a-c445-4a2f-bf17-ce81ff6566b1' = m
+		mode: import
+		queryGroup: 'Modelo de datos'
+		source =
+				let
+				    Origen = scr_excel_historicoIndicadoresRecAuditoria,
+				    #"Filas filtradas" = Table.SelectRows(Origen, each Text.StartsWith([Item], "Datos") and [Kind] = "Sheet"),
+				    #"Calcular Leer pestaña" = Table.AddColumn(#"Filas filtradas", "Leer pestaña", each Table.PromoteHeaders([Data])),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Calcular Leer pestaña",{"Leer pestaña"}),
+				    #"Se expandió TratarDatos" = Table.ExpandTableColumn(#"Otras columnas quitadas", "Leer pestaña", {"Codigo indicador", "Mes", "Criticidad", "Valor"}, {"Codigo indicador", "Mes", "Criticidad", "Valor"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Se expandió TratarDatos",{{"Codigo indicador", type text}, {"Mes", type date}, {"Criticidad", type text}, {"Valor", Int64.Type}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado",null,"Todas",Replacer.ReplaceValue,{"Criticidad"}),
+				    #"Filas en blanco eliminadas" = Table.SelectRows(#"Valor reemplazado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Filas en blanco eliminadas"
+
+	annotation PBI_ResultType = Table
+

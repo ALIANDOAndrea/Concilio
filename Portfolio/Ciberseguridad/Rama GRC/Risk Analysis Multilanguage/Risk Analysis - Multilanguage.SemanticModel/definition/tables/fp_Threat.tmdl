@@ -1,0 +1,56 @@
+table fp_Threat
+	lineageTag: a91eeded-4e91-4b93-8b9b-2bc34aa5b269
+
+	column fp_Threat
+		lineageTag: 1e243fd6-15eb-4b6b-9b39-abd05f5956f7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Threat Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Threat Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Threat Campos'
+		lineageTag: c706b68d-5d77-4073-bc7f-91110247e412
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Threat Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Threat Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 6e0b0ae5-b482-4207-a628-3cc9e417fa60
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: 2cce4ed0-23c5-470b-ba9d-53286697885e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Threat = calculated
+		mode: import
+		source =
+				{
+				    ("Amenaza", NAMEOF('dim_Threat'[Amenaza]), 0,1),
+				    ("Threat", NAMEOF('dim_Threat'[Threat]), 1,2)
+				}
+
+	annotation PBI_Id = 521ba247f19f4c7398234dd6816541fb
+

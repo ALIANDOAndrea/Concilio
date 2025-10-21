@@ -1,0 +1,56 @@
+table fp_Impact
+	lineageTag: 62dd9f06-9edc-4f5b-9a3e-b83f3ead8b13
+
+	column fp_Impact
+		lineageTag: a7d0179d-489b-4e30-9d76-230b588dc0ae
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Impact Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Impact Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Impact Campos'
+		lineageTag: 033dc035-b1f3-4cbc-8891-851f2aa84e90
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Impact Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Impact Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 25cf7f19-5c49-4f3f-82ca-1d9cc8b55152
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		formatString: 0
+		lineageTag: c5ef8e89-fe24-41dc-b74e-60bcc1e1badf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Impact = calculated
+		mode: import
+		source =
+				{
+				    ("Impact", NAMEOF('dim_Impact'[Impact]), 0,2),
+				    ("Impacto", NAMEOF('dim_Impact'[Impacto]), 1,1)
+				}
+
+	annotation PBI_Id = 2262777b49fc487ea9517d1ba4ceac4d
+

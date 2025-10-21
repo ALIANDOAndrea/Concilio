@@ -1,0 +1,33 @@
+table Probabilidad
+	lineageTag: 98888523-6589-4d1a-ad2e-48e36ca17dd5
+
+	column 'Probabilidad Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 52201916-cd92-432e-a4a9-e5f9be38a28a
+		summarizeBy: none
+		sourceColumn: Probabilidad Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Probabilidad
+		dataType: string
+		lineageTag: 4c17c54e-b700-47f7-94df-dce0b0c0d601
+		summarizeBy: none
+		sourceColumn: Probabilidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Probabilidad = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Source = src_manual_probabilidad
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

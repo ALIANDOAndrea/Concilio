@@ -1,0 +1,81 @@
+table Risk
+	lineageTag: f72d2577-5ff3-43e7-be71-45b22cc40546
+
+	column ID
+		dataType: string
+		lineageTag: 2d054032-1497-4dba-b017-6e95206626ab
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: 20dc3850-32c7-4c95-9dbc-9ba97ad625cf
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUALIF
+		dataType: string
+		lineageTag: 964f5c2d-97b4-4a97-b6f1-b2e2040d203a
+		summarizeBy: none
+		sourceColumn: QUALIF
+
+		annotation SummarizationSetBy = Automatic
+
+	column THREAT
+		dataType: string
+		lineageTag: 6c32a23d-c4e9-410a-828a-caae303748e5
+		summarizeBy: none
+		sourceColumn: THREAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'INFORMATION SYSTEM'
+		dataType: string
+		lineageTag: 99735b4b-0784-47b2-b708-34ecf6752785
+		summarizeBy: none
+		sourceColumn: INFORMATION SYSTEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS OF ACTIONS'
+		dataType: string
+		lineageTag: f8e43edd-469d-4152-a4ee-7130e6790c6a
+		summarizeBy: none
+		sourceColumn: STATUS OF ACTIONS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TREATMENT OPTION'
+		dataType: string
+		lineageTag: d74d150b-ecd7-40ae-a01c-ccab87f74503
+		summarizeBy: none
+		sourceColumn: TREATMENT OPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column RISK
+		dataType: int64
+		formatString: 0
+		lineageTag: 88e90a93-3457-4896-8977-c35823d9c4c8
+		summarizeBy: sum
+		sourceColumn: RISK
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Risk = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = Table.Combine({aux_riskTreatment, aux_riskAssessment})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

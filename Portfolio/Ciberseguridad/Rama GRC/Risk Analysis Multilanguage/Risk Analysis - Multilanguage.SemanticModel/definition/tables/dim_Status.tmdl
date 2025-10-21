@@ -1,0 +1,33 @@
+table dim_Status
+	lineageTag: c5500241-319b-458d-9694-693ed7d9cf62
+
+	column Status
+		dataType: string
+		lineageTag: 8ccfacbf-3681-4e76-80b1-914f1eb4138a
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: c6caea46-0033-4fee-9987-24e2b177ca66
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Status = m
+		mode: import
+		queryGroup: 'Data Model\Dim'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcg4NCnL1C1HSUXJ0Dgl19FGK1YlWCnIN9nQBcXQQzNhYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Status = _t, Estado = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Source,{{"Status", type text}, {"Estado", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

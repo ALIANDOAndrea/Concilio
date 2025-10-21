@@ -1,0 +1,266 @@
+expression p_rutaDatosExcel = "https://myclouddoor.sharepoint.com/sites/myCDSIGlobal-OPERACIONES/Shared%20Documents/OPERACIONES/Laboratorios%20Echevarne/09%20Power%20BI/Manage%20System/Customer%20-%20Management%20System%20Data%20v2.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 04f066a4-f290-4067-b511-a3d78795b09a
+	queryGroup: Paramethers
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression p_nombreCliente = "Customer - Management System Data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 76134b0e-9ee8-4540-88d4-8cdb2b189eb1
+	queryGroup: Paramethers
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression src_excel_customer =
+		let
+		    Origen = Excel.Workbook(Web.Contents(p_rutaDatosExcel), null, true)
+		in
+		    Origen
+	lineageTag: 106de602-e90a-408a-8261-0c3575807395
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_tarea =
+		let
+		    Source = src_excel_customer,
+		    Tareas_Sheet = Source{[Item="Tasks",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Tareas_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 255b2310-3279-49b7-a2a3-b0e2b34dbcf6
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_iniciativa =
+		let
+		    Source = src_excel_customer,
+		    Iniciativas_Sheet = Source{[Item="Initiative",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Iniciativas_Sheet, [PromoteAllScalars=true]),
+		    #"Texto limpio" = Table.TransformColumns(#"Promoted Headers",{{"INITIATIVE", Text.Clean, type text}}),
+		    #"Errores quitados" = Table.RemoveRowsWithErrors(#"Texto limpio", {"INITIATIVE", "INITIATIVE DESCRIPTION"}),
+		    #"Texto limpio1" = Table.TransformColumns(#"Errores quitados",{{"INITIATIVE", Text.Clean, type text}, {"INITIATIVE DESCRIPTION", Text.Clean, type text}}),
+		    #"Filas en blanco eliminadas" = Table.SelectRows(#"Texto limpio1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Filas en blanco eliminadas"
+	lineageTag: e2d2bc2c-3d6b-4497-a56b-bfd2921c99f6
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_progress =
+		let
+		    Source = src_excel_customer,
+		    Progress_Sheet = Source{[Item="Progress",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Progress_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: f0124335-0fa3-44a1-8b28-d52697c8af81
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_cmm =
+		let
+		    Source = src_excel_customer,
+		    #"Control de madurez_Sheet" = Source{[Item="Control de madurez",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Control de madurez_Sheet", [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: b3860128-6ab4-4529-92db-b591c9f581e4
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_activities =
+		let
+		    Source = src_excel_customer,
+		    Actividades_Sheet = Source{[Item="Activities",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Actividades_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: a9839d25-2eec-479c-ad9c-32b80a3c8423
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_SNSFSummary =
+		let
+		    Source = src_excel_customer,
+		    #"SNSF Summary_Sheet" = Source{[Item="SNSF Summary",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"SNSF Summary_Sheet", [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 4cbfecc0-0a60-4b8b-af92-d42a64d2d218
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_ISO27KSummary =
+		let
+		    Source = src_excel_customer,
+		    #"ISO27K Summary_Sheet" = Source{[Item="ISO27K Summary",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"ISO27K Summary_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", type text}, {"OPERATIONAL CAPABILITIES", type text}, {"INITIAL CMM", Int64.Type}, {"LEVEL CMM", Int64.Type}, {"CURRENT CMM", Int64.Type}, {"CMM OBJECTIVE", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 21825e45-a479-496f-9194-1e2ebd5cb0cc
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_complexity =
+		let
+		    Source = src_excel_customer,
+		    Complexity_Sheet = Source{[Item="Complexity",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Complexity_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Complexity Sort", Int64.Type}, {"Complexity", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 99dcdf3c-645a-4fd0-8825-bd85e78de671
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_phase =
+		let
+		    Source = src_excel_customer,
+		    Phase_Sheet = Source{[Item="Phase",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Phase_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Phase", type text}, {"Phase Sort", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 73cfd026-03f5-48eb-b6b8-b332cbbecd0e
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_knowledgeArea =
+		let
+		    Source = src_excel_customer,
+		    #"Knowledge Area_Sheet" = Source{[Item="Knowledge Area",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Knowledge Area_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Area", type text}, {"Area Sort", Int64.Type}}),
+		    #"Texto recortado" = Table.TransformColumns(#"Changed Type",{{"Area", Text.Trim, type text}})
+		in
+		    #"Texto recortado"
+	lineageTag: 6d76e420-be36-4b38-b1ed-bc2317410f19
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_risk =
+		let
+		    Source = src_excel_customer,
+		    Risk_Sheet = Source{[Item="Risk",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Risk_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Risk Id", type text}, {"Description", type text}, {"Domain", type text}, {"Cybersecurity Dimension", type text}, {"Control type", type text}, {"Impact", Int64.Type}, {"Probability", Int64.Type}, {"Criticality", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 348a96a9-b81a-4ce2-879c-e86039311b9b
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_Impact =
+		let
+		    Source = src_excel_customer,
+		    Impact_Sheet = Source{[Item="Impact",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Impact_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Impact Score", Int64.Type}, {"Impact", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: d6a471d4-8fcf-4dec-8c2a-ee3442370249
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_excel_probability =
+		let
+		    Source = src_excel_customer,
+		    Probability_Sheet = Source{[Item="Probability",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Probability_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Probability Score", Int64.Type}, {"Probability", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 9a0565b9-6f6c-43d0-ac2b-51b96987495f
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_tasks =
+		let
+		    Source = src_excel_tarea,
+		    #"Added Index" = Table.AddIndexColumn(Source, "Index", 1, 1, Int64.Type),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Added Index",{{"Index", type text}}),
+		    #"Added Conditional Column" = Table.AddColumn(#"Changed Type", "Task Id", each if [ID] = null then [Index] else [ID], type text),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Conditional Column",{"ID", "Index"})
+		in
+		    #"Removed Columns"
+	lineageTag: ae836cae-1eec-4f1f-b1bb-c5193f0c1bb7
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression src_json_local_tema =
+		let
+		    Origen = Json.Document(File.Contents("C:\Users\Soraya\myCloudDoor\myCD SI – Global - OPERACIONES - OPERACIONES\Laboratorios Echevarne\09 Power BI\echevarnetheme.json")),
+		    #"Convertida en tabla" = Table.FromRecords({Origen}),
+		    #"Se expandió visualStyles" = Table.ExpandRecordColumn(#"Convertida en tabla", "visualStyles", {"page"}, {"visualStyles.page"}),
+		    #"Se expandió visualStyles.page" = Table.ExpandRecordColumn(#"Se expandió visualStyles", "visualStyles.page", {"*"}, {"visualStyles.page.*"}),
+		    #"Se expandió visualStyles.page.*" = Table.ExpandRecordColumn(#"Se expandió visualStyles.page", "visualStyles.page.*", {"background"}, {"visualStyles.page.*.background"})
+		in
+		    #"Se expandió visualStyles.page.*"
+	lineageTag: 9f520e9f-1525-4a8a-bedd-816fadc82155
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Medidas formato' =
+		let
+		    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+		    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: 741f99ba-f17f-45c6-b0c3-cd51968f3626
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

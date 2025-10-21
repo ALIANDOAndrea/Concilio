@@ -1,0 +1,60 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup SRC
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Modelo datos'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Parámetros
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'SRC\SQL Qualys'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup SRC\CSV
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup SRC\Excel
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation PBI_QueryOrder = ["Estado control","Cumplimiento controles","Control de politicas","Activo","Tecnologia","fnTextStartsWithList","aux_fechaReferencia","aux_activosListaCPD","aux_activosListaCPD_noRepetidos","aux_activosListaCPD_repetidos","aux_activosListaCPD_dnsNone","aux_activosListaEndpoints","aux_activosListaEndpoints_noRepetidos","src_excel_cmdb","src_excel_ad","src_excel_ayuda_tipoEntornosCPD","src_excel_ayuda_tipoEntornosEndpoints","src_sqlqualys_hosts","src_sqlqualys_compliance","src_sqlqualys_policy","Fecha de referencia","Limite dias escaneo","Medidas","aux_activosLista_unificado","aux_activosQualys","Fecha referencia","Fecha manual","p_limite_dias_escaneo","src_csv_ad","aux_activosQualys_ultimoRegistro_dns","aux_activosQualys_ultimoRegistro_dns+IP","aux_activosQualys_dnsNone","aux_activosQualys_noCMDB/AD","aux_TecnologiasControlesFallidosBastionado","src_sqlqualys_tecnology","src_excel_historicoBaseline","Calendario","Histórico incumplimiento controles","orden","p_limite_dias_escaneo_bajas","scr_excel_ControlesFallidosBastionado","scr_csv_data","Controles Fallidos Bastionado","Criticidad","src_excel_mapeoTecnicoEmpresaResponsables"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Activo
+ref table 'Cumplimiento controles'
+ref table 'Control de politicas'
+ref table Medidas
+ref table 'Estado control'
+ref table '% Cumplimiento treshold'
+ref table 'Fecha de referencia'
+ref table Tecnologia
+ref table Calendario
+ref table 'Histórico incumplimiento controles'
+ref table orden
+ref table 'Limite dias escaneo'
+ref table 'Controles Fallidos Bastionado'
+ref table Criticidad
+
+ref cultureInfo es-ES
+

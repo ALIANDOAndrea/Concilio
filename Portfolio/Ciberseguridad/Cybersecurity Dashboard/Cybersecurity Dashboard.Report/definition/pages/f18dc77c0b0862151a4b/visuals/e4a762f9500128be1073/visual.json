@@ -1,0 +1,390 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "e4a762f9500128be1073",
+  "position": {
+    "x": 18.432000000000002,
+    "y": 121.34400000000001,
+    "z": 1000,
+    "height": 843.264,
+    "width": 1895.4240000000002,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "dependencies"
+                }
+              },
+              "queryRef": "Global Roadmap.dependencies",
+              "nativeQueryRef": "dependencies"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "completion"
+                }
+              },
+              "queryRef": "Global Roadmap.completion",
+              "nativeQueryRef": "completion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "end"
+                }
+              },
+              "queryRef": "Global Roadmap.end",
+              "nativeQueryRef": "end"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "Logo"
+                }
+              },
+              "queryRef": "Global Roadmap.Logo",
+              "nativeQueryRef": "Logo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "Global Roadmap.ID",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "milestone"
+                }
+              },
+              "queryRef": "Global Roadmap.milestone",
+              "nativeQueryRef": "milestone"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "phase"
+                }
+              },
+              "queryRef": "Global Roadmap.phase",
+              "nativeQueryRef": "phase"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "task"
+                }
+              },
+              "queryRef": "Global Roadmap.task",
+              "nativeQueryRef": "task"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "viz_Global_Roadmap"
+                    }
+                  },
+                  "Property": "start"
+                }
+              },
+              "queryRef": "Global Roadmap.start",
+              "nativeQueryRef": "start"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "viz_Global_Roadmap"
+                  }
+                },
+                "Property": "dependencies"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "display": [
+        {
+          "properties": {
+            "scrollbarRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            },
+            "scrollbarOpacity": {
+              "expr": {
+                "Literal": {
+                  "Value": "30L"
+                }
+              }
+            },
+            "scrollbarColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Dataviz by David Bacci: https://www.linkedin.com/in/davbacci/\",\n  \"autosize\": \"pad\",\n  \"padding\": {\n    \"left\": 5,\n    \"right\": 0,\n    \"top\": 5,\n    \"bottom\": 0\n  },\n  \"signals\": [\n    {\n      \"name\": \"height\",\n      \"update\": \"pbiContainerHeight*2\"\n    },\n    {\n      \"name\": \"width\",\n      \"update\": \"pbiContainerWidth\"\n    },\n    {\n      \"name\": \"showTooltips\",\n      \"value\": false\n    },\n    {\n      \"name\": \"showButtons\",\n      \"value\": true\n    },\n    {\n      \"name\": \"showDomainSpanLabel\",\n      \"value\": false\n    },\n    {\n      \"name\": \"textColour\",\n      \"value\": \"#666666\"\n    },\n    {\n      \"name\": \"coloursDark\",\n      \"value\": [\n        \"#333333\",\n        \"#444444\",\n        \"#222222\",\n        \"#111111\",\n        \"#BBBBBB\"\n      ]\n    },\n    {\n      \"name\": \"coloursLight\",\n      \"value\": [\n        \"#333333\",\n        \"#444444\",\n        \"#222222\",\n        \"#111111\",\n        \"#BBBBBB\"\n      ]\n    },\n    {\n      \"name\": \"yRowHeight\",\n      \"value\": 44,\n      \"description\": \"Height in pixels\"\n    },\n    {\n      \"name\": \"yRowPadding\",\n      \"value\": 0.22,\n      \"description\": \"Row padding as % of yRowHeight (each side)\"\n    },\n    {\n      \"name\": \"yPaddingInner\",\n      \"update\": \"yRowPadding * yRowHeight\"\n    },\n    {\n      \"name\": \"taskColumnWidth\",\n      \"value\": 280\n    },\n    {\n      \"name\": \"startColumnWidth\",\n      \"value\": 45\n    },\n    {\n      \"name\": \"endColumnWidth\",\n      \"value\": 45\n    },\n    {\n      \"name\": \"daysColumnWidth\",\n      \"value\": -18\n    },\n    {\n      \"name\": \"progressColumnWidth\",\n      \"value\": 55\n    },\n    {\n      \"name\": \"columnPadding\",\n      \"value\": 15\n    },\n    {\n      \"name\": \"oneDay\",\n      \"update\": \"1000*60*60*24\"\n    },\n    {\n      \"name\": \"dayBandwidth\",\n      \"update\": \"scale(''x'', timeOffset(''day'', datetime(2000,1,1),1)) - scale(''x'', datetime(2000,1,1))\"\n    },\n    {\n      \"name\": \"dayBandwidthRound\",\n      \"update\": \"(round(dayBandwidth *100)/100)\"\n    },\n    {\n      \"name\": \"minDayBandwidth\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"minMonthBandwidth\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"minYearBandwidth\",\n      \"value\": 0.95\n    },\n    {\n      \"name\": \"milestoneSymbolSize\",\n      \"value\": 400\n    },\n    {\n      \"name\": \"arrowSymbolSize\",\n      \"value\": 70\n    },\n    {\n      \"name\": \"phaseSymbolHeight\",\n      \"update\": \"bandwidth(''y'')-yPaddingInner-5\"\n    },\n    {\n      \"name\": \"phaseSymbolWidth\",\n      \"value\": 10\n    },\n    {\n      \"name\": \"columnsWidth\",\n      \"update\": \"taskColumnWidth+startColumnWidth+endColumnWidth+daysColumnWidth+progressColumnWidth+(columnPadding*5)\"\n    },\n    {\n      \"name\": \"ganttWidth\",\n      \"update\": \"width-columnsWidth-minDayBandwidth\"\n    },\n    {\n      \"name\": \"xExt\",\n      \"update\": \"[data(''xExt'')[0][''s'']-oneDay,data(''xExt'')[0][''e'']+oneDay*9]\"\n    },\n    {\n      \"name\": \"today\",\n      \"update\": \"utc(year(now()),month(now()),date(now()))\"\n    },\n    {\n      \"name\": \"todayRule\",\n      \"update\": \"timeFormat(today,''%d/%m/%y'')\"\n    },\n    {\n      \"name\": \"zoom\",\n      \"value\": 1,\n      \"on\": [\n        {\n          \"events\": \"wheel!\",\n          \"force\": true,\n          \"update\": \"x()>columnsWidth?pow(1.001, (event.deltaY) * pow(16, event.deltaMode)):1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"xDomMinSpan\",\n      \"update\": \"span(xExt)\"\n    },\n    {\n      \"name\": \"xDomMaxSpan\",\n      \"update\": \"round((ganttWidth/0.13)*oneDay)\"\n    },\n    {\n      \"name\": \"xDom\",\n      \"update\": \"xExt\",\n      \"on\": [\n        {\n          \"events\": {\n            \"signal\": \"xDomPre\"\n          },\n          \"update\": \"span(xDomPre)<xDomMinSpan?[anchor + (xDom[0] - anchor) * (zoom*(xDomMinSpan/span(xDomPre))), anchor + (xDom[1] - anchor) * (zoom*(xDomMinSpan/span(xDomPre)))]:span(xDomPre)>xDomMaxSpan?[anchor + (xDom[0] - anchor) * (zoom*(xDomMaxSpan/span(xDomPre))), anchor + (xDom[1] - anchor) * (zoom*(xDomMaxSpan/span(xDomPre)))] :xDomPre\"\n        },\n        {\n          \"events\": {\"signal\": \"delta\"},\n          \"update\": \"[xCur[0] + span(xCur) * delta[0] / width, xCur[1] + span(xCur) * delta[0] / width]\"\n        },\n        {\n          \"events\": \"dblclick\",\n          \"update\": \"xExt\"\n        },\n        {\n          \"events\": \"@buttonMarks:click\",\n          \"update\": \"datum.text==''All''?[data(''xExt'')[0][''s'']-oneDay,data(''xExt'')[0][''e'']+oneDay*9]:datum.text==''Years''?[data(''xExt'')[0][''s'']-oneDay,xExt[0] + ganttWidth/0.35*oneDay]:datum.text==''Months''?[data(''xExt'')[0][''s'']-oneDay ,xExt[0] + ganttWidth/2*oneDay]:datum.text==''Days''?[data(''xExt'')[0][''s'']-oneDay,xExt[0] + ganttWidth/20*oneDay]:xDom\"\n        }\n      ]\n    },\n    {\n      \"name\": \"scaledHeight\",\n      \"update\": \"data(''yScale'').length * yRowHeight\"\n    },\n    {\n      \"name\": \"yRange\",\n      \"update\": \"[yRange!=null?yRange[0]:0,yRange!=null?yRange[0]+scaledHeight:scaledHeight]\",\n      \"on\": [\n        {\n          \"events\": [\n            {\"signal\": \"delta\"}\n          ],\n          \"update\": \"clampRange( [yCur[0] + span(yCur) * delta[1] / scaledHeight, yCur[1] + span(yCur) * delta[1] / scaledHeight],height>=scaledHeight?0: height-scaledHeight,height>=scaledHeight?height:scaledHeight)\"\n        },\n        {\n          \"events\": \"dblclick\",\n          \"update\": \"[0,scaledHeight]\"\n        },\n        {\n          \"events\": {\n            \"signal\": \"closeAll\"\n          },\n          \"update\": \"closeAll?[0, scaledHeight]:yRange\"\n        }\n      ]\n    },\n    {\n      \"name\": \"xDomPre\",\n      \"value\": [0, 0],\n      \"on\": [\n        {\n          \"events\": {\"signal\": \"zoom\"},\n          \"update\": \"[anchor + (xDom[0] - anchor) * zoom, anchor + (xDom[1] - anchor) * zoom]\"\n        }\n      ]\n    },\n    {\n      \"name\": \"anchor\",\n      \"value\": 0,\n      \"on\": [\n        {\n          \"events\": \"wheel\",\n          \"update\": \"+invert(''x'', x()-columnsWidth)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"xCur\",\n      \"value\": [0, 0],\n      \"on\": [\n        {\n          \"events\": \"pointerdown\",\n          \"update\": \"slice(xDom)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"yCur\",\n      \"value\": [0, 0],\n      \"on\": [\n        {\n          \"events\": \"pointerdown\",\n          \"update\": \"slice(yRange)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"delta\",\n      \"value\": [0, 0],\n      \"on\": [\n        {\n          \"events\": [\n            {\n              \"source\": \"window\",\n              \"type\": \"pointermove\",\n              \"consume\": true,\n              \"between\": [\n                {\"type\": \"pointerdown\"},\n                {\n                  \"source\": \"window\",\n                  \"type\": \"pointerup\"\n                }\n              ]\n            }\n          ],\n          \"update\": \"down ? [down[0]-x(), y()-down[1]] : [0,0]\"\n        }\n      ]\n    },\n    {\n      \"name\": \"down\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"pointerdown\",\n          \"update\": \"xy()\"\n        },\n        {\n          \"events\": \"pointerup\",\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"phaseClicked\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@taskSelector:click,@phaseOutline:click\",\n          \"update\": \" yCur[0]==yRange[0] && yCur[1]==yRange[1]&& xCur[0]===xDom[0]&& xCur[1]===xDom[1] && datum.phase==datum.task?  {phase: datum.phase}:null\",\n          \"force\": true\n        },\n        {\n          \"events\": \"@taskTooltips:click\",\n          \"update\": \" yCur[0]==yRange[0] && yCur[1]==yRange[1]&& xCur[0]===xDom[0]&& xCur[1]===xDom[1] && datum.datum.phase==datum.datum.task?  {phase: datum.datum.phase}:null\",\n          \"force\": true\n        }\n      ]\n    },\n    {\n      \"name\": \"itemHovered\",\n      \"value\": {\n        \"id\": \"\",\n        \"dependencies\": []\n      },\n      \"on\": [\n        {\n          \"events\": \"@taskSelector:mouseover,@phaseOutline:mouseover,@milestoneSymbols:mouseover,@taskBars:mouseover,@taskNames:mouseover,@taskLabels:mouseover\",\n          \"update\": \"{''id'': toString(datum.id), ''dependencies'':split(datum.dependencies,'','')}\"\n        },\n        {\n          \"events\": \"@taskTooltips:mouseover\",\n          \"update\": \"{''id'': toString(datum.datum.id), ''dependencies'':split(datum.datum.dependencies,'','')}\"\n        },\n        {\n          \"events\": \"@taskSelector:mouseout,@phaseOutline:mouseout,@milestoneSymbols:mouseout,@taskBars:mouseout,@taskNames:mouseout,@taskLabels:mouseout,@taskTooltips:mouseout\",\n          \"update\": \"{''id'': '''', ''dependencies'':[]}\"\n        }\n      ]\n    },\n    {\n      \"name\": \"hover\",\n      \"value\": \"\",\n      \"on\": [\n        {\n          \"events\": \"@buttonMarks:pointerover\",\n          \"update\": \"datum.text?datum.text:''''\",\n          \"force\": true\n        },\n        {\n          \"events\": \"@buttonMarks:pointerout\",\n          \"update\": \"''''\",\n          \"force\": true\n        }\n      ]\n    },\n    {\n      \"name\": \"closeAll\",\n      \"on\": [\n        {\n          \"events\": \"@buttonMarks:click\",\n          \"update\": \"datum.text==''Close''?true:false\",\n          \"force\": true\n        }\n      ]\n    },\n    {\n      \"name\": \"openAll\",\n      \"on\": [\n        {\n          \"events\": \"@buttonMarks:click\",\n          \"update\": \"datum.text==''Open''?true:false\",\n          \"force\": true\n        }\n      ]\n    }\n  ],\n  \"data\": [\n    {\"name\": \"dataset\"},\n    {\n      \"name\": \"collapsedPhases\",\n      \"on\": [\n        {\n          \"trigger\": \"phaseClicked\",\n          \"toggle\": \"phaseClicked\"\n        },\n        {\n          \"trigger\": \"closeAll\",\n          \"remove\": true\n        },\n        {\n          \"trigger\": \"closeAll\",\n          \"insert\": \"data(''phases'')\"\n        },\n        {\n          \"trigger\": \"openAll\",\n          \"remove\": true\n        }\n      ]\n    },\n    {\n      \"name\": \"input\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"start\",\n          \"expr\": \"utc(year(datum.start),month(datum.start),date(datum.start))\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"end\",\n          \"expr\": \"utc(year(datum.end),month(datum.end),date(datum.end))\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"labelEnd\",\n          \"expr\": \"datum.end\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"end\",\n          \"expr\": \"datetime(+datum.end+oneDay)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"days\",\n          \"expr\": \"(datum.end-datum.start)/oneDay\"\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"start\",\n            \"order\": \"ascending\"\n          },\n          \"ops\": [\"rank\"],\n          \"as\": [\"taskSort\"],\n          \"groupby\": [\"phase\"]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"start\",\n          \"expr\": \"+datum.start\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"end\",\n          \"expr\": \"+datum.end\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"logo\",\n          \"expr\": \"+datum.Logo\"\n        }\n      ]\n    },\n    {\n      \"name\": \"phases\",\n      \"source\": \"input\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"fields\": [\n            \"start\",\n            \"end\",\n            \"completion\",\n            \"task\",\n            \"completion\",\n            \"labelEnd\",\n            \"Logo\",\n            \"task\"\n          ],\n          \"ops\": [\n            \"min\",\n            \"max\",\n            \"sum\",\n            \"count\",\n            \"mean\",\n            \"max\",\n            \"min\",\n            \"min\"\n          ],\n          \"as\": [\n            \"start\",\n            \"end\",\n            \"sum\",\n            \"count\",\n            \"completion\",\n            \"labelEnd\",\n            \"logo22\",\n            \"task2\"\n          ],\n          \"groupby\": [\"phase\"]\n        },\n\n        {\n          \"type\": \"formula\",\n          \"as\": \"task\",\n          \"expr\": \"datum.phase\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"logo\",\n          \"expr\": \"datum.logo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"taskSort\",\n          \"expr\": \"0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"completion\",\n          \"expr\": \"round(datum.completion)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"days\",\n          \"expr\": \"(datum.end-datum.start)/oneDay\"\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"start\",\n            \"order\": \"ascending\"\n          },\n          \"ops\": [\n            \"row_number\",\n            \"row_number\"\n          ],\n          \"as\": [\"phaseSort\", \"id\"]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"length(data(''input''))+datum.id+''^^^^^''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"phasePaths\",\n      \"source\": \"phases\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"phasePath\",\n          \"expr\": \"''M '' + scale(''x'', datum.start)+'' ''  +   (scale(''y'', datum.id)+yPaddingInner) + '' H '' +  scale(''x'', datum.end)+'' ''   + '' v '' +  phaseSymbolHeight + '' L '' +  (scale(''x'', datum.end) - phaseSymbolWidth) +'' ''  +   (scale(''y'', datum.id)+yPaddingInner+phaseSymbolHeight/1.5 ) + '' L '' +  (scale(''x'', datum.start)+phaseSymbolWidth) + '' ''  +   (scale(''y'', datum.id)+yPaddingInner+phaseSymbolHeight/1.5) + '' L '' +  (scale(''x'', datum.start)) + '' ''  +   (scale(''y'', datum.id)+ yPaddingInner+phaseSymbolHeight) + '' z''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"tasks\",\n      \"source\": \"input\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.milestone != true\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"!indata(''collapsedPhases'', ''phase'', datum.phase)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"milestones\",\n      \"source\": \"input\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.milestone == true\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"!indata(''collapsedPhases'', ''phase'', datum.phase)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"yScale\",\n      \"source\": [\n        \"tasks\",\n        \"phases\",\n        \"milestones\"\n      ],\n      \"transform\": [\n        {\n          \"type\": \"lookup\",\n          \"from\": \"phases\",\n          \"key\": \"phase\",\n          \"values\": [\"phaseSort\"],\n          \"fields\": [\"phase\"]\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": [\n              \"phaseSort\",\n              \"taskSort\"\n            ],\n            \"order\": [\n              \"ascending\",\n              \"ascending\"\n            ]\n          },\n          \"ops\": [\"row_number\"],\n          \"as\": [\"finalSort\"]\n        }\n      ]\n    },\n    {\n      \"name\": \"xExt\",\n      \"source\": \"input\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"fields\": [\"start\", \"end\"],\n          \"ops\": [\"min\", \"max\"],\n          \"as\": [\"s\", \"e\"]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"days\",\n          \"expr\": \"(datum.e-datum.s)/oneDay\"\n        }\n      ]\n    },\n    {\n      \"name\": \"weekends\",\n      \"transform\": [\n        {\n          \"type\": \"sequence\",\n          \"start\": 0,\n          \"stop\": {\n            \"signal\": \"dayBandwidthRound>=minMonthBandwidth? span(xDom)/oneDay:0\"\n          },\n          \"as\": \"sequence\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"start\",\n          \"expr\": \"datetime(utc(year(xDom[0]),month(xDom[0]),date(xDom[0]))   +(oneDay*datum.sequence))\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"day(datum.start) == 6 || day(datum.start) == 0 \"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"end\",\n          \"expr\": \"datetime(+datum.start+(oneDay))\"\n        }\n      ]\n    },\n    {\n      \"name\": \"taskDependencyArrows\",\n      \"source\": \"yScale\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.dependencies) && datum.dependencies!='''' \"\n        }\n      ]\n    },\n    {\n      \"name\": \"phaseDependencyArrows\",\n      \"source\": \"input\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"indata(''collapsedPhases'', ''phase'', datum.phase) \"\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"fields\": [\"id\", \"start\"],\n          \"ops\": [\"values\", \"min\"],\n          \"as\": [\n            \"allPhaseIds\",\n            \"start\"\n          ],\n          \"groupby\": [\"phase\"]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"toString(datum.id)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"allPhaseIds\",\n          \"expr\": \"pluck(datum.allPhaseIds, ''id'')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dependencies\",\n          \"expr\": \"split(datum.dependencies,'','')\"\n        },\n        {\n          \"type\": \"flatten\",\n          \"fields\": [\"dependencies\"]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"internalDependenciesIndex\",\n          \"expr\": \"indexof(datum.allPhaseIds,datum.dependencies)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"milestone\",\n          \"expr\": \"null\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.dependencies!=''null'' && datum.dependencies!='''' && datum.internalDependenciesIndex == -1 \"\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"phases\",\n          \"key\": \"phase\",\n          \"values\": [\"id\"],\n          \"fields\": [\"phase\"],\n          \"as\": [\"id\"]\n        }\n      ]\n    },\n    {\n      \"name\": \"dependencyArrows\",\n      \"source\": [\n        \"taskDependencyArrows\",\n        \"phaseDependencyArrows\"\n      ]\n    },\n    {\n      \"name\": \"dependencyLines\",\n      \"source\": [\n        \"yScale\",\n        \"phaseDependencyArrows\"\n      ],\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.dependencies) && datum.dependencies!='''' \"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dependencies\",\n          \"expr\": \"split(datum.dependencies,'','')\"\n        },\n        {\n          \"type\": \"flatten\",\n          \"fields\": [\"dependencies\"]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"input\",\n          \"key\": \"id\",\n          \"values\": [\n            \"id\",\n            \"start\",\n            \"phase\"\n          ],\n          \"fields\": [\"dependencies\"],\n          \"as\": [\n            \"sourceId\",\n            \"sourceEnd\",\n            \"sourcePhase\"\n          ]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"phases\",\n          \"key\": \"phase\",\n          \"values\": [\"id\", \"end\"],\n          \"fields\": [\"sourcePhase\"],\n          \"as\": [\n            \"sourcePhaseId\",\n            \"sourcePhaseEnd\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"sourceId\",\n          \"expr\": \"indata(''collapsedPhases'', ''phase'', datum.sourcePhase) == true?datum.sourcePhaseId:datum.sourceId\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"sourceEnd\",\n          \"expr\": \"indata(''collapsedPhases'', ''phase'', datum.sourcePhase) == true?datum.sourcePhaseEnd:datum.sourceEnd\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"plottedStart\",\n          \"expr\": \"datum.milestone == null || datum.milestone == false?scale(''x'',datum.start)- sqrt(arrowSymbolSize) - 1:(scale(''x'',datum.start) +(dayBandwidth/2) - (sqrt(milestoneSymbolSize)/2) - sqrt(arrowSymbolSize)) - 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"plottedSourceEnd\",\n          \"expr\": \"scale(''x'',datum.sourceEnd)+10 - (dayBandwidth/2) \"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"a\",\n          \"expr\": \"[datum.milestone == null || datum.milestone == false?scale(''x'',datum.start):scale(''x'',datum.start) +(dayBandwidth/2) - (sqrt(milestoneSymbolSize)/2)  ,scale(''y'', datum.id)+bandwidth(''y'')/2 ]\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"b\",\n          \"expr\": \"[datum.plottedStart >= datum.plottedSourceEnd?datum.plottedSourceEnd :datum.plottedStart ,scale(''y'', datum.id)+bandwidth(''y'')/2]\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"c\",\n          \"expr\": \"[datum.plottedSourceEnd,scale(''y'',datum.sourceId)+bandwidth(''y'')/2]\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"d\",\n          \"expr\": \"[datum.plottedStart > datum.plottedSourceEnd?null:datum.plottedStart ,datum.plottedStart > datum.plottedSourceEnd?null:scale(''y'',datum.sourceId)+(bandwidth(''y''))]\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"e\",\n          \"expr\": \"[datum.plottedStart > datum.plottedSourceEnd?null:datum.plottedSourceEnd,datum.plottedStart > datum.plottedSourceEnd?null:scale(''y'',datum.sourceId)+(bandwidth(''y''))]\"\n        },\n        {\n          \"type\": \"fold\",\n          \"fields\": [\n            \"a\",\n            \"b\",\n            \"d\",\n            \"e\",\n            \"c\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.value[0] != null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"value0\",\n          \"expr\": \"datum.value[0]\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"value1\",\n          \"expr\": \"datum.value[1]\"\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\"row_number\"],\n          \"as\": [\"duplicates\"],\n          \"groupby\": [\n            \"id\",\n            \"sourceId\",\n            \"value0\",\n            \"value1\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.duplicates == 1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"buttons\",\n      \"values\": [\n        {\n          \"side\": \"left\",\n          \"text\": \"Close\",\n          \"x\": 15,\n          \"leftRadius\": 4\n        },\n        {\n          \"side\": \"left\",\n          \"text\": \"Open\",\n          \"x\": 65,\n          \"rightRadius\": 4\n        }\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"name\": \"buttonMarks\",\n      \"description\": \"All buttons\",\n      \"type\": \"group\",\n      \"from\": {\"data\": \"buttons\"},\n      \"clip\": {\n        \"signal\": \"!showButtons\"\n      },\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"datum.side==''left''?datum.x*1.6:columnsWidth+ganttWidth-datum.x\"\n          },\n          \"width\": {\"value\": 80},\n          \"y\": {\"value\": -60},\n          \"height\": {\"signal\": \"25\"},\n          \"stroke\": {\n            \"signal\": \"''#7f7f7f''\"\n          },\n          \"strokeWidth\": {\"value\": 1},\n          \"cornerRadiusTopLeft\": {\n            \"field\": \"leftRadius\"\n          },\n          \"cornerRadiusBottomLeft\": {\n            \"field\": \"leftRadius\"\n          },\n          \"cornerRadiusTopRight\": {\n            \"field\": \"rightRadius\"\n          },\n          \"cornerRadiusBottomRight\": {\n            \"field\": \"rightRadius\"\n          },\n          \"cursor\": {\n            \"value\": \"pointer\"\n          },\n          \"fill\": [\n            {\n              \"test\": \"indexof( hover,datum.text)>-1\",\n              \"value\": \"#4e95d9\"\n            },\n            {\n              \"test\": \"datum.text==''Close'' && data(''collapsedPhases'').length == data(''phases'').length\",\n              \"value\": \"#4e95d9\"\n            },\n            {\n              \"test\": \"datum.text==''Open'' && data(''collapsedPhases'').length == 0\",\n              \"value\": \"#4e95d9\"\n            },\n            {\n              \"test\": \"datum.text==''Days'' && dayBandwidthRound == minDayBandwidth\",\n              \"value\": \"#4e95d9\"\n            },\n            {\n              \"test\": \"datum.text==''Months'' && dayBandwidthRound>=minYearBandwidth && dayBandwidthRound<minDayBandwidth\",\n              \"value\": \"#4e95d9\"\n            },\n            {\n              \"test\": \"datum.text==''Years'' && dayBandwidthRound<minYearBandwidth\",\n              \"value\": \"#4e95d9\"\n            },\n            {\"value\": \"white\"}\n          ]\n        }\n      },\n      \"marks\": [\n        {\n          \"name\": \"buttonText\",\n          \"interactive\": false,\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"text\": {\n                \"signal\": \"parent.text\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"fontSize\": {\"value\": 16},\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"align\": {\n                \"value\": \"center\"\n              },\n              \"x\": {\n                \"signal\": \"item.mark.group.width/2\"\n              },\n              \"y\": {\"signal\": \"13\"},\n              \"fill\": [\n                {\n                  \"test\": \"indexof( hover,parent.text)>-1\",\n                  \"value\": \"white\"\n                },\n                {\n                  \"test\": \"parent.text==''Close'' && data(''collapsedPhases'').length == data(''phases'').length\",\n                  \"value\": \"white\"\n                },\n                {\n                  \"test\": \"parent.text==''Open'' && data(''collapsedPhases'').length == 0\",\n                  \"value\": \"white\"\n                },\n                {\n                  \"test\": \"parent.text==''Days'' && dayBandwidthRound == minDayBandwidth\",\n                  \"value\": \"white\"\n                },\n                {\n                  \"test\": \"parent.text==''Months'' && dayBandwidthRound>=minYearBandwidth && dayBandwidthRound<minDayBandwidth\",\n                  \"value\": \"white\"\n                },\n                {\n                  \"test\": \"parent.text==''Years'' && dayBandwidthRound<minYearBandwidth\",\n                  \"value\": \"white\"\n                },\n                {\"value\": \"#7f7f7f\"}\n              ]\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"name\": \"xDomainText\",\n      \"interactive\": false,\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"text\": {\n            \"signal\": \"showDomainSpanLabel?timeFormat(xDom[0],''%m - %Y'') +'' - '' + timeFormat(xDom[1],''%d/%m/%y''):null\"\n          },\n          \"baseline\": {\"value\": \"top\"},\n          \"align\": {\"value\": \"right\"},\n          \"x\": {\n            \"signal\": \"columnsWidth+ganttWidth\"\n          },\n          \"y\": {\n            \"signal\": \"showDomainSpanLabel?height+15:0\"\n          },\n          \"fill\": {\n            \"signal\": \"textColour\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"phaseBackgrounds\",\n      \"description\": \"Background rect for phases\",\n      \"type\": \"rect\",\n      \"clip\": true,\n      \"zindex\": 0,\n      \"from\": {\"data\": \"phases\"},\n      \"encode\": {\n        \"update\": {\n          \"x\": {\"value\": 0},\n          \"x2\": {\n            \"signal\": \"pbiContainerWidth\"\n          },\n          \"y\": {\n            \"signal\": \"scale(''y'', datum.id)\"\n          },\n          \"height\": {\n            \"signal\": \"bandwidth(''y'')\"\n          },\n          \"fill\": {\"value\": \"#E6E6E6\"},\n          \"opacity\": {\"value\": 0.3}\n        }\n      }\n    },\n    {\n      \"name\": \"taskLabelSizes\",\n      \"description\": \"Hidden label sizes to support tooltips when the task name doesn''t completely fit\",\n      \"type\": \"text\",\n      \"clip\": true,\n      \"from\": {\"data\": \"yScale\"},\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\"value\": -100},\n          \"y\": {\"value\": -100},\n          \"fill\": {\n            \"value\": \"transparent\"\n          },\n          \"text\": {\n            \"signal\": \"datum.task\"\n          },\n          \"fontSize\": {\"value\": 12}\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"name\": \"taskTooltips\",\n      \"description\": \"Hidden rect to support tooltips when the task name doesn''t completely fit\",\n      \"from\": {\n        \"data\": \"taskLabelSizes\"\n      },\n      \"clip\": true,\n      \"zindex\": 101,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\"value\": -15},\n          \"x2\": {\n            \"signal\": \"taskColumnWidth\"\n          },\n          \"y\": {\n            \"signal\": \"scale(''y'', datum.datum.id)\"\n          },\n          \"height\": {\n            \"signal\": \"bandwidth(''y'')\"\n          },\n          \"fill\": {\n            \"value\": \"transparent\"\n          },\n          \"tooltip\": {\n            \"signal\": \"datum.bounds.x2 - datum.bounds.x1>=taskColumnWidth-16? datum.datum.task:null\"\n          },\n          \"cursor\": {\n            \"signal\": \"datum.datum.phase == datum.datum.task?''pointer'':''auto''\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"group\",\n      \"name\": \"columnHolder\",\n      \"style\": \"cell\",\n      \"layout\": {\n        \"padding\": {\n          \"signal\": \"columnPadding\"\n        },\n        \"bounds\": \"flush\",\n        \"align\": \"each\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\"signal\": \"0\"},\n          \"stroke\": {\n            \"value\": \"transparent\"\n          },\n          \"width\": {\n            \"signal\": \"columnsWidth\"\n          },\n          \"height\": {\"signal\": \"height\"}\n        }\n      },\n      \"marks\": [\n        {\n          \"type\": \"group\",\n          \"name\": \"taskColumnWidth\",\n          \"style\": \"cell\",\n          \"encode\": {\n            \"enter\": {\n              \"stroke\": {\n                \"value\": \"transparent\"\n              },\n              \"width\": {\n                \"signal\": \"taskColumnWidth\"\n              },\n              \"height\": {\n                \"signal\": \"height\"\n              }\n            }\n          },\n          \"marks\": [\n            {\n              \"type\": \"image\",\n              \"baseline\": \"top\",\n              \"clip\": true,\n              \"from\": {\n                \"data\": \"phases\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"url\": {\n                    \"field\": \"logo22\",\n                    \"type\": \"nominal\"\n                  },\n                  \"height\": {\"value\": 40},\n                  \"width\": {\"value\": 100},\n                  \"y\": {\n                    \"signal\": \"!indata(''collapsedPhases'', ''phase'', datum.phase)?(scale(''y'', datum.id))+2:(scale(''y'', datum.id))+2\"\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"text\",\n              \"style\": \"col\",\n              \"clip\": true,\n              \"from\": {\n                \"data\": \"yScale\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"align\": {\n                    \"value\": \"left\"\n                  },\n                  \"dx\": {\"value\": 120},\n                  \"y\": {\n                    \"signal\": \"scale(''y'', datum.id)+bandwidth(''y'')/2\"\n                  },\n                  \"text\": {\n                    \"signal\": \"datum.phase == datum.task?'' '':datum.task\"\n                  },\n                  \"font\": {\n                    \"signal\": \"datum.phase == datum.task?''Arial'':''Segoe UI''\"\n                  },\n                  \"fontWeight\": {\n                    \"signal\": \"datum.phase == datum.task?''bold'':''normal''\"\n                  },\n                  \"limit\": {\n                    \"signal\": \"taskColumnWidth-16\"\n                  },\n                  \"fill\": {\n                    \"signal\": \"toString(datum.id) == itemHovered.id  ?merge(hsl(scale(''cDark'', datum.task)), {l:0.40}):textColour\"\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"symbol\",\n              \"clip\": true,\n              \"from\": {\n                \"data\": \"yScale\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"fill\": {\n                    \"signal\": \"toString(datum.id) == itemHovered.id && datum.phase == datum.task ?''black'':datum.phase == datum.task?''darkgrey'':''transparent''\"\n                  },\n                  \"x\": {\n                    \"signal\": \"115\"\n                  },\n                  \"size\": {\"value\": 90},\n                  \"yc\": {\n                    \"signal\": \"(scale(''y'', datum.id)+bandwidth(''y'')/2)-1\"\n                  },\n                  \"shape\": {\n                    \"signal\": \"datum.phase == datum.task && !indata(''collapsedPhases'', ''phase'', datum.phase)?''triangle-down'':datum.phase == datum.task && indata(''collapsedPhases'', ''phase'', datum.phase)?''triangle-right'':''''\"\n                  }\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"type\": \"group\",\n          \"name\": \"startColumnWidth\",\n          \"style\": \"cell\",\n          \"title\": {\n            \"text\": \"Start\",\n            \"anchor\": \"task\",\n            \"frame\": \"group\",\n            \"align\": \"center\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"width\": {\n                \"signal\": \"startColumnWidth\"\n              },\n              \"height\": {\n                \"signal\": \"height\"\n              },\n              \"stroke\": {\n                \"value\": \"transparent\"\n              }\n            }\n          },\n          \"marks\": [\n            {\n              \"type\": \"text\",\n              \"style\": \"col\",\n              \"clip\": true,\n              \"from\": {\n                \"data\": \"yScale\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"align\": {\n                    \"value\": \"right\"\n                  },\n                  \"x\": {\n                    \"signal\": \"startColumnWidth\"\n                  },\n                  \"y\": {\n                    \"signal\": \"scale(''y'', datum.id)+bandwidth(''y'')/2\"\n                  },\n                  \"text\": {\n                    \"signal\": \"timeFormat(datum.start,''%m/%Y'')\"\n                  },\n                  \"font\": {\n                    \"signal\": \"datum.phase == datum.task?''Arial'':''Segoe UI''\"\n                  },\n                  \"fontWeight\": {\n                    \"signal\": \"datum.phase == datum.task?''bold'':''normal''\"\n                  },\n                  \"fill\": {\n                    \"signal\": \"toString(datum.id) == itemHovered.id  ?merge(hsl(scale(''cDark'', datum.task)), {l:0.40}):textColour\"\n                  }\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"type\": \"group\",\n          \"name\": \"endColumnWidth\",\n          \"style\": \"cell\",\n          \"title\": {\n            \"text\": \"End\",\n            \"anchor\": \"Start\",\n            \"frame\": \"group\",\n            \"align\": \"center\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"width\": {\n                \"signal\": \"endColumnWidth\"\n              },\n              \"stroke\": {\n                \"value\": \"transparent\"\n              },\n              \"height\": {\n                \"signal\": \"height\"\n              }\n            }\n          },\n          \"marks\": [\n            {\n              \"type\": \"text\",\n              \"style\": \"col\",\n              \"clip\": true,\n              \"from\": {\n                \"data\": \"yScale\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"align\": {\n                    \"value\": \"right\"\n                  },\n                  \"x\": {\n                    \"signal\": \"endColumnWidth\"\n                  },\n                  \"y\": {\n                    \"signal\": \"scale(''y'', datum.id)+bandwidth(''y'')/2\"\n                  },\n                  \"text\": {\n                    \"signal\": \"timeFormat(datum.labelEnd,''%m/%Y'')\"\n                  },\n                  \"font\": {\n                    \"signal\": \"datum.phase == datum.task?''Arial'':''Segoe UI''\"\n                  },\n                  \"fontWeight\": {\n                    \"signal\": \"datum.phase == datum.task?''bold'':''normal''\"\n                  },\n                  \"fill\": {\n                    \"signal\": \"toString(datum.id) == itemHovered.id  ?merge(hsl(scale(''cDark'', datum.task)), {l:0.40}):textColour\"\n                  }\n                }\n              }\n            }\n          ]\n        }\n      ]\n    },\n    {\n          \"type\": \"group\",\n          \"name\": \"completionColumn\",\n          \"style\": \"cell\",\n          \"title\": {\n            \"text\": \"Progress\",\n            \"anchor\": \"End\",\n            \"align\": \"center\",\n            \"frame\": \"group\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"width\": {\n                \"signal\": \"progressColumnWidth\"\n              },\n              \"stroke\": {\n                \"value\": \"transparent\"\n              },\n              \"height\": {\n                \"signal\": \"height\"\n              },\n              \"x\":{\"value\":415}\n            }\n          },\n          \"marks\": [\n            {\n              \"type\": \"rect\",\n              \"clip\": true,\n              \"from\": {\n                \"data\": \"yScale\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\"signal\": \"1\"},\n                  \"width\": {\n                    \"signal\": \"item.mark.group.width-2\"\n                  },\n                  \"stroke\": {\n                    \"signal\": \"''#a0d786''\"\n                  },\n                  \"yc\": {\n                    \"signal\": \"(scale(''y'',datum.id)+bandwidth(''y'')/2)\"\n                  },\n                  \"fill\": {\n                    \"value\": \"datum.phase == datum.task?''transparent'':''white''\"\n                  },\n                  \"height\": {\n                    \"signal\": \"bandwidth(''y'')-yPaddingInner*2\"\n                  },\n                  \"strokeWidth\": {\n                    \"signal\": \"datum.phase == datum.task ?0:1\"\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"rect\",\n              \"clip\": true,\n              \"from\": {\n                \"data\": \"yScale\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\"signal\": \"1\"},\n                  \"width\": {\n                    \"signal\": \"(item.mark.group.width/100)*datum.completion\"\n                  },\n                  \"fill\": {\n                    \"signal\": \"datum.phase == datum.task?''transparent'':''#c6ecb5''\"\n                  },\n                  \"yc\": {\n                    \"signal\": \"(scale(''y'',datum.id)+bandwidth(''y'')/2)\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 1\n                  },\n                  \"height\": {\n                    \"signal\": \"bandwidth(''y'')-yPaddingInner*2\"\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"text\",\n              \"clip\": true,\n              \"from\": {\n                \"data\": \"yScale\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"align\": {\n                    \"value\": \"left\"\n                  },\n                  \"dx\": {\"value\": 3},\n                  \"fill\": {\n                    \"signal\": \"textColour\"\n                  },\n                  \"y\": {\n                    \"signal\": \"scale(''y'',datum.id)+bandwidth(''y'')/2\"\n                  },\n                  \"text\": {\n                    \"signal\": \"datum.phase == datum.task?'' '':datum.completion+''%''\"\n                  }\n                }\n              }\n            }\n          ]\n        },\n    {\n      \"type\": \"group\",\n      \"name\": \"weekendContainer\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"columnsWidth\"\n          },\n          \"y\": {\"signal\": \"-15\"},\n          \"clip\": {\"signal\": \"true\"},\n          \"height\": {\n            \"signal\": \"height+15\"\n          },\n          \"width\": {\n            \"signal\": \"ganttWidth\"\n          },\n          \"fill\": {\n            \"value\": \"transparent\"\n          }\n        }\n      },\n      \"marks\": [\n        {\n          \"name\": \"todayHighlight\",\n          \"description\": \"Today highlight\",\n          \"type\": \"rect\",\n          \"data\": [{}],\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"scale(''x'',today) \"\n              },\n              \"width\": {\n                \"signal\": \"dayBandwidth\"\n              },\n              \"y\": {\"value\": 0},\n              \"height\": {\n                \"signal\": \"15\"\n              },\n              \"fill\": {\n                \"value\": \"#a5c8e4\"\n              }\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"group\",\n      \"name\": \"ganttContainer\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"columnsWidth\"\n          },\n          \"y\": {\"signal\": \"0\"},\n          \"clip\": {\"signal\": \"true\"},\n          \"height\": {\n            \"signal\": \"height\"\n          },\n          \"width\": {\n            \"signal\": \"ganttWidth\"\n          },\n          \"fill\": {\n            \"value\": \"transparent\"\n          }\n        }\n      },\n      \"marks\": [\n        {\n          \"name\": \"taskLabels\",\n          \"description\": \"Task, milestone and phase names\",\n          \"from\": {\"data\": \"yScale\"},\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"start\"\n              },\n              \"align\": {\n                \"signal\": \"''left''\"\n              },\n              \"dx\": {\n                \"signal\": \"datum.phase == datum.task?15:12\"\n              },\n              \"y\": {\n                \"signal\": \"datum.phase == datum.task?scale(''y'', datum.id)-5:scale(''y'', datum.id)-8\"\n              },\n              \"dy\": {\n                \"signal\": \"datum.phase == datum.task?bandwidth(''y'')-5:bandwidth(''y'')+1\"\n              },\n              \"fill\": {\n                \"signal\": \"toString(datum.id) == itemHovered.id  ?merge(hsl(scale(''cDark'', datum.task)), {l:0.40}):textColour\"\n              },\n              \"text\": {\n                \"signal\": \"datum.phase == datum.task?'''':datum.task\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"group\",\n          \"from\": {\n            \"facet\": {\n              \"name\": \"dependencyLinesFacet\",\n              \"data\": \"dependencyLines\",\n              \"groupby\": [\n                \"id\",\n                \"sourceId\"\n              ]\n            }\n          },\n          \"marks\": [\n            {\n              \"type\": \"line\",\n              \"from\": {\n                \"data\": \"dependencyLinesFacet\"\n              },\n              \"encode\": {\n                \"enter\": {\n                  \"x\": {\n                    \"signal\": \"datum.value[0]\"\n                  },\n                  \"y\": {\n                    \"signal\": \"datum.value[1]\"\n                  },\n                  \"stroke\": {\n                    \"value\": \"#888888\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 1\n                  },\n                  \"interpolate\": {\n                    \"value\": \"linear\"\n                  },\n                  \"strokeJoin\": {\n                    \"value\": \"bevel\"\n                  },\n                  \"strokeCap\": {\n                    \"value\": \"round\"\n                  },\n                  \"defined\": {\n                    \"value\": true\n                  }\n                },\n                \"update\": {\n                  \"stroke\": {\n                    \"signal\": \"toString(datum.id) == itemHovered.id  ?merge(hsl(scale(''cDark'', datum.task)), {l:0.40}):''grey''\"\n                  },\n                  \"strokeWidth\": {\n                    \"signal\": \"datum.id == itemHovered.id?1.5:1\"\n                  }\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"name\": \"todayRule\",\n          \"description\": \"Today rule\",\n          \"type\": \"rule\",\n          \"data\": [{}],\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"scale(''x'',today+oneDay/2) \"\n              },\n              \"y2\": {\n                \"signal\": \"scaledHeight<height?yRange[1]:height\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1\n              },\n              \"stroke\": {\n                \"value\": \"#377eb9\"\n              },\n              \"strokeDash\": {\n                \"value\": [2, 2]\n              },\n              \"opacity\": {\"value\": 0.8}\n            }\n          }\n        },\n        {\n          \"name\": \"taskBars\",\n          \"description\": \"The task bars (serve as an outline for percent complete)\",\n          \"type\": \"group\",\n          \"from\": {\"data\": \"tasks\"},\n          \"encode\": {\n            \"update\": {\n              \"clip\": {\n                \"signal\": \"true\"\n              },\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"start\"\n              },\n              \"x2\": {\n                \"scale\": \"x\",\n                \"field\": \"end\"\n              },\n              \"yc\": {\n                \"signal\": \"(scale(''y'',datum.id)+bandwidth(''y'')/2.5)\"\n              },\n              \"height\": {\n                \"signal\": \"bandwidth(''y'')-yPaddingInner*2.5\"\n              },\n              \"tooltip\": {\n                \"signal\": \"showTooltips&&down==null?{''Society'':datum.Logo ,''Task'':datum.task , ''Start'':timeFormat(datum.start,''%m/%Y'' ),''End'':timeFormat(datum.labelEnd,''%m/%Y'' )}:null\"\n              },\n              \"fill\": {\n                \"signal\": \"toString(datum.id) == itemHovered.id  || indexof(itemHovered.dependencies,toString(datum.id) )> -1 ?merge(hsl(scale(''cLight'', datum.task)), {l:0.65}):scale(''cLight'', datum.task)\"\n              },\n              \"stroke\": {\n                \"signal\": \"toString(datum.id) == itemHovered.id  || indexof(itemHovered.dependencies,toString(datum.id) )> -1 ?merge(hsl(scale(''cDark'', datum.tak)), {l:0.40}):scale(''cDark'', datum.task)\"\n              },\n              \"cornerRadius\": {\n                \"value\": 5\n              },\n              \"zindex\": {\"value\": 101},\n              \"strokeWidth\": {\n                \"signal\": \"toString(datum.id) == itemHovered.id  || indexof(itemHovered.dependencies,toString(datum.id) )> -1 ?1.5:1\"\n              }\n            }\n          }\n        },\n        {\n          \"name\": \"phaseOutline\",\n          \"description\": \"The phase bar outlines\",\n          \"type\": \"path\",\n          \"from\": {\n            \"data\": \"phasePaths\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"path\": {\n                \"signal\": \"datum.phasePath\"\n              },\n              \"fill\": {\n                \"signal\": \"toString(datum.task2) == ''Undefined''?''red'':''Darkgray''\"\n              },\n              \"stroke\": {\n                \"signal\": \"toString(datum.task2) == ''Undefined''?''red'':''Darkgray''\"\n              },\n              \"strokeWidth\": {\n                \"signal\": \"1\"\n              },\n              \"tooltip\": {\n                \"signal\": \"showTooltips&&down==null?{''Society'':datum.phase ,''Task'':datum.task , ''Start'':timeFormat(datum.start,''%m/%Y'' ),''End'':timeFormat(datum.labelEnd,''%m/%Y'' )}:null\"\n              },\n              \"cursor\": {\n                \"value\": \"pointer\"\n              }\n            }\n          }\n        },\n        {\n          \"name\": \"phaseGroup\",\n          \"description\": \"Group to hold the x y coordinates for the SVG clipping fills\",\n          \"type\": \"group\",\n          \"clip\": true,\n          \"from\": {\n            \"data\": \"phasePaths\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"strokeWidth\": {\n                \"value\": 0\n              },\n              \"stroke\": {\n                \"value\": \"red\"\n              },\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"start\",\n                \"offset\": 0\n              },\n              \"x2\": {\n                \"scale\": \"x\",\n                \"field\": \"end\",\n                \"offset\": 0\n              },\n              \"yc\": {\n                \"signal\": \"scale(''y'',datum.id)+bandwidth(''y'')/2\"\n              },\n              \"height\": {\n                \"signal\": \"bandwidth(''y'')-yPaddingInner*2\"\n              }\n            }\n          },\n          \"marks\": [\n            {\n              \"name\": \"phaseFills\",\n              \"description\": \"Percent complete for each phase. Clipping path signal has to be here as it fails to update on zoom when coming from a dataset. The only value available in the clipping path signal is parent!\",\n              \"type\": \"rect\",\n              \"interactive\": false,\n              \"clip\": {\n                \"path\": {\n                  \"signal\": \"''M 0 0''  + '' L '' +   (scale(''x'', parent.end) - scale(''x'', parent.start)) +'' 0''    + '' v '' +  phaseSymbolHeight + '' L '' + (scale(''x'', parent.end) - scale(''x'', parent.start) - phaseSymbolWidth) +'' ''  +   (phaseSymbolHeight/3) + '' H '' +  phaseSymbolWidth + '' L 0 ''   +   phaseSymbolHeight + '' z''\"\n                }\n              },\n              \"encode\": {\n                \"update\": {\n                  \"height\": {\n                    \"signal\": \"phaseSymbolHeight\"\n                  },\n                  \"width\": {\n                    \"signal\": \"(item.mark.group.width/100)* item.mark.group.datum.completion\"\n                  },\n                  \"fill\": {\n                    \"signal\": \"toString(item.mark.group.datum.task2) == ''Undefined''?''red'':''Darkgray''\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 0\n                  },\n                  \"stroke\": {\n                    \"value\": \"red\"\n                  }\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"name\": \"milestoneSymbols\",\n          \"description\": \"Milestones\",\n          \"type\": \"symbol\",\n          \"from\": {\n            \"data\": \"milestones\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"scale(''x'',datum.start)+dayBandwidth/2\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.id)+bandwidth(''y'')/2\"\n              },\n              \"size\": {\n                \"signal\": \"milestoneSymbolSize\"\n              },\n              \"shape\": {\n                \"value\": \"diamond\"\n              },\n              \"fill\": {\n                \"signal\": \"(toString(datum.id) == itemHovered.id  || indexof(itemHovered.dependencies,toString(datum.id) )> -1)  && datum.completion > 0 ?merge(hsl(scale( ''cDark'', datum.task)), {l:0.40}):toString(datum.id) == itemHovered.id  || indexof(itemHovered.dependencies,toString(datum.id) )> -1   ?merge(hsl(scale( ''cLight'', datum.task)), {l:0.65}):datum.completion > 0?  scale(''cDark'', datum.task):scale(''cLight'', datum.task)\"\n              },\n              \"stroke\": {\n                \"signal\": \"toString(datum.id) == itemHovered.id  || indexof(itemHovered.dependencies,toString(datum.id) )> -1 ?merge(hsl(scale(''cDark'', datum.task)), {l:0.40}):scale(''cDark'', datum.task)\"\n              },\n              \"strokeWidth\": {\n                \"signal\": \"toString(datum.id) == itemHovered.id  || indexof(itemHovered.dependencies,toString(datum.id) )> -1  ?1.5:1\"\n              },\n              \"tooltip\": {\n                \"signal\": \"showTooltips&&down==null?{''Society'':datum.phase ,''Task'':datum.task , ''Start'':timeFormat(datum.start,''%m/%Y'' ),''End'':timeFormat(datum.labelEnd,''%m/%Y'' )}:null\"\n              }\n            }\n          }\n        },\n        {\n          \"name\": \"taskDependencyArrowsymbol\",\n          \"description\": \"Dependency arrows\",\n          \"type\": \"symbol\",\n          \"from\": {\n            \"data\": \"dependencyArrows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"shape\": {\n                \"value\": \"triangle-right\"\n              },\n              \"x\": {\n                \"signal\": \"scale(''x'',datum.start)\",\n                \"offset\": {\n                  \"signal\": \"datum.milestone!=null && datum.milestone != false? -(sqrt(arrowSymbolSize))/2 + dayBandwidth/2 - (sqrt(milestoneSymbolSize))/2 +1:-(sqrt(arrowSymbolSize)/2) +1\"\n                }\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.id)+bandwidth(''y'')/2\"\n              },\n              \"fill\": {\n                \"signal\": \"toString(datum.id) == itemHovered.id  ?merge(hsl(scale(''cDark'', datum.task)), {l:0.40}):''#6a6a6a''\"\n              },\n              \"size\": {\n                \"signal\": \"arrowSymbolSize\"\n              }\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"name\": \"taskSelector\",\n      \"description\": \"Hidden rect to support phase expand and collapse\",\n      \"type\": \"rect\",\n      \"clip\": true,\n      \"zindex\": 99,\n      \"from\": {\"data\": \"yScale\"},\n      \"encode\": {\n        \"update\": {\n          \"x\": {\"value\": -15},\n          \"x2\": {\n            \"signal\": \"columnsWidth\"\n          },\n          \"y\": {\n            \"signal\": \"scale(''y'', datum.id)\"\n          },\n          \"height\": {\n            \"signal\": \"bandwidth(''y'')\"\n          },\n          \"fill\": {\n            \"value\": \"transparent\"\n          },\n          \"cursor\": {\n            \"signal\": \"datum.phase == datum.task?''pointer'':''auto''\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"group\",\n      \"name\": \"axisClipper\",\n      \"style\": \"cell\",\n      \"clip\": true,\n      \"encode\": {\n        \"enter\": {\n          \"width\": {\n            \"signal\": \"columnsWidth\"\n          },\n          \"stroke\": {\n            \"value\": \"transparent\"\n          },\n          \"height\": {\"signal\": \"height\"}\n        }\n      },\n      \"axes\": [\n        {\n          \"scale\": \"y\",\n          \"orient\": \"right\",\n          \"encode\": {\n            \"ticks\": {\n              \"update\": {\n                \"x2\": {\n                  \"signal\": \"-columnsWidth\"\n                }\n              }\n            }\n          },\n          \"tickColor\": \"#f1f1f1\",\n          \"labels\": false,\n          \"title\": \"\",\n          \"grid\": false,\n          \"ticks\": true,\n          \"bandPosition\": {\n            \"signal\": \"0\"\n          }\n        }\n      ]\n    }\n  ],\n  \"axes\": [\n    \n    {\n      \"description\": \"Top date axis\",\n      \"scale\": \"x\",\n      \"position\": {\n        \"signal\": \"columnsWidth\"\n      },\n      \"domain\": false,\n      \"orient\": \"top\",\n      \"labelFontSize\": [\n        {\n          \"test\": \" dayBandwidthRound<1.75\",\n          \"signal\": 10\n        },\n        {\"value\": 12}\n      ],\n      \"labelAngle\": [\n        {\n          \"test\": \" dayBandwidthRound<1.8\",\n          \"signal\": -90\n        },\n        {\"value\": 0}\n      ],\n      \"offset\": [\n        {\n          \"test\": \" dayBandwidthRound<1.7\",\n          \"signal\": 25\n        },\n        {\"value\": 5}\n      ],\n      \"tickSize\": 22,\n      \"labelBaseline\": \"middle\",\n      \"grid\": false,\n      \"zindex\": 0,\n      \"tickCount\": {\n        \"signal\": \"dayBandwidthRound>=minYearBandwidth?''day'':''month''\"\n      },\n      \"encode\": {\n        \"ticks\": {\n          \"update\": {\n            \"strokeWidth\": [\n              {\n                \"test\": \"dayBandwidthRound>=minDayBandwidth && date(datum.value) == 1\",\n                \"value\": 1\n              },\n              {\n                \"test\": \"dayBandwidthRound>=minYearBandwidth && dayBandwidthRound<minDayBandwidth && dayofyear(datum.value) == 1\",\n                \"value\": 1\n              },\n              {\"value\": 0}\n            ]\n          }\n        },\n        \"labels\": {\n          \"update\": {\n            \"text\": [\n              {\n                \"test\": \"date(datum.value) == 15\",\n                \"signal\": \"upper(timeFormat(datum.value,''%b %Y''))\"\n              },\n              {\"value\": \"\"}\n            ],\n            \"dx\": {\n              \"signal\": \"dayBandwidthRound/2\"\n            }\n          }\n        }\n      }\n    },\n    {\n      \"description\": \"Month grid lines\",\n      \"scale\": \"x\",\n      \"position\": {\n        \"signal\": \"columnsWidth\"\n      },\n      \"domain\": false,\n      \"orient\": \"top\",\n      \"labels\": false,\n      \"grid\": true,\n      \"tickSize\": 0,\n      \"zindex\": 0,\n      \"tickCount\": {\n        \"signal\": \" dayBandwidthRound>=minMonthBandwidth || dayBandwidthRound<=0.35?''month'':''month''\"\n      }\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"x\",\n      \"type\": \"time\",\n      \"domain\": {\"signal\": \"xDom\"},\n      \"range\": {\n        \"signal\": \"[0,ganttWidth]\"\n      }\n    },\n    {\n      \"name\": \"y\",\n      \"type\": \"band\",\n      \"domain\": {\n        \"fields\": [\n          {\n            \"data\": \"yScale\",\n            \"field\": \"id\"\n          }\n        ],\n        \"sort\": {\n          \"op\": \"min\",\n          \"field\": \"finalSort\",\n          \"order\": \"ascending\"\n        }\n      },\n      \"range\": {\"signal\": \"yRange\"}\n    },\n    {\n      \"name\": \"yPhase\",\n      \"type\": \"band\",\n      \"domain\": {\n        \"fields\": [\n          {\n            \"data\": \"yScale\",\n            \"field\": \"phase\"\n          }\n        ],\n        \"sort\": {\n          \"op\": \"count\",\n          \"field\": \"finalSort\",\n          \"order\": \"ascending\"\n        }\n      },\n      \"range\": {\"signal\": \"yRange\"}\n    },\n    {\n      \"name\": \"cDark\",\n      \"type\": \"ordinal\",\n      \"range\": {\n        \"scheme\": \"pbiColorNominal\"\n      },\n      \"domain\": {\n        \"data\": \"input\",\n        \"field\": \"task\"\n      }\n    },\n    {\n      \"name\": \"cLight\",\n      \"type\": \"ordinal\",\n      \"range\": {\n        \"scheme\": \"pbiColorNominal\"\n      },\n      \"domain\": {\n        \"data\": \"input\",\n        \"field\": \"task\"\n      }\n    }\n  ],\n  \"config\": {\n    \"view\": {\"stroke\": \"transparent\"},\n    \"style\": {\n      \"col\": {\"fontSize\": 12},\n      \"cell\": {\n        \"strokeWidth\": {\"value\": \"0\"}\n      }\n    },\n    \"font\": \"Segoe UI\",\n    \"text\": {\n      \"font\": \"Segoe UI\",\n      \"fontSize\": 12,\n      \"baseline\": \"middle\"\n    },\n    \"axis\": {\n      \"labelColor\": {\n        \"signal\": \"textColour\"\n      },\n      \"labelFontSize\": 12\n    },\n    \"title\": {\n      \"color\": {\"signal\": \"textColour\"}\n    }\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"view\": {\"stroke\": \"transparent\"},\n  \"font\": \"Segoe UI\",\n  \"arc\": {},\n  \"area\": {\n    \"line\": true,\n    \"opacity\": 0.6\n  },\n  \"bar\": {},\n  \"line\": {\n    \"strokeWidth\": 3,\n    \"strokeCap\": \"round\",\n    \"strokeJoin\": \"round\"\n  },\n  \"point\": {\"filled\": true, \"size\": 75},\n  \"rect\": {},\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12,\n    \"fill\": \"#605E5C\"\n  },\n  \"axis\": {\n    \"ticks\": false,\n    \"grid\": false,\n    \"domain\": false,\n    \"labelColor\": \"#605E5C\",\n    \"labelFontSize\": 12,\n    \"titleFont\": \"din\",\n    \"titleColor\": \"#252423\",\n    \"titleFontSize\": 16,\n    \"titleFontWeight\": \"normal\"\n  },\n  \"axisQuantitative\": {\n    \"tickCount\": 3,\n    \"grid\": true,\n    \"gridColor\": \"#C8C6C4\",\n    \"gridDash\": [1, 5],\n    \"labelFlush\": false\n  },\n  \"axisX\": {\"labelPadding\": 5},\n  \"axisY\": {\"labelPadding\": 10},\n  \"header\": {\n    \"titleFont\": \"din\",\n    \"titleFontSize\": 16,\n    \"titleColor\": \"#252423\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#605E5C\"\n  },\n  \"legend\": {\n    \"titleFont\": \"Segoe UI\",\n    \"titleFontWeight\": \"bold\",\n    \"titleColor\": \"#605E5C\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#605E5C\",\n    \"symbolType\": \"circle\",\n    \"symbolSize\": 75\n  },\n  \"path\": {},\n  \"shape\": {},\n  \"symbol\": {\n    \"strokeWidth\": 1.5,\n    \"size\": 50\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.2'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "previewScrollbars": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showViewportMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "834D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1886D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E6E6'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

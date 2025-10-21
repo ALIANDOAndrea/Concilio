@@ -1,0 +1,56 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Paramethers
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup SRC
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Data Model'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Data Model\Dim'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Facts
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["p_dataPath","src_excel_aarrData","src_excel_criticality","src_excel_currentRisks","src_excel_residualRiks","_Measures","Dim Impact","Dim Probability","Dim Criticality","Dim Risk","src_excel_Impact","src_excel_probability","aux_currentRisks","aux_residualRiks","aux_riskTreatment","aux_riskAssessment","Processes","Risk Matrix","src_excel_riskAssessment","src_excel_riskTreatment","Risk","Dim Status","Dim Threat","Dim Processes","Dim Status of Actions","Dim Treatment Options","NivelRiesgoAceptable","src_excel_threat","src_excel_processes","src_excel_statusActions","src_excel_treatmentOptions","src_excel_nivelRiesgoAceptable"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table DateTableTemplate_f67841d5-3793-4736-8633-b96b11286f96
+ref table _Measures
+ref table 'Dim Criticality'
+ref table 'Dim Impact'
+ref table 'Dim Probability'
+ref table 'Risk Matrix'
+ref table 'Dim Risk'
+ref table Risk
+ref table 'Dim Status'
+ref table 'Dim Threat'
+ref table Processes
+ref table 'Dim Processes'
+ref table 'Dim Status of Actions'
+ref table 'Dim Treatment Options'
+ref table NivelRiesgoAceptable
+
+ref cultureInfo en-US
+

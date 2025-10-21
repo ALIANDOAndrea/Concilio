@@ -1,0 +1,44 @@
+relationship aebe23bf-2748-4883-a78b-472fe2873d2b
+	fromColumn: 'Risk Matrix'.IMPACTO
+	toColumn: 'Dim Impact'.'Impact Score'
+
+relationship 78f20d93-b913-41ea-8333-fee5ed17efd4
+	fromColumn: 'Risk Matrix'.PROBABILIDAD
+	toColumn: 'Dim Probability'.'Probability Score'
+
+relationship 284b53a1-2c03-412d-8c65-e2982c89fa3f
+	fromColumn: Risk.QUALIF
+	toColumn: 'Dim Criticality'.Level
+
+relationship AutoDetected_e3d0f4fc-26b2-49f3-ad64-ffec698efd7b
+	fromColumn: 'Risk Matrix'.STATUS
+	toColumn: 'Dim Status'.Status
+
+relationship AutoDetected_661d79bc-afd7-487f-a7b2-3a52308ed6de
+	fromColumn: Risk.STATUS
+	toColumn: 'Dim Status'.Status
+
+relationship AutoDetected_1090f82b-e343-4282-866a-95804f555f1e
+	fromColumn: Risk.THREAT
+	toColumn: 'Dim Threat'.Threat
+
+relationship 3b258277-9105-4d48-9432-ce762469fd76
+	fromColumn: Processes.Criticality
+	toColumn: 'Dim Criticality'.Level
+
+relationship 74ffc4ef-d4f9-4245-8ef8-f287e14ffcac
+	fromColumn: Processes.PROCESSES
+	toColumn: 'Dim Processes'.PROCESSES
+
+relationship d784e06c-67bb-4d53-b6b0-2b30ac6caee0
+	fromColumn: Risk.'STATUS OF ACTIONS'
+	toColumn: 'Dim Status of Actions'.OPTIONS
+
+relationship e833254f-f9ad-423b-a496-4273ec4a0bb1
+	fromColumn: Risk.'TREATMENT OPTION'
+	toColumn: 'Dim Treatment Options'.OPTIONS
+
+relationship AutoDetected_e8ce29ef-9fc8-4873-a2f3-eaec11ad4893
+	fromColumn: Risk.ID
+	toColumn: 'Dim Risk'.'Id Risk'
+

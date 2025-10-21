@@ -1,0 +1,75 @@
+table 'Tecnicas Mitre'
+	lineageTag: 392bc735-642e-46ed-9a95-71e2ab6b495d
+
+	column 'Fecha inicio'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ffe9304c-2632-4444-814b-c8454a2a55ec
+		summarizeBy: none
+		sourceColumn: Fecha inicio
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha fin'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a9112f81-68c4-435f-8f07-2ab20a9e76d2
+		summarizeBy: none
+		sourceColumn: Fecha fin
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Técnica
+		dataType: string
+		lineageTag: d5c0d724-a70a-4a1c-8b9a-884578648cb9
+		summarizeBy: none
+		sourceColumn: Técnica
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre Técnica'
+		dataType: string
+		lineageTag: 2bedef84-458d-4edb-9734-bced5972d7f4
+		summarizeBy: none
+		sourceColumn: Nombre Técnica
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 264b9e3b-ccbd-478f-bca0-1b0e7cfb31f3
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel de riesgo'
+		dataType: string
+		lineageTag: 81601e87-43b8-4d26-820e-6700b440d2bd
+		summarizeBy: none
+		sourceColumn: Nivel de riesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tecnicas Mitre-b1eed05a-b348-4a9f-bd74-040e84b1ac04' = m
+		mode: import
+		queryGroup: 'Modelo datos'
+		source =
+				let
+				    Origen = scr_excel_CU_Tecnicas_Mitre,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"Fecha inicio", "Fecha fin", "Técnica", "Nombre Técnica", "Estado", "Nivel de riesgo"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"Fecha inicio", type date}, {"Fecha fin", type date}, {"Técnica", type text}, {"Nombre Técnica", type text}, {"Estado", type text}, {"Nivel de riesgo", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

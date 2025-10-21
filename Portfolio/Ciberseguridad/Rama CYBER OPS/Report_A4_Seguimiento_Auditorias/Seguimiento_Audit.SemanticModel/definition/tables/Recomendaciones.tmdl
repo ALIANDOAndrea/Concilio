@@ -1,0 +1,49 @@
+table Recomendaciones
+	lineageTag: 578e7fd3-8d36-4177-ab30-9e407b004932
+
+	column Recomendaciones
+		lineageTag: 81e481a4-7d2b-4a48-94d6-0af9526f8814
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Recomendaciones Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Recomendaciones Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recomendaciones Campos'
+		isHidden
+		lineageTag: 9b1aaf77-9733-4345-88b5-d97dbd251185
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Recomendaciones Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recomendaciones Orden'
+		isHidden
+		formatString: 0
+		lineageTag: c527e689-5b19-4831-8545-8ded64e7761c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Recomendaciones-88730d47-d1d0-400f-97dc-34a90516d937 = calculated
+		mode: import
+		source =
+				{
+				    ("Rec. Emitidas", NAMEOF('Medidas'[Recomendaciones emitidas]), 0),
+				    ("Rec. Cerradas", NAMEOF('Medidas'[Recomendaciones cerradas]), 1),
+				    ("Rec. Encurso" , NAMEOF('Medidas'[Recomendaciones en curso MEDIA]), 2)
+				}
+
+	annotation PBI_Id = 0a162d1a85eb434e97df479eeb81ef8e
+

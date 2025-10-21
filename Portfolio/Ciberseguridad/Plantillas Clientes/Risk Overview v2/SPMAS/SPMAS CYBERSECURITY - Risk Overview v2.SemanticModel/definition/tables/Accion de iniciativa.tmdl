@@ -1,0 +1,43 @@
+table 'Accion de iniciativa'
+	lineageTag: c82dc31b-a5d9-44f8-88de-e1ba561767ba
+
+	column CodIniciativas
+		dataType: string
+		lineageTag: 21b7f76f-b414-41ab-9f50-88e6a3025f10
+		summarizeBy: none
+		sourceColumn: CodIniciativas
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodAccion
+		dataType: string
+		lineageTag: fd0a7dda-ea5b-4b56-ad0f-d3d0079e5d8a
+		summarizeBy: none
+		sourceColumn: CodAccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: e4706b58-c4bd-4a67-8fbc-0162a74bf540
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Accion de iniciativa-3e5a16db-bbbf-400d-b222-e3c83761892e' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_excel_CISO_accionesIniciativa,
+				    #"Removed Blank Rows" = Table.SelectRows(Origen, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Removed Blank Rows", [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"CodIniciativas", type text}, {"CodAccion", type text}, {"Descripción", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
