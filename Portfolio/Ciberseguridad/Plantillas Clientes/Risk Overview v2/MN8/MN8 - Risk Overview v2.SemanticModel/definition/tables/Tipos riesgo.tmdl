@@ -1,0 +1,25 @@
+table 'Tipos riesgo'
+	lineageTag: 6ebced9c-f9e1-4398-b20a-f61521a14ef7
+
+	column 'Tipos Riesgo'
+		dataType: string
+		lineageTag: 04679c96-e487-4d30-b083-b3c57dd0a6d9
+		summarizeBy: none
+		sourceColumn: Tipos Riesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tipos riesgo-d0ec5827-c80d-4d92-b2f8-79c7fa91380a' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCsksyC9WSElVSM7PKynKz1GK1YlWcsnPzczLzIewM3NT84ozD2/OU4qNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Tipos Riesgo" = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Tipos Riesgo", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,33 @@
+table Impacto
+	lineageTag: 6ee7ac7b-3fae-4ecf-8865-a4296f89edcb
+
+	column 'Impacto Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: a081487e-48cd-468f-9ca1-a6ea57df6211
+		summarizeBy: none
+		sourceColumn: Impacto Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impacto
+		dataType: string
+		lineageTag: a4a2a854-e876-411b-be7b-c4130afb6711
+		summarizeBy: none
+		sourceColumn: Impacto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Impacto = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Source = src_manual_impacto
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
