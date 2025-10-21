@@ -8,7 +8,7 @@ Un escuadrón de consultrores LowCode que transforma datos en magia, con nuestra
 
 Tu camino puede bifurcarse en dos sendas: 
 - <img src="Media/fabric_16_color.png" width="20"><img src="Media/icons8-power-bi-2021-48.png" width="20"> **Power BI**, guiado por el sabio **[Francisco Barella Badía](https://www.linkedin.com/in/francisco-barella-badia/)**.
-- <img src="Media/icons8-copiloto-de-microsoft-50.png" width="20"><img src="Media/icons8-microsoft-power-automate-2020-48.png" width="20"><img src="Media/icons8-aplicaciones-microsoft-power-2020-48.png" width="20">**... Power Platform**, bajo el mando del intrépido **[Tomás Escudero Montoya](https://www.linkedin.com/in/tom%C3%A1s-escudero-90aaa31a/)**.
+- <img src="Media/icons8-copiloto-de-microsoft-50.png" width="20"><img src="Media/icons8-microsoft-power-automate-2020-48.png" width="20"><img src="Media/icons8-aplicaciones-microsoft-power-2020-48.png" width="20">**Power Platform**, bajo el mando del intrépido **[Tomás Escudero Montoya](https://www.linkedin.com/in/tom%C3%A1s-escudero-90aaa31a/)**.
 
 Aquí se cruzan los caminos tanto de sabios del dato como de aprendices con ganas de brillar. No importa de dónde vengas, lo importante es que ya estás aquí. Bienvenidos al gremio.
 
