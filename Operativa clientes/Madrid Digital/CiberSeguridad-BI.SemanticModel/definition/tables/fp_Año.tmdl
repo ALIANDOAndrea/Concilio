@@ -1,0 +1,48 @@
+table fp_Año
+	lineageTag: 18a44c18-826f-45db-9bfe-95e6e46caa26
+
+	column 'Selector Año'
+		lineageTag: 82927424-d738-4b71-853c-dd73ad36f8a4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Año Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Año Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Año Campos'
+		isHidden
+		lineageTag: e2e1c3ec-c98a-44ee-8058-03dc9563f193
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Año Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Año Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 4f573456-d752-4e2a-bdf6-d2798a9961b5
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Año = calculated
+		mode: import
+		source =
+				{
+				    ("Incidentes LY", NAMEOF('Medidas'[Total Incidentes LY]), 0),
+				    ("Incidentes", NAMEOF('Medidas'[Total Incidentes]), 1)
+				}
+
+	annotation PBI_Id = bc0420b2c18641a7a4276d3732d3da39
+

@@ -1,0 +1,33 @@
+table dim_Ambito
+	lineageTag: 94009c80-b874-411b-923c-0d5af6904b05
+
+	column Ambito
+		dataType: string
+		lineageTag: cb41d686-cb3e-4179-ab58-dea8d1a05a50
+		summarizeBy: none
+		sourceColumn: Ambito
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdenAmbito
+		dataType: int64
+		formatString: 0
+		lineageTag: 70a296fd-7f25-414d-a088-cabff6d4c540
+		summarizeBy: sum
+		sourceColumn: OrdenAmbito
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Ambito = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_Ambito
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

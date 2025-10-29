@@ -1,0 +1,181 @@
+table fact_SOCLucia
+	lineageTag: 23fcb7f1-db02-481c-bf3b-46b6b9cfa690
+
+	column Peligrosidad
+		dataType: string
+		lineageTag: 291980a4-99a2-4aa0-ab78-c486d7f88823
+		summarizeBy: none
+		sourceColumn: Peligrosidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cyber Incident Classification'
+		dataType: string
+		lineageTag: 01fd394c-d592-4636-b7f8-2cb18885f074
+		summarizeBy: none
+		sourceColumn: Cyber Incident Classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type of Cyber Incident'
+		dataType: string
+		lineageTag: db0e2f41-6c69-4a28-abe2-613ffe570037
+		summarizeBy: none
+		sourceColumn: Type of Cyber Incident
+
+		annotation SummarizationSetBy = Automatic
+
+	column Creado
+		dataType: string
+		lineageTag: c71be545-ef26-487e-8901-96fd21b1d926
+		summarizeBy: none
+		sourceColumn: Creado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resuelto
+		dataType: string
+		lineageTag: da55dd15-9eb4-491c-86b3-270053716b4a
+		summarizeBy: none
+		sourceColumn: Resuelto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: bc95b866-4c74-4116-891c-3a37471a82a2
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCola
+		dataType: string
+		lineageTag: 0fa352fe-e971-4f63-8813-a669c58c6adc
+		summarizeBy: none
+		sourceColumn: NombreCola
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impact
+		dataType: string
+		lineageTag: 4ae313d6-bc52-4783-9ca8-13722356c867
+		summarizeBy: none
+		sourceColumn: Impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: afd1d727-6254-4bb4-bc52-8a2bca15750c
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origen
+		dataType: string
+		lineageTag: e379dd65-637c-4ace-9129-8983a373a406
+		summarizeBy: none
+		sourceColumn: Origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaCreado
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0fd85624-4ac8-4d33-8c59-a8417bf0ced5
+		summarizeBy: none
+		sourceColumn: FechaCreado
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaResuelto
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ae6db731-6f56-45f7-a719-b25eaf953189
+		summarizeBy: none
+		sourceColumn: FechaResuelto
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaCreacion
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8791b154-2223-492c-aa22-bd71d5903d0a
+		summarizeBy: none
+		sourceColumn: FechaCreacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ambito
+		dataType: string
+		lineageTag: 92904526-8d1c-4e9c-a177-5fa92cc09029
+		summarizeBy: none
+		sourceColumn: Ambito
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_SOCLucia = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\HECHOS'
+		source =
+				let
+				    Source = #"src_xlsx_CCN - Reporte Lucia_Lucia",
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(Source,{{"CustomField.{Cyber Incident Classification}", "Cyber Incident Classification"}, {"CustomField.{Type of Cyber Incident}", "Type of Cyber Incident"}, {"CustomField.{Impact}", "Impact"}}),
+				    #"Tipo - Columna Personalizada" = Table.AddColumn(#"Columnas con nombre cambiado", "Tipo", each "Incidente seguridad"),
+				    #"Origen - Columna Personalizada" = Table.AddColumn(#"Tipo - Columna Personalizada", "Origen", each "CCN-CERT_Otros"),
+				    #"FechaCreado - Columna Personalizada" = Table.AddColumn(#"Origen - Columna Personalizada", "FechaCreado", each let
+				    txt     = Text.Trim(Text.From([Creado])),
+				    parts   = List.Select(Text.Split(txt, " "), each _ <> ""),
+				    monRaw  = if List.Count(parts) > 1 then parts{1} else null,
+				    mon1    = if monRaw <> null then Text.TrimEnd(monRaw, ".") else null,   // quita posible "Dic."
+				    monNorm = if mon1 <> null then Text.Start(Text.Proper(mon1), 3) else null, // normaliza a 3 letras (Jan/Ene, Oct, Dic)
+				    monthMap = [
+				        Jan="01", Feb="02", Mar="03", Apr="04", May="05", Jun="06",
+				        Jul="07", Aug="08", Sep="09", Oct="10", Nov="11", Dec="12",
+				        Ene="01", Abr="04", Ago="08", Dic="12",
+				        Sept="09" // por si viene 'Sept'
+				    ],
+				    monthNum = if monNorm <> null then Record.FieldOrDefault(monthMap, monNorm) else null,
+				    dayStr   = if List.Count(parts) > 2 then parts{2} else null,
+				    day2     = if dayStr <> null then Text.PadStart(Text.Select(dayStr, {"0".."9"}), 2, "0") else null,
+				    timeStr  = if List.Count(parts) > 3 then parts{3} else null,
+				    yearStr  = if List.Count(parts) > 4 then parts{4} else null,
+				    iso = if monthNum <> null and day2 <> null and timeStr <> null and yearStr <> null
+				          then yearStr & "-" & monthNum & "-" & day2 & "T" & timeStr else null,
+				    dt  = try if iso <> null then DateTime.FromText(iso) else null otherwise null
+				in
+				    dt),
+				    #"FechaResuelto - Columna Personalizada" = Table.AddColumn(#"FechaCreado - Columna Personalizada", "FechaResuelto", each let
+				    txt     = Text.Trim(Text.From([Resuelto])),
+				    parts   = List.Select(Text.Split(txt, " "), each _ <> ""),
+				    monRaw  = if List.Count(parts) > 1 then parts{1} else null,
+				    mon1    = if monRaw <> null then Text.TrimEnd(monRaw, ".") else null,   // quita posible "Dic."
+				    monNorm = if mon1 <> null then Text.Start(Text.Proper(mon1), 3) else null, // normaliza a 3 letras (Jan/Ene, Oct, Dic)
+				    monthMap = [
+				        Jan="01", Feb="02", Mar="03", Apr="04", May="05", Jun="06",
+				        Jul="07", Aug="08", Sep="09", Oct="10", Nov="11", Dec="12",
+				        Ene="01", Abr="04", Ago="08", Dic="12",
+				        Sept="09" // por si viene 'Sept'
+				    ],
+				    monthNum = if monNorm <> null then Record.FieldOrDefault(monthMap, monNorm) else null,
+				    dayStr   = if List.Count(parts) > 2 then parts{2} else null,
+				    day2     = if dayStr <> null then Text.PadStart(Text.Select(dayStr, {"0".."9"}), 2, "0") else null,
+				    timeStr  = if List.Count(parts) > 3 then parts{3} else null,
+				    yearStr  = if List.Count(parts) > 4 then parts{4} else null,
+				    iso = if monthNum <> null and day2 <> null and timeStr <> null and yearStr <> null
+				          then yearStr & "-" & monthNum & "-" & day2 & "T" & timeStr else null,
+				    dt  = try if iso <> null then DateTime.FromText(iso) else null otherwise null
+				in
+				    dt),
+				    #"FechaCreacion -  Columna Personalizada" = Table.AddColumn(#"FechaResuelto - Columna Personalizada", "FechaCreacion", each Date.From([FechaCreado])),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"FechaCreacion -  Columna Personalizada",{{"FechaCreado", type datetime}, {"FechaResuelto", type datetime}, {"FechaCreacion", type datetime}}),
+				    #"Ambito - Columna Personalizada" = Table.AddColumn(#"Tipo cambiado", "Ambito", each "CM sin Sanidad")
+				in
+				    #"Ambito - Columna Personalizada"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

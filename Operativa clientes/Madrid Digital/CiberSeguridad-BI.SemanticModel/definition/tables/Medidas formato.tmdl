@@ -1,0 +1,128 @@
+table 'Medidas formato'
+	lineageTag: c1a09aa4-c8dc-4f6e-97f3-6b94418444da
+
+	measure 'Datos filtrados Incidentes' = ```
+			
+			
+			VAR _anioVals =
+			    IF( ISFILTERED(dim_Calendario[Año]),
+			        CONCATENATEX( VALUES(dim_Calendario[Año]), dim_Calendario[Año], ", ", dim_Calendario[Año], ASC ),
+			        BLANK()
+			    )
+			VAR _ambitoVals =
+			    IF( ISFILTERED(dim_Ambito[Ambito]),
+			        CONCATENATEX( VALUES(dim_Ambito[Ambito]), dim_Ambito[Ambito], ", " ),
+			        BLANK()
+			    )
+			VAR _origenVals =
+			    IF( ISFILTERED(dim_Origen[Grupo Origen]),
+			        CONCATENATEX( VALUES(dim_Origen[Grupo Origen]), dim_Origen[Grupo Origen], ", " ),
+			        BLANK()
+			    )
+			VAR _peligroVals =
+			    IF( ISFILTERED(dim_Peligrosidad[Peligrosidad]),
+			        CONCATENATEX( VALUES(dim_Peligrosidad[Peligrosidad]), dim_Peligrosidad[Peligrosidad], ", " ),
+			        BLANK()
+			    )
+			VAR _impactoVals =
+			    IF( ISFILTERED(dim_Impacto[Impacto]),
+			        CONCATENATEX( VALUES(dim_Impacto[Impacto]), dim_Impacto[Impacto], ", " ),
+			        BLANK()
+			    )
+			
+			-- Construye una tabla de 1 columna llamada 'txt'
+			VAR _lista =
+			    UNION(
+			        ROW("txt", IF(NOT ISBLANK(_anioVals),      "Año: "          & _anioVals,      BLANK())),
+			        ROW("txt", IF(NOT ISBLANK(_ambitoVals),    "Ámbito: "       & _ambitoVals,    BLANK())),
+			        ROW("txt", IF(NOT ISBLANK(_origenVals),    "Origen: "       & _origenVals,    BLANK())),
+			        ROW("txt", IF(NOT ISBLANK(_peligroVals),   "Peligrosidad: " & _peligroVals,   BLANK())),
+			        ROW("txt", IF(NOT ISBLANK(_impactoVals),   "Impacto: "      & _impactoVals,   BLANK()))
+			    )
+			
+			VAR _listaFiltrada = FILTER(_lista, NOT ISBLANK([txt]))
+			VAR _nSel = COUNTROWS(_listaFiltrada)
+			VAR _nFiltros = 5
+			RETURN
+			IF(
+			    _nSel = 0 || _nSel = _nFiltros,
+			    "SOC || Todos",
+			    "SOC || " & CONCATENATEX(_listaFiltrada, [txt], " || ")
+			)
+			
+			```
+		displayFolder: Textos\Datos filtrados
+		lineageTag: a8c7d153-a9d7-4d6a-9cb5-3cd2469a6810
+
+	measure 'Datos filtrados Glosario' =
+			
+			"Glosario || SOC MD "
+		displayFolder: Textos\Datos filtrados
+		lineageTag: d6173478-df7b-4cc8-84a3-908f23700e47
+
+	measure 'Datos Filtrados Amenazas' =
+			
+			VAR _Seleccion =SELECTEDVALUE('fp_Categorías Amenazas'[Selector Categorías Amenazas Orden])
+			RETURN
+			SWITCH(
+			     TRUE(),
+			     _Seleccion=0,"     Amenazas Externas", "     Amenazas Digitales")
+		displayFolder: Textos\Datos filtrados
+		lineageTag: e3b3b44d-e5f6-48f1-9441-4c68e85bbd0c
+
+	measure 'Datos Filtrados Amenazas Grafica' =
+			
+			VAR _Seleccion =SELECTEDVALUE('fp_Categorías Amenazas'[Selector Categorías Amenazas Orden])
+			RETURN
+			SWITCH(
+			     TRUE(),
+			     _Seleccion=0,"  Otras Amenazas Externas", "     Dominios no Analizados")
+		displayFolder: Textos\Datos filtrados
+		lineageTag: 2870c2bf-9d28-47b8-a8db-cca1a0fe63a8
+
+	measure 'Color año' =
+			
+			VAR __annosel = [Anno Seleccionado]
+			VAR __annoact = MAX(dim_Calendario[Año])
+			RETURN
+			IF(__annoact = __annosel, "#FF0000", "#0000FF")
+		displayFolder: Color
+		lineageTag: 75e8cbf5-b1cd-465d-adf5-d568c6b26f65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color % resueltas' =
+			"" & SWITCH(
+			    [Vulnerabilidades resueltas] > 0.8, "#FF0000",
+			    [Vulnerabilidades resueltas] > 0.8, "#FFFF00",
+			    [Vulnerabilidades resueltas] > 0.8, "#FF00FF",
+			    "#00FF00")
+		displayFolder: Color
+		lineageTag: 6012c318-732b-4844-9578-113ae632d678
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Etiqueta vs LY' =
+			
+			//MAX(dim_Calendario[Año])-1 & ": " & [Total Incidentes LY] &" "
+			"vs LY "
+			//"vs " &[Total Incidentes LY] &" en LY, un "
+		displayFolder: Textos\Etiquetas
+		lineageTag: 0d528465-f910-4554-a626-cf73de68c5e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Medidas formato' = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\MEDIDAS'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

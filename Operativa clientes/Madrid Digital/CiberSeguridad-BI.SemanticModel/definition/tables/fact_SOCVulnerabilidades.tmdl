@@ -1,0 +1,237 @@
+table fact_SOCVulnerabilidades
+	lineageTag: 2f2ff2b0-3ce7-4b8c-be48-194b2d7ca16f
+
+	column IDENTIFICADOR
+		dataType: string
+		lineageTag: 5bb198f4-2485-4c93-94f5-89022ce5b69c
+		summarizeBy: none
+		sourceColumn: IDENTIFICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column IP
+		dataType: string
+		lineageTag: cc2897c6-2175-4e9d-bfd8-686d885724b3
+		summarizeBy: none
+		sourceColumn: IP
+
+		annotation SummarizationSetBy = Automatic
+
+	column ALCANCE
+		dataType: string
+		lineageTag: 7fbf2c48-7750-45de-833d-73136f7c71d1
+		summarizeBy: none
+		sourceColumn: ALCANCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROYECTO
+		dataType: string
+		lineageTag: f20ea9f2-dd46-4b11-9118-a2be81574c33
+		summarizeBy: none
+		sourceColumn: PROYECTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MÓDULO TÉCNICO'
+		dataType: string
+		lineageTag: 9e6118dc-2db1-4ac5-a95b-73789da260c2
+		summarizeBy: none
+		sourceColumn: MÓDULO TÉCNICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column APLICACIÓN
+		dataType: string
+		lineageTag: a9584df8-9794-4cff-b496-8abb1b7a035b
+		summarizeBy: none
+		sourceColumn: APLICACIÓN
+
+		annotation SummarizationSetBy = Automatic
+
+	column ÁMBITO
+		dataType: string
+		lineageTag: b0b33628-f3f6-4568-9e3d-54fa78d1c836
+		summarizeBy: none
+		sourceColumn: ÁMBITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GRUPO ESCALADO'
+		dataType: string
+		lineageTag: 5a3182a0-a31e-4b0d-91e4-a8854ed8bc27
+		summarizeBy: none
+		sourceColumn: GRUPO ESCALADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PUERTO
+		dataType: string
+		lineageTag: 43df262d-9f2f-4915-aae6-1c22075155d9
+		summarizeBy: none
+		sourceColumn: PUERTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MES DE DETECCION'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e8b55a1-f53b-4ce2-90cc-91ab89882b0b
+		summarizeBy: none
+		sourceColumn: MES DE DETECCION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'DETECCIÓN '
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d292ec48-eae9-42b3-b25b-05d9fb3937c7
+		summarizeBy: none
+		sourceColumn: "DETECCIÓN "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FARO
+		dataType: string
+		lineageTag: 5e012202-dbde-485b-a8a3-d7e30d67478a
+		summarizeBy: none
+		sourceColumn: FARO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MITIGACIÓN
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bff8a210-a32e-492d-b364-505a69aec392
+		summarizeBy: none
+		sourceColumn: MITIGACIÓN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CERTIFICACIÓN
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5fc20789-a12e-4edd-aa72-549ca792148d
+		summarizeBy: none
+		sourceColumn: CERTIFICACIÓN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ESTADO
+		dataType: string
+		lineageTag: c569e17b-43e9-4b8e-9233-c5904f8c9ecf
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TÍTULO VULNERABILIDAD'
+		dataType: string
+		lineageTag: bca57797-8de7-4307-bcbb-fb44ef140d5d
+		summarizeBy: none
+		sourceColumn: TÍTULO VULNERABILIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column CRITICIDAD
+		dataType: string
+		lineageTag: ba5c8cb0-ffcb-4d87-a06c-5a23987723d4
+		summarizeBy: none
+		sourceColumn: CRITICIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column CVSS
+		dataType: double
+		lineageTag: 528b4a94-bf0b-49fd-b8dc-92b798a8dc30
+		summarizeBy: sum
+		sourceColumn: CVSS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESPONSABLE
+		dataType: string
+		lineageTag: 3c57c07e-edaa-4bef-8d4c-bee2e26da2d3
+		summarizeBy: none
+		sourceColumn: RESPONSABLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAZA
+		dataType: string
+		lineageTag: bd8d99f6-26e8-4349-bd25-61fbde39687a
+		summarizeBy: none
+		sourceColumn: TRAZA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DÍAS CERT.'
+		dataType: string
+		lineageTag: 0a90363a-24f6-4c06-8428-02b64967d8a9
+		summarizeBy: none
+		sourceColumn: DÍAS CERT.
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMENTARIOS
+		dataType: string
+		lineageTag: 13affaad-5bd1-4ac2-be59-6b0f2fc4785c
+		summarizeBy: none
+		sourceColumn: COMENTARIOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column REVISION
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2151f892-5511-47e6-b473-81f10f73d1df
+		summarizeBy: none
+		sourceColumn: REVISION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'APP SEC'
+		dataType: string
+		lineageTag: bf3ccef5-5b11-4e8b-a4ca-5016f49afef6
+		summarizeBy: none
+		sourceColumn: APP SEC
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENTO
+		dataType: string
+		lineageTag: 3ba0cb8d-2839-4414-9132-5e125fa87e53
+		summarizeBy: none
+		sourceColumn: DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_SOCVulnerabilidades = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\HECHOS'
+		source =
+				let
+				    Origen = fn_ProcesarArchivosDesdeSharePoint("Prevención - Seguimiento AMV", "Vulnerabilidades"),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Encabezados promovidos","",null,Replacer.ReplaceValue,{"DÍAS CERT."}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Valor reemplazado",{{"IDENTIFICADOR", type text}, {"IP", type text}, {"ALCANCE", type text}, {"PROYECTO", type text}, {"MÓDULO TÉCNICO", type text}, {"APLICACIÓN", type text}, {"ÁMBITO", type text}, {"GRUPO ESCALADO", type text}, {"PUERTO", type text}, {"MES DE DETECCION", type date}, {"DETECCIÓN ", type date}, {"COMUNICACIÓN", type date}, {"FARO", type text}, {"MITIGACIÓN", type date}, {"REVISION", type date}, {"CERTIFICACIÓN", type date}, {"ESTADO", type text}, {"TÍTULO VULNERABILIDAD", type text}, {"CRITICIDAD", type text}, {"CVSS", type number}, {"RESPONSABLE", type text}, {"TRAZA", type text}, {"DÍAS CERT.", type text}, {"COMENTARIOS", type text}, {"DOCUMENTO", type text}, {"APP SEC", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado1",{"COMUNICACIÓN"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,48 @@
+table 'fp_Categorías Amenazas'
+	lineageTag: 5b3f0b6c-7b71-46ad-acef-599734479ecd
+
+	column 'Selector Categorías Amenazas'
+		lineageTag: f944cc6c-c227-40fb-abff-50b39fc68da1
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Categorías Amenazas Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Categorías Amenazas Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categorías Amenazas Campos'
+		isHidden
+		lineageTag: cdfca747-008d-4423-b9e1-de78079b5384
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Categorías Amenazas Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categorías Amenazas Orden'
+		isHidden
+		formatString: 0
+		lineageTag: c97a368b-6da2-481a-8627-f57e411951e4
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Categorías Amenazas' = calculated
+		mode: import
+		source =
+				{
+				    ("Digital", NAMEOF('dim_DescAmenazasExternas'[DescAmenaza]), 0),
+				    ("Externa", NAMEOF('dim_DescVD'[DescVD]),1)
+				}
+
+	annotation PBI_Id = 4fa616974e1a49d19a94a903d7df9ea1
+

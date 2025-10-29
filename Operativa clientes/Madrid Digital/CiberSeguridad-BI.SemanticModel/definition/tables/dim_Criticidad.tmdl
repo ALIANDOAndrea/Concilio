@@ -1,0 +1,47 @@
+table dim_Criticidad
+	lineageTag: 54e874d4-d9fb-4d6a-84ef-0adf708b48c4
+
+	column 'Orden Criticidad'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6aa5bb1f-86f6-4d3e-bdd3-a84e3df3a444
+		summarizeBy: sum
+		sourceColumn: Orden Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criticidad
+		dataType: string
+		lineageTag: dc69f8c4-81a1-4cd1-a9da-291a47ed29cd
+		summarizeBy: none
+		sourceColumn: Criticidad
+		sortByColumn: 'Orden Criticidad'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column TermVuln_Peso
+		dataType: int64
+		formatString: 0
+		lineageTag: 077565ba-4faa-47b9-b68d-1ceb885b0e5b
+		summarizeBy: sum
+		sourceColumn: TermVuln_Peso
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Criticidad = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_SOC_Criticidad
+				in
+				    Origen
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

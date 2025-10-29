@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "89d0b4d992caa5d25cca",
+  "displayName": "Incidentes",
+  "displayOption": "FitToPage",
+  "height": 1200,
+  "width": 1980,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e19e8c3f6574c5aa1af7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_ResolucionTipo"
+              }
+            },
+            "Property": "Resolución"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 7,
+                    "Percent": 0.6
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 7,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "bd871f9406cac645c407",
+      "target": "eccf3da5c754477d817c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eccf3da5c754477d817c",
+      "target": "618776f5be44beced72e",
+      "type": "DataFilter"
+    }
+  ]
+}

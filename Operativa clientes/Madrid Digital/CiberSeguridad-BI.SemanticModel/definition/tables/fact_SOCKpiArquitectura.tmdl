@@ -1,0 +1,48 @@
+table fact_SOCKpiArquitectura
+	lineageTag: 03cbea89-eebd-40f8-8367-deb1d1719aee
+
+	column Descripción
+		dataType: string
+		lineageTag: 984fc429-a540-4a17-99ee-f426f0a6894c
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4e24fc7b-3ca9-498d-990e-bdf4edb159ba
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: cfd0760c-296d-4f16-a30f-227ec604bfcf
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_SOCKpiArquitectura = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\HECHOS'
+		source =
+				let
+				    Origen = fn_ProcesarArchivosDesdeSharePoint("Gestión - Reporte KPI general", "Arquitectura"),
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Column1", "Column2", "Column3"}),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Otras columnas quitadas", [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Descripción", type text}, {"Fecha", type date}, {"Valor", Int64.Type}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each ([Valor] <> null and [Valor] <> 0))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

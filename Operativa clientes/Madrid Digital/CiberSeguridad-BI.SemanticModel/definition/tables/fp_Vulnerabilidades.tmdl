@@ -1,0 +1,48 @@
+table fp_Vulnerabilidades
+	lineageTag: 49c81004-fc4a-4463-9702-81fa9791ca8f
+
+	column 'Selector Vulnerabilidades'
+		lineageTag: f8d19562-2efa-44e4-ae14-c4aad9eab0f8
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Vulnerabilidades Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Vulnerabilidades Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Vulnerabilidades Campos'
+		isHidden
+		lineageTag: f8f6b8e5-ae56-4e12-b9d0-dccca3d4eec4
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Vulnerabilidades Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Vulnerabilidades Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 317d7801-cd9b-43a3-99f3-59f031bccfc5
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Vulnerabilidades = calculated
+		mode: import
+		source =
+				{
+				    ("Vulnerabilidades Aplicación", NAMEOF('Medidas'[Total Vulnerabilidades Aplicacion]), 1),
+				    ("Vulnerabilidades Redes Sistemas", NAMEOF('Medidas'[Total Vulnerabilidades RedesSistemas]), 0)
+				}
+
+	annotation PBI_Id = 0326d85c014b4478acf11a2d7a318294
+

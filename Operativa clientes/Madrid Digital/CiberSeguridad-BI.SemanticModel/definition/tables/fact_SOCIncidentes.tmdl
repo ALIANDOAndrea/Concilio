@@ -1,0 +1,266 @@
+table fact_SOCIncidentes
+	lineageTag: 176e102a-f358-4497-8b71-756bb676c523
+
+	column 'Fecha Apertura'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73b73f1e-0894-4000-a7bf-42fa738f331d
+		summarizeBy: none
+		sourceColumn: Fecha Apertura
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hora Apertura'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 5284f7cf-a769-46df-b5d3-cad920f118cc
+		summarizeBy: none
+		sourceColumn: Hora Apertura
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'IP origen'
+		dataType: string
+		lineageTag: 8273bd86-1d18-49df-8181-e9ecc44a5348
+		summarizeBy: none
+		sourceColumn: IP origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Usuario
+		dataType: string
+		lineageTag: 0fe2cd86-d4be-4597-8093-39bf31a41184
+		summarizeBy: none
+		sourceColumn: Usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IP destino'
+		dataType: string
+		lineageTag: 88695a51-e876-40b8-ab32-a897576ada49
+		summarizeBy: none
+		sourceColumn: IP destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hostname
+		dataType: string
+		lineageTag: 4b439661-b0f4-48ca-8da2-95de8bf68b7b
+		summarizeBy: none
+		sourceColumn: Hostname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Puerto destino (servicio)'
+		dataType: string
+		lineageTag: 4cf0c4ab-ca32-4c1c-aece-11bb13eb2540
+		summarizeBy: none
+		sourceColumn: Puerto destino (servicio)
+
+		annotation SummarizationSetBy = Automatic
+
+	column País
+		dataType: string
+		lineageTag: e87c3b6c-7da9-49fe-8cef-c2afa6af7adf
+		summarizeBy: none
+		sourceColumn: País
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha Notificación'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 48da10a0-d36d-4158-8e7d-a333e082f638
+		summarizeBy: none
+		sourceColumn: Fecha Notificación
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hora Notificación'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: edb191db-1adc-4574-b3c9-8ebe5738aab7
+		summarizeBy: none
+		sourceColumn: Hora Notificación
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Resolución
+		dataType: string
+		lineageTag: e02101e8-3503-46c5-ab5f-f79da3c2a74f
+		summarizeBy: none
+		sourceColumn: Resolución
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha Cierre'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 620384b9-7ad0-46cd-9b41-ef171be889d5
+		summarizeBy: none
+		sourceColumn: Fecha Cierre
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hora Cierre'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 3a5b0162-e0a7-4da1-88b2-07a4e2580c27
+		summarizeBy: none
+		sourceColumn: Hora Cierre
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Impacto
+		dataType: string
+		lineageTag: 0d32d424-be47-4146-9846-055fc6c7226a
+		summarizeBy: none
+		sourceColumn: Impacto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentarios
+		dataType: string
+		lineageTag: 7d54f37d-e17d-4b97-a145-d84e8b7b85ba
+		summarizeBy: none
+		sourceColumn: Comentarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clase_ENS
+		dataType: string
+		lineageTag: dffdf0c5-258e-4415-ad20-b37223f82ab1
+		summarizeBy: none
+		sourceColumn: Clase_ENS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_ENS
+		dataType: string
+		lineageTag: 2201129b-afb5-4662-bc3a-59c3172955eb
+		summarizeBy: none
+		sourceColumn: Tipo_ENS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peligrosidad
+		dataType: string
+		lineageTag: 4362666c-6075-4ee7-8062-f0e34cde1f59
+		summarizeBy: none
+		sourceColumn: Peligrosidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descripción de UC'
+		dataType: string
+		lineageTag: 604567f5-c778-4176-966b-92e481081e69
+		summarizeBy: none
+		sourceColumn: Descripción de UC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ÁMBITO
+		dataType: string
+		lineageTag: e555f8b9-7cc6-4d59-bd43-34acc2ea0428
+		summarizeBy: none
+		sourceColumn: ÁMBITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origen = "SOC-MD"
+		lineageTag: 90aef15f-11da-48ed-bc8f-22cf3a5fda76
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID de UC'
+		dataType: string
+		lineageTag: 498eaeb1-8870-42c1-bbe5-a249ba9dae3f
+		summarizeBy: none
+		sourceColumn: ID de UC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FechaHora Apertura'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 91cfa277-947d-48b5-b940-06401c0a50d5
+		summarizeBy: none
+		sourceColumn: FechaHora Apertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FechaHora Cierre'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a9cf1afe-d479-4eed-9e73-0d49acd8acab
+		summarizeBy: none
+		sourceColumn: FechaHora Cierre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FechaHora Notificación'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a80e2d36-88a8-486b-b9b9-9ed18ae1a7f8
+		summarizeBy: none
+		sourceColumn: FechaHora Notificación
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tiempo Resolucion min'
+		dataType: int64
+		formatString: 0
+		lineageTag: d66ee5c5-a221-4566-9c50-1c8610629542
+		summarizeBy: sum
+		sourceColumn: Tiempo Resolucion min
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_SOCIncidentes = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\HECHOS'
+		source = ```
+				let
+				    Origen = #"AUX_Detect - Reporte Alertas_ANTES2025",
+				    #"Consulta anexada" = Table.Combine({Origen, #"AUX_Detect - Reporte Alertas_DESPUES2024"}),
+				    #"Calcular FechaHora Apertura" = Table.AddColumn(#"Consulta anexada", "FechaHora Apertura", each try if [Hora Apertura] is null 
+				then DateTime.FromText(Text.From([Fecha Apertura]) & " " & "12:00:00")
+				else DateTime.FromText(Text.From([Fecha Apertura]) & " " & Text.From([Hora Apertura])) otherwise null, type datetime),
+				    #"Calcular FechaHora Cierre" = Table.AddColumn(
+				#"Calcular FechaHora Apertura", "FechaHora Cierre", each try
+				if [Fecha Cierre] is null then null else
+				if [Hora Cierre] is null 
+				then DateTime.FromText(Text.From([Fecha Cierre]) & " " & "12:00:00")
+				else DateTime.FromText(Text.From([Fecha Cierre]) & " " & Text.From([Hora Cierre])) otherwise null, type datetime),
+				    #"Calcular FechaHora Notificación" = Table.AddColumn(#"Calcular FechaHora Cierre", "FechaHora Notificación", each
+				    try 
+				        if [Fecha Notificación] = null then null 
+				        else if [Hora Notificación] = null 
+				            then DateTime.FromText(Text.From([Fecha Notificación]) & " 12:00:00") 
+				            else DateTime.FromText(Text.From([Fecha Notificación]) & " " & Text.From([Hora Notificación])) 
+				    otherwise null, 
+				    type datetime
+				),
+				    #"Personalizada agregada" = Table.AddColumn(#"Calcular FechaHora Notificación", "Tiempo Resolucion min", each try Duration.TotalMinutes([FechaHora Notificación] - [FechaHora Apertura]) 
+				    otherwise null, Int64.Type)
+				in
+				    #"Personalizada agregada"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

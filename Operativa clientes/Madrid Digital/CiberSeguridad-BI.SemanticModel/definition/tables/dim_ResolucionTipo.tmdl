@@ -1,0 +1,40 @@
+table dim_ResolucionTipo
+	lineageTag: 8d7bed3c-7c7d-40c7-b0aa-93d5a6161442
+
+	column Resolución
+		dataType: string
+		lineageTag: 6fb3ab23-883c-4cf3-8f71-f64aed0725f2
+		summarizeBy: none
+		sourceColumn: Resolución
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: a7230599-7780-4588-bd60-d3a4f1023daf
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: cd26a8a6-6a8e-473c-948c-2849fd1990fb
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_ResolucionTipo = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_SOC_Resolucion_Tipo
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

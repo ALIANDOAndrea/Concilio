@@ -1,0 +1,33 @@
+table dim_DescVD
+	lineageTag: c20cc6cb-e800-441e-a2d3-8b0180811dff
+
+	column DescVD
+		dataType: string
+		lineageTag: f2f0d770-8724-46b4-9a53-8b1f2fe69797
+		summarizeBy: none
+		sourceColumn: DescVD
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdenDescVD
+		dataType: int64
+		formatString: 0
+		lineageTag: f4f6801f-9f98-419f-9f2f-4bc79c1736ba
+		summarizeBy: none
+		sourceColumn: OrdenDescVD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_DescVD = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_SOC_DescVD
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

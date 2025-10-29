@@ -1,0 +1,32 @@
+table dim_DescArquitecturaTratadas
+	lineageTag: 8bc4d3af-adcc-4842-be01-3a8ad75983da
+
+	column Descripción_Arquitectura
+		dataType: string
+		lineageTag: 02ea8a0f-9e7c-4215-a76a-d4fea68a5e3f
+		summarizeBy: none
+		sourceColumn: Descripción_Arquitectura
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: string
+		lineageTag: 33c088d3-01c4-4c57-8aeb-3ec4f299d58a
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_DescArquitecturaTratadas = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_Desc_Aquitectura_Tratadas
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

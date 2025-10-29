@@ -1,0 +1,49 @@
+table 'fp_Subcategoria KPIS'
+	lineageTag: 21c9d068-9213-4bfd-97ec-54367b22b735
+
+	column 'fp_Subcategoria KPIS'
+		lineageTag: 01600efb-0ca6-4b82-b83c-d1a3339b3444
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'fp_Subcategoria KPIS Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'fp_Subcategoria KPIS Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Subcategoria KPIS Campos'
+		isHidden
+		lineageTag: 2d8875c6-3b82-40dc-b1c6-663b0e2b4a48
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'fp_Subcategoria KPIS Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fp_Subcategoria KPIS Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 2123ef8b-bf52-4d0e-be5a-ad869ba82ceb
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Subcategoria KPIS' = calculated
+		mode: import
+		source =
+				{
+				    ("Descripción", NAMEOF('fact_SOCKpiMisp'[Descripción]), 0),
+				    ("Descripción", NAMEOF('fact_SOCKpiAcoc'[Descripción]), 1),
+				    ("Descripción_Arquitectura", NAMEOF('dim_DescArquitecturaTratadas'[Descripción_Arquitectura]), 2)
+				}
+
+	annotation PBI_Id = c7fece15df964a92a7f16f636f1e5ba2
+

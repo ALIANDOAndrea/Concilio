@@ -1,0 +1,48 @@
+table viz_Descripcion_origenes
+	lineageTag: 384aeb55-696b-4564-b8b6-a657c8fb0b5b
+
+	column Tipo
+		dataType: string
+		lineageTag: 12866e63-9203-4e1b-865f-c3d64f4870d7
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Término
+		dataType: string
+		lineageTag: 7c86de7e-edc5-4727-988d-3318a898b903
+		summarizeBy: none
+		sourceColumn: Término
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descriptivo
+		dataType: string
+		lineageTag: dbb819e5-d559-49e1-9860-5ea331f69082
+		summarizeBy: none
+		sourceColumn: Descriptivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'otra cosa'
+		dataType: string
+		lineageTag: e48d7d42-442e-46ee-b255-27363935d453
+		summarizeBy: none
+		sourceColumn: otra cosa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Descripcion_origenes = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\VIZ'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Tipo = _t, Término = _t, Descriptivo = _t, #"otra cosa" = _t])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

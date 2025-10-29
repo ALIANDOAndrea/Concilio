@@ -1,0 +1,223 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "edf5f1aaf7632fbe1f86",
+  "displayName": "Tooltip def",
+  "displayOption": "ActualSize",
+  "height": 500,
+  "width": 300,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "50b219f8ab2bc3aa6046",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Amenazas Digital"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "0b9c2fb6451f11242cd1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Amenazas Externas"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "2d5327d496fa308dfce1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Amenazas Externas Filtradas"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "4448ebe5ffd5e5f14957",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Incidentes"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "e079719469772cb2c387",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Eventos"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "e7302abcfbe6505819fc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Incidentes Notificados AL CNN-LUCIA"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "47c3accc74621c899e87",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Operaciones MISP"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "a11c3551130e3f478950",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "60f7649c6182864c952d",
+        "boundFilter": "50b219f8ab2bc3aa6046",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Amenazas Digital"
+          }
+        }
+      },
+      {
+        "name": "fb38b8b7bed8ff000d70",
+        "boundFilter": "0b9c2fb6451f11242cd1",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Amenazas Externas"
+          }
+        }
+      },
+      {
+        "name": "e19381adaa14360911e2",
+        "boundFilter": "2d5327d496fa308dfce1",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Amenazas Externas Filtradas"
+          }
+        }
+      },
+      {
+        "name": "430db3e4fd4a72619169",
+        "boundFilter": "4448ebe5ffd5e5f14957",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Incidentes"
+          }
+        }
+      },
+      {
+        "name": "6a29a3de72afa17dbd17",
+        "boundFilter": "e079719469772cb2c387",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Eventos"
+          }
+        }
+      },
+      {
+        "name": "de817d74f69335b4c294",
+        "boundFilter": "e7302abcfbe6505819fc",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Incidentes Notificados AL CNN-LUCIA"
+          }
+        }
+      },
+      {
+        "name": "c3a81bbbe441a27ab967",
+        "boundFilter": "47c3accc74621c899e87",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Operaciones MISP"
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

@@ -1,0 +1,35 @@
+table dim_Peligrosidad
+	lineageTag: d6c35d0d-a5f0-48c8-bbc5-be709af2f0bb
+
+	column Peligrosidad
+		dataType: string
+		lineageTag: d90355b7-4660-4829-be75-1ce23e147abc
+		summarizeBy: none
+		sourceColumn: Peligrosidad
+		sortByColumn: Orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: string
+		lineageTag: 100e5041-455c-48f9-b7c2-bd6afb141959
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Peligrosidad = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_Peligrosidad
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+table dim_Impacto
+	lineageTag: 01f3f429-3717-4f49-bd5b-5914e469c8a7
+
+	column Impacto
+		dataType: string
+		lineageTag: 40ef1cdd-2588-456a-bf89-25d621c77086
+		summarizeBy: none
+		sourceColumn: Impacto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CustomField.{Impact}'
+		dataType: string
+		lineageTag: f28e86cc-7dae-4132-8cb8-df8c54f0a8d6
+		summarizeBy: none
+		sourceColumn: CustomField.{Impact}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Impacto = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_SOC_Impacto_Lucia
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

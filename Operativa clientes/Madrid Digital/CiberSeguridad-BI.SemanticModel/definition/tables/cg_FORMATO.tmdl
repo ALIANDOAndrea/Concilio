@@ -1,0 +1,33 @@
+table cg_FORMATO
+	lineageTag: 85317539-e919-4959-8a9e-46d4197d41af
+
+	calculationGroup
+
+		calculationItem 'Ancho columnas 12' = "____________"
+
+		calculationItem 'Ancho columna 16' = "________________"
+
+		calculationItem 'Ancho columna 10' = "__________"
+
+		calculationItem 'Ancho columna 08' = "________"
+
+		calculationItem 'Ancho columna 11' = "___________"
+
+	column Formato
+		dataType: string
+		lineageTag: d07e0edc-c94b-4260-851e-9967a6ad6e65
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: fc259b26-61e4-45ae-8199-f73015c45971
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

@@ -1,0 +1,42 @@
+table dim_EstadoVulnerabilidad
+	lineageTag: da2e543a-231c-4793-a53f-ab0eb505f0c8
+
+	column 'Orden Vuln'
+		dataType: int64
+		formatString: 0
+		lineageTag: c03d826d-2c61-4fde-8428-0340e2c0820c
+		summarizeBy: none
+		sourceColumn: Orden Vuln
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado_Vuln
+		dataType: string
+		lineageTag: daedd1fa-3a42-4b05-94c3-2bc52a82e293
+		summarizeBy: none
+		sourceColumn: Estado_Vuln
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstadoVuln_FlagPonderacion
+		dataType: int64
+		formatString: 0
+		lineageTag: a04163bf-8e74-4d19-a3dc-c873bf1c17d0
+		summarizeBy: none
+		sourceColumn: EstadoVuln_FlagPonderacion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_EstadoVulnerabilidad = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_SOC_EstadoVulnerabilidad
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

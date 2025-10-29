@@ -1,0 +1,916 @@
+expression src_csv_SOC_Impacto_Lucia =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio de SharePoint con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Seleccionar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "SOC_Impacto_Lucia.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer el CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // usa "," si tu CSV está separado por comas
+		            Encoding = 1252,       // Windows-1252 (ANSI). Si ves acentos mal, cambia a 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: ac9f2168-3a37-45f4-b4db-74c817a58579
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_Peligrosidad =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "Peligrosidad_v1.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer el CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cámbialo a "," si tu CSV está separado por comas
+		            Encoding = 1252,       // Windows-1252 (ANSI). Si salen tildes raras, usa 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 221e2dfe-a45d-458a-a751-fa1f7429f426
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_SOCIndicentes =
+		let
+		    Origen = src_SOCIndicentes,
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"Fecha Alerta", "Fecha Apertura"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 1eee319b-4428-46f0-94c6-6461270bb94e
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_Ambito =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio de SharePoint con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Seleccionar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "Ambito_v1.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer el CSV como tabla
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cambia a "," si tu CSV usa comas
+		            Encoding = 1252,       // Windows-1252 (ANSI). Si ves acentos mal, prueba 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover la primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"OrdenAmbito", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: cc77eb9d-fb3b-4a69-a163-70417d059d6d
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_SOC_DescAmenazasExternas =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "SOC_DescAmenazasExternas.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer el contenido como CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cámbialo a "," si tu CSV usa comas
+		            Encoding  = 1252,      // Windows-1252 (ANSI). Si ves acentos raros → usa 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"OrdenDescAmenaza", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: c339aadd-b157-4542-93b0-14a3f90d6648
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'src_xlsx_Prevención - Seguimiento AMV_Vulnerabilidades' =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio usando el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "Prevención - Seguimiento AMV.xlsx"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Abrir el Excel
+		    Libro = Excel.Workbook(Binario, null, true),
+		
+		    // 4) Acceder a la hoja "Vulnerabilidades"
+		    Vulnerabilidades = Libro{[Item="Vulnerabilidades", Kind="Sheet"]}[Data],
+		
+		    // 5) Promover primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Vulnerabilidades, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 1fdda280-9c44-4c33-9318-484fb068994f
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_SOC_Criticidad =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio de SharePoint con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Seleccionar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "SOC_Criticidad.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer el CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cambia a "," si el CSV usa comas
+		            Encoding = 1252,       // Windows-1252 (ANSI). Si ves tildes/ñ mal → usa 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover la primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Orden Criticidad", Int64.Type}, {"TermVuln_Peso", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 3520b8d9-3bda-4f16-84c0-eb671e419770
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_SOC_EstadoVulnerabilidad =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Buscar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "SOC_EstadoVulnerabilidad.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer el CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cambia a "," si tu CSV usa comas
+		            Encoding  = 1252,      // usa 65001 si es UTF-8
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover la primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Orden Vuln", Int64.Type}, {"EstadoVuln_FlagPonderacion", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 1ec13bc8-d792-48ff-abbf-9866d27f7b95
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_Desc_Aquitectura_Tratadas =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio de SharePoint usando el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Seleccionar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "Desc_Aquitectura_Tratadas.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer el CSV como tabla
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cambia a "," si tu CSV usa comas
+		            Encoding  = 1252,      // Windows-1252 (ANSI). Si ves caracteres raros → usa 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover la primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 4b48a61b-7c00-4643-ad63-1a61300acde9
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression SharePointSite = "https://aiccm.sharepoint.com/teams/MD-SOC" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fc72a2d5-bcf6-4cd6-a63e-c63fc0de6ee3
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
+expression CuadroMandosPath = "https://aiccm.sharepoint.com/teams/MD-SOC/Documentos compartidos/05 SGOP/04 Cuadro Mandos/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 04444958-147c-4b70-83ad-c91782729419
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
+expression src_csv_SOC_Resolucion_Tipo =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio de SharePoint con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "SOC_Resolucion_Tipo.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Transformar contenido a tabla CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cámbialo a "," si tu CSV usa comas
+		            Encoding = 1252,       // Windows-1252 (ANSI). Usa 65001 si es UTF-8
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 2e401fb7-1ede-48a9-9574-425c381582b2
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_Origen =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "Origen.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer el CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cambia a "," si tu CSV usa comas
+		            Encoding = 1252,       // Windows-1252 (ANSI). Si ves acentos raros → usa 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover la primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 6d624cbd-aa42-4ad1-ac5b-457028479c64
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_SOCIndicentes =
+		let
+		    Origen = let
+		    // 1) Usar el parámetro del sitio
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Seleccionar archivo usando el parámetro de carpeta
+		    Binario = Archivos{[
+		        Name = "Detect - Reporte Alertas.xlsx",
+		        Folder Path = CuadroMandosPath
+		    ]}[Content],
+		
+		    // 3) Abrir el libro
+		    Libro = Excel.Workbook(Binario, null, true),
+		
+		    // 4) Traer la hoja INCIDENTES
+		    Incidentes = Libro{[Item="INCIDENTES", Kind="Sheet"]}[Data],
+		
+		    // 5) Promover encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Incidentes, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Nº horas apertura-cierre", "HH:MM apertura-cierre"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"Fecha Apertura", "Fecha Alerta"}}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Fecha Alerta", type datetime}, {"Hora Apertura", type datetime}}),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"Tipo cambiado",{"Fecha Alerta", "Hora Apertura", "IP origen", "Usuario", "IP destino", "Hostname", "Puerto destino (servicio)", "ID de UC", "País", "Fecha Notificación", "Hora Notificación", "Resolución", "Fecha Cierre", "Hora Cierre", "Impacto", "Comentarios", "Clase_ENS", "Tipo_ENS", "Peligrosidad", "Descripción de UC", "ÁMBITO", "Nº días apertura-cierre"}),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas reordenadas","n/a","",Replacer.ReplaceValue,{"Fecha Notificación"}),
+		    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","n/a","",Replacer.ReplaceValue,{"Hora Notificación"})
+		in
+		    #"Valor reemplazado1"
+	lineageTag: f031fbfa-af05-4dff-b469-8dc16c32e646
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'src_xlsx_CCN - Reporte Lucia_Lucia' =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio usando el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar el archivo por nombre sin Folder Path
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "CCN - Reporte Lucia.xlsx"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Abrir el Excel
+		    Origen = Excel.Workbook(Binario, null, true),
+		
+		    // 4) Acceder a la hoja "lucia"
+		    Lucia = Origen{[Item="lucia", Kind="Sheet"]}[Data],
+		
+		    // 5) Promover encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Lucia, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 949299d7-3b0e-4107-a625-ca8a74a69d83
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_SOC_Tipo_ENS =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Seleccionar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "SOC_Tipo_ENS.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Leer contenido como CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cambia a "," si tu CSV usa comas
+		            Encoding = 1252,       // ANSI (Windows-1252). Si ves tildes/ñ mal, usa 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"CustomField.{Type of Cyber Incident}", "Type of Cyber Incident"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: b2bdb07f-58b5-490f-a631-a9cc99114878
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_Clase_ENS =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio usando el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar por nombre del archivo
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "Clase_ENS.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Convertir el binario en tabla CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cámbialo a "," si tu CSV está separado por comas
+		            Encoding = 1252,       // ANSI (Windows-1252). Si ves tildes raras, prueba 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover la primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"CustomField.{Cyber Incident Classification}", "Cyber Incident Classification"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 05a3fdfd-4f59-48fc-98d8-75dacc9fc42e
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_SOC_DescVD =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio con el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar el archivo por nombre
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "SOC_DescVD.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Convertir el contenido en tabla CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cambia a "," si tu CSV usa comas
+		            Encoding = 1252,       // Windows-1252 (ANSI). Si ves acentos/ñ mal, usa 65001 (UTF-8)
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"OrdenDescVD", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: a40e4b0e-67ec-4c81-81e0-48c42d00097b
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_csv_SOC_Tipo_VulnerabAutom =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio usando el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar por nombre del archivo
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "SOC_Tipo_VulnerabAutom.csv"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Convertir a tabla CSV
+		    Origen = Csv.Document(
+		        Binario,
+		        [
+		            Delimiter = ";",       // cambia a "," si tu CSV usa comas
+		            Encoding = 1252,       // ANSI (Windows-1252). Usa 65001 si es UTF-8
+		            QuoteStyle = QuoteStyle.None
+		        ]
+		    ),
+		
+		    // 4) Promover primera fila como encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos",
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(Origen,{{"OrdenVulnAut", Int64.Type}}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Tipo cambiado1",{{"OrdenVulnAut", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: fe19df91-84a8-4d72-9891-47094b218f98
+	queryGroup: SRC\Maestros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression BORRARsrc_ANTIMALWARE =
+		let
+		    Origen = let
+		    // 1) Conectar al sitio usando el parámetro
+		    Archivos = SharePoint.Files(
+		        SharePointSite,
+		        [ApiVersion = 15]
+		    ),
+		
+		    // 2) Filtrar el archivo por nombre sin Folder Path
+		    Seleccion = Table.SelectRows(Archivos, each [Name] = "CCN - Reporte Lucia.xlsx"),
+		    Binario   = Seleccion{0}[Content],
+		
+		    // 3) Abrir el Excel
+		    Origen = Excel.Workbook(Binario, null, true),
+		
+		    // 4) Acceder a la hoja "lucia"
+		    Lucia = Origen{[Item="lucia", Kind="Sheet"]}[Data],
+		
+		    // 5) Promover encabezados
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Lucia, [PromoteAllScalars = true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 97c4695d-3d0f-4731-b46b-1f5343c25a9d
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression BORRARsrc_local_ANTIMALWARE =
+		let
+		    Origen = Excel.Workbook(File.Contents("C:\Users\InésBenachesMartínez\Aliando\myCD SI � Global - OPERACIONES - Documentos\OPERACIONES\MADRID DIGITAL\Servicio SOC\07 - Cuadro de Mando\Origenes\OneDrive_1_2-10-2025\ANTIMALWARE_v20250902.xlsx"), null, true),
+		    ANTIMALWARE_Sheet = Origen{[Item="ANTIMALWARE",Kind="Sheet"]}[Data]
+		in
+		    ANTIMALWARE_Sheet
+	lineageTag: cd1454c4-3f98-4daa-8cf0-2a4cffe3a2b0
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'scr_SP_Detect - Reporte Alertas' =
+		let
+		    Origen = SharePoint.Files(SharePointSite, [ApiVersion = 15]),
+		    #"Filas filtradas" = Table.SelectRows(Origen, each Text.StartsWith([Name], "Detect - Reporte Alertas")),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Filas filtradas",".xlsx","",Replacer.ReplaceText,{"Name"}),
+		    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","Detect - Reporte Alertas","",Replacer.ReplaceText,{"Name"}),
+		    #"Texto recortado" = Table.TransformColumns(#"Valor reemplazado1",{{"Name", Text.Trim, type text}}),
+		    #"Dividir columna por delimitador" = Table.SplitColumn(#"Texto recortado", "Name", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, false), {"Name", "Name.2"}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Dividir columna por delimitador",{"Name.2"}),
+		    #"Valor reemplazado2" = Table.ReplaceValue(#"Columnas quitadas","",Actual_year,Replacer.ReplaceValue,{"Name"}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Valor reemplazado2",{{"Name", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: b9e88797-04a8-4f84-9f77-03a6881fbf93
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression GetSharePointData = ```
+		(Source, Url, Count) =>
+		let
+		    //funcion
+		    _GetJsonFromSharepoint = (url) =>
+		        let 
+		            //set options and odata/json repsonde
+		            Options = [RelativePath=url, Headers=[Accept="application/json;odata=verbose"]],
+		            RawData = Web.Contents(SharePointSite, Options),
+		            Json = Json.Document(RawData)
+		        in Json,
+		    //funcion2
+		    _GetNextLink = (jsonResults) =>
+		        let
+		            Converted_to_table = Record.ToTable(jsonResults),
+		            Expanded_value = Table.ExpandListColumn(Converted_to_table, "Value", {"__next"}, {"Value.__next"}),
+		            Removed_columns = Table.RemoveColumns(Expanded_value, {"Name"})
+		        in
+		            Table.FirstValue(Removed_columns),
+		    // get data
+		    Json = _GetJsonFromSharepoint(Url),
+		    // to list
+		    Records = Json[d][results],
+		    //combine results
+		    NewRecords = if Source is null then Records else List.Combine({Source, Records}),
+		    //next link si existe
+		    NextLink = _GetNextLink(Json),
+		    //Build base url for recursive call
+		    BaseUrlLength = Text.Length(SharePointSite),
+		    //call recursive 
+		    Result = if NextLink is null then NewRecords else GetSharePointData(NewRecords, Text.Range(NextLink, BaseUrlLength), Count + 1)
+		in
+		    Result
+		```
+	lineageTag: 6bad70f3-5aa4-4773-be4f-7b0c487d1b62
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression fn_ProcesarArchivosDesdeSharePoint = ```
+		(filtroNombreArchivo as text, nombreHoja as text) =>
+		let
+		    // Obtener archivos desde SharePoint usando el parámetro global SharePointSite
+		    Origen = SharePoint.Files(SharePointSite, [ApiVersion = 15]),
+		
+		    // Filtrar archivos por nombre
+		    ArchivosFiltrados = Table.SelectRows(Origen, each Text.StartsWith([Name], filtroNombreArchivo)),
+		
+		    // Seleccionar columnas necesarias
+		    ArchivosReducidos = Table.SelectColumns(ArchivosFiltrados, {"Content", "Name", "Date modified"}),
+		
+		    // Cargar contenido de cada archivo
+		    ConContenido = Table.AddColumn(ArchivosReducidos, "Contenido", each Excel.Workbook([Content], null, true)),
+		
+		    // Expandir hojas
+		    Expandido = Table.ExpandTableColumn(ConContenido, "Contenido", {"Data", "Item"}, {"Contenido.Data", "Contenido.Item"}),
+		
+		    // Filtrar por hoja deseada
+		    SoloHoja = Table.SelectRows(Expandido, each [Contenido.Item] = nombreHoja),
+		
+		    // Expandir columnas
+		    ExpandidoData = Table.ExpandTableColumn(SoloHoja, "Contenido.Data", 
+		        {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", 
+		         "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", 
+		         "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26"}, 
+		        {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", 
+		         "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", 
+		         "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26"}),
+		
+		    // Mantener columnas útiles
+		    DatosReducidos = Table.SelectColumns(ExpandidoData, 
+		        {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", 
+		         "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", 
+		         "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26"})//,
+		
+		    // Desplazar filas si la primera columna contiene una fecha
+		    /*FilasDesplazadas = Table.FromRecords(
+		        List.Transform(
+		          Table.ToRecords(DatosReducidos),
+		            each
+		                let
+		                    primeraCelda = Record.Field(_, "Column1"),
+		                    esFecha = try DateTime.From(primeraCelda) otherwise null,
+		                    columnas = Record.ToList(_),
+		                    desplazadas = 
+		                        if esFecha <> null 
+		                        then 
+		                            if Date.Year(esFecha) > 2019
+		                            then {null} & columnas 
+		                            else columnas
+		                        else columnas,
+		                    columnasFinales = List.FirstN(desplazadas, List.Count(columnas))
+		                in
+		                    Record.FromList(columnasFinales, Table.ColumnNames(DatosReducidos))
+		        )
+		    ),*/
+		
+		    // Reemplazar errores en todas las columnas por null
+		    //ColumnasFinales = Table.ColumnNames(DatosReducidos),
+		    //FilasLimpias = Table.ReplaceErrorValues(FilasDesplazadas, List.Transform(ColumnasFinales, each {_, null}))
+		in
+		    DatosReducidos
+		```
+	lineageTag: 2c3f4d7e-82bc-4357-af06-a004f8600fd8
+	queryGroup: FUNCIONES
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression 'scr_SP_Gestión - Reporte KPI general' =
+		let
+		    Origen = SharePoint.Files(SharePointSite, [ApiVersion = 15]),
+		    #"Filas filtradas" = Table.SelectRows(Origen, each Text.StartsWith([Name], "Gestión - Reporte KPI general"))
+		in
+		    #"Filas filtradas"
+	lineageTag: ca2a976d-ff3c-4031-ac4f-9d294bf0b7ee
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression fact_SOCIncidentes_backup =
+		let
+		    Source = aux_SOCIndicentes,
+		    #"Filas filtradas" = Table.SelectRows(Source, each ([Fecha Apertura] <> null)),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"Fecha Apertura", type datetime}}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Fecha Apertura", "Fecha Alerta"}}),
+		    #"Texto recortado" = Table.TransformColumns(Table.TransformColumnTypes(#"Columnas con nombre cambiado", {{"Fecha Notificación", type text}, {"Hora Notificación", type text}}, "es-ES"),{{"Fecha Notificación", Text.Trim, type text}, {"Hora Notificación", Text.Trim, type text}}),
+		    #"Texto limpio" = Table.TransformColumns(#"Texto recortado",{{"Fecha Notificación", Text.Clean, type text}, {"Hora Notificación", Text.Clean, type text}}),
+		    #"Filas ordenadas" = Table.Sort(#"Texto limpio",{{"Fecha Notificación", Order.Descending}}),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Filas ordenadas"," ","",Replacer.ReplaceValue,{"Fecha Notificación"}),
+		    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado"," ","",Replacer.ReplaceValue,{"Hora Notificación"}),
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Valor reemplazado1",{{"Fecha Notificación", type datetime}}),
+		    #"Filas ordenadas1" = Table.Sort(#"Tipo cambiado1",{{"Fecha Cierre", Order.Descending}}),
+		    #"Valor reemplazado2" = Table.ReplaceValue(#"Filas ordenadas1","#(#)(00A0)","",Replacer.ReplaceValue,{"Fecha Cierre", "Hora Cierre"}),
+		    #"Valor reemplazado3" = Table.ReplaceValue(#"Valor reemplazado2","#(00A0)","",Replacer.ReplaceValue,{"Fecha Cierre"}),
+		    #"Valor reemplazado4" = Table.ReplaceValue(#"Valor reemplazado3",null,"",Replacer.ReplaceValue,{"Hora Cierre"}),
+		    #"Valor reemplazado5" = Table.ReplaceValue(#"Valor reemplazado4","#(00A0)","",Replacer.ReplaceValue,{"Hora Cierre"}),
+		    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Valor reemplazado5",{{"Hora Notificación", type datetime}}),
+		    #"Tipo cambiado3" = Table.TransformColumnTypes(#"Tipo cambiado2",{{"Hora Notificación", type time}, {"Hora Apertura", type time}, {"IP origen", type text}, {"Usuario", type text}, {"IP destino", type text}, {"Hostname", type text}, {"Puerto destino (servicio)", type text}, {"ID de UC", type text}, {"País", type text}, {"Fecha Notificación", type date}, {"Resolución", type text}, {"Fecha Cierre", type date}, {"Hora Cierre", type time}, {"Impacto", type text}, {"Comentarios", type text}, {"Clase_ENS", type text}, {"Tipo_ENS", type text}, {"Peligrosidad", type text}, {"Descripción de UC", type text}, {"ÁMBITO", type text}, {"Fecha Alerta", type date}, {"Nº días apertura-cierre", type text}}),
+		    #"Valor reemplazado6" = Table.ReplaceValue(#"Tipo cambiado3","nulo",null,Replacer.ReplaceValue,{"Nº días apertura-cierre"}),
+		    #"Tipo cambiado4" = Table.TransformColumnTypes(#"Valor reemplazado6",{{"Nº días apertura-cierre", Int64.Type}}),
+		    #"Calcular FechaHoraCierre" = Table.AddColumn(#"Tipo cambiado4", "FechaHoraCierre", each DateTime.From(Date.From([Fecha Cierre]) & [Hora Cierre]), type datetime),
+		    #"Calcular FechaHoraNotificacion" = Table.AddColumn(#"Calcular FechaHoraCierre", "FechaHoraNotificacion", each DateTime.From(Date.From([Fecha Notificación]) & [Hora Notificación]), type datetime),
+		    ResolucionMin = Table.AddColumn(#"Calcular FechaHoraNotificacion", "TiempoResolucionMin", each Number.RoundUp(Duration.TotalMinutes([FechaHoraCierre] - [FechaHoraNotificacion])), Int64.Type)
+		in
+		    ResolucionMin
+	lineageTag: 2e19b425-640d-4609-bc5a-4e3e3c24d767
+	queryGroup: 'MODELO DE DATOS\HECHOS'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Actual_year = 2025 meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: a4837ae8-9638-4862-910b-1948a1c72bca
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Number
+
+expression 'AUX_Detect - Reporte Alertas_ANTES2025' =
+		let
+		    Origen = #"scr_SP_Detect - Reporte Alertas",
+		    #"Filas filtradas2" = Table.SelectRows(Origen, each ([Name] <> 2020)),
+		    #"Filas filtradas" = Table.SelectRows(#"Filas filtradas2", each  [Name] < 2025),
+		    ConContenido = Table.AddColumn(#"Filas filtradas", "Contenido", each Excel.Workbook([Content], null, true)),
+		    #"Se expandió Contenido" = Table.ExpandTableColumn(ConContenido, "Contenido", {"Data", "Item"}, {"Contenido.Data", "Contenido.Item"}),
+		    #"Filas filtradas1" = Table.SelectRows(#"Se expandió Contenido", each ([Contenido.Item] = "INCIDENTES")),
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Filas filtradas1",{"Contenido.Data"}),
+		    #"Se expandió Contenido.Data" = Table.ExpandTableColumn(#"Otras columnas quitadas", "Contenido.Data", {"Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22"}, {"Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22"}),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Se expandió Contenido.Data", [PromoteAllScalars=true]),
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Fecha Apertura", type text}}),
+		    #"Filas filtradas3" = Table.SelectRows(#"Tipo cambiado1", each [#"Fecha Apertura"] <> "#######" and not Text.Contains([#"Fecha Apertura"], ":") and [Fecha Apertura] <> null and [Fecha Apertura] <> ""),
+		    #"Filas filtradas4" = Table.SelectRows(#"Filas filtradas3", each ([Fecha Apertura] <> "Fecha Apertura")),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas4",{{"Fecha Apertura", type date}, {"Hora Apertura", type time}, {"IP origen", type text}, {"Usuario", type text}, {"ÁMBITO", type text}, {"Descripción de UC", type text}, {"Peligrosidad", type text}, {"Tipo_ENS", type text}, {"Clase_ENS", type text}, {"Comentarios", type text}, {"Impacto", type text}, {"Resolución", type text}, {"País", type text}, {"ID de UC", type text}, {"Puerto destino (servicio)", type text}, {"Hostname", type text}, {"IP destino", type text}, {"Fecha Notificación", type date}, {"Hora Notificación", type time}, {"Fecha Cierre", type date}, {"Hora Cierre", type time}}),
+		    #"Errores reemplazados" = Table.ReplaceErrorValues(#"Tipo cambiado", {{"Fecha Cierre", null}}),
+		    #"Otras columnas quitadas1" = Table.SelectColumns(#"Errores reemplazados",{"Fecha Apertura", "Hora Apertura", "IP origen", "Usuario", "IP destino", "Hostname", "Puerto destino (servicio)", "País", "Fecha Notificación", "Hora Notificación", "Resolución", "Fecha Cierre", "Hora Cierre", "Impacto", "Comentarios", "Clase_ENS", "Tipo_ENS", "Peligrosidad", "Descripción de UC", "ÁMBITO"}),
+		    #"Texto en mayúsculas" = Table.TransformColumns(#"Otras columnas quitadas1",{{"Usuario", Text.Upper, type text}})
+		in
+		    #"Texto en mayúsculas"
+	lineageTag: 04eacab7-5894-4273-aede-d23e81eaebe5
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression Año_actual =
+		let
+		    Origen = Date.Year(DateTime.LocalNow())
+		in
+		    Origen
+	lineageTag: 1d79ed34-783d-4091-8949-5f89ec90a3ac
+	queryGroup: FUNCIONES
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Number
+
+expression 'AUX_Detect - Reporte Alertas_DESPUES2024' =
+		let
+		    Origen = #"scr_SP_Detect - Reporte Alertas",
+		    #"Filas filtradas" = Table.SelectRows(Origen, each [Name] > 2024),
+		    ConContenido = Table.AddColumn(#"Filas filtradas", "Contenido", each Excel.Workbook([Content], null, true)),
+		    #"Se expandió Contenido" = Table.ExpandTableColumn(ConContenido, "Contenido", {"Data", "Item"}, {"Contenido.Data", "Contenido.Item"}),
+		    #"Filas filtradas1" = Table.SelectRows(#"Se expandió Contenido", each ([Contenido.Item] = "INCIDENTES")),
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Filas filtradas1",{"Contenido.Data"}),
+		    #"Se expandió Contenido.Data" = Table.ExpandTableColumn(#"Otras columnas quitadas", "Contenido.Data", {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23", "Column24"}, {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23", "Column24"}),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Se expandió Contenido.Data", [PromoteAllScalars=true]),
+		    #"Errores quitados" = Table.RemoveRowsWithErrors(#"Encabezados promovidos", {"Fecha Apertura"}),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Errores quitados","nulo",null,Replacer.ReplaceValue,{"Nº horas apertura-cierre", "Nº días apertura-cierre", "HH:MM apertura-cierre"}),
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Valor reemplazado",{{"Fecha Apertura", type text}}),
+		    #"Filas filtradas3" = Table.SelectRows(#"Tipo cambiado1", each not Text.Contains([Fecha Apertura], "echa")),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas3",{{"Fecha Apertura", type date}, {"Hora Apertura", type time}, {"IP origen", type text}, {"Usuario", type text}, {"HH:MM apertura-cierre", type datetime}, {"ÁMBITO", type text}, {"Descripción de UC", type text}, {"Peligrosidad", type text}, {"Tipo_ENS", type text}, {"Clase_ENS", type text}, {"Comentarios", type text}, {"Impacto", type text}, {"Resolución", type text}, {"País", type text}, {"ID de UC", type text}, {"Puerto destino (servicio)", type text}, {"Hostname", type text}, {"IP destino", type text}, {"Fecha Notificación", type date}, {"Hora Notificación", type time}, {"Fecha Cierre", type date}, {"Hora Cierre", type time}}),
+		    #"Otras columnas quitadas1" = Table.SelectColumns(#"Tipo cambiado",{"Fecha Apertura", "Hora Apertura", "IP origen", "Usuario", "IP destino", "Hostname", "Puerto destino (servicio)", "ID de UC", "País", "Fecha Notificación", "Hora Notificación", "Resolución", "Fecha Cierre", "Hora Cierre", "Impacto", "Comentarios", "Clase_ENS", "Tipo_ENS", "Peligrosidad", "Descripción de UC", "ÁMBITO"}),
+		    #"Texto en mayúsculas" = Table.TransformColumns(#"Otras columnas quitadas1",{{"Usuario", Text.Upper, type text}}),
+		    #"Filas filtradas2" = Table.SelectRows(#"Texto en mayúsculas", each ([Fecha Apertura] <> null)),
+		    #"Errores reemplazados" = Table.ReplaceErrorValues(#"Filas filtradas2", {{"Fecha Cierre", null}})
+		in
+		    #"Errores reemplazados"
+	lineageTag: 4d195304-c217-4755-93a4-506d6db69efa
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression scr_SP_Fuentes_visualizaciones =
+		let
+		    Origen = fn_ProcesarArchivosDesdeSharePoint("FuentesVisualizacionesCM_SOC_v2", "Visualizaciones PowerBI")
+		in
+		    Origen
+	lineageTag: b453b6eb-733d-4c3c-a0c9-e35ef9469742
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

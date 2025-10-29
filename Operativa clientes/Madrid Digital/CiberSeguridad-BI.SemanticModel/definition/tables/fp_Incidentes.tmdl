@@ -1,0 +1,49 @@
+table fp_Incidentes
+	lineageTag: 389c93dc-bfd8-4833-90fa-f39da09645ee
+
+	column 'Selector Incidentes'
+		lineageTag: 530325b9-2494-43ff-930f-c00aaeca30b5
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Incidentes Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Incidentes Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Incidentes Campos'
+		isHidden
+		lineageTag: ee565715-57fb-466e-9ee7-2ae652e3b713
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Incidentes Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Incidentes Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 270404a6-b5b8-4b67-9ead-3c775a7e087b
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Incidentes = calculated
+		mode: import
+		source =
+				{
+				    ("Tipo resolucion", NAMEOF('Medidas'[Total Incidentes TipoResolucion]), 0),
+				    ("Notificados al CNN-LUCIA", NAMEOF('Medidas'[Total Incidentes Notificados AL CNN-LUCIA]), 2),
+				    ("Por origen", NAMEOF('Medidas'[Total Incidentes]), 1)
+				}
+
+	annotation PBI_Id = b8eafb6e4ba145b7a500bd0574b9a764
+

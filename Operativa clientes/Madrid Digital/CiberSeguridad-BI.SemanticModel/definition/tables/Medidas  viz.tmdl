@@ -1,0 +1,167 @@
+table 'Medidas  viz'
+	lineageTag: c0f6d5ba-4c21-433e-82d5-76c75a896128
+
+	measure 'Fuente origen' = SELECTEDVALUE(viz_Fuentes_visualizaciones[Fuente origen])
+		displayFolder: Documentacion
+		lineageTag: 68a336de-a95e-417f-97b0-dda6613e208f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cod PBI' = SELECTEDVALUE(viz_Fuentes_visualizaciones[Código Power BI])
+		displayFolder: Documentacion
+		lineageTag: 72afd139-5015-4f3f-b15c-9e476a2c8ad0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tipo de grafico' = SELECTEDVALUE(viz_Fuentes_visualizaciones[Tipo de gráfico])
+		displayFolder: Documentacion
+		lineageTag: 621c4d67-ce5a-42ff-a6fd-be29d95a508d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pseudocod = SELECTEDVALUE(viz_Fuentes_visualizaciones[Pseudocódigo])
+		displayFolder: Documentacion
+		lineageTag: 618e62b1-73cb-4c5b-9721-dafd935d2f83
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Prioridad = SELECTEDVALUE(viz_Fuentes_visualizaciones[Priorización])
+		displayFolder: Documentacion
+		lineageTag: 6eb51ad3-1800-4737-9405-5caf5e56c3ea
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Fecha_solicitud = SELECTEDVALUE(viz_Fuentes_visualizaciones[Fecha Solicitud])
+		displayFolder: Documentacion
+		lineageTag: bf8964ee-3246-4b33-89b0-ee5b035dd630
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Fecha_implantacion = SELECTEDVALUE(viz_Fuentes_visualizaciones[Fecha Implantación])
+		displayFolder: Documentacion
+		lineageTag: 603af51c-15a7-4236-8fe2-7a6e418af276
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Observaciones = SELECTEDVALUE(viz_Fuentes_visualizaciones[Observaciones])
+		displayFolder: Documentacion
+		lineageTag: 30e3d9f7-0a06-4adc-9399-7d6a9a7263f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Filtros aplicados' = IF(HASONEVALUE(viz_Fuentes_visualizaciones[Visualización]), CONCATENATEX(viz_Fuentes_visualizaciones, viz_Fuentes_visualizaciones[Filtro de la Visualizacón]), " ")
+		displayFolder: Documentacion
+		lineageTag: 5905187f-54c2-4f62-a71c-74a130ec61d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vulnerabilidades resueltas' = ```
+			
+			IF(
+			    MAX(fp_Vulnerabilidades[Selector Vulnerabilidades]) = "Vulnerabilidades Aplicación",
+			    DIVIDE(
+			        [Vulnerabilidades Ponderacion], 
+			        [Vulnerabilidades Peso], 
+			        BLANK()
+			    ),
+			    DIVIDE(
+			        Calculate([Total Vulnerabilidades RedesSistemas], 'dim_Criticidad'[Criticidad] = "Crítica"),
+			        [Total Vulnerabilidades RedesSistemas], 
+			        BLANK()
+			    )
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Vulnerabilidades
+		lineageTag: 2dd5ec50-a5e8-436c-96aa-65b3567b455d
+
+	measure 'Vulnerabilidades Ponderacion' = ```
+			
+			
+			SUMX(
+			    fact_SOCVulnerabilidades,
+			    IF(
+			        RELATED(dim_EstadoVulnerabilidad[EstadoVuln_FlagPonderacion]) = 0,
+			        0,
+			        IF(
+			            RELATED(dim_EstadoVulnerabilidad[EstadoVuln_FlagPonderacion]) = 1,
+			            RELATED('dim_Criticidad'[TermVuln_Peso]),
+			            0
+			        )
+			    )
+			)
+			
+			```
+		displayFolder: Vulnerabilidades
+		lineageTag: 1264cf6c-46e9-4e96-8a68-7fa496e367b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vulnerabilidades Peso' = ```
+			
+			    SUMX(
+			        fact_SOCVulnerabilidades,
+			        RELATED('dim_Criticidad'[TermVuln_Peso])
+			    )
+			```
+		displayFolder: Vulnerabilidades
+		lineageTag: 92b8c05b-f99a-440e-a96f-f27009201330
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cálculo = SELECTEDVALUE(viz_Glosario[Fórmula en Power BI (ejemplo)])
+		displayFolder: Glosario
+		lineageTag: 039fd86e-399c-42c1-97a2-fa06a24f849d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Descripcion = SELECTEDVALUE(viz_Glosario[Descripción])
+		displayFolder: Glosario
+		lineageTag: 0778bc6d-3fed-419d-9065-360282f00b5f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Origen = SELECTEDVALUE(viz_Glosario[Origen de datos])
+		displayFolder: Glosario
+		lineageTag: 403cc8b2-3425-4053-b8d6-44c2718685c1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Termino = SELECTEDVALUE(viz_Glosario[Término], "Seleccione un término")
+		displayFolder: Glosario
+		lineageTag: 5467b147-4f31-4147-81ba-322d321cb516
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tit medidas amenazas' = SELECTEDVALUE(fp_Amenazas[TITMedida])
+		displayFolder: Amenazas
+		lineageTag: 9e4cd06d-9636-4389-8ecc-136cbc26efd9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Tit_Gauge_vulnerabilidades =
+			
+			IF(
+			    MAX(fp_Vulnerabilidades[Selector Vulnerabilidades]) = "Vulnerabilidades Aplicación",
+			    "Porcentaje Resueltas",
+			    "Porcentaje Críticas"
+			)
+		displayFolder: Vulnerabilidades
+		lineageTag: 956ea9b7-255a-4ce0-8463-057d4701880f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Medidas  viz' = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\MEDIDAS'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

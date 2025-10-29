@@ -1,0 +1,32 @@
+table dim_TipoENS
+	lineageTag: 849be110-7244-4413-b074-1e71e9ac0fec
+
+	column 'Type of Cyber Incident'
+		dataType: string
+		lineageTag: fd1a8712-2809-4cc1-9f4f-96f78ce57b43
+		summarizeBy: none
+		sourceColumn: Type of Cyber Incident
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_ENS
+		dataType: string
+		lineageTag: 52268c54-e15c-46cb-9228-572acea55a2c
+		summarizeBy: none
+		sourceColumn: Tipo_ENS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_TipoENS = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_SOC_Tipo_ENS
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

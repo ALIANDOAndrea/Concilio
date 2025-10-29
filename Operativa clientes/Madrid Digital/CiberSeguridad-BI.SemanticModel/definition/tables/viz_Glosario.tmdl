@@ -1,0 +1,48 @@
+table viz_Glosario
+	lineageTag: 5669124c-cc35-46c9-8bc7-02dd16a6322f
+
+	column Término
+		dataType: string
+		lineageTag: 1d0a678b-83c6-4b63-8e4e-b978e160404f
+		summarizeBy: none
+		sourceColumn: Término
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: a4524b90-747a-4a8d-adda-2d0ff8850993
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Origen de datos'
+		dataType: string
+		lineageTag: 032dd0da-401c-421e-be51-97a4c893fea9
+		summarizeBy: none
+		sourceColumn: Origen de datos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fórmula en Power BI (ejemplo)'
+		dataType: string
+		lineageTag: 0bd7caa3-1404-4902-9ac0-9755ee919f15
+		summarizeBy: none
+		sourceColumn: Fórmula en Power BI (ejemplo)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Glosario = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\VIZ'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lVTNbptAEH6VESdboXVfIAeKqYTk4BRIcjCWO4Gxs9V6190Fp6nyMn2Eqrde/WKdBRPbiS/hgJidn/2++WaYzbxYlaIiVZP1fC/Z/VuT0VDrGiVUBOLF6yxLq8aICiswtBK2NlhpC6SgUbAhI3SlP3KViV65cAlZHF35EF6NP/vwQMbgWnAttJBNQ44bjWCJskbA3R+shIEgyeOrYHIXpFGhboMUFguOlE0pEC6hUGEwCW8mQR4NIJzeJHk6vcsGSyxrF3YgMvQLBe7pXRNXYZbo9b2hUEucXxYvvC18gCzIsyANFmGYfAijNC+85+d35MZJlB/lFmrYo49VJcoWUy42mjmcwd1eMPQd3kKlUX6TJse8L96U8eb+zIu2bGunWd5rRd3RqVAV1VTWrU6DTUOMGpRmvzmSduhE67RaCkOPKKX1IR5no/g6Y9eh7bPuskOrwQFKyWoHVqu5D5VYLw4Hzj1zr7kTcI/6AK/whkxwXzVQtVijfERD85ZjsCaFv3hc6GdNRuHxhDJJ7N0tFrEUJVZsbYzmW0Q/tLLLFto4lvmDIayZQE1SihWpkvx2TE9oHkTqIbA+/edsalyim4Oow8UsWry3jVRk8F5Ix41vT7nfdpTxptC6Rf8mopcH2zUSammQeK+asm4MtlIaquAJ7L6G4xDZcveby3Q7uX1dcpCQtQ0L+LVB+WSHnPHtQOiLkLy2ZvAaid8qyZwYc+GdpxNsJPe4FLu/6hwXJoD7CK3YFqpTDfSLgK/gZ0GWj8b88mFM24zK6Yb1ExuSQrX/o3fgPgLHenSC5GjR9ejkH3etjdsl/E7HS/OjcaYRWzRadVr0OS3ofdjFaa1xfBuPz6wF78H+bJ/IB58Y0/w/", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Término = _t, Descripción = _t, #"Origen de datos" = _t, #"Fórmula en Power BI (ejemplo)" = _t])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

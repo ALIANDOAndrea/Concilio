@@ -1,0 +1,98 @@
+table fact_SOCVulnerabilidadesAutomáticas
+	lineageTag: 82aa9a48-0c90-49dc-ba7a-8c20ae736174
+
+	column Descripción
+		dataType: string
+		lineageTag: 7c4060e1-6e53-4ad0-93a5-cdd8b2fccef5
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"fact_SOCVulnerabilidadesAutomáticas","TableItemName":"Grupo Vulnerabilidades","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef2b127b-a0ff-4302-8cb9-a38afb9bea41
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Criticidad
+		dataType: string
+		lineageTag: 40a590ec-c90c-4d89-bde6-0d0ba043aebe
+		summarizeBy: none
+		sourceColumn: Criticidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ca0f06d-9099-4ba3-af10-44532cc91b6b
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Vulnerabilidades' =
+			SWITCH(
+				TRUE,
+				ISBLANK('fact_SOCVulnerabilidadesAutomáticas'[Descripción]),
+				"(En blanco)",
+				'fact_SOCVulnerabilidadesAutomáticas'[Descripción] IN {"Número de IP escaneadas"},
+				"Número de IP escaneadas",
+				'fact_SOCVulnerabilidadesAutomáticas'[Descripción] IN {"* A partir de 2025 hemos cambiado la manera de contabilizar estos datos en PowerBI. Ahora se hace a través del fichero de seguimiento de AAV",
+					"Vulnerabilidades Altas detectadas",
+					"Vulnerabilidades Bajas detectadas",
+					"Vulnerabilidades Críticas detectadas",
+					"Vulnerabilidades Informativas detectadas",
+					"Vulnerabilidades Medias detectadas"},
+				"Vulnerabilidades",
+				'fact_SOCVulnerabilidadesAutomáticas'[Descripción]
+			)
+		lineageTag: d3fae524-4b81-4b9a-b102-97a19db946e2
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "fact_SOCVulnerabilidadesAutomáticas"
+				          }
+				        },
+				        "Property": "Descripción"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"f","Entity":"fact_SOCVulnerabilidadesAutomáticas"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"Descripción"}}],"GroupItems":[{"DisplayName":"(En blanco)","BlankDefaultPlaceholder":true},{"DisplayName":"Número de IP escaneadas","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"Descripción"}}],"Values":[[{"Literal":{"Value":"'Número de IP escaneadas'"}}]]}}},{"DisplayName":"Vulnerabilidades","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"Descripción"}}],"Values":[[{"Literal":{"Value":"'* A partir de 2025 hemos cambiado la manera de contabilizar estos datos en PowerBI. Ahora se hace a través del fichero de seguimiento de AAV'"}}],[{"Literal":{"Value":"'Vulnerabilidades Altas detectadas'"}}],[{"Literal":{"Value":"'Vulnerabilidades Bajas detectadas'"}}],[{"Literal":{"Value":"'Vulnerabilidades Críticas detectadas'"}}],[{"Literal":{"Value":"'Vulnerabilidades Informativas detectadas'"}}],[{"Literal":{"Value":"'Vulnerabilidades Medias detectadas'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_SOCVulnerabilidadesAutomáticas = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\HECHOS'
+		source =
+				let
+				    Origen = fn_ProcesarArchivosDesdeSharePoint("Gestión - Reporte KPI general", "Vulnerabilidades Automáticas"),
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Column1", "Column2", "Column3", "Column4"}),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Otras columnas quitadas", [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Descripción", type text}, {"Fecha", type date}, {"Criticidad", type text}, {"Valor", Int64.Type}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each ([Valor] <> null and [Valor] <> 0))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

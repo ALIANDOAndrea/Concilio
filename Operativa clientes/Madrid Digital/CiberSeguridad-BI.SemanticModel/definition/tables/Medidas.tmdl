@@ -1,0 +1,542 @@
+table Medidas
+	lineageTag: 23404d78-188c-4d07-b1e4-7192fcd8aaac
+
+	measure Aux_vacio = BLANK()
+		formatString: 0
+		displayFolder: AUX
+		lineageTag: 159f47e3-4c3b-4326-8290-ad60318b7707
+
+	measure 'Promedio Hora Notificación' = ```
+			AVERAGE(fact_SOCIncidentes[Tiempo Resolucion min])
+			
+			```
+		displayFolder: KPIS\Incidentes
+		lineageTag: 4fe455d2-4d9e-4dcb-a3be-3adca2646638
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Total Amenazas Externas' = ```
+			
+			//Suma total de campo valor de la tabla SOCAmenazas Externas
+			 VAR  _Total = 
+			        SUM(fact_SOCAmenazasExternas[Valor])
+			      // , dim_DescAmenazasExternas[DescAmenaza] in {"FTP expuesto","SSH expuesto","RDP expuesto","RDP expuesto","Fuga de credenciales"}
+			   
+			return IF(ISBLANK(_Total) || _Total=0,BLANK(),_Total)
+			```
+		formatString: #,0
+		displayFolder: KPIS\Amenazas Externas
+		lineageTag: 62ba44ad-5bc8-418d-91f8-5b79e208e7d7
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Amenazas Digital' =
+			
+			//Suma total de campo valor de la tabla SOCAmenazas Externas
+			var _total =
+			    CALCULATE(
+			        SUM(fact_SOCVigilanciaDigital[Valor]))
+			return IF(ISBLANK(_Total),"",_Total)
+		formatString: #,0
+		displayFolder: KPIS\Amenazas Digital
+		lineageTag: dde40220-92dd-4c8e-89b4-acd9ef9dcabf
+
+	measure 'Total Vulnerabilidades Aplicacion' = ```
+			
+			 // conteo total del campo Identificador de SOCVulnerabilidades
+			 
+			 var _Total=
+			    COUNT(fact_SOCVulnerabilidades[IDENTIFICADOR])+0
+			   
+			return IF(ISBLANK(_Total) || _Total=0,BLANK(),_Total)
+			```
+		displayFolder: KPIS\Vulnerabilidades\Aplicación
+		lineageTag: 547ea4a4-4e15-4075-9cee-1d1057c8dbd6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Vulnerabilidades RedesSistemas' = ```
+			
+			// suma total del campo valor de SOCVulnerabilidadesAutomáticas
+			var _Total=
+			CALCULATE(
+			    SUM('fact_SOCVulnerabilidadesAutomáticas'[Valor]))+0
+			   
+			return IF(ISBLANK(_Total) || _Total=0,BLANK(),_Total)
+			```
+		formatString: #,0
+		displayFolder: KPIS\Vulnerabilidades\Redes
+		lineageTag: a1b9d8a4-9fa7-4c78-b6a6-1a7fbcf0192c
+
+	/// total de incidentes Tipo de Resolución
+	measure 'Total Incidentes TipoResolucion' =
+			COUNT(fact_SOCIncidentes[ID de UC])
+			// total de incidentes Tipo de Resolucion, son todos los registros que estan en SOC_Incidentes
+			/*CALCULATE(
+			    COUNTROWS(fact_SOCIncidentes)
+			    //, dim_SOCResolucionTipo[Resolución] ="FI"
+			   )*/
+		displayFolder: KPIS\Incidentes
+		lineageTag: 3a0d0f48-8aa9-4351-b098-b0db32e26d7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Incidentes SOC_Lucia' = ```
+			
+			// total de incidentes , son todos los registros que estan en SOC_Lucia filtrado por Incidents CCN-CERT
+			CALCULATE(
+			    COUNT(fact_SOCLucia[Impact]),
+			    fact_SOCLucia[NombreCola]="Incidents - SATSARA_CCN-CERT"  ||
+			    fact_SOCLucia[NombreCola]="Incidents - SATINET_CCN-CERT")
+			  
+			
+			```
+		formatString: #,0
+		displayFolder: KPIS\Incidentes
+		lineageTag: c1a3ffdc-71a5-4f17-a741-0f3a127a2946
+
+	measure 'Total Incidentes' = ```
+			
+			//Total de incidentes , estan incluidas ANTIMALWARE Tipo de Resolucion, y SOCLucia 
+			// pendiente agregar el total incidentes ANTIMALWARE
+			[Total Incidentes SOC_Lucia] + [Total Incidentes TipoResolucion]
+			```
+		formatString: #,0
+		displayFolder: KPIS\Incidentes\Total
+		lineageTag: e5e88189-9801-4aef-a761-9d5dac619e90
+
+	/// total de incidentes  es la suma total de Incidentes de ANTIMALWARE y SOC_LUCIA  los incidentes de Madrid digital
+	measure 'Total Incidentes Notificados AL CNN-LUCIA' = ```
+			
+			// total de incidentes  es la suma total de Incidentes de ANTIMALWARE y SOC_LUCIA  los incidentes de Madrid digital
+			// pendiente cargar ANTIMALWARE para calcular el total de Incidentes de ANTIMALWARE 
+			VAR _NotificadosCNN =
+			        CALCULATE(
+			            COUNT(fact_SOCLucia[Impact]),
+			            fact_SOCLucia[NombreCola]="Incidents - Madrid Digital")
+			VAR _Antimalware = BLANK()
+			RETURN COALESCE(_NotificadosCNN,BLANK())+ COALESCE(_Antimalware,BLANK())
+			```
+		formatString: #,0
+		displayFolder: KPIS\Incidentes
+		lineageTag: 4ecec31e-8999-484f-8927-7d8afe4d1acb
+
+	measure 'Total Eventos' =
+			
+			//Total de incidentes , estan incluidas ANTIMALWARE y Tipo de Resolucion
+			// pendiente agregar el total encidentes ANTIMALWARE
+			[Total Eventos seguridad] + [Total Antimalware]
+		formatString: 0
+		displayFolder: KPIS\Eventos
+		lineageTag: f5e1319d-931d-4a76-b363-233a7c62d77b
+
+	measure 'Total Operaciones Monitorizacion' =
+			
+			// suma total del campo valor de SOCKpiAcoc
+			
+			    SUM(fact_SOCKpiAcoc[Valor])
+		formatString: #,0
+		displayFolder: KPIS\Operaciones
+		lineageTag: 7b578a1f-2622-4ea1-8e47-5d96704bcdb1
+
+	measure 'Total Operaciones SIEM' =
+			
+			// suma total del campo valor de SOCKpi Arquitectura
+			
+			    SUM(fact_SOCKpiArquitectura[Valor])
+		formatString: #,0
+		displayFolder: KPIS\Operaciones
+		lineageTag: 87debba8-ad25-49fe-95c2-3f74460455da
+
+	measure 'Total Operaciones MISP' =
+			
+			// suma total del campo valor de SOCKpi MISP
+			    SUM(fact_SOCKpiMisp[Valor])
+		formatString: #,0
+		displayFolder: KPIS\Operaciones
+		lineageTag: 11367bd7-1695-4358-803a-45aab4b016ac
+
+	measure 'Total Incidentes LY' = ```
+			
+			VAR _TotalIncidentes = CALCULATE([Total Incidentes SOC_Lucia],SAMEPERIODLASTYEAR(dim_Calendario[Date]))
+			VAR _TotalIncidentesTipoResolucion = CALCULATE([Total Incidentes TipoResolucion],SAMEPERIODLASTYEAR(dim_Calendario[Date])) 
+			RETURN
+			_TotalIncidentes + _TotalIncidentesTipoResolucion
+			```
+		formatString: 0
+		displayFolder: KPIS\Incidentes\Total
+		lineageTag: 29c1de7f-23a0-4a8a-9f08-18c782fdf3a0
+
+	measure 'Tasa Incidentes' = DIVIDE([Total Eventos],[Total Incidentes],BLANK())
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: KPIS\Tasa Incidentes
+		lineageTag: f888547b-312e-45fb-a503-07c3cd13e30d
+
+	measure 'Rango Max' = 1
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: AUX
+		lineageTag: a84f3fe9-8da9-43b9-bb16-f739da30b0d3
+
+	measure 'Rango Min' = 0
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: AUX
+		lineageTag: 39a19e29-d8c0-4621-ae20-8c081acc4042
+
+	measure 'Total Amenazas Externas Filtradas' = ```
+			
+			//Suma total de campo valor de la tabla SOCAmenazas Externas
+			 VAR  _Total = 
+			 CALCULATE(
+			        [Total Amenazas Externas],
+			        dim_DescAmenazasExternas[DescAmenaza] in 
+			        {
+			            "FTP expuesto",
+			            "SSH expuesto",
+			            "RDP expuesto",
+			            "Phishing",
+			            "Fuga de credenciales"
+			        }
+			 )
+			   
+			return IF(ISBLANK(_Total) || _Total=0,BLANK(),_Total)
+			```
+		formatString: #,0
+		displayFolder: KPIS\Amenazas Externas
+		lineageTag: 33b78dab-579e-4eb0-bc18-d6991b959bc6
+
+	measure 'Total Antimalware' =
+			
+			COUNTROWS(fact_ANTIMALWARE)
+		displayFolder: KPIS\Antimalware
+		lineageTag: 810db318-cf1f-4391-8648-15ef9386a94d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Aux_uno = 1
+		displayFolder: AUX
+		lineageTag: 5cb61a01-a50b-4ce6-8f24-e652b8de49eb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tasa Incidentes LY' = ```
+			
+			VAR __anyo = MAX(dim_Calendario[Año])
+			VAR __mes = MAX(dim_Calendario[Mes])
+			VAR __dia = MAX(dim_Calendario[Día])
+			VAR __res = 
+			CALCULATE(
+			    [Tasa Incidentes],
+			    ALL (dim_Calendario),
+			    DATESBETWEEN(dim_Calendario[Date], DATE(__anyo-1, 1, 1), DATE(__anyo-1, __mes, __dia))
+			)
+			RETURN __res
+			```
+		displayFolder: KPIS\Tasa Incidentes
+		lineageTag: 0e37a514-5ae0-4e1e-8b30-12f286cf230a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tasa Incidentes vs LY' = ```
+			
+			VAR __res = [Tasa Incidentes] - [Tasa Incidentes LY]
+			RETURN IF(__res = [Tasa Incidentes], BLANK(), __res)
+			
+			```
+		displayFolder: KPIS\Tasa Incidentes
+		lineageTag: bf3a0681-06d5-4c89-bb1c-3950530cb3c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Incidentes vs LY text' = ```
+			
+			VAR __res = [Total incidentes vs LY]
+			VAR __crec = 
+			SWITCH(
+			    TRUE,
+			    __res > 0, "▲" & FORMAT(__res, "percent"),
+			    __res < 0, "▼" & FORMAT(__res, "percent"),
+			    BLANK()
+			)
+			RETURN __crec
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: KPIS\Incidentes\Total
+		lineageTag: 62de517a-89b0-4a61-8f28-aab61467274b
+
+	measure 'Total incidentes vs LY' = 1 - DIVIDE([Total Incidentes LY],[Total Incidentes])
+		displayFolder: KPIS\Incidentes\Total
+		lineageTag: 617033c2-0e24-4d50-8115-8c7e51cd1450
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tasa Incidentes vs LY text' = ```
+			
+			VAR __res = [Tasa incidentes vs LY]
+			VAR __crec = 
+			SWITCH(
+			    TRUE,
+			    __res > 0, "▲" & FORMAT(__res, "percent"),
+			    __res < 0, "▼" & FORMAT(__res, "percent"),
+			    BLANK()
+			)
+			RETURN __crec
+			```
+		displayFolder: KPIS\Tasa Incidentes
+		lineageTag: e01f39f6-d894-4ddf-816f-493189ce6291
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Amenazas Externas Filtradas LY' = ```
+			
+			VAR __anyo = MAX(dim_Calendario[Año])
+			VAR __mes = MAX(dim_Calendario[Mes])
+			VAR __dia = MAX(dim_Calendario[Día])
+			 VAR  _Total = 
+			 CALCULATE(
+			        [Total Amenazas Externas],
+			        dim_DescAmenazasExternas[DescAmenaza] in 
+			        {
+			            "FTP expuesto",
+			            "SSH expuesto",
+			            "RDP expuesto",
+			            "Phishing",
+			            "Fuga de credenciales"
+			        }, 
+			        ALL (dim_Calendario),
+			        DATESBETWEEN(dim_Calendario[Date], DATE(__anyo-1, 1, 1), DATE(__anyo-1, __mes, __dia))
+			 )
+			   
+			return IF(ISBLANK(_Total) || _Total=0,BLANK(),_Total)
+			```
+		displayFolder: KPIS\Amenazas Externas
+		lineageTag: 0f55b6c3-62b9-4161-80b8-cdaf3e5d54f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total amenazas externas filtradas vs LY text' = ```
+			
+			VAR __res = [Total Amenazas Externas FIltradas vs LY]
+			VAR __crec = 
+			SWITCH(
+			    TRUE,
+			    __res > 0, "▲" & FORMAT(__res, "percent"),
+			    __res < 0, "▼" & FORMAT(__res, "percent"),
+			    BLANK()
+			)
+			RETURN __crec
+			```
+		displayFolder: KPIS\Amenazas Externas
+		lineageTag: 91e1c031-51fc-4622-9e02-3456bca560f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Amenazas Externas FIltradas vs LY' =
+			
+			VAR __res = DIVIDE([Total Amenazas Externas Filtradas LY],[Total Amenazas Externas Filtradas])
+			RETURN IF(ISBLANK(__res), BLANK(), 1-__res)
+		displayFolder: KPIS\Amenazas Externas
+		lineageTag: c04088b2-9c60-4a01-bdc4-56579b636292
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Eventos LY' = ```
+			
+			VAR __anyo = MAX(dim_Calendario[Año])
+			VAR __mes = MAX(dim_Calendario[Mes])
+			VAR __dia = MAX(dim_Calendario[Día])
+			VAR __seg = 
+			CALCULATE(
+			    [Total Eventos seguridad],
+			    ALL (dim_Calendario),
+			    DATESBETWEEN(dim_Calendario[Date], DATE(__anyo-1, 1, 1), DATE(__anyo-1, __mes, __dia))
+			)
+			VAR __ant = 
+			CALCULATE(
+			    [Total Antimalware],
+			    ALL (dim_Calendario),
+			    DATESBETWEEN(dim_Calendario[Date], DATE(__anyo-1, 1, 1), DATE(__anyo-1, __mes, __dia))
+			)
+			
+			VAR __res = __ant + __seg   
+			return IF(ISBLANK(__res) || __res=0,BLANK(),__res)
+			```
+		displayFolder: KPIS\Eventos
+		lineageTag: 122e4be7-8c92-4ed9-9e0d-297fa4c9f867
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Eventos vs LY' =
+			
+			VAR __res = DIVIDE([Total Eventos LY],[Total Eventos])
+			RETURN IF(ISBLANK(__res), BLANK(), 1-__res)
+		displayFolder: KPIS\Eventos
+		lineageTag: fbc2b849-fd37-49d3-8cb1-367b7e875c08
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Eventos vs LY text' = ```
+			
+			VAR __res = [Total Eventos vs LY]
+			VAR __crec = 
+			SWITCH(
+			    TRUE,
+			    __res > 0, "▲" & FORMAT(__res, "percent"),
+			    __res < 0, "▼" & FORMAT(__res, "percent"),
+			    BLANK()
+			)
+			RETURN __crec
+			```
+		displayFolder: KPIS\Eventos
+		lineageTag: 7f7fbb1b-054b-43da-aede-bc3ee2afb350
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Vuln Aplicacion LY' = ```
+			
+			VAR __anyo = MAX(dim_Calendario[Año])
+			VAR __mes = MAX(dim_Calendario[Mes])
+			VAR __dia = MAX(dim_Calendario[Día])
+			VAR __res = 
+			CALCULATE(
+			    [Total Vulnerabilidades Aplicacion],
+			    ALL (dim_Calendario),
+			    DATESBETWEEN(dim_Calendario[Date], DATE(__anyo-1, 1, 1), DATE(__anyo-1, __mes, __dia))
+			)
+			RETURN __res
+			
+			```
+		displayFolder: KPIS\Vulnerabilidades\Aplicación
+		lineageTag: 07fb7168-434b-436f-86f3-3be06ce8cd9f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Vuln Aplicacion vs LY' =
+			
+			VAR __res = DIVIDE([Total Vuln Aplicacion LY],[Total Vulnerabilidades Aplicacion])
+			RETURN IF(ISBLANK(__res), BLANK(), 1-__res)
+		displayFolder: KPIS\Vulnerabilidades\Aplicación
+		lineageTag: a1b076a0-24e4-4a63-8f39-09f56377c49b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TotalVuln Aplicacion vs LY text' = ```
+			
+			VAR __res = [Total Vuln Aplicacion vs LY]
+			VAR __crec = 
+			SWITCH(
+			    TRUE,
+			    __res > 0, "▲" & FORMAT(__res, "percent"),
+			    __res < 0, "▼" & FORMAT(__res, "percent"),
+			    BLANK()
+			)
+			RETURN __crec 
+			```
+		displayFolder: KPIS\Vulnerabilidades\Aplicación
+		lineageTag: 2105429b-1513-4a99-97e1-0c34487fd496
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Vuln Redes vs LY text' = ```
+			
+			VAR __res = [Total Vuln Redes vs LY]
+			VAR __crec = 
+			SWITCH(
+			    TRUE,
+			    __res > 0, "▲" & FORMAT(__res, "percent"),
+			    __res < 0, "▼" & FORMAT(__res, "percent"),
+			    BLANK()
+			)
+			RETURN __crec
+			```
+		displayFolder: KPIS\Vulnerabilidades\Redes
+		lineageTag: 7b965470-2424-4ca8-bc27-23cf835d0567
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Vuln Redes vs LY' =
+			
+			VAR __res = DIVIDE([Total Vuln Redes LY],[Total Vulnerabilidades RedesSistemas])
+			RETURN IF(ISBLANK(__res), BLANK(), 1-__res)
+		displayFolder: KPIS\Vulnerabilidades\Redes
+		lineageTag: 2fcef466-7076-430a-807e-5917ebe29a52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Vuln Redes LY' = ```
+			
+			VAR __anyo = MAX(dim_Calendario[Año])
+			VAR __mes = MAX(dim_Calendario[Mes])
+			VAR __dia = MAX(dim_Calendario[Día])
+			VAR __res = 
+			CALCULATE(
+			    [Total Vulnerabilidades RedesSistemas],
+			    ALL (dim_Calendario),
+			    DATESBETWEEN(dim_Calendario[Date], DATE(__anyo-1, 1, 1), DATE(__anyo-1, __mes, __dia))
+			)
+			RETURN __res
+			```
+		displayFolder: KPIS\Vulnerabilidades\Redes
+		lineageTag: 33df1467-0658-4b46-a582-7baa406db09e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Anno Seleccionado' = CALCULATE(SELECTEDVALUE(dim_Calendario[Año]) , ALLCROSSFILTERED(dim_Calendario))
+		displayFolder: AUX
+		lineageTag: a82e0c18-8b0d-492f-9787-11f7dfcf942c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Promedio Formato tiempo' = ```
+			
+			VAR Promedio= [Promedio Hora Notificación]
+			VAR dias = INT(DIVIDE(Promedio, 1440, BLANK()))
+			VAR horas = INT(DIVIDE(MOD(Promedio, 1440), 60, BLANK()))
+			VAR minutos = INT(MOD(Promedio, 60))
+			RETURN 
+			IF(
+			    ISBLANK(dias), 
+			    BLANK(),
+			    dias & ":"
+			) &
+			IF(
+			    ISBLANK(horas), 
+			    "00:",
+			    REPT("0", 2- LEN(horas)) & horas & ":"
+			) &
+			IF(
+			    ISBLANK(minutos), 
+			    BLANK(),
+			    REPT("0", 2- LEN(minutos)) & minutos
+			)&""
+			```
+		displayFolder: KPIS\Incidentes
+		lineageTag: a6d74d3c-66e8-4f71-9afc-5be17cd746ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Eventos seguridad' = ```
+			
+			CALCULATE(
+			    COUNT(fact_SOCIncidentes[ID de UC]), 
+			    dim_ResolucionTipo[Tipo] = "Evento seguridad"
+			)
+			```
+		displayFolder: KPIS\Eventos
+		lineageTag: 9c83775c-d0db-4104-9a1d-184f385b1fef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\MEDIDAS'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

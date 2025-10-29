@@ -1,0 +1,55 @@
+table fp_Amenazas
+	lineageTag: eec97a59-0a05-4791-a821-89f0487e7d42
+
+	column 'Selector Amenazas'
+		lineageTag: b1f5433d-dd57-4520-934f-c7621c3f2bf7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Amenazas Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Amenazas Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Amenazas Campos'
+		isHidden
+		lineageTag: 8dd59224-852b-4086-960b-48629835fe77
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Amenazas Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Amenazas Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 5112535d-5822-458f-b823-70672c969f5d
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TITMedida
+		lineageTag: 753f1957-501e-4327-bb01-213b081fb8fa
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Amenazas = calculated
+		mode: import
+		source =
+				{
+				    ("Amenazas Externas", NAMEOF([Total Amenazas Externas]), 0, "Alertas amenazas"),
+				    ("Amenazas Digital", NAMEOF([Total Amenazas Digital]), 1, "Dominios analizados")
+				}
+
+	annotation PBI_Id = a9aa30681e7e40ecb866a2c3652c3973
+

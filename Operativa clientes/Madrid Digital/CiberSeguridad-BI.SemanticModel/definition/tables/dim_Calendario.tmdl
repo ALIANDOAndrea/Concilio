@@ -1,0 +1,216 @@
+table dim_Calendario
+	lineageTag: 65f3851d-0ca5-455b-89c4-36384776d8f7
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a32ffed6-6d1c-4e77-beeb-46e1b8282054
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1c952041-5410-4266-8918-d4f62f236d00
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c52c9da-3d20-48f0-b96e-1e994cc91c1e
+		summarizeBy: sum
+		sourceColumn: Año
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 90d638bc-b8ce-4685-8680-b8a5c356747d
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNombre
+		dataType: string
+		lineageTag: b6d68a4a-6a1c-48b6-801a-184b4f9ec3d1
+		summarizeBy: none
+		sourceColumn: MesNombre
+		sortByColumn: Mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNombreCorto
+		dataType: string
+		lineageTag: 53dd9bde-3e21-40b5-9bce-56edbf4e5816
+		summarizeBy: none
+		sourceColumn: MesNombreCorto
+		sortByColumn: Mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DíaSemanaAbrev
+		dataType: string
+		lineageTag: 3bae740f-a93c-4e15-bd41-4fa931dcb256
+		summarizeBy: none
+		sourceColumn: DíaSemanaAbrev
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año-Mes
+		dataType: string
+		lineageTag: 9ee433ca-2a64-4c8f-88c7-f52d8a82b4e8
+		summarizeBy: none
+		sourceColumn: Año-Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 88acb705-55d7-4a62-9a28-6280171fdf0b
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Día
+		dataType: int64
+		formatString: 0
+		lineageTag: dfa637b5-4132-4021-8212-2dbddddd9a81
+		summarizeBy: sum
+		sourceColumn: Día
+
+		annotation SummarizationSetBy = Automatic
+
+	column DíaSemanaNum
+		dataType: int64
+		formatString: 0
+		lineageTag: ab499d6b-5194-4267-8da1-1170c42a2655
+		summarizeBy: sum
+		sourceColumn: DíaSemanaNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DíaSemanaNom
+		dataType: string
+		lineageTag: 141ad549-13bc-48d3-86b3-28ce2247f357
+		summarizeBy: none
+		sourceColumn: DíaSemanaNom
+
+		annotation SummarizationSetBy = Automatic
+
+	column InicioMes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fe32b32a-124f-43c7-8513-5514e05f0403
+		summarizeBy: none
+		sourceColumn: InicioMes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FinMes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 200f3cae-bf6e-4410-b6b2-4fe82ad8e0e7
+		summarizeBy: none
+		sourceColumn: FinMes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AñoSemana
+		dataType: string
+		lineageTag: d0d43f77-2325-4885-a276-f818b532ca9a
+		summarizeBy: none
+		sourceColumn: AñoSemana
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesOffset
+		dataType: int64
+		formatString: 0
+		lineageTag: b99869f1-4999-40ca-8c4b-23b48b3543b3
+		summarizeBy: sum
+		sourceColumn: MesOffset
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Calendario = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = let
+				    // === Rango ===
+				    FechaInicio = #date(2021, 1, 1),
+				    Hoy         = #date(Date.Year(DateTime.LocalNow()), 12, 31),
+				
+				    // Lista de fechas día a día
+				    ListaFechas = List.Dates(FechaInicio, Duration.Days(Hoy - FechaInicio) + 1, #duration(1,0,0,0)),
+				    Calendario0 = Table.TransformColumnTypes(
+				                    Table.FromList(ListaFechas, Splitter.SplitByNothing(), {"Date"}),
+				                    {{"Date", type date}}
+				                  ),
+				
+				    // ====== (Opcional) columnas adicionales de calendario ======
+				    Capitaliza = (t as text) as text => if Text.Length(t)=0 then t else Text.Upper(Text.Start(t,1)) & Text.Middle(t,1),
+				    QuitaPunto = (t as text) as text => Text.Replace(t, ".", ""),
+				
+				    AddFecha   = Table.AddColumn(Calendario0, "Fecha", each DateTime.From([Date]), type datetime),
+				    AddAño     = Table.AddColumn(AddFecha, "Año", each Date.Year([Date]), Int64.Type),
+				    AddMes     = Table.AddColumn(AddAño, "Mes", each Date.Month([Date]), Int64.Type),
+				
+				    AddMesNom  = Table.AddColumn(AddMes, "MesNombre", each Capitaliza(Date.ToText([Date], "MMMM", "es-ES")), type text),
+				    AddMesCrt  = Table.AddColumn(AddMesNom, "MesNombreCorto", each Capitaliza(QuitaPunto(Date.ToText([Date], "MMM", "es-ES"))), type text),
+				    AddDiaAbv  = Table.AddColumn(AddMesCrt, "DíaSemanaAbrev", each Capitaliza(QuitaPunto(Date.ToText([Date], "ddd", "es-ES"))), type text),
+				
+				    AddAnioMes = Table.AddColumn(AddDiaAbv, "Año-Mes", each Date.ToText([Date], "yyyy-MM"), type text),
+				    AddTrim    = Table.AddColumn(AddAnioMes, "Trimestre", each "T" & Text.From(Number.RoundDown( (Date.Month([Date]) + 2) / 3 )), type text),
+				
+				    AddDia     = Table.AddColumn(AddTrim, "Día", each Date.Day([Date]), Int64.Type),
+				    AddDiaNum  = Table.AddColumn(AddDia, "DíaSemanaNum", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type), // 1=Lunes..7=Domingo
+				    AddDiaNom  = Table.AddColumn(AddDiaNum, "DíaSemanaNom", each Capitaliza(Date.ToText([Date], "dddd", "es-ES")), type text),
+				
+				    AddIniMes  = Table.AddColumn(AddDiaNom, "InicioMes", each Date.StartOfMonth([Date]), type date),
+				    AddFinMes  = Table.AddColumn(AddIniMes, "FinMes",    each Date.EndOfMonth([Date]),   type date),
+				
+				    // Año-Semana (año calendario + semana con lunes como inicio)
+				    AddAnioSem = Table.AddColumn(AddFinMes, "AñoSemana",
+				                    each Text.From(Date.Year([Date])) & "-" &
+				                         Number.ToText(Date.WeekOfYear([Date], Day.Monday), "00"), type text),
+				
+				    // MesOffset: diferencia de meses vs. mes actual (negativo en el pasado)
+				    AddYMNum   = Table.AddColumn(AddAnioSem, "AñoMesNum", each [Año]*12 + [Mes], Int64.Type),
+				    AñoMesHoy  = Date.Year(Hoy)*12 + Date.Month(Hoy),
+				    AddOffset  = Table.AddColumn(AddYMNum, "MesOffset", each [AñoMesNum] - AñoMesHoy, Int64.Type),
+				
+				    // Orden final
+				    Calendario = Table.SelectColumns(
+				                    AddOffset,
+				                    {"Date","Fecha","Año","Mes","MesNombre","MesNombreCorto","DíaSemanaAbrev",
+				                     "Año-Mes","Trimestre","Día","DíaSemanaNum","DíaSemanaNom",
+				                     "InicioMes","FinMes","AñoSemana","MesOffset"}
+				                 )
+				in
+				    Calendario,
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Date", type datetime}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

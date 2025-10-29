@@ -1,0 +1,49 @@
+table fp_KPIS
+	lineageTag: e8bda542-2c14-42b7-b462-dd5a8b5b845b
+
+	column 'Selector KPIS'
+		lineageTag: fe887db9-6414-453e-862b-55411edd4bbc
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector KPIS Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector KPIS Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector KPIS Campos'
+		isHidden
+		lineageTag: 1241a8cf-25c5-464e-a741-9f0dbb3db799
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector KPIS Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector KPIS Orden'
+		isHidden
+		formatString: 0
+		lineageTag: f98bd4f8-7e59-4d23-b437-48eb6c5f8dab
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_KPIS = calculated
+		mode: import
+		source =
+				{
+				    ("Operaciones SOCMD - MISP", NAMEOF('Medidas'[Total Operaciones MISP]), 0),
+				    ("Operaciones SOCMD - Monitorizacion", NAMEOF('Medidas'[Total Operaciones Monitorizacion]), 1),
+				    ("Operaciones SOCMD - SIEM", NAMEOF('Medidas'[Total Operaciones SIEM]), 2)
+				}
+
+	annotation PBI_Id = 2fbddaca25464c94a814733b04fa8bf0
+

@@ -1,0 +1,33 @@
+table dim_ClaseENS
+	lineageTag: 096650e2-24f4-4cbf-9637-595486f0bfdb
+
+	column 'Cyber Incident Classification'
+		dataType: string
+		lineageTag: 12a04094-7411-45e4-a048-9e020503c773
+		summarizeBy: none
+		sourceColumn: Cyber Incident Classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clase_ENS
+		dataType: string
+		lineageTag: edfd406c-2b00-489a-94de-8646bc655123
+		summarizeBy: none
+		sourceColumn: Clase_ENS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_ClaseENS = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_Clase_ENS,
+				    #"Duplicados quitados" = Table.Distinct(Origen, {"Clase_ENS"})
+				in
+				    #"Duplicados quitados"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

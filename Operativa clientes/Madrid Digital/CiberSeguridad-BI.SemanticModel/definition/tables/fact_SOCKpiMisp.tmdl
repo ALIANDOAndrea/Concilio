@@ -1,0 +1,88 @@
+table fact_SOCKpiMisp
+	lineageTag: 9415d6c3-5a2c-4e4a-987d-2a71d2c0126d
+
+	column Descripción
+		dataType: string
+		lineageTag: c6c0ac04-d75e-42cf-a298-d74f8a4112ac
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"fact_SOCKpiMisp","TableItemName":"Descripción (grupos)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8692d99a-709d-4ebf-95e4-12619625432f
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: 9be3366b-fc0e-4a20-9ae1-ba3768040f5f
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descripción (grupos)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('fact_SOCKpiMisp'[Descripción]),
+				"(En blanco)",
+				'fact_SOCKpiMisp'[Descripción] IN {"Eventos MISP Privada",
+					"Eventos MISP Pública",
+					"Eventos MISP RNS"},
+				"Eventos",
+				'fact_SOCKpiMisp'[Descripción] IN {"IOC MISP Privada",
+					"IOC MISP Pública",
+					"IOC MISP RNS"},
+				"IOC",
+				'fact_SOCKpiMisp'[Descripción]
+			)
+		lineageTag: ceffdeaf-2182-4c0b-9d9b-09d38471e5e2
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "fact_SOCKpiMisp"
+				          }
+				        },
+				        "Property": "Descripción"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"f","Entity":"fact_SOCKpiMisp"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"Descripción"}}],"GroupItems":[{"DisplayName":"(En blanco)","BlankDefaultPlaceholder":true},{"DisplayName":"Eventos","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"Descripción"}}],"Values":[[{"Literal":{"Value":"'Eventos MISP Privada'"}}],[{"Literal":{"Value":"'Eventos MISP Pública'"}}],[{"Literal":{"Value":"'Eventos MISP RNS'"}}]]}}},{"DisplayName":"IOC","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"Descripción"}}],"Values":[[{"Literal":{"Value":"'IOC MISP Privada'"}}],[{"Literal":{"Value":"'IOC MISP Pública'"}}],[{"Literal":{"Value":"'IOC MISP RNS'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_SOCKpiMisp = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\HECHOS'
+		source =
+				let
+				    Origen = fn_ProcesarArchivosDesdeSharePoint("Gestión - Reporte KPI general", "MISP"),
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Column1", "Column2", "Column3"}),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Otras columnas quitadas", [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Descripción", type text}, {"Fecha", type date}, {"Valor", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

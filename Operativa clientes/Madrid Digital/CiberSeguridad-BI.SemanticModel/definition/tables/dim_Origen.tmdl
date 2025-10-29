@@ -1,0 +1,116 @@
+table dim_Origen
+	lineageTag: 5fe35fa8-39e9-4fb6-9b65-46d8f47a9d83
+
+	column Origen
+		dataType: string
+		lineageTag: 6d400d42-efe2-4e0e-8dea-1cdd1d97e8e6
+		summarizeBy: none
+		sourceColumn: Origen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"dim_Origen","TableItemName":"Grupo Origen","ObjectType":4},"LinkType":"UsedInGroup"},{"LinkTarget":{"TableName":"dim_Origen","TableItemName":"SubOrigenCiber","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Grupo Origen' =
+			SWITCH(
+				TRUE,
+				ISBLANK('dim_Origen'[Origen]),
+				"(En blanco)",
+				'dim_Origen'[Origen] IN {"CCN-CERT_Otros"},
+				"CCN-CERT",
+				'dim_Origen'[Origen] IN {"Antimalware",
+					"Ciberseguridad Sistemas",
+					"Correo",
+					"FARO",
+					"Monitorización EDR",
+					"Teléfono-TEAMS",
+					"ThreatHunting"},
+				"EPDR / FARO",
+				'dim_Origen'[Origen] IN {"Prevencion_SOC"},
+				"Prevencion_SOC",
+				'dim_Origen'[Origen] IN {"SOC-MD"},
+				"SOCMD",
+				'dim_Origen'[Origen] IN {"VigilanciaDig_SOC"},
+				"VigilanciaDig_SOC",
+				'dim_Origen'[Origen]
+			)
+		lineageTag: 83624698-8354-45dc-9053-31eced0d340f
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "dim_Origen"
+				          }
+				        },
+				        "Property": "Origen"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"d","Entity":"dim_Origen"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"GroupItems":[{"DisplayName":"(En blanco)","BlankDefaultPlaceholder":true},{"DisplayName":"CCN-CERT","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'CCN-CERT_Otros'"}}]]}}},{"DisplayName":"EPDR / FARO","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'Antimalware'"}}],[{"Literal":{"Value":"'Ciberseguridad Sistemas'"}}],[{"Literal":{"Value":"'Correo'"}}],[{"Literal":{"Value":"'FARO'"}}],[{"Literal":{"Value":"'Monitorización EDR'"}}],[{"Literal":{"Value":"'Teléfono-TEAMS'"}}],[{"Literal":{"Value":"'ThreatHunting'"}}]]}}},{"DisplayName":"Prevencion_SOC","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'Prevencion_SOC'"}}]]}}},{"DisplayName":"SOCMD","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'SOC-MD'"}}]]}}},{"DisplayName":"VigilanciaDig_SOC","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'VigilanciaDig_SOC'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubOrigenCiber =
+			SWITCH(
+				TRUE,
+				ISBLANK('dim_Origen'[Origen]),
+				"(En blanco)",
+				'dim_Origen'[Origen] IN {"Antimalware"},
+				"Antimalware",
+				'dim_Origen'[Origen] IN {"Correo"},
+				"Correo",
+				'dim_Origen'[Origen] IN {"FARO"},
+				"FARO",
+				'dim_Origen'[Origen] IN {"Monitorización EDR"},
+				"Monitorización EDR",
+				'dim_Origen'[Origen] IN {"Teléfono-TEAMS"},
+				"Teléfono-TEAMS",
+				'dim_Origen'[Origen] IN {"ThreatHunting"},
+				"ThreatHunting",
+				'dim_Origen'[Origen]
+			)
+		lineageTag: 116d9b31-10c2-4bdc-bac4-ac3998c5a858
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "dim_Origen"
+				          }
+				        },
+				        "Property": "Origen"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"d","Entity":"dim_Origen"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"GroupItems":[{"DisplayName":"(En blanco)","BlankDefaultPlaceholder":true},{"DisplayName":"Antimalware","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'Antimalware'"}}]]}}},{"DisplayName":"Correo","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'Correo'"}}]]}}},{"DisplayName":"FARO","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'FARO'"}}]]}}},{"DisplayName":"Monitorización EDR","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'Monitorización EDR'"}}]]}}},{"DisplayName":"Teléfono-TEAMS","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'Teléfono-TEAMS'"}}]]}}},{"DisplayName":"ThreatHunting","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Origen"}}],"Values":[[{"Literal":{"Value":"'ThreatHunting'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Origen = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_Origen
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

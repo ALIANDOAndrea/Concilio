@@ -1,0 +1,66 @@
+table fact_SOCVigilanciaDigital
+	lineageTag: dba2c747-abb4-40c4-b603-d997c20f33df
+
+	column Descripción
+		dataType: string
+		lineageTag: a3e5c865-1ca1-467e-852d-b691c348eb27
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1b290383-76fa-4d87-b105-7848fd604cc6
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: d2e8d434-3bbc-4780-86c1-9e12f918dfbf
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origen
+		dataType: string
+		lineageTag: 6665389d-73de-4928-b638-860982c84833
+		summarizeBy: none
+		sourceColumn: Origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 717a8a44-720a-486a-a7e0-42e2aae5139c
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_SOCVigilanciaDigital = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\HECHOS'
+		source =
+				let
+				    Origen = fn_ProcesarArchivosDesdeSharePoint("Gestión - Reporte KPI general", "Vigilancia Digital"),
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Column1", "Column2", "Column3"}),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Otras columnas quitadas", [PromoteAllScalars=true]),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Descripción", type text}, {"Fecha", type date}, {"Valor", Int64.Type}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado1", each ([Valor] <> null and [Valor] <> 0)),
+				    #"Calcular Origen" = Table.AddColumn(#"Filas filtradas", "Origen", each "VigilanciaDig_SOC", type text),
+				    #"Calcular Tipo" = Table.AddColumn(#"Calcular Origen", "Tipo", each "Amenazas Externas", type text)
+				in
+				    #"Calcular Tipo"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

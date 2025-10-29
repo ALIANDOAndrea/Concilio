@@ -1,0 +1,127 @@
+table viz_Fuentes_visualizaciones
+	lineageTag: a13cd92b-9e18-4396-bb8f-eaa5f38d670f
+
+	column 'Bloque Menú'
+		dataType: string
+		lineageTag: 6225189c-5973-4f08-9839-84837fb19f8c
+		summarizeBy: none
+		sourceColumn: Bloque Menú
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pestaña Menú'
+		dataType: string
+		lineageTag: 26156317-9f97-44e6-83b0-addb458f46e1
+		summarizeBy: none
+		sourceColumn: Pestaña Menú
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visualización
+		dataType: string
+		lineageTag: a501bad6-a6c5-4046-89d2-d5191a722cbe
+		summarizeBy: none
+		sourceColumn: Visualización
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fuente origen'
+		dataType: string
+		lineageTag: bbe9808c-d2c1-4cb3-a951-0b177d7aae99
+		summarizeBy: none
+		sourceColumn: Fuente origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Power BI'
+		dataType: string
+		lineageTag: ddf03cbf-e606-4680-8441-350085fb5a0a
+		summarizeBy: none
+		sourceColumn: Código Power BI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filtro de la Visualizacón'
+		dataType: string
+		lineageTag: 0cf51ed1-951f-4ae8-976f-b255a1ac8cb1
+		summarizeBy: none
+		sourceColumn: Filtro de la Visualizacón
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de gráfico'
+		dataType: string
+		lineageTag: 1a8edf92-1310-4e84-8e4f-24705ea92e97
+		summarizeBy: none
+		sourceColumn: Tipo de gráfico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pseudocódigo
+		dataType: string
+		lineageTag: e594b38e-c0fc-4ff6-b72b-a708a723d018
+		summarizeBy: none
+		sourceColumn: Pseudocódigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priorización
+		dataType: int64
+		formatString: 0
+		lineageTag: d0a7c0bc-53b5-450f-bf36-9ee60ab9944d
+		summarizeBy: sum
+		sourceColumn: Priorización
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha Solicitud'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa3d998d-c1b8-42b2-a47b-606a10213d5f
+		summarizeBy: none
+		sourceColumn: Fecha Solicitud
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha Implantación'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f7b37b8a-8322-421b-a846-4ce7826426d2
+		summarizeBy: none
+		sourceColumn: Fecha Implantación
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Observaciones
+		dataType: string
+		lineageTag: fc18f3df-70b1-4b8d-a34b-ab103db6dc3e
+		summarizeBy: none
+		sourceColumn: Observaciones
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viz_Fuentes_visualizaciones = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\VIZ'
+		source =
+				let
+				    Origen = scr_SP_Fuentes_visualizaciones,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"Bloque Menú", "Pestaña Menú", "Visualización", "Fuente origen", "Código Power BI", "Filtro de la Visualizacón", "Tioo de gráfico", "Pseudocódigo", "Priorización", "Fecha Solicitud", "Fecha Implantación", "Obervaciones"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Otras columnas quitadas",{{"Obervaciones", "Observaciones"}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas con nombre cambiado","xxx",null,Replacer.ReplaceValue,{"Fecha Implantación"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Valor reemplazado",{{"Fecha Solicitud", type date}, {"Fecha Implantación", type date}, {"Priorización", Int64.Type}, {"Observaciones", type text}, {"Pseudocódigo", type text}, {"Tioo de gráfico", type text}, {"Filtro de la Visualizacón", type text}, {"Código Power BI", type text}, {"Fuente origen", type text}, {"Visualización", type text}, {"Pestaña Menú", type text}, {"Bloque Menú", type text}}),
+				    #"Rellenar hacia abajo" = Table.FillDown(#"Tipo cambiado",{"Bloque Menú", "Pestaña Menú", "Visualización"}),
+				    #"Dividir columna por delimitador" = Table.ExpandListColumn(Table.TransformColumns(#"Rellenar hacia abajo", {{"Filtro de la Visualizacón", Splitter.SplitTextByDelimiter("#(lf)", QuoteStyle.Csv), let itemType = (type nullable text) meta [Serialized.Text = true] in type {itemType}}}), "Filtro de la Visualizacón"),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Dividir columna por delimitador",{{"Tioo de gráfico", "Tipo de gráfico"}})
+				in
+				    #"Columnas con nombre cambiado1"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

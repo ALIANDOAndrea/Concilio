@@ -1,0 +1,33 @@
+table dim_DescAmenazasExternas
+	lineageTag: 92f23af2-7722-45f5-81db-d0bc2733fa06
+
+	column DescAmenaza
+		dataType: string
+		lineageTag: 24a0e89e-ab5c-44fe-af40-e45ad92b6845
+		summarizeBy: none
+		sourceColumn: DescAmenaza
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdenDescAmenaza
+		dataType: int64
+		formatString: 0
+		lineageTag: 68f14fa8-a009-440f-8a16-affc5dcf1c9f
+		summarizeBy: none
+		sourceColumn: OrdenDescAmenaza
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_DescAmenazasExternas = m
+		mode: import
+		queryGroup: 'MODELO DE DATOS\DIMENSIONES'
+		source =
+				let
+				    Origen = src_csv_SOC_DescAmenazasExternas
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

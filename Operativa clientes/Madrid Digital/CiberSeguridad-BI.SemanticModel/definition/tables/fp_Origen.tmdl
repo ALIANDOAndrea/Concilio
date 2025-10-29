@@ -1,0 +1,49 @@
+table fp_Origen
+	lineageTag: c554b5e9-04c0-401c-827b-3780cdc2ac08
+
+	column 'Selector Origen'
+		lineageTag: 0b25d8a6-ac13-4cb6-8732-445ed0183f04
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Origen Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Origen Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Origen Campos'
+		isHidden
+		lineageTag: 6eba35e5-7073-4463-8f2e-2d6d1bb99c52
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Origen Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Origen Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 6feee0f8-c939-481b-ae08-33eeabab21b1
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fp_Origen = calculated
+		mode: import
+		source = ```
+				{
+				    ("Grupo Origen", NAMEOF('dim_Origen'[Grupo Origen]), 0),
+				    ("Grupo Origen", NAMEOF('dim_Origen'[Grupo Origen]), 1)    
+				}
+				```
+
+	annotation PBI_Id = 12faf248a23b4363a1606ee6de192ba0
+

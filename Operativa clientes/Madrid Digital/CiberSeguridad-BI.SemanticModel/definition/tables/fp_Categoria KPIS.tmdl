@@ -1,0 +1,49 @@
+table 'fp_Categoria KPIS'
+	lineageTag: e122f1f8-ed7c-4c2f-956b-d6a332abcdf0
+
+	column 'Selector Categoria KPIS'
+		lineageTag: 2559447f-daca-4622-9f59-220b43feff05
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Categoria KPIS Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Categoria KPIS Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categoria KPIS Campos'
+		isHidden
+		lineageTag: 4175fb64-950c-4394-a409-eba2df1727fd
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Categoria KPIS Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categoria KPIS Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 08a854f1-3123-4233-92fb-3181939c3e11
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Categoria KPIS' = calculated
+		mode: import
+		source =
+				{
+				    ("MISP", NAMEOF('fact_SOCKpiMisp'[Descripción (grupos)]), 0),
+				    ("MONITORIZACION", NAMEOF('fact_SOCKpiAcoc'[Descripción]), 1),
+				    ("SIEM", NAMEOF('dim_DescArquitecturaTratadas'[Descripción_Arquitectura]), 2)
+				}
+
+	annotation PBI_Id = 80cd86400fad4d5892c5cd26aa28196b
+

@@ -1,0 +1,48 @@
+table 'fp_Categoria Visual Vulnerabilidades'
+	lineageTag: c4c3a255-520b-4bdd-93b4-0995834c1c32
+
+	column 'Selector Categoria Visual'
+		lineageTag: aac48117-7d54-470f-a20d-70db794f2d95
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Categoria Visual Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Categoria Visual Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categoria Visual Campos'
+		isHidden
+		lineageTag: 768aec19-7200-4e09-af13-1f9282b95e55
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Categoria Visual Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categoria Visual Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 5351c460-23d3-4098-a5ff-7ee748a4b842
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Categoria Visual Vulnerabilidades' = calculated
+		mode: import
+		source =
+				{
+				    ("Grupo Vulnerabilidades", NAMEOF('fact_SOCVulnerabilidadesAutomáticas'[Grupo Vulnerabilidades]), 0),
+				    ("Estado", NAMEOF('dim_EstadoVulnerabilidad'[Estado_Vuln]), 1)
+				}
+
+	annotation PBI_Id = 34f0453d65694d2f99428f82455dd07f
+

@@ -1,0 +1,191 @@
+relationship AutoDetected_82518462-725b-4ea9-9851-5868763ae972
+	fromColumn: fact_SOCLucia.Peligrosidad
+	toColumn: dim_Peligrosidad.Peligrosidad
+
+relationship AutoDetected_ac22fba2-5dab-445c-9772-60abeb5a8319
+	fromColumn: fact_SOCLucia.'Type of Cyber Incident'
+	toColumn: dim_TipoENS.'Type of Cyber Incident'
+
+relationship AutoDetected_b9a794e7-3857-4327-8d87-228f3239ac8f
+	fromColumn: fact_SOCLucia.'Cyber Incident Classification'
+	toColumn: dim_ClaseENS.'Cyber Incident Classification'
+
+relationship 295e9b75-e76d-09b8-a6c9-c7ecffc17e11
+	fromColumn: fact_SOCIncidentes.Impacto
+	toColumn: dim_Impacto.Impacto
+
+relationship 7140da5a-266f-d21b-038b-b2ea41cbd549
+	fromColumn: fact_SOCIncidentes.Peligrosidad
+	toColumn: dim_Peligrosidad.Peligrosidad
+
+relationship 0354684c-0707-1968-c700-c14c00c5250a
+	fromColumn: fact_SOCIncidentes.Tipo_ENS
+	toColumn: dim_TipoENS.Tipo_ENS
+
+relationship 0af4ec3e-8cc9-64b6-4057-70fa4f5fb654
+	fromColumn: fact_SOCIncidentes.Resolución
+	toColumn: dim_ResolucionTipo.Resolución
+
+relationship 4edd54cc-086d-eed0-7d9a-819176f8157a
+	fromColumn: fact_SOCIncidentes.ÁMBITO
+	toColumn: dim_Ambito.Ambito
+
+relationship AutoDetected_68922545-8f1e-4a71-892b-fe0329dbb2f4
+	fromColumn: fact_SOCLucia.Ambito
+	toColumn: dim_Ambito.Ambito
+
+relationship 59916e0b-f70c-c9bb-209e-f8c091c4ec2f
+	fromColumn: fact_SOCIncidentes.Clase_ENS
+	toColumn: dim_ClaseENS.Clase_ENS
+
+relationship f5530da3-812b-d929-4b72-b58acba25fe6
+	fromColumn: fact_SOCIncidentes.Origen
+	toColumn: dim_Origen.Origen
+
+relationship 69664055-a9ea-de33-004b-a4556d465163
+	fromColumn: fact_SOCLucia.Origen
+	toColumn: dim_Origen.Origen
+
+relationship AutoDetected_00b7c4c9-47a7-434c-af06-fc72efcc7efd
+	fromColumn: fact_SOCLucia.Impact
+	toColumn: dim_Impacto.'CustomField.{Impact}'
+
+relationship AutoDetected_104f1f99-0fc7-449c-aff7-407d0e158321
+	isActive: false
+	fromColumn: fact_SOCAmenazasExternas.Origen
+	toColumn: dim_Origen.Origen
+
+relationship c4a2f9db-9b0a-4f2e-e19e-3c5c6fc9a6e9
+	fromColumn: fact_SOCVigilanciaDigital.Descripción
+	toColumn: dim_DescVD.DescVD
+
+relationship 59087fe9-07a7-a14b-7d94-81ab44a03226
+	fromColumn: fact_SOCAmenazasExternas.Descripción
+	toColumn: dim_DescAmenazasExternas.DescAmenaza
+
+relationship adc2b76e-648e-9715-0a76-2e4a30e963b7
+	fromColumn: fact_SOCVulnerabilidadesAutomáticas.Descripción
+	toColumn: dim_TipoVulnerabAutom.Desc_VulnAut
+
+relationship AutoDetected_bba514ba-25c6-4d9e-89ca-c18abd35d880
+	fromColumn: fact_SOCVulnerabilidadesAutomáticas.Criticidad
+	toColumn: dim_Criticidad.Criticidad
+
+relationship AutoDetected_84c705c7-8b3f-458a-9e9a-c7c345e35b74
+	fromColumn: fact_SOCVulnerabilidades.CRITICIDAD
+	toColumn: dim_Criticidad.Criticidad
+
+relationship ccf191fb-65d3-dc2f-83b6-cf693f76c870
+	fromColumn: fact_SOCVulnerabilidades.ESTADO
+	toColumn: dim_EstadoVulnerabilidad.Estado_Vuln
+
+relationship 97f66d60-d1e9-d344-c2fc-7d3645ce30ff
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'fp_Categorias Vulnerabilidades'.'Selector Categorias Vulnerabilidades Orden'
+	toColumn: 'fp_Categoria Visual Vulnerabilidades'.'Selector Categoria Visual Orden'
+
+relationship 20c59b9b-1b85-38da-0e16-e3232c649c03
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Año.'Selector Año Orden'
+	toColumn: fp_Origen.'Selector Origen Orden'
+
+relationship d9ef0a5d-55d8-8ff2-d74f-9a2ec536020b
+	fromColumn: fact_SOCAmenazasExternas.Fecha
+	toColumn: dim_Calendario.Date
+
+relationship 1d0675f6-dfa6-e5da-37f3-8beaaac9d0da
+	fromColumn: fact_SOCIncidentes.'Fecha Apertura'
+	toColumn: dim_Calendario.Date
+
+relationship c9a881c1-74bc-46f4-c007-7feed3601d84
+	fromColumn: fact_SOCKpiAcoc.Fecha
+	toColumn: dim_Calendario.Date
+
+relationship 3ae726e8-983d-a25c-e77c-076038a7146c
+	fromColumn: fact_SOCKpiArquitectura.Fecha
+	toColumn: dim_Calendario.Date
+
+relationship 219e9f76-25a7-0d83-aed7-c2d2fea3874c
+	fromColumn: fact_SOCKpiMisp.Fecha
+	toColumn: dim_Calendario.Date
+
+relationship bc3ed4f9-2a43-ddb4-0ccc-85ac0c2d7761
+	fromColumn: fact_SOCLucia.FechaCreacion
+	toColumn: dim_Calendario.Date
+
+relationship 788fd6f2-7fd1-5511-b14b-3efd323740d7
+	fromColumn: fact_SOCVigilanciaDigital.Fecha
+	toColumn: dim_Calendario.Date
+
+relationship 4be420b5-89f2-853f-5fb2-547fbd08b22a
+	fromColumn: fact_SOCVulnerabilidades.'DETECCIÓN '
+	toColumn: dim_Calendario.Date
+
+relationship 887f5938-c78b-f27c-c857-ae39967db606
+	fromColumn: fact_SOCVulnerabilidadesAutomáticas.Fecha
+	toColumn: dim_Calendario.Date
+
+relationship ecc832d7-a6bf-b6cf-77eb-474bd5a42307
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_KPIS.'Selector KPIS Orden'
+	toColumn: 'fp_Categoria KPIS'.'Selector Categoria KPIS Orden'
+
+relationship 0b42bef9-d593-a62e-8dff-1d9062639f6e
+	fromColumn: fact_SOCKpiArquitectura.Descripción
+	toColumn: dim_DescArquitecturaTratadas.Descripción_Arquitectura
+
+relationship AutoDetected_5299157e-c407-404d-8e79-feb395b5015b
+	fromColumn: fact_ANTIMALWARE.Impacto
+	toColumn: dim_Impacto.Impacto
+
+relationship AutoDetected_f1d65ed5-e32f-4d80-a9bb-23f45cff01e9
+	fromColumn: fact_ANTIMALWARE.Peligrosidad
+	toColumn: dim_Peligrosidad.Peligrosidad
+
+relationship AutoDetected_0569b09c-0694-4f11-a6fc-5959a50a64b3
+	fromColumn: fact_ANTIMALWARE.Origen
+	toColumn: dim_Origen.Origen
+
+relationship 6fd052d8-5f81-113a-d5f1-72a43c5f65f1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'fp_Categorias Incidentes'.'Selector Categorias Incidentes Orden'
+	toColumn: fp_Incidentes.'Selector Incidentes Orden'
+
+relationship 11d6c70d-e483-8b0c-af02-1a0ce9efc3b7
+	fromColumn: fact_ANTIMALWARE.Fecha_detección
+	toColumn: dim_Calendario.Date
+
+relationship 5a834939-0511-8424-0a95-3c1d70194db2
+	fromColumn: fact_ANTIMALWARE.Ambito
+	toColumn: dim_Ambito.Ambito
+
+relationship 6929d4e7-bd17-93c4-2a84-bc946cb434b4
+	fromColumn: fact_ANTIMALWARE.Clase_ENS
+	toColumn: dim_ClaseENS.Clase_ENS
+
+relationship 31b6588e-706e-e23a-9c34-7c98eb6be55a
+	fromColumn: fact_ANTIMALWARE.Tipo_ENS
+	toColumn: dim_TipoENS.Tipo_ENS
+
+relationship e27e50e9-1e28-ef3e-33af-32ed0f2bf589
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'fp_Categorías Amenazas'.'Selector Categorías Amenazas Orden'
+	toColumn: fp_Amenazas.'Selector Amenazas Orden'
+
+relationship 8cfb0cbc-6cdf-7990-5ba7-eefee49e86a4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fp_Vulnerabilidades.'Selector Vulnerabilidades Orden'
+	toColumn: 'fp_Categorias Vulnerabilidades'.'Selector Categorias Vulnerabilidades Orden'
+
+relationship 198f378d-5893-408a-95d6-963decc1db3b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'fp_Categoria KPIS'.'Selector Categoria KPIS Orden'
+	toColumn: 'fp_Subcategoria KPIS'.'fp_Subcategoria KPIS Orden'
+

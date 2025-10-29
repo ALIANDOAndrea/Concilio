@@ -1,0 +1,48 @@
+table 'fp_Categorias Vulnerabilidades'
+	lineageTag: 8dc83182-7250-4e27-a20f-e07c81d0b234
+
+	column 'Selector Categorias Vulnerabilidades'
+		lineageTag: 6b07326d-1bc2-416e-9fe4-1fc8946d0146
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Categorias Vulnerabilidades Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Categorias Vulnerabilidades Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categorias Vulnerabilidades Campos'
+		isHidden
+		lineageTag: 284c2978-09cb-46dd-9004-7507f51e9fd5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Categorias Vulnerabilidades Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categorias Vulnerabilidades Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 90e5ba87-2b92-4edf-b2de-d8b8649befc0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Categorias Vulnerabilidades' = calculated
+		mode: import
+		source =
+				{
+				    ("Aplicaciones", NAMEOF('dim_TipoVulnerabAutom'[Desc_VulnAut]), 0),
+				    ("Redes Sistemas", NAMEOF('fact_SOCVulnerabilidades'[TÍTULO VULNERABILIDAD]), 1)
+				}
+
+	annotation PBI_Id = 494575ebaae74534a30c6a0a33455cb5
+

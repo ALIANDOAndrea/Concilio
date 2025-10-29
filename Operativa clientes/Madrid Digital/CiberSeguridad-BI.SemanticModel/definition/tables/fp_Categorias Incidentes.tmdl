@@ -1,0 +1,49 @@
+table 'fp_Categorias Incidentes'
+	lineageTag: 7c02cf7e-8f3d-4831-b3a2-dc98066601f2
+
+	column 'Selector Categorias Incidentes'
+		lineageTag: 1df48a99-5a43-4484-aa9c-7c4c3bb2e527
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Categorias Incidentes Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Categorias Incidentes Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categorias Incidentes Campos'
+		isHidden
+		lineageTag: edcc5b94-93cd-4fcc-b704-5c4998901f28
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Categorias Incidentes Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Categorias Incidentes Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 33ce48fb-5586-4522-b6a5-c2f036aa7a55
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fp_Categorias Incidentes' = calculated
+		mode: import
+		source =
+				{
+				    ("Origen", NAMEOF('dim_Origen'[Grupo Origen]), 1),
+				    ("Peligrosidad", NAMEOF('dim_Peligrosidad'[Peligrosidad]), 2),
+				    ("Tipo resolución", NAMEOF('dim_ResolucionTipo'[Descripción]), 0)
+				}
+
+	annotation PBI_Id = 5f25f14185124d408bad7bf4e7084949
+
