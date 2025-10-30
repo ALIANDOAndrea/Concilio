@@ -1,0 +1,38 @@
+table fact_objetivo_indicadores_texto
+	lineageTag: b2f357ea-a7b8-428e-8d5e-a512c2ccf4e3
+
+	column Cod_Indicador
+		dataType: string
+		lineageTag: 306fee77-9661-4247-8e52-659b04ef1d59
+		summarizeBy: none
+		sourceColumn: Cod_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Objetivo'
+		dataType: string
+		lineageTag: d2802c3c-6f8a-4e9f-95d6-31dc242df1c4
+		summarizeBy: none
+		sourceColumn: Valor Objetivo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_objetivo_indicadores_texto = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source =
+				let
+				    Origen = src_excel_registro_indicadores,
+				    Indicador_Sheet = Origen{[Item="Indicador",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Indicador_Sheet, [PromoteAllScalars=true]),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Promoted Headers", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Filtro Formato" = Table.SelectRows(#"Removed Blank Rows", each ([Formato] = "Texto")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtro Formato",{"Cod_Indicador", "Valor Objetivo"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"Cod_Indicador", type text}, {"Valor Objetivo", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

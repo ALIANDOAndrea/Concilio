@@ -1,0 +1,481 @@
+expression fn_leerPestañasIndicadores = ```
+		(pestañaExcel as table) as table =>
+		let
+		    #"Encabezados promovidos" = Table.PromoteHeaders(pestañaExcel, [PromoteAllScalars=true])
+		in 
+		    #"Encabezados promovidos"
+		```
+	lineageTag: 5fe22915-ad0b-4afc-abdc-23faeaf9d249
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression p_url_sitio_sharepoint = "https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d50df71c-d2d7-40c5-8636-4b060a10ab66
+	queryGroup: Param
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression src_sharepoint_site =
+		let
+		    Origen = SharePoint.Files(p_url_sitio_sharepoint, [ApiVersion = 15])
+		in
+		    Origen
+	lineageTag: e282296b-48a7-4cbd-9ed9-1f92ae45fa4a
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression fn_leerArchivoServidoresHardening = ```
+		(archivoExcel as binary) as table =>
+		let
+		    #"Leer archivo" = Excel.Workbook(archivoExcel, null, true),
+		    #"Leer pestaña" = #"Leer archivo"{[Item="Report",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"Leer pestaña", [PromoteAllScalars=true])
+		in 
+		    #"Encabezados promovidos"
+		```
+	lineageTag: 5d3e2c5f-236f-44e2-86b4-5d5af7b1d164
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression p_token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJjaWQiOiIzNTAyYjM1OC02NGFkLTQ3MTQtYWIxZS1hMjZjZmVmMTNkMTgiLCJjcGlkIjoic3ZwIiwicHBpZCI6ImN1cyIsIml0IjoxNzUwMTcwODg3LCJldCI6MTc4MTcwNjg4NiwiaWQiOiJlYjkzYzliZi0zZGNkLTQxMjYtYjI5OC1iMjAxYWJjNzVjNDMiLCJ0b2tlblVzZSI6ImN1c3RvbWVyIn0.q-JwleI38e5iGtGiMYqPmxbDFTDoDkggT0B1Ditc5SpCl11cs5QmGrQb1IWmSZ1Wqgw2ouq7rD2kFY-OFJRMMWfgwNbJsqQI7nNx08aEWkXfYaIxa9YR8aZOwTAQRyPEuOU4zuJmUqkPgRqny9XOLOaeekgg2zcS7QeUIOIMgaXIs5ZTRT0LVXJqAhmtCw9_INIwkT1ILhD_unMbs-vM0jMlKWBvGTC0MzVfoEXvtCRadNRdsR2_jVbeHmQnQOGw3079reuM18_eCyhjlQQVIwLqFSOU9wMZZnLI1tnkfRj87lTQJDYt2mjgIUcX_W1uq0GpWCX5pDktvg1QeA7_zgNqr6qY7kk4WavlJIR4ldXkR6QnvOa2VMCuxlXGnxL-d5bb_OeekQlMhdsVHGFr6MUsKmeTRF_Hj4jc5Sbs3RgwT2YU1D-_C239mLEVqlSKkU--KY36-FntFaRxc0VWSFjRRhzCQ-6hEkCvW3bzXbF7ubQleV_mAlj-9taNwpZNQQJqWKYkHeoD4UnuvwruBUuhutyud0B64QCYGaFp3pTSH2-fMNNov6Lck4DlS2RUnQzti05D4rEWzAdranlEwGSMnNaWCwRdbKDzWGcN_GYNwplb00rAllAPAWdx3d9YCNgq4NrUSa573ABH5HKR0oSlQlDXyz_8lMmNQa9fvUM" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 89639c5b-f0f4-4adf-818b-a8b2f031c9b9
+	queryGroup: Param
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression fn_leerReportTrendMicroVirus =
+		(archivoExcel as binary) as table =>
+		let
+		    #"Leer archivo" = Excel.Workbook(archivoExcel, null, true),
+		    #"Leer pestaña Overall Viruses Detected" = #"Leer archivo"{[Item="Overall Viruses Detected",Kind="Sheet"]}[Data],
+		    #"Filtered Rows" = Table.SelectRows(#"Leer pestaña Overall Viruses Detected", each ([Column1] = "Total:"))
+		in
+		    #"Filtered Rows"
+	lineageTag: 146c417e-2c6d-4cb3-ac07-5ace09b97208
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression fact_registro_usuariosAD =
+		let
+		    Source = src_sharepoint_site,
+		    #"Filas filtradas" = Table.SelectRows(Source, each ([Name] = "Usuarios inactivos - Cuadro de Mando_20250918.xlsx")),
+		    #"Usuarios inactivos - Cuadro de Mando_20250918 xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Usuarios AD/" = #"Filas filtradas"{[Name="Usuarios inactivos - Cuadro de Mando_20250918.xlsx",#"Folder Path"="https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Usuarios AD/"]}[Content],
+		    #"Libro de Excel importado" = Excel.Workbook(#"Usuarios inactivos - Cuadro de Mando_20250918 xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Usuarios AD/"),
+		    Users_Sheet = #"Libro de Excel importado"{[Item="Users",Kind="Sheet"]}[Data],
+		    #"Removed Blank Rows" = Table.SelectRows(Users_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+		    #"Removed Top Rows" = Table.Skip(#"Removed Blank Rows",1),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+		    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each Text.StartsWith([Tipo de cuenta], "C") or Text.StartsWith([Tipo de cuenta], "E"))
+		in
+		    #"Filtered Rows"
+	lineageTag: 56b081a3-cde2-4809-988b-509f79e45959
+	queryGroup: 'Modelo de datos\Facts'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression fx_ToNumber =
+		// fx_ToNumber convierte cadenas numéricas quedandose solo con los valores que nos interesa
+		// Ejemplo: "15,959 (22.5%)" → 15959  / "238 (1.2%)" → 238
+		(t as any) as nullable number =>
+		let
+		    s        = Text.From(t), //convierte lo que venga a texto
+		    noParen  = if Text.Contains(s, "(") then Text.BeforeDelimiter(s, "(") else s, //si existe ( se recorta lo que esta antes
+		    trimmed  = Text.Trim(noParen), //quitar espacios
+		    digits   = Text.Select(trimmed, {"0".."9", ",", "."}), //de todo el string, se conserva solo dígitos y separadores de miles
+		    noThous1 = Text.Replace(digits, ",", ""), //quitamos separados de miles de comas
+		    noThous2 = Text.Replace(noThous1, ".", ""), //quitamos separadores de miles con puntos
+		    n        = try Number.From(noThous2) otherwise null  //se intenta convertir a número y si falla null
+		in
+		    n
+	lineageTag: ab8f5675-9f69-47cd-82c2-44f4b5af25f3
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression f_InOutSummary = ```
+		// f_InOutSummary extrae desde la tabla “Inbound/Outbound” del PDF los indicadores Inbound Blocked y Outbound Blocked.
+		// salta Header y tiene en cuenta la posición de Col 2 (Inbound Blocked) y Col 4 (Outbound Blocked)
+		(pdf as binary) as table =>
+		let
+		    Raw = Pdf.Tables(pdf, [Implementation="1.3"]), //extraer todas las tablas que Power Query detecta en el PDF
+		
+		    // Encuentro la tabla candidata mirando las 3 primeras filas
+		    WithText = Table.AddColumn(Raw, "HeadText", (r) =>
+		        let T = Table.FirstN(r[Data], 3),
+		            AsText = Table.TransformColumnTypes(T, List.Transform(Table.ColumnNames(T), each {_, type text})),
+		            Flat = Text.Combine(List.Transform(List.Combine(Table.ToColumns(AsText)), each Text.From(_)), " ")
+		        in Text.Upper(Flat) //facilitar el Contains con mayúsculas
+		    ),
+		    Cand = Table.SelectRows(WithText, each  //seleccionar la primera tabla que contenga estas palabras clave en esas primeras filas
+		        Text.Contains([HeadText], "INBOUND") and 
+		        Text.Contains([HeadText], "OUTBOUND") and 
+		        Text.Contains([HeadText], "BLOCKED")
+		    ),
+		    Tbl = if Table.RowCount(Cand)>0 then Cand{0}[Data] else #table({},{}), //si hay candidata, la tomamos si no devolvemos una tabla vacía
+		
+		    // Saltamos las 2 filas de encabezado (fila 1: Inbound/Outbound; fila 2: Accepted/Blocked/Total)
+		    DataPart = Table.Skip(Tbl, 2),
+		
+		    // Tipamos a texto para facilitar comparaciones y extracciones posteriores
+		    AsText = Table.TransformColumnTypes(DataPart, List.Transform(Table.ColumnNames(DataPart), each {_, type text})),
+		
+		    // Identificamos la 1ª columna (etiqueta de fila, debería ser "Domain")
+		    FirstCol = if List.Count(Table.ColumnNames(AsText))>0 then Table.ColumnNames(AsText){0} else null,
+		
+		    // Busco la fila "All" (tolerante a espacios/mayúsculas). Si no está, tomo la primera fila.
+		    RowAllTbl = if FirstCol=null 
+		                then #table({}, {}) 
+		                else Table.SelectRows(AsText, each Text.Upper(Text.Trim(Text.From(Record.Field(_, FirstCol)))) = "ALL"),
+		    One = if Table.RowCount(RowAllTbl)>0 then RowAllTbl{0} else if Table.RowCount(AsText)>0 then AsText{0} else null, 
+		
+		    // Guardamos los nombres de columna para extraer por índice (0..5) --> Columnas por posición (0=Domain, 1=Inb.Accepted, 2=Inb.Blocked, 3=Out.Accepted, 4=Out.Blocked, 5=Total)
+		    ColNames = Table.ColumnNames(AsText),
+		    //Por patrón del informe: 2 = Inbound Blocked, 4 = Outbound Blocked
+		    ColInBlockedName  = if List.Count(ColNames)>2 then ColNames{2} else null,
+		    ColOutBlockedName = if List.Count(ColNames)>4 then ColNames{4} else null,
+		
+		    // Convertimos ambos valores usando la función GLOBAL fx_ToNumber
+		    InboundBlocked  = if One=null or ColInBlockedName=null  then null else @fx_ToNumber(Record.Field(One, ColInBlockedName)),
+		    OutboundBlocked = if One=null or ColOutBlockedName=null then null else @fx_ToNumber(Record.Field(One, ColOutBlockedName)),
+		
+		    //Devolvemos una tabla de una sola fila con las 2 métricas que nos interesan
+		    Out = #table({"InboundBlocked","OutboundBlocked"}, { {InboundBlocked, OutboundBlocked} })
+		in
+		    Out
+		```
+	lineageTag: 5746de99-fd59-4166-9d39-455291931c59
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression f_SpamTotals =
+		// f_SpamTotals (versión ESTABLE, con defensas pero MISMA lógica)
+		// - Busca la tabla cuya "HeadText" (primeras 2 filas) contenga SPAM y TOTAL.
+		// - Promueve encabezados (1 fila) o combina 2 filas para formar encabezados.
+		// - Devuelve una fila con: SpamInbound, TotalInbound, SpamOutbound, TotalOutbound.
+		// - Si no encuentra nada, devuelve una fila con nulls.
+		
+		(pdf as binary) as table =>
+		let
+		    // 1) Leer tablas del PDF (buffer para evitar "Pdf corrupted")
+		    Raw = Pdf.Tables(Binary.Buffer(pdf), [Implementation="1.3"]),
+		
+		    // 2) Construir un texto con las 2 primeras filas de cada tabla y marcar candidatas
+		    WithText =
+		        Table.AddColumn(
+		            Raw, "HeadText",
+		            (r) =>
+		                let
+		                    T      = Table.FirstN(r[Data], 2),
+		                    AsText = Table.TransformColumnTypes(
+		                                T,
+		                                List.Transform(Table.ColumnNames(T), each {_, type text})
+		                             ),
+		                    Flat   = Text.Combine(
+		                                List.Transform(
+		                                    List.Combine(Table.ToColumns(AsText)),
+		                                    each Text.From(_)
+		                                ),
+		                                " "
+		                             )
+		                in
+		                    Text.Upper(Flat)
+		        ),
+		
+		    // 3) Elegir la primera tabla que menciona SPAM y TOTAL
+		    Cand = Table.SelectRows(WithText, each Text.Contains([HeadText], "SPAM") and Text.Contains([HeadText], "TOTAL")),
+		
+		    // Si no hay candidatas, devolver directamente nulls (esto evita errores río abajo)
+		    OutIfNone =
+		        #table({"SpamInbound","TotalInbound","SpamOutbound","TotalOutbound"},
+		               {{null,null,null,null}}),
+		
+		    HasCand = Table.RowCount(Cand) > 0,
+		
+		    Result =
+		        if not HasCand then
+		            OutIfNone
+		        else
+		            let
+		                // 4) Tabla candidata
+		                Tbl0 = Cand{0}[Data],
+		
+		                // 5) ¿La 1ª fila ya es encabezado?
+		                FirstRowText =
+		                    if Table.RowCount(Tbl0)>0 then
+		                        let row0 = Table.First(Tbl0)
+		                        in  Text.Upper(
+		                                Text.Combine(
+		                                    List.Transform(Record.ToList(row0), each Text.From(_)),
+		                                    " "
+		                                )
+		                            )
+		                    else
+		                        "",
+		
+		                PromoteDirect =
+		                    Text.Contains(FirstRowText, "SPAM") or Text.Contains(FirstRowText, "TOTAL"),
+		
+		                // 6) Promover header (1 fila) o combinar 2 filas de header
+		                Promoted =
+		                    if PromoteDirect then
+		                        Table.PromoteHeaders(Tbl0, [PromoteAllScalars=true])
+		                    else
+		                        let
+		                            T2       = Table.FirstN(Tbl0, 2),     // filas de encabezado
+		                            Rest     = Table.Skip(Tbl0, 2),       // datos
+		                            T2txt    = Table.TransformColumnTypes(
+		                                           T2,
+		                                           List.Transform(Table.ColumnNames(T2), each {_, type text})
+		                                      ),
+		                            R1       = if Table.RowCount(T2txt)>0 then Record.ToList(Table.ToRows(T2txt){0}) else {},
+		                            R2       = if Table.RowCount(T2txt)>1 then Record.ToList(Table.ToRows(T2txt){1}) else {},
+		                            MakeName = (a as nullable text, b as nullable text) as text =>
+		                                let
+		                                    a1 = if a=null then "" else Text.Trim(a),
+		                                    b1 = if b=null then "" else Text.Trim(b)
+		                                in
+		                                    Text.Trim(Text.Combine({a1,b1}," ")),
+		                            OldNames = Table.ColumnNames(T2txt),
+		                            NewNames = List.Transform(
+		                                            List.Positions(OldNames),
+		                                            each MakeName( try R1{_} otherwise null,
+		                                                           try R2{_} otherwise null )
+		                                       ),
+		                            OldRest  = Table.ColumnNames(Rest),
+		                            Pairs    = List.Zip({OldRest, NewNames}),
+		                            Renamed  = if List.Count(Pairs)>0
+		                                       then Table.RenameColumns(Rest, Pairs, MissingField.Ignore)
+		                                       else Rest
+		                        in
+		                            Table.PromoteHeaders(Renamed, [PromoteAllScalars=true]),
+		
+		                // 7) Normalizar nombres de columnas
+		                Norm     = Table.TransformColumnNames(Promoted, each Text.Trim(_)),
+		                ColNames = Table.ColumnNames(Norm),
+		                FirstCol = if List.Count(ColNames)>0 then ColNames{0} else null,
+		
+		                // 8) Localizar filas Inbound / Outbound
+		                RowIn  =
+		                    if FirstCol=null then null
+		                    else try
+		                            Table.SelectRows(
+		                                Norm,
+		                                each Text.Upper(Text.Trim(Text.From(Record.Field(_, FirstCol)))) = "INBOUND"
+		                            ){0}
+		                         otherwise null,
+		
+		                RowOut =
+		                    if FirstCol=null then null
+		                    else try
+		                            Table.SelectRows(
+		                                Norm,
+		                                each Text.Upper(Text.Trim(Text.From(Record.Field(_, FirstCol)))) = "OUTBOUND"
+		                            ){0}
+		                         otherwise null,
+		
+		                // 9) Localizar columnas por nombre (SPAM / TOTAL)
+		                ColSpam  = List.First(List.Select(ColNames, each Text.Contains(Text.Upper(_), "SPAM")),  null),
+		                ColTotal = List.First(List.Select(ColNames, each Text.Contains(Text.Upper(_), "TOTAL")), null),
+		
+		                // 10) Tomar valores y convertir con tu fx_ToNumber
+		                SpamInbound   = if RowIn=null  or ColSpam=null  then null else @fx_ToNumber(Record.Field(RowIn,  ColSpam)),
+		                TotalInbound  = if RowIn=null  or ColTotal=null then null else @fx_ToNumber(Record.Field(RowIn,  ColTotal)),
+		                SpamOutbound  = if RowOut=null or ColSpam=null  then null else @fx_ToNumber(Record.Field(RowOut, ColSpam)),
+		                TotalOutbound = if RowOut=null or ColTotal=null then null else @fx_ToNumber(Record.Field(RowOut, ColTotal)),
+		
+		                // 11) Salida
+		                Out = #table(
+		                        {"SpamInbound","TotalInbound","SpamOutbound","TotalOutbound"},
+		                        {{SpamInbound, TotalInbound, SpamOutbound, TotalOutbound}}
+		                      )
+		            in
+		                Out
+		in
+		    Result
+	lineageTag: 82c06149-3870-463c-811e-a0b923ec1074
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression f_PeriodDates = ```
+		// f_PeriodDates busca en el PDF el texto “Reporting period:”, extrae la fecha/hora inicial y la final del rango, limpia el texto y las convierte a datetime.
+		(pdf as binary) as table =>
+		let
+		    // Trae todas las tablas detectadas en el PDF
+		    RawTables = Pdf.Tables(pdf, [Implementation="1.3"]),
+		
+		    // Para cada tabla, concatenar TODAS las celdas a una sola cadena "AllText"
+		    WithAllText =
+		        Table.AddColumn(
+		            RawTables, "AllText",
+		            (r) =>
+		                let
+		                    T = r[Data],
+		                    // Convierte cada valor a texto
+		                    ColsAsLists = Table.ToColumns(Table.TransformColumnTypes(T, List.Transform(Table.ColumnNames(T), each {_, type text}))),
+		                    Flat = List.Transform(List.Combine(ColsAsLists), each Text.From(_)),
+		                    Joined = Text.Combine(Flat, " ")
+		                in
+		                    Joined
+		        ),
+		
+		    // Filtrar las tablas cuyo AllText contenga "Reporting period"
+		    Hits = Table.SelectRows(WithAllText, each Text.Contains([AllText], "Reporting period", Comparer.OrdinalIgnoreCase)),
+		    HitText = if Table.RowCount(Hits)>0 then Hits{0}[AllText] else null,
+		
+		    // Si no encontramos nada, devolvemos vacío 
+		    SafeText = if HitText=null then "" else HitText,
+		
+		    // Extraer el segmento posterior a "Reporting period:" y cortar antes del paréntesis "(UTC...)"
+		    After   = if Text.Contains(SafeText, "Reporting period") 
+		              then Text.AfterDelimiter(SafeText, "Reporting period:", {0, RelativePosition.FromStart})
+		              else SafeText,
+		    BeforeUTC = if Text.Contains(After, "(") then Text.BeforeDelimiter(After, "(") else After,
+		    Range     = Text.Trim(BeforeUTC),
+		
+		    //Partir por el guion para obtener inicio y fin
+		    StartRaw  = if Text.Contains(Range, "-") then Text.BeforeDelimiter(Range, "-") else null,
+		    EndRaw    = if Text.Contains(Range, "-") then Text.AfterDelimiter(Range, "-")  else null,
+		
+		    //Limpieza: nos quedamos con dígitos, separadores y espacios
+		    Clean = (s as nullable text) as nullable text =>
+		        if s=null then null else Text.Trim(Text.Select(s, {"0".."9","/","-"," ",":"})),
+		
+		    StartText = Clean(StartRaw),
+		    EndText   = Clean(EndRaw),
+		
+		    // Parseo tolerante: primero en-US (MM/dd/yyyy), si falla, en es-ES (dd/MM/yyyy)
+		    ParseDT = (t as nullable text) as nullable datetime =>
+		        if t=null then null
+		        else
+		            let a = try DateTime.FromText(t, "en-US") otherwise null,
+		                b = if a=null then try DateTime.FromText(t, "es-ES") otherwise null else a
+		            in  b,
+		
+		    //Fechas finales
+		    PeriodStart = ParseDT(StartText),
+		    PeriodEnd   = ParseDT(EndText),
+		
+		    //Devolver tabla de UNA FILA con el rango
+		    Out = #table({"PeriodStart","PeriodEnd"}, { {PeriodStart, PeriodEnd} })
+		in
+		    Out
+		```
+	lineageTag: d1374182-9f47-450e-9450-7dc5489c2ce2
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression f_ExtractAll = ```
+		// f_ExtractAll es una función orquestadora que llama a las 3 funciones extractoras para el PDF
+		(pdf as binary, fileName as text) as table =>
+		let
+		    //Ejecutar las 3 funciones; si alguna falla, devuelve tabla vacía (no rompe la carga)
+		    T1 = try f_InOutSummary(pdf) otherwise #table({},{}), 
+		    T2 = try f_SpamTotals(pdf)   otherwise #table({},{}),
+		    T3 = try f_PeriodDates(pdf)  otherwise #table({},{}),
+		
+		    //Cada función devuelve una tabla de UNA FILA
+		    //Convertimos cada fila en record para poder combinar fácilmente (sería como una fila suelta (clave --> valor)
+		    rec1 = if Table.RowCount(T1)>0 then Record.FromList(Table.ToRows(T1){0}, Table.ColumnNames(T1)) else [],
+		    rec2 = if Table.RowCount(T2)>0 then Record.FromList(Table.ToRows(T2){0}, Table.ColumnNames(T2)) else [],
+		    rec3 = if Table.RowCount(T3)>0 then Record.FromList(Table.ToRows(T3){0}, Table.ColumnNames(T3)) else [],
+		
+		    //Unimos los 3 records + metadato del archivo (SourceFile)
+		    recAll = Record.Combine({rec1, rec2, rec3, [SourceFile=fileName]}),
+		    //Volvemos a convertir el record combinado a tabla de UNA FILA
+		    Out    = #table(Record.FieldNames(recAll), { Record.FieldValues(recAll) })
+		in
+		    Out
+		```
+	lineageTag: 0eaac8fe-2fc4-4d8c-ada9-14f8ab7f7d88
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Function
+
+expression src_excel_registro_indicadores =
+		let
+		    Origen = SharePoint.Files(p_url_sitio_sharepoint, [ApiVersion = 15]),
+		    #"Registro_indicadores_ciberseguridad xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/" = Origen{[Name="Registro_indicadores_ciberseguridad.xlsx",#"Folder Path"="https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/"]}[Content],
+		    #"Libro de Excel importado" = Excel.Workbook(#"Registro_indicadores_ciberseguridad xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/")
+		in
+		    #"Libro de Excel importado"
+	lineageTag: 6f568b2d-dbc6-46e8-9424-e53c2b86c898
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_servidores_hardening_api =
+		let
+		    Source = src_sharepoint_site,
+		    #"Filter Folder Path" = Table.SelectRows(Source, each ([Folder Path] = "https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Datos Hardening/") and ([Extension] = ".json")),
+		    #"Added Fecha archivo" = Table.AddColumn(#"Filter Folder Path", "Fecha archivo", each Text.BetweenDelimiters([Name], "_", ".")),
+		    #"Added Custom" = Table.AddColumn(#"Added Fecha archivo", "Content Json", each Json.Document([Content],1252)),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"Name", "Date created", "Content Json"}),
+		    #"Expanded Content Json" = Table.ExpandListColumn(#"Removed Other Columns", "Content Json"),
+		    #"Expanded Content Json1" = Table.ExpandRecordColumn(#"Expanded Content Json", "Content Json", {"endpointName", "creditAllocatedLicenses", "edrSensor"}, {"endpointName", "creditAllocatedLicenses", "edrSensor"}),
+		    #"Extracted Values" = Table.TransformColumns(#"Expanded Content Json1", {"creditAllocatedLicenses", each Text.Combine(List.Transform(_, Text.From), ";"), type text}),
+		    #"Add Hardening Aplicado" = Table.AddColumn(#"Extracted Values", "Hardening Aplicado", each if Text.Contains([creditAllocatedLicenses],"Endpoint sensor detection and response") then "yes" else "no", type text),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Add Hardening Aplicado",{{"Date created", type date}, {"endpointName", type text}}),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Changed Type",{"Date created", "endpointName", "Hardening Aplicado"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns1",{{"Date created", "Fecha archivo"}, {"endpointName", "AssetName"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 1050907d-1c90-4011-931f-5b8b3abb2928
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression aux_servidores_hardening_excel =
+		let
+		    Source = src_sharepoint_site,
+		    #"Filter Folder Path" = Table.SelectRows(Source, each ([Folder Path] = "https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Datos Hardening/") and ([Extension] = ".xlsx")),
+		    #"Added Fecha archivo" = Table.AddColumn(#"Filter Folder Path", "Fecha archivo", each Text.BetweenDelimiters([Name], "_", ".")),
+		    #"Filtered Rows" = Table.SelectRows(#"Added Fecha archivo", each ([Name] = "Cuadro de Mando - Servidores con Hardening_20250901.xlsx")),
+		    #"Added Datos Excel" = Table.AddColumn(#"Filtered Rows", "Datos Excel", each fn_leerArchivoServidoresHardening([Content])),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Added Datos Excel",{"Fecha archivo", "Datos Excel"}),
+		    #"Expanded Datos Excel" = Table.ExpandTableColumn(#"Removed Other Columns", "Datos Excel", {"AssetName", "AssetTypename", "Lastseen", "Lasttried", "Hardening Aplicado", "Caption"}, {"AssetName", "AssetTypename", "Lastseen", "Lasttried", "Hardening Aplicado", "Caption"}),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Expanded Datos Excel",{"Fecha archivo", "AssetName", "Hardening Aplicado"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns1",{{"Hardening Aplicado", type text}, {"AssetName", type text}, {"Fecha archivo", type date}})
+		in
+		    #"Changed Type"
+	lineageTag: 80ad322b-729d-40d1-8d3f-300e4a63da15
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

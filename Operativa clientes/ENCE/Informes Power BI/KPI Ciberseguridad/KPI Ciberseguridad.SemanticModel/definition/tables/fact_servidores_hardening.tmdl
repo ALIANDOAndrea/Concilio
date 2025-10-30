@@ -1,0 +1,43 @@
+table fact_servidores_hardening
+	lineageTag: 250be238-bf1f-49a5-92f2-914518f563d7
+
+	column 'Fecha archivo'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1128ec30-6237-45b8-a51a-858a7b47413f
+		summarizeBy: none
+		sourceColumn: Fecha archivo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AssetName
+		dataType: string
+		lineageTag: 265723b7-22fa-455c-a393-a49f95ef2fdd
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hardening Aplicado'
+		dataType: string
+		lineageTag: 3eb7587b-90cb-42cc-ae48-03518c608d08
+		summarizeBy: none
+		sourceColumn: Hardening Aplicado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_servidores_hardening = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source =
+				let
+				    Source = Table.Combine({aux_servidores_hardening_api, aux_servidores_hardening_excel})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

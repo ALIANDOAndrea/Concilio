@@ -1,0 +1,44 @@
+table fact_trendMicro_virus_detectados
+	lineageTag: 2d31e1bb-f4a6-433d-a2da-0745861e7d05
+
+	column 'Fecha archivo'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 72d9f2c5-ec77-4ab0-96e3-52d1ccfd4512
+		summarizeBy: none
+		sourceColumn: Fecha archivo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Virus detectados'
+		dataType: double
+		lineageTag: 745b1422-2a0a-407c-93f7-60883f1d75df
+		summarizeBy: sum
+		sourceColumn: Virus detectados
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_trendMicro_virus_detectados = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source =
+				let
+				    Source = src_sharepoint_site,
+				    #"Filter Folder Path" = Table.SelectRows(Source, each [Folder Path] = "https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Datos CM Trendmicro/"),
+				    #"Added Fecha archivo" = Table.AddColumn(#"Filter Folder Path", "Fecha archivo", each Text.BetweenDelimiters([Name], "_", ".")),
+				    #"Added DatosExcelVirus" = Table.AddColumn(#"Added Fecha archivo", "DatosExcelVirus", each fn_leerReportTrendMicroVirus([Content])),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added DatosExcelVirus",{"Fecha archivo", "DatosExcelVirus"}),
+				    #"Expanded DatosExcelVirus" = Table.ExpandTableColumn(#"Removed Other Columns", "DatosExcelVirus", {"Column2"}, {"Virus detectados"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded DatosExcelVirus",{{"Fecha archivo", type date}, {"Virus detectados", Int64.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type",null,0,Replacer.ReplaceValue,{"Virus detectados"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

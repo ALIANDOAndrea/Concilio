@@ -1,0 +1,50 @@
+relationship 62680e30-020c-96e1-574d-d17ba33a458f
+	fromColumn: fact_Registro_indicadores_numericos.Fecha
+	toColumn: dim_Fecha.Date
+
+relationship 008687c3-965c-a3e3-2f7e-da031004670d
+	fromColumn: fact_Registro_indicadores_numericos.Cod_indicador
+	toColumn: dim_Indicador.Cod_Indicador
+
+relationship 6cbfd8b4-ed48-e00b-9afd-730d842546a4
+	fromColumn: fact_objetivo_indicadores.Cod_Indicador
+	toColumn: dim_Indicador.Cod_Indicador
+
+relationship 3515756e-737f-c665-b1f3-1e042ebc48d2
+	fromColumn: fact_Registro_indicadores_texto.Fecha
+	toColumn: dim_Fecha.Date
+
+relationship e23ce4f7-96b0-faad-0d78-04535c1fe058
+	fromColumn: fact_Registro_indicadores_texto.Cod_indicador
+	toColumn: dim_Indicador.Cod_Indicador
+
+relationship a4b23173-a3c5-c2c6-ccb8-55260fa315ed
+	fromColumn: fact_objetivo_indicadores_texto.Cod_Indicador
+	toColumn: dim_Indicador.Cod_Indicador
+
+relationship 0e1e6191-c219-6ac5-cc1b-6390b7d71c56
+	fromColumn: fact_servidores_hardening.'Fecha archivo'
+	toColumn: dim_Fecha.Date
+
+relationship 03e24279-b616-e27f-06b6-2bf4e966d117
+	toCardinality: many
+	fromColumn: fact_registro_procedimientos_ciberseguridad.LastModifiedOn
+	toColumn: dim_Fecha.Year
+
+relationship a045f7e5-5661-ef91-51bf-6640b6ab7b54
+	fromColumn: fact_registro_pentera.Fecha
+	toColumn: dim_Fecha.Date
+
+relationship 5a9588a4-fcc0-b1c6-6147-0def3515840e
+	toCardinality: many
+	fromColumn: fact_registro_phishing.AÑO
+	toColumn: dim_Fecha.Year
+
+relationship 753923d6-dac7-2c9c-2afb-66079b59548c
+	fromColumn: fact_trendMicro_virus_detectados.'Fecha archivo'
+	toColumn: dim_Fecha.Date
+
+relationship 813e8dfa-8499-f05a-a983-12f23b489ae7
+	fromColumn: fact_trendMicro_correo.PeriodStart
+	toColumn: dim_Fecha.Date
+

@@ -1,0 +1,202 @@
+table fact_trendMicro_correo
+	lineageTag: 9bc4816b-ccf5-406d-8346-0f3c652bcfb1
+
+	column SourceFile
+		dataType: string
+		lineageTag: 91732937-b799-47cd-89a4-c7cec99e85c8
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date created'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cbec8432-1ae4-4f18-8568-596df7ad5fb2
+		summarizeBy: none
+		sourceColumn: Date created
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3beff744-1a89-422d-8748-74a9c2f967d4
+		summarizeBy: none
+		sourceColumn: PeriodStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodEnd
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8e56b516-9ac9-4362-a479-e1bf31dc09ea
+		summarizeBy: none
+		sourceColumn: PeriodEnd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InboundBlocked
+		dataType: int64
+		formatString: 0
+		lineageTag: ec0dc911-6537-4fc7-b395-ccf158f1a118
+		summarizeBy: sum
+		sourceColumn: InboundBlocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutboundBlocked
+		dataType: int64
+		formatString: 0
+		lineageTag: e844c427-996d-438a-ac79-527f8357995f
+		summarizeBy: sum
+		sourceColumn: OutboundBlocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpamInbound
+		dataType: int64
+		formatString: 0
+		lineageTag: fdae3e3d-a2c2-4217-9c69-530e55880074
+		summarizeBy: sum
+		sourceColumn: SpamInbound
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalInbound
+		dataType: int64
+		formatString: 0
+		lineageTag: 55ff250c-2ec2-4d25-a1b3-c98a600143ba
+		summarizeBy: sum
+		sourceColumn: TotalInbound
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpamOutbound
+		dataType: int64
+		formatString: 0
+		lineageTag: cbd90f7d-f52a-4b3d-85c8-4be0737fe5c5
+		summarizeBy: sum
+		sourceColumn: SpamOutbound
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalOutbound
+		dataType: int64
+		formatString: 0
+		lineageTag: b2686723-a3aa-4001-abfd-29614bf215b4
+		summarizeBy: sum
+		sourceColumn: TotalOutbound
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Blocked'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d61aedb-ba25-4b77-8cab-bd6bcf5c2cdb
+		summarizeBy: sum
+		sourceColumn: Total Blocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dif Total/Spam (Inbound)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c9a0527-5709-402f-bf4d-456aa6b90c2c
+		summarizeBy: sum
+		sourceColumn: Dif Total/Spam (Inbound)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dif Total/Spam (Outbound)'
+		dataType: int64
+		formatString: 0
+		lineageTag: c323bd2b-4f68-4e38-8c5f-781dea81e40e
+		summarizeBy: sum
+		sourceColumn: Dif Total/Spam (Outbound)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Blocked no spam'
+		dataType: int64
+		formatString: 0
+		lineageTag: fa633690-7fd6-48fa-ae02-378df196f718
+		summarizeBy: sum
+		sourceColumn: Total Blocked no spam
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_trendMicro_correo = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source = ```
+				//Leer lista de archivos, filtrar los PDF y para cada PDF ejecutar la función orquestadora f_ExtractAll y como resultado hay una fila por PDF
+				let
+				    Source = src_sharepoint_site,
+				    #"Filtered Rows" = Table.SelectRows(Source, each [Folder Path] = "https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Datos Correo Trendmicro/" and Text.Lower([Extension]) = ".pdf"),  
+				    //Aplicar la función orquestadora a cada archivo
+				    //Crea una nueva columna "KPI" (tipo tabla) llamando f_ExtractAll([Content],[Name])
+				    // f_ExtractAll devuelve una tabla de UNA FILA con todas las métricas + SourceFile
+				    // en tu tabla de hechos, sustituye la línea Added por esta:
+				Added  = Table.AddColumn(
+				            #"Filtered Rows", "KPI",
+				            (r) => 
+				                let t = try f_ExtractAll(r[Content], r[Name])
+				                in  if t[HasError] then
+				                        // si hay error, devuelve una fila con nulls + nombre de archivo
+				                        #table(
+				                          {"PeriodStart","PeriodEnd","InboundBlocked","OutboundBlocked","SpamInbound","TotalInbound","SpamOutbound","TotalOutbound","SourceFile"},
+				                          {{ null,null,null,null,null,null,null,null, r[Name] }}
+				                        )
+				                    else
+				                        t[Value],
+				            type table
+				        ),
+				
+				
+				    //Expandir la columna "KPI" a columnas planas
+				    //Aquí se define exactamente qué campos se quieren sacar de la sub-tabla
+				    Expanded = Table.ExpandTableColumn(
+				        Added, "KPI",
+				        {"PeriodStart","PeriodEnd","InboundBlocked","OutboundBlocked","SpamInbound","TotalInbound","SpamOutbound","TotalOutbound","SourceFile"},
+				        {"PeriodStart","PeriodEnd","InboundBlocked","OutboundBlocked","SpamInbound","TotalInbound","SpamOutbound","TotalOutbound","SourceFile"}
+				    ),
+				
+				    // Tipos de datos
+				    Typed = Table.TransformColumnTypes(
+				        Expanded,
+				        {
+				            {"InboundBlocked", Int64.Type},
+				            {"OutboundBlocked", Int64.Type},
+				            {"SpamInbound", Int64.Type},
+				            {"TotalInbound", Int64.Type},
+				            {"SpamOutbound", Int64.Type},
+				            {"TotalOutbound", Int64.Type},
+				            {"PeriodStart", type datetime},
+				            {"PeriodEnd",   type datetime},
+				            {"SourceFile",  type text}
+				        }
+				    ),
+				
+				    // Selección final de columnas (aunque podría ser opcional)
+				    Selected = Table.SelectColumns(
+				        Typed,
+				        {"SourceFile","Date created","PeriodStart","PeriodEnd","InboundBlocked","OutboundBlocked","SpamInbound","TotalInbound","SpamOutbound","TotalOutbound"}
+				    ),
+				    #"Add Total Blocked" = Table.AddColumn(Selected, "Total Blocked", each [InboundBlocked] + [OutboundBlocked]),
+				    #"Add Dif Total/Spam (Inbound)" = Table.AddColumn(#"Add Total Blocked", "Dif Total/Spam (Inbound)", each if [SpamInbound] = null then [TotalInbound] else [TotalInbound] - [SpamInbound]),
+				    #"Add Dif Total/Spam (Outbound)" = Table.AddColumn(#"Add Dif Total/Spam (Inbound)", "Dif Total/Spam (Outbound)", each if [SpamOutbound] = null then [TotalOutbound] else [TotalOutbound] - [SpamOutbound]),
+				    #"Add Total Blocked no spam" = Table.AddColumn(#"Add Dif Total/Spam (Outbound)", "Total Blocked no spam", each [#"Dif Total/Spam (Inbound)"] + [#"Dif Total/Spam (Outbound)"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Add Total Blocked no spam",{{"Total Blocked", Int64.Type}, {"Dif Total/Spam (Inbound)", Int64.Type}, {"Dif Total/Spam (Outbound)", Int64.Type}, {"Total Blocked no spam", Int64.Type}, {"PeriodStart", type date}, {"PeriodEnd", type date}})
+				in
+				    #"Tipo cambiado"
+				```
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

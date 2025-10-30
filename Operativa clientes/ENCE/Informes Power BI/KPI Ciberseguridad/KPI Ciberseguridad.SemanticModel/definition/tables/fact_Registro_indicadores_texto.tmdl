@@ -1,0 +1,59 @@
+table fact_Registro_indicadores_texto
+	lineageTag: d9329da2-2eec-47c7-8f4d-9ecf5a62c299
+
+	column Cod_indicador
+		dataType: string
+		lineageTag: c37f83c1-8232-431b-aa54-fd1f14ea808a
+		summarizeBy: none
+		sourceColumn: Cod_indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4ade984-a479-47d6-b2c1-23c311345818
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: double
+		lineageTag: 0c62f4fa-2ceb-4d67-b6f6-bf6b6dac06b9
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Comentario
+		dataType: string
+		lineageTag: 62294006-95ab-40bd-b60c-289b6509d6ba
+		summarizeBy: none
+		sourceColumn: Comentario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Registro_indicadores_texto = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source =
+				let
+				    Origen = src_excel_registro_indicadores,
+				    #"Filtrar pestañas datos indicadores" = Table.SelectRows(Origen, each Text.StartsWith([Item], "H_")),
+				    #"Add DatosPestañaIndicador" = Table.AddColumn(#"Filtrar pestañas datos indicadores", "DatosPestañaIndicador", each fn_leerPestañasIndicadores([Data])),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Add DatosPestañaIndicador",{"DatosPestañaIndicador"}),
+				    #"Se expandió Personalizado" = Table.ExpandTableColumn(#"Otras columnas quitadas", "DatosPestañaIndicador", {"Cod_indicador", "Fecha", "Valor", "Comentario"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Se expandió Personalizado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"Valor", type number}, {"Fecha", type date}, {"Cod_indicador", type text}, {"Comentario", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

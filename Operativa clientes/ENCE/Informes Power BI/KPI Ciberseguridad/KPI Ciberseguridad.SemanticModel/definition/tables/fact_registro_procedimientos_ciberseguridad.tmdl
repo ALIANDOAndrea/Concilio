@@ -1,0 +1,51 @@
+table fact_registro_procedimientos_ciberseguridad
+	lineageTag: d1773452-0962-4fa3-ae45-979f896e8d9a
+
+	column File
+		dataType: string
+		lineageTag: 3be3763d-cf6f-416e-9570-84bbb9c5e1ff
+		summarizeBy: none
+		sourceColumn: File
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastModifiedOn
+		dataType: int64
+		formatString: 0
+		lineageTag: 17cfa4c5-01e8-404e-8963-6871518946b5
+		summarizeBy: none
+		sourceColumn: LastModifiedOn
+
+		annotation SummarizationSetBy = Automatic
+
+	column firstSnapshotDate
+		dataType: double
+		lineageTag: 61299983-011b-4ee7-b36b-0560d50b112d
+		summarizeBy: sum
+		sourceColumn: firstSnapshotDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_registro_procedimientos_ciberseguridad = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source =
+				let
+				    Source = src_sharepoint_site,
+				    #"Filas filtradas" = Table.SelectRows(Source, each ([Name] = "DatosSGSPO.xlsx")),
+				    #"DatosSGSPO xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Datos S G/" = #"Filas filtradas"{[Name="DatosSGSPO.xlsx",#"Folder Path"="https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Datos S.G/"]}[Content],
+				    #"Libro de Excel importado" = Excel.Workbook(#"DatosSGSPO xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Datos S G/"),
+				    DatosSG_Sheet = #"Libro de Excel importado"{[Item="DatosSG",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DatosSG_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"LastModifiedOn", type datetime}, {"File", type text}, {"SnapshotDate", Int64.Type}}),
+				    #"Extracted Year" = Table.TransformColumns(#"Changed Type",{{"LastModifiedOn", Date.Year, Int64.Type}}),
+				    #"Grouped Rows" = Table.Group(#"Extracted Year", {"File", "LastModifiedOn"}, {{"firstSnapshotDate", each List.Min([SnapshotDate]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

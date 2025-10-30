@@ -1,0 +1,52 @@
+table fact_registro_phishing
+	lineageTag: b9269889-2409-4b6b-bd44-f8b0c7e99b37
+
+	column AÑO
+		dataType: int64
+		formatString: 0
+		lineageTag: 23650f85-28be-432d-843c-99ee87820f8a
+		summarizeBy: none
+		sourceColumn: AÑO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número de Pruebas'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94d73524-c6fc-4e55-a6e8-90e9da2971c6
+		summarizeBy: sum
+		sourceColumn: Número de Pruebas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tasa Éxito'
+		dataType: decimal
+		lineageTag: 84d75436-ae38-408c-86db-76e5e0be2fbe
+		summarizeBy: sum
+		sourceColumn: Tasa Éxito
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_registro_phishing = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source =
+				let
+				    Source = src_sharepoint_site,
+				    #"Filas filtradas" = Table.SelectRows(Source, each ([Name] = "Phising.xlsx")),
+				    #"Phising xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Phishing/" = #"Filas filtradas"{[Name="Phising.xlsx",#"Folder Path"="https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Phishing/"]}[Content],
+				    #"Libro de Excel importado" = Excel.Workbook(#"Phising xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Phishing/"),
+				    Hoja1_Sheet = #"Libro de Excel importado"{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    #"Removed Blank Rows" = Table.SelectRows(Hoja1_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Blank Rows", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"AÑO", Int64.Type}, {"Número de Pruebas", Int64.Type}, {"Tasa Éxito", Currency.Type}}),
+				    #"Divided Column" = Table.TransformColumns(#"Changed Type", {{"Tasa Éxito", each _ / 100, Currency.Type}})
+				in
+				    #"Divided Column"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

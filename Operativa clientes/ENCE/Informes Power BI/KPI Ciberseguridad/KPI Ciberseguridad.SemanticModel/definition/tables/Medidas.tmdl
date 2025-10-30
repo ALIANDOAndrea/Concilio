@@ -1,0 +1,792 @@
+table Medidas
+	excludeFromModelRefresh
+	lineageTag: 5128b111-c6d9-4661-97a1-e19ec5a2c3ee
+
+	measure 'Valor indicador' =
+			
+			VAR __indicador_seleccionado = SELECTEDVALUE(dim_Indicador[Cod_Indicador])
+			RETURN
+			SWITCH(
+			    __indicador_seleccionado,
+			    "PRO-1", [PRO-1],
+			    "GOB-2", [GOB-2],
+			    "GOB-6", [GOB-6],
+			    "GOB-11", [GOB-11],
+			    "VIG-1", [VIG-1],
+			    "VIG-3", [VIG-3],
+			    "VIG-4", [VIG-4],
+			    "VIG-5", [VIG-5],
+			    "VIG-7", [VIG-7],
+			    "VIG-11", [VIG-11],
+			    "VIG-13", [VIG-13],
+			    AVERAGE(fact_Registro_indicadores_numericos[Valor])
+			)
+		displayFolder: General\Real
+		lineageTag: b3760ab9-9af4-48c9-b146-a6e9a5c021fe
+
+		formatStringDefinition =
+				VAR __formato = SELECTEDVALUE(dim_Indicador[Formato])
+				RETURN
+				SWITCH(
+				    __formato,
+				    "Texto", "Text",
+				    "%", "0.00%;-0.00%","0%",
+				    "#,##0"
+				)
+
+	measure 'Valor objetivo' = ```
+			
+			VAR __formatoIndicador = SELECTEDVALUE(dim_Indicador[Formato])
+			VAR __textObjetivo = SELECTEDVALUE(dim_Indicador[Objetivo])
+			VAR __indicador = MAX(dim_Indicador[Cod_Indicador])
+			VAR __indicadorGlo2 = 
+			CALCULATE(
+			    [Valor indicador],
+			    REMOVEFILTERS(dim_Indicador),
+			    dim_Indicador[Cod_Indicador] = "GLO-2"
+			)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __formatoIndicador = "Texto",MAX(fact_objetivo_indicadores_texto[Valor Objetivo]),
+			    __textObjetivo = "N/A", BLANK(),
+			    __indicador = "GLO-1", __indicadorGlo2,
+			    AVERAGE(fact_objetivo_indicadores[Valor Objetivo])
+			)
+			```
+		displayFolder: General\Objetivo
+		lineageTag: c3b90bd4-c811-4cda-a93b-0d050f915879
+
+		formatStringDefinition =
+				VAR __formato = SELECTEDVALUE(dim_Indicador[Formato])
+				RETURN
+				SWITCH(
+				    __formato,
+				    "Texto", "Text",
+				    "%", "0.00%;-0.00%","0%",
+				    "#,##0"
+				)
+
+	measure 'Número de indicadores' = COUNTROWS(dim_Indicador)
+		formatString: 0
+		displayFolder: General
+		lineageTag: 4f5248da-6115-4c7b-9583-2a60916c9144
+
+	measure 'Indicadores en cumplimento / Total' = [Indicadores en cumplimiento] & " / " & [Número de indicadores]
+		displayFolder: General\Cumplimiento
+		lineageTag: c3f4708c-18b1-4702-888e-dd821009067c
+
+	measure 'Valor vs Objetivo desviación %' =
+			
+			VAR __textObjetivo = SELECTEDVALUE(dim_Indicador[Objetivo])
+			RETURN
+			IF(
+			    __textObjetivo = "N/A",
+			    "N/A",
+			    DIVIDE(
+			        [Valor indicador] - [Valor objetivo],
+			        [Valor objetivo]
+			    )
+			)
+		displayFolder: General\Objetivo
+		lineageTag: c0277cd1-1e9b-47b5-8e8e-5486f0218d81
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(dim_Indicador[Objetivo]) = "N/A", "N/A",
+				    "0.00 %;-0.00 %;0.00 %"
+				)
+
+	measure 'Resto Valor indicador' = [Número de indicadores]-[Indicadores en cumplimiento]
+		displayFolder: General\Cumplimiento
+		lineageTag: 5c97b98c-2971-48c7-b00d-ce5aa52a4023
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resto Valor indicador 10' = 10-[Valor indicador]
+		displayFolder: General\Real
+		lineageTag: 43576e49-7759-4497-86a3-6cde38b486df
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Objetivo texto' = ```
+			
+			VAR __indicador = MAX(dim_Indicador[Cod_Indicador])
+			VAR __textoObjetivo = 
+			CALCULATE(
+			    MAX(dim_Indicador[Objetivo]),
+			    dim_Indicador[Cod_Indicador] = __indicador
+			)
+			VAR __indicadorGlo2 = 
+			CALCULATE(
+			    [Valor indicador],
+			    REMOVEFILTERS(dim_Indicador),
+			    dim_Indicador[Cod_Indicador] = "GLO-2"
+			)
+			RETURN
+			SWITCH(
+			    __indicador,
+			    "GLO-1", ">" & FORMAT(__indicadorGlo2, "#0.00") ,
+			    __textoObjetivo
+			)
+			```
+		displayFolder: General\Objetivo
+		lineageTag: 09f7b6e6-b45c-4c75-b5ac-31ddd9a2985e
+
+	measure 'Indicador flag cumple objetivo' =
+			
+			VAR __valor = [Valor indicador]
+			VAR __operador = MAX(dim_Indicador[Operador comparativa])
+			VAR __textoObjetivo = MAX(dim_Indicador[Objetivo])
+			VAR __objetivo = [Valor objetivo]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __textoObjetivo = "N/A", 1,
+			    ISBLANK(__valor), BLANK(),
+			    __operador = ">", IF(__valor > __objetivo, 1, 0),
+			    __operador = ">=", IF(__valor >= __objetivo, 1, 0),
+			    __operador = "<", IF(__valor < __objetivo, 1, 0),
+			    __operador = "<=", IF(__valor <= __objetivo, 1, 0),
+			    BLANK()
+			)
+		formatString: 0
+		displayFolder: General\Cumplimiento
+		lineageTag: d45c33c4-be25-4cd4-8546-864afa728a0b
+
+	measure 'Indicadores en cumplimiento' =
+			
+			SUMX(
+			    VALUES(dim_Indicador[Cod_Indicador]),
+			    [Indicador flag cumple objetivo]
+			)
+		formatString: 0
+		displayFolder: General\Cumplimiento
+		lineageTag: 14a03715-c50d-436a-8d9f-c604af392f4b
+
+	measure 'Valor indicador GLO-2' = ```
+			
+			CALCULATE(
+			    [Valor indicador], 
+			    REMOVEFILTERS(dim_Indicador), 
+			    dim_Indicador[Cod_Indicador] = "GLO-2"
+			)
+			```
+		formatString: 0.0
+		displayFolder: Global
+		lineageTag: fbf0058a-c9b9-4a65-82ee-75d5311d2e7e
+
+	measure '% indicadores completados' = FORMAT(DIVIDE([Indicadores en cumplimiento], [Número de indicadores]), "percent")
+		displayFolder: General\Cumplimiento
+		lineageTag: 0a89c64a-de74-49e5-9349-5f200cee42f5
+
+	measure '% Cumplimiento objetivo' =
+			
+			DIVIDE(
+			    [Valor indicador],
+			    [Valor objetivo]
+			)
+		displayFolder: General\Objetivo
+		lineageTag: f4138966-55f4-471b-8bf7-4eddef015f1d
+
+		formatStringDefinition = "0.00 %;-0.00 %;0.00 %"
+
+	measure 'Valor indicador GLO-1' = ```
+			
+			CALCULATE(
+			    [Valor indicador], 
+			    REMOVEFILTERS(dim_Indicador), 
+			    dim_Indicador[Cod_Indicador] = "GLO-1"
+			)
+			```
+		displayFolder: Global
+		lineageTag: 25fe1ebb-461a-49ff-bd77-f91087ebe931
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Objetivo' =
+			
+			VAR __formatoIndicador = SELECTEDVALUE(dim_Indicador[Formato])
+			VAR __textObjetivo = SELECTEDVALUE(dim_Indicador[Objetivo])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __formatoIndicador = "Texto" || __textObjetivo = "N/A" || ISBLANK([Valor indicador]), BLANK(),
+			    __textObjetivo = "N/A", BLANK(),
+			    [Valor indicador] - [Valor objetivo]
+			)
+		displayFolder: General\Objetivo
+		lineageTag: 4b330c17-5c67-4463-a7af-83a4b77cdf8b
+
+		formatStringDefinition = "+#0.00;-#0.00;0.00"
+
+	measure 'Servidores con hardening aplicado' =
+			
+			CALCULATE(
+			    COUNTROWS(fact_servidores_hardening),
+			    fact_servidores_hardening[Hardening Aplicado] = "yes"
+			)
+		formatString: 0
+		displayFolder: Protección
+		lineageTag: 9e9bb895-b36e-4fc9-9410-6f5fbb57fd78
+
+	measure PRO-1 =
+			
+			VAR __servidores = COUNTROWS(fact_servidores_hardening)
+			RETURN
+			DIVIDE(
+			    [Servidores con hardening aplicado],
+			    __servidores
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Protección
+		lineageTag: 9fb506d6-3fc9-4173-bea5-d30985e30fb7
+
+	measure GOB-2 = ```
+			DISTINCTCOUNT(fact_registro_procedimientos_ciberseguridad[File]) 
+			```
+		formatString: 0
+		displayFolder: Gobierno
+		lineageTag: b4fcc61f-0be1-4d26-9e05-96e852bc6e0f
+
+	measure VIG-3 = ```
+			SUM(fact_registro_pentera[Auditorias realizadas]) 
+			```
+		formatString: 0
+		displayFolder: Vigilancia
+		lineageTag: e1f8c7d9-4be9-46eb-a6b9-b54c747993ab
+
+	measure VIG-4 = ```
+			SUM(fact_registro_pentera[Vulnerabilidades relevantes descubiertas]) 
+			```
+		formatString: 0
+		displayFolder: Vigilancia
+		lineageTag: a382fa4d-bacd-4b30-bd74-7c215b7ae77b
+
+	measure VIG-5 = ```
+			SUM(fact_registro_pentera[Vulnerabilidades con usuario hackeado]) 
+			```
+		formatString: 0
+		displayFolder: Vigilancia
+		lineageTag: 786c93b0-0095-4b43-95d9-78f4bf92174b
+
+	measure VIG-7 = ```
+			AVERAGE(fact_registro_pentera[Pcte contraseñas débiles]) 
+			```
+		displayFolder: Vigilancia
+		lineageTag: 673e277d-cf4f-49f6-8655-1409ed1e1241
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure GOB-6 = ```
+			SUM(fact_registro_phishing[Número de Pruebas]) 
+			```
+		formatString: 0
+		displayFolder: Gobierno
+		lineageTag: e557655f-1cc4-4910-86cb-4d972cadb618
+
+	measure GOB-11 = ```
+			AVERAGE(fact_registro_phishing[Tasa Éxito]) 
+			```
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		displayFolder: Gobierno
+		lineageTag: f867ed87-763e-473a-999e-3966ea6e5090
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure VIG-1 = SUM(fact_trendMicro_virus_detectados[Virus detectados])
+		displayFolder: Vigilancia
+		lineageTag: 6b2a0d19-a575-4b11-b0b5-5d40dd5d5495
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor alerta (num) TEST' = ```
+			
+			VAR __txt = MAX(dim_Indicador[Valor alerta])
+			VAR __isBlankLike =
+			    ISBLANK(__txt) || __txt = "" || __txt = "N/A" || __txt = "-"
+			VAR __t1 = SUBSTITUTE(__txt, ".", "")        -- quita posible separador miles
+			VAR __t2 = SUBSTITUTE(__t1, ",", ".")        -- usa punto como decimal
+			RETURN
+			IF(
+			    __isBlankLike,
+			    BLANK(),
+			    VALUE(__t2)                               -- devuelve número (o error si no es parseable)
+			)
+			
+			```
+		displayFolder: TEST
+		lineageTag: 18048a41-ce39-4ca4-a581-42f12c2485d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Indicador flag alerta TEST' = ```
+			
+			VAR __valor      = [Valor indicador]
+			VAR __operador   = MAX(dim_Indicador[Operador comparativa])   -- ">", ">=", "<", "<="
+			VAR __textoObj   = MAX(dim_Indicador[Objetivo])               
+			VAR __objetivo   = [Valor objetivo]
+			VAR __alerta     = [Valor alerta (num) TEST]
+			VAR __sinDatos   = ISBLANK(__valor) || ISBLANK(__operador)
+			VAR __sinAlerta  = ISBLANK(__alerta)
+			VAR __mayorMejor = __operador = ">" || __operador = ">=" 
+			VAR __menorMejor = __operador = "<" || __operador = "<="
+			VAR __paramOK =
+			    SWITCH(
+			        TRUE(),
+			        __mayorMejor, NOT __sinAlerta && NOT ISBLANK(__objetivo) && (__alerta < __objetivo),
+			        __menorMejor, NOT __sinAlerta && NOT ISBLANK(__objetivo) && (__alerta > __objetivo),
+			        FALSE
+			    )
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __textoObj = "N/A", BLANK(),     -- si el objetivo es N/A, no aplicamos amarillo
+			    __sinDatos, BLANK(),
+			    __sinAlerta, 0,                  -- sin alerta definida → nunca amarillo
+			    NOT __paramOK, 0,                -- alerta mal configurada respecto al objetivo
+			    __mayorMejor && __valor >= __alerta && __valor <  __objetivo, 1,
+			    __menorMejor && __valor >  __objetivo && __valor <= __alerta, 1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 435d3737-5a56-451f-bc35-d2983b21d5b3
+
+	measure 'Indicadores en alerta TEST' = ```
+			
+			SUMX(
+			    VALUES(dim_Indicador[Cod_Indicador]),
+			    [Indicador flag alerta TEST]
+			)
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 9a292a47-b35d-443c-8621-48f11ed47190
+
+	measure 'Resto Valor indicador TEST' = ```
+			
+			[Número de indicadores] - [Indicadores en cumplimiento] - [Indicadores en alerta TEST]
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 729a86d7-faf0-44bf-a81a-8e65defeba30
+
+	measure 'Estado TEST' = IF([Indicador flag cumple objetivo]=1,"Verde", IF([Indicador flag alerta TEST]=1,"Amarillo","Rojo"))
+		displayFolder: TEST
+		lineageTag: dfe77c67-341a-434b-a801-2dfcf5d1b2cd
+
+	measure 'Color semáforo comparativa TEST' = ```
+			
+			VAR _cumple = [Indicador flag cumple objetivo]
+			VAR _alerta = [Indicador flag alerta TEST]          -- la que agregamos para “amarillo”
+			VAR _sinDatos = ISBLANK([Valor indicador]) || ISBLANK([Valor objetivo])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _sinDatos,           "#D3D3D3",   -- gris si faltan datos
+			    _cumple = 1,         "#B4C238",   -- verde 
+			    _alerta = 1,         "#E3B11C",   -- amarillo
+			                         "#C30E0E"    -- rojo
+			)
+			
+			```
+		displayFolder: TEST
+		lineageTag: 93fd3dff-dfd7-4868-af6b-6f8723b2a766
+
+	measure 'SVG Bullet TEST' = ```
+			
+			VAR _colorFondo    = "#E6E6E6"
+			VAR _colorObjetivo = "#083429"
+			VAR _cabecera      = "data:image/svg+xml;utf8,"
+			
+			VAR _width  = 400
+			VAR _height = 20
+			
+			-- Escala (1.0 = objetivo; 2.0 = 200%)
+			VAR _ratio        = [% Cumplimiento objetivo]
+			VAR _ratioCapped  = MIN( MAX(_ratio, 0), 2 )   -- <-- usa esto si aplicas el capado
+			VAR _valor        = ROUND(_ratioCapped * _width/2, 0)  -- antes tenías _ratio
+			
+			VAR valorAjustado = IF(_valor = 0 || ISBLANK(_valor), _valor + 0.5, _valor)
+			
+			-- Línea del objetivo en el centro
+			VAR _objetivo = _width/2
+			
+			-- NUEVO: color 3 estados
+			VAR _colorValor = [Color semáforo comparativa TEST]
+			
+			VAR _svg =
+			"<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 " & _width & " " & _height & "' preserveAspectRatio='none'>
+			    <rect x='0' y='0' rx='3' ry='3' width='" & _width & "' height='" & _height & "' fill='" & _colorFondo & "' fill-opacity='0.5'/>
+			    <rect x='0' y='5' width='" & valorAjustado & "' height='10' rx='3' ry='3' fill='" & _colorValor & "'/>
+			    <rect x='" & _objetivo & "' y='0' width='1.5' height='" & _height & "' fill='" & _colorObjetivo & "'/>
+			</svg>"
+			
+			RETURN _cabecera & _svg
+			
+			```
+		displayFolder: TEST
+		lineageTag: 443205fd-8df6-4ae7-b711-ae5cc8c340d4
+		dataCategory: ImageUrl
+
+	measure 'Valor alerta (norm) TEST v2' = ```
+			
+			VAR __txt = MAX(dim_Indicador[Valor alerta])
+			VAR __fmt = SELECTEDVALUE(dim_Indicador[Formato])     -- "%", "Número", "Numero", "Texto"
+			VAR __blankLike = ISBLANK(__txt) || __txt = "" || __txt = "N/A" || __txt = "-"
+			
+			-- Limpieza básica del texto ("80%", "0,8", "0.8", "1.234,56", etc.)
+			VAR __hasPctSign = IF(NOT __blankLike, CONTAINSSTRING(__txt, "%"), FALSE())
+			VAR __clean1 = SUBSTITUTE(__txt, "%", "")
+			VAR __clean2 = SUBSTITUTE(__clean1, ".", "")      -- quita posible miles
+			VAR __clean3 = SUBSTITUTE(__clean2, ",", ".")     -- coma → punto
+			VAR __num = IF(__blankLike, BLANK(), VALUE(__clean3))
+			
+			-- Detectamos escala del OBJETIVO para alinear alerta a esa misma escala
+			VAR __obj = [Valor objetivo]                      -- tu medida actual (no la cambiamos)
+			VAR __esPct =
+			    (__fmt = "%" || __hasPctSign)                 -- si el indicador es % o el texto trae "%"
+			
+			VAR __objetivoEscala =
+			    IF( __esPct,
+			        IF( NOT ISBLANK(__obj) && __obj > 1, "pct100", "pct1" ),
+			        "num"
+			    )
+			
+			RETURN
+			IF(
+			    __blankLike,
+			    BLANK(),
+			    SWITCH(
+			        __objetivoEscala,
+			        "pct1",   IF(__num > 1, __num/100, __num),   -- alerta a 0–1
+			        "pct100", IF(__num <= 1, __num*100, __num),  -- alerta a 0–100
+			        "num",    __num
+			    )
+			)
+			
+			```
+		displayFolder: TEST
+		lineageTag: b8d9fbee-9b99-453d-b617-b30ff836a069
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Indicador flag alerta TEST v2' = ```
+			
+			VAR __valor      = [Valor indicador]                 -- sin tocar
+			VAR __operador   = MAX(dim_Indicador[Operador comparativa])   -- ">", ">=", "<", "<="
+			VAR __textoObj   = MAX(dim_Indicador[Objetivo])
+			VAR __objetivo   = [Valor objetivo]                  -- sin tocar
+			VAR __alerta     = [Valor alerta (norm) TEST v2]        -- <--- usa la ALINEADA
+			VAR __sinDatos   = ISBLANK(__valor) || ISBLANK(__operador)
+			VAR __sinAlerta  = ISBLANK(__alerta)
+			VAR __mayorMejor = __operador = ">" || __operador = ">="
+			VAR __menorMejor = __operador = "<" || __operador = "<="
+			
+			-- Coherencia: alerta debe quedar del "lado correcto" del objetivo
+			VAR __paramOK =
+			    SWITCH(
+			        TRUE(),
+			        __mayorMejor, NOT __sinAlerta && NOT ISBLANK(__objetivo) && (__alerta < __objetivo),
+			        __menorMejor, NOT __sinAlerta && NOT ISBLANK(__objetivo) && (__alerta > __objetivo),
+			        FALSE
+			    )
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __textoObj = "N/A", BLANK(),               -- no pintamos amarillo si el objetivo es N/A
+			    __sinDatos, BLANK(),
+			    __sinAlerta, 0,
+			    NOT __paramOK, 0,
+			    __mayorMejor && __valor >= __alerta && __valor <  __objetivo, 1,
+			    __menorMejor && __valor >  __objetivo && __valor <= __alerta, 1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 44f8cf3c-ed50-406e-a505-9b36fe7074a5
+
+	measure 'Estado TEST v2' = IF([Indicador flag cumple objetivo]=1,"Verde", IF([Indicador flag alerta TEST v2]=1,"Amarillo","Rojo"))
+		displayFolder: TEST
+		lineageTag: a6e8fc01-8208-4212-adcd-e3a611551256
+
+	measure 'Indicador estado semaforo TEST' = ```
+			
+			VAR __valor          = [Valor indicador]
+			VAR __operador       = MAX(dim_Indicador[Operador comparativa])
+			VAR __textoObjetivo  = MAX(dim_Indicador[Objetivo])
+			VAR __objetivo       = [Valor objetivo]                  
+			VAR __alerta_txt     = MAX(dim_Indicador[Valor alerta])
+			VAR __alerta         = VALUE(__alerta_txt)              
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    -- 2: verde / 1: amarillo / 0: rojo
+			    __textoObjetivo = "N/A", 2,
+			
+			    -- Sin valor en blanco
+			    ISBLANK(__valor), BLANK(),
+			
+			    -- Más alto es mejor
+			    __operador = ">" || __operador = ">=",
+			        SWITCH(TRUE(),
+			            -- Verde: cumple objetivo
+			            IF(__operador = ">",  __valor >  __objetivo, __valor >= __objetivo), 2,
+			            -- Amarillo: no cumple objetivo pero supera alerta
+			            IF(__operador = ">",  __valor >  __alerta,   __valor >= __alerta),   1,
+			            -- Rojo: por debajo de alerta
+			            TRUE, 0
+			        ),
+			
+			    -- Más bajo es mejor
+			    __operador = "<" || __operador = "<=",
+			        SWITCH(TRUE(),
+			            -- Verde: cumple objetivo
+			            IF(__operador = "<",  __valor <  __objetivo, __valor <= __objetivo), 2,
+			            -- Amarillo: no cumple objetivo pero está dentro de alerta
+			            IF(__operador = "<",  __valor <  __alerta,   __valor <= __alerta),   1,
+			            -- Rojo: por encima de alerta
+			            TRUE, 0
+			        ),
+			
+			    -- Operador desconocido
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 6f4ba5c1-04ab-42b8-8e6b-c2494944fce7
+
+	measure 'Indicadores en alerta TEST2' = ```
+			
+			SUMX(
+			    VALUES(dim_Indicador[Cod_Indicador]),
+			    [Indicador estado semaforo TEST]
+			)
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 14aeaef6-232d-4ca5-bf81-9b16b391da72
+
+	measure 'Resto Valor indicador TEST2' =
+			
+			[Número de indicadores] - [Indicadores en cumplimiento] - [Indicadores en alerta TEST2]
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 459a9564-1617-4b29-a4c0-ec3290a8886c
+
+	measure 'Indicadores en cumplimiento TEST' =
+			
+			SUMX(
+			    VALUES(dim_Indicador[Cod_Indicador]),
+			    [Indicador estado semaforo TEST]
+			)
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: a90f0eaf-090c-4249-9ce1-6862571eac98
+
+	measure 'Contar Indicadores verdes TEST' = ```
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(dim_Indicador[Cod_Indicador]),
+			        [Indicador estado semaforo TEST] = 2
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 7f15851b-a502-44ff-b97d-9ab911756134
+
+	measure 'Contar Indicadores amarillos TEST' = ```
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(dim_Indicador[Cod_Indicador]),
+			        [Indicador estado semaforo TEST] = 1
+			    )
+			)
+			
+			
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 2df33eef-3d63-4e31-8e2e-abd094e56d50
+
+	measure 'Contar Indicadores rojos TEST' = ```
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(dim_Indicador[Cod_Indicador]),
+			        [Indicador estado semaforo TEST] = 0
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: cc426dba-4fc6-43af-85a9-7d9dae811d4d
+
+	measure 'Color semaforo objetivo TEST' = ```
+			
+			VAR __estado = [Indicador estado semaforo TEST]   -- 2=Verde, 1=Amarillo, 0=Rojo, BLANK=sin dato
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(__estado), "#9E9E9E",   -- gris sin datos
+			    __estado = 2,     "#A8C66C",    -- Verde
+			    __estado = 1,     "#FFD966",    -- Amarillo
+			    __estado = 0,     "#E57373",    -- Rojo
+			    "#9E9E9E"
+			)
+			
+			```
+		displayFolder: TEST
+		lineageTag: 906e6641-7898-4000-a6de-9aff38b5b625
+
+	measure 'SVG Bullet TEST2' = ```
+			
+			VAR _colorFondo    = "#E6E6E6"
+			VAR _colorObjetivo = "#083429"
+			VAR _cabecera      = "data:image/svg+xml;utf8,"
+			
+			VAR _width  = 400
+			VAR _height = 20
+			
+			-- Escala (1.0 = objetivo; 2.0 = 200%)
+			VAR _ratio        = [% Cumplimiento objetivo]
+			VAR _ratioCapped  = MIN( MAX(_ratio, 0), 2 )
+			VAR _valor        = ROUND(_ratioCapped * _width/2, 0)
+			
+			VAR valorAjustado = IF(_valor = 0 || ISBLANK(_valor), _valor + 0.5, _valor)
+			
+			-- Línea del objetivo en el centro
+			VAR _objetivo = _width/2
+			
+			-- Color 3 estados
+			VAR _colorValor = [Color semaforo objetivo TEST]
+			
+			-- Restricción por indicador GOB-2
+			VAR _esIndicadorObjetivo =
+			    SELECTEDVALUE(dim_indicador[Indicador])
+			        = "Revisiones de normas y procedimientos en ciberseguridad al año"
+			
+			-- acá indico la fecha mínima que es septiembre del 2025
+			VAR _fechaMinSeleccionada = MIN ( dim_Fecha[Date] )
+			VAR _umbral = DATE(2025, 9, 1)
+			
+			--se "bloquea" el indicador si cumple estas condiciones
+			VAR _bloquear =
+			    _esIndicadorObjetivo
+			    && NOT ISBLANK(_fechaMinSeleccionada)
+			    && _fechaMinSeleccionada < _umbral
+			
+			
+			-- SVG normal 
+			VAR _svg_normal =
+			"<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 " & _width & " " & _height & "' preserveAspectRatio='none'>
+			    <rect x='0' y='0' rx='3' ry='3' width='" & _width & "' height='" & _height & "' fill='" & _colorFondo & "' fill-opacity='0.5'/>
+			    <rect x='0' y='5' width='" & valorAjustado & "' height='10' rx='3' ry='3' fill='" & _colorValor & "'/>
+			    <rect x='" & _objetivo & "' y='0' width='1.5' height='" & _height & "' fill='" & _colorObjetivo & "'/>
+			</svg>"
+			
+			-- SVG “apagado”
+			VAR _svg_apagado =
+			"<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 " & _width & " " & _height & "' preserveAspectRatio='none'>
+			    <rect x='0' y='0' rx='3' ry='3' width='" & _width & "' height='" & _height & "' fill='" & _colorFondo & "' fill-opacity='0.5'/>
+			    <rect x='" & _objetivo & "' y='0' width='1.5' height='" & _height & "' fill='" & _colorObjetivo & "'/>
+			</svg>"
+			
+			RETURN
+			    _cabecera &
+			    IF( _bloquear, _svg_apagado, _svg_normal )
+			
+			```
+		displayFolder: TEST
+		lineageTag: fa97ba9d-5e34-46f2-9a08-6d9fa88a3007
+		dataCategory: ImageUrl
+
+	measure 'Numero indicadores con valor objetivo TEST' =
+			
+			COUNTROWS(
+			    FILTER(
+			        ADDCOLUMNS(
+			            dim_Indicador,
+			            "ValorObjetivo", [Valor objetivo]
+			        ),
+			        NOT ISBLANK([ValorObjetivo])
+			    )
+			)
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 76877fa6-32de-4c1d-8209-d0477c053d0c
+
+	measure 'Numero indicadores con valor indicador TEST' =
+			
+			COUNTROWS(
+			    FILTER(
+			        ADDCOLUMNS(
+			            dim_Indicador,
+			            "ValorIndicador", [Valor indicador]
+			        ),
+			        NOT ISBLANK([ValorIndicador])
+			    )
+			)
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 6fefaad2-af51-4622-8c1a-bac48c01f411
+
+	measure 'Contar Total Indicadores TEST' = [Contar Indicadores verdes TEST] + [Contar Indicadores amarillos TEST] + [Contar Indicadores rojos TEST]
+		formatString: 0
+		displayFolder: TEST
+		lineageTag: 87e8366e-7218-4c84-9d8a-8228dca21f41
+
+	measure 'Título dinámico estado indicadores TEST' = ```
+			
+			" Evolución estado indicadores" & 
+			IF(
+			    ISBLANK(SELECTEDVALUE(dim_indicador[Área])),
+			    "",
+			    " de " & SELECTEDVALUE(dim_indicador[Área])
+			)
+			
+			```
+		displayFolder: TEST
+		lineageTag: 83f6b518-d1c4-465a-bdbc-1bf83a98f243
+
+	measure VIG-11 = SUM(fact_trendMicro_correo[Total Blocked])
+		formatString: 0
+		displayFolder: Vigilancia
+		lineageTag: 2cd0345c-3623-491e-8f58-5f1adaabda24
+
+	measure VIG-13 = SUM(fact_trendMicro_correo[Total Blocked no spam])
+		formatString: 0
+		displayFolder: Vigilancia
+		lineageTag: c42e0d33-c32f-4dae-b813-1108ac195cf5
+
+	partition Medidas = m
+		mode: import
+		queryGroup: 'Modelo de datos\Measures'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

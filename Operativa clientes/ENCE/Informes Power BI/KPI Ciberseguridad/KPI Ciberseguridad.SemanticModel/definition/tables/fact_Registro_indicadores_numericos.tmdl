@@ -1,0 +1,61 @@
+table fact_Registro_indicadores_numericos
+	lineageTag: 255159fd-a436-4248-ba19-9806f904c660
+
+	column Fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7bf890ad-47fe-44f7-ad6b-0237b0334759
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Valor
+		dataType: double
+		lineageTag: e0399d34-7536-43ca-b611-bf5877f07ded
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cod_indicador
+		dataType: string
+		lineageTag: 78444470-edcd-46f1-983a-a0fae22326a6
+		summarizeBy: none
+		sourceColumn: Cod_indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentario
+		dataType: string
+		lineageTag: 7c362f20-f277-4b78-af3d-6035ceaf5d11
+		summarizeBy: none
+		sourceColumn: Comentario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Registro_indicadores_numericos = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source =
+				let
+				    Origen = src_excel_registro_indicadores,
+				    #"Filtrar pestañas datos indicadores" = Table.SelectRows(Origen, each Text.StartsWith([Item], "H_")),
+				    #"Add DatosPestañaIndicador" = Table.AddColumn(#"Filtrar pestañas datos indicadores", "DatosPestañaIndicador", each fn_leerPestañasIndicadores([Data])),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Add DatosPestañaIndicador",{"DatosPestañaIndicador"}),
+				    #"Se expandió Personalizado" = Table.ExpandTableColumn(#"Otras columnas quitadas", "DatosPestañaIndicador", {"Cod_indicador", "Fecha", "Valor", "Comentario"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Se expandió Personalizado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"Valor", type number}, {"Fecha", type date}, {"Cod_indicador", type text}, {"Comentario", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

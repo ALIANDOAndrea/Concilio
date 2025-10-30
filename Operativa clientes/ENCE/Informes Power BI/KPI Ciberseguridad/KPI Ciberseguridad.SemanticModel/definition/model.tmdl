@@ -1,0 +1,60 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup SRC
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup AUX
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Param
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Modelo de datos'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Modelo de datos\Dimension'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Modelo de datos\Facts'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Modelo de datos\Measures'
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation PBI_QueryOrder = ["p_url_sitio_sharepoint","fn_leerPestañasIndicadores","dim_Indicador","fact_Registro_indicadores_numericos","Medidas","Medidas Formato","Medidas Visuals","dim_Fecha","fact_Registro_indicadores_texto","fact_objetivo_indicadores","fact_objetivo_indicadores_texto","fact_registro_procedimientos_ciberseguridad","fact_servidores_hardening","src_sharepoint_site","src_excel_registro_indicadores","p_token","fn_leerArchivoServidoresHardening","fact_registro_pentera","fact_registro_phishing","fact_trendMicro_virus_detectados","fn_leerReportTrendMicroVirus","fact_registro_usuariosAD","fact_trendMicro_correo","fx_ToNumber","f_InOutSummary","f_SpamTotals","f_PeriodDates","f_ExtractAll","aux_servidores_hardening_api","aux_servidores_hardening_excel"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_Registro_indicadores_numericos
+ref table dim_Indicador
+ref table Medidas
+ref table 'Medidas Formato'
+ref table 'Medidas Visuals'
+ref table dim_Fecha
+ref table fact_Registro_indicadores_texto
+ref table fact_objetivo_indicadores
+ref table fact_objetivo_indicadores_texto
+ref table fact_registro_procedimientos_ciberseguridad
+ref table fact_servidores_hardening
+ref table fact_registro_pentera
+ref table fact_registro_phishing
+ref table fact_trendMicro_virus_detectados
+ref table fact_trendMicro_correo
+
+ref cultureInfo es-ES
+

@@ -1,0 +1,164 @@
+table dim_Indicador
+	lineageTag: 849bafd0-a7bb-4b7c-bd3c-914ce0688c14
+
+	column Cod_Indicador
+		dataType: string
+		lineageTag: 694ce505-9478-46df-a065-4b5dbd1266f7
+		summarizeBy: none
+		sourceColumn: Cod_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área
+		dataType: string
+		lineageTag: 69189e3e-5787-4bf1-814e-4de2ab6a5461
+		summarizeBy: none
+		sourceColumn: Área
+		sortByColumn: 'Orden Área'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Formato
+		dataType: string
+		lineageTag: 8b27576d-9f40-4ccd-9f74-a966b3772671
+		summarizeBy: none
+		sourceColumn: Formato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objetivo
+		dataType: string
+		lineageTag: 94bdd485-a478-467d-b025-32a1af7878fa
+		summarizeBy: none
+		sourceColumn: Objetivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicador
+		dataType: string
+		lineageTag: 8be77531-09b1-47a5-880b-4548834b8410
+		summarizeBy: none
+		sourceColumn: Indicador
+		sortByColumn: 'Orden Indicador'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: 9b31ac8b-8520-4f1f-abaf-d9b67b3216e7
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operador comparativa'
+		dataType: string
+		lineageTag: e2260d32-da60-4ef9-9588-bb12aab8178a
+		summarizeBy: none
+		sourceColumn: Operador comparativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Objetivo'
+		dataType: string
+		lineageTag: 5d3f60e4-ac95-4a42-ba81-d552275085dd
+		summarizeBy: none
+		sourceColumn: Valor Objetivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sistema origen'
+		dataType: string
+		lineageTag: 8e94aae4-9a31-4cdb-b059-cc1c21940994
+		summarizeBy: none
+		sourceColumn: Sistema origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Automatizado (S/N)'
+		dataType: string
+		lineageTag: 6167f3bc-7618-4f90-9a1b-c1a02f60ba3d
+		summarizeBy: none
+		sourceColumn: Automatizado (S/N)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioridad
+		dataType: int64
+		formatString: 0
+		lineageTag: 56bf3295-c529-47c6-a2de-328e79016f8b
+		summarizeBy: none
+		sourceColumn: Prioridad
+
+		annotation SummarizationSetBy = User
+
+	column 'Prioridad texto'
+		dataType: string
+		lineageTag: 33e79a5c-fb7d-44bd-8068-985c116f9836
+		summarizeBy: none
+		sourceColumn: Prioridad texto
+		sortByColumn: Prioridad
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden Área'
+		dataType: int64
+		formatString: 0
+		lineageTag: ba364ac2-bc7f-4b3c-8391-29f2c6ee6898
+		summarizeBy: none
+		sourceColumn: Orden Área
+
+		annotation SummarizationSetBy = User
+
+	column Frecuencia
+		dataType: string
+		lineageTag: 354c6530-ed1d-45c3-a8b9-04fa43585bb7
+		summarizeBy: none
+		sourceColumn: Frecuencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden Indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: da179872-5ec8-4929-b475-dfaa8dcd131e
+		summarizeBy: sum
+		sourceColumn: Orden Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor alerta'
+		dataType: string
+		lineageTag: 8960b628-bcbc-4cf3-9f8f-9791f9b83b54
+		summarizeBy: none
+		sourceColumn: Valor alerta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Indicador = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimension'
+		source =
+				let
+				    Origen = src_excel_registro_indicadores,
+				    Hoja1_Sheet = Origen{[Item="Indicador",Kind="Sheet"]}[Data],
+				    #"Removed Blank Rows" = Table.SelectRows(Hoja1_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Removed Blank Rows", [PromoteAllScalars=true]),
+				    #"Filtered Rows" = Table.SelectRows(#"Encabezados promovidos", each ([Área] <> "Global")),
+				    #"Add Prioridad texto" = Table.AddColumn(#"Filtered Rows", "Prioridad texto", each if [Importancia] = 1 then "Alta" else if [Importancia] = 2 then "Media" else "Baja", type text),
+				    #"Add Orden Área" = Table.AddColumn(#"Add Prioridad texto", "Orden Área", each if [Área] = "Global" then 1 else if [Área] = "Gobierno" then 2 else if [Área] = "Protección" then 3 else if [Área] = "Vigilancia" then 4 else if [Área] = "Resiliencia" then 5 else 99, Int64.Type),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Add Orden Área",{{"Cod_Indicador", type text}, {"Indicador", type text}, {"Área", type text}, {"Formato", type text}, {"Objetivo", type text}, {"Sistema origen", type text}, {"Automatizado (S/N)", type text}, {"Importancia", Int64.Type}, {"Descripción", type text}, {"Orden Indicador", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Importancia", "Prioridad"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

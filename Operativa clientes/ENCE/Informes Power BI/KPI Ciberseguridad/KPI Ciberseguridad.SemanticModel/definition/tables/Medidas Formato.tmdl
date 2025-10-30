@@ -1,0 +1,142 @@
+table 'Medidas Formato'
+	excludeFromModelRefresh
+	lineageTag: afdc6aba-8b47-468e-8f5a-1493267cfbf5
+
+	measure Tit_vista_general = "Indicadores Ciberseguridad - Overview"
+		lineageTag: cdf41823-8be3-4722-870c-7d9ed2f706ab
+
+	measure Tit_pag_detalle_indicador = "Detalle indicador"
+		lineageTag: 98f40b93-019e-4e87-9aa1-7f0fcd78fe21
+
+	measure Tit_indicador_seleccionado = ```
+			SELECTEDVALUE(dim_Indicador[Indicador]) 
+			```
+		lineageTag: 5da6d271-9480-40ee-9b84-6a2227d984a5
+
+	measure Tit_
+		lineageTag: 7d861305-965a-4e80-9cf3-805b97233ea8
+
+	measure 'Prioridad Alta' = "Alta"
+		lineageTag: 66516134-1393-47be-9a51-4278a7279b82
+
+	measure 'Prioridad Media' = "Media"
+		lineageTag: 1c67ee6a-60f3-42dc-b2ee-d36d5d6f1549
+
+	measure 'Prioridad Baja' = "Baja"
+		lineageTag: 6d067f32-c8b1-4a0d-a091-41b9a186b3d6
+
+	measure 'Text_Importancia Baja' =
+			""&
+			ROUND(COALESCE(CALCULATE([Indicadores en cumplimiento], dim_Indicador[Prioridad] = 3),0),0) &"/" & COALESCE(CALCULATE([Número de indicadores], dim_Indicador[Prioridad] = 3),0)
+		lineageTag: e156e11b-6585-4e27-8e6a-bb2f50270396
+
+	measure 'Text_Importancia Media' =
+			""&
+			ROUND(COALESCE(CALCULATE([Indicadores en cumplimiento], dim_Indicador[Prioridad] = 2),0),0) &"/" & COALESCE(CALCULATE([Número de indicadores], dim_Indicador[Prioridad] = 2),0)
+		lineageTag: 76499a13-6488-40e7-9030-183f68a51071
+
+	measure 'Text_Importancia Alta' =
+			""&
+			ROUND(COALESCE(CALCULATE([Indicadores en cumplimiento], dim_Indicador[Prioridad] = 1),0),0) &"/" & COALESCE(CALCULATE([Número de indicadores], dim_Indicador[Prioridad] = 1),0)
+		lineageTag: cc1be3ee-664f-4e3d-8a7a-32492e6d22b4
+
+	measure Tit_Area = SELECTEDVALUE(dim_Indicador[Área], "Todas")
+		lineageTag: b42b68be-1314-4b77-94ae-281dbb4a4d82
+
+	measure Prioridad =
+			
+			SWITCH(
+			    MAX(dim_Indicador[Prioridad]),
+			    1, "Alta",
+			    2, "Media",
+			    3, "Baja",
+			    BLANK()
+			)
+		lineageTag: ac188d87-e016-44ad-86f5-9ffe74c6fed2
+
+	measure Aux = 3
+		formatString: 0
+		lineageTag: 43281b74-7ab5-48ad-84d8-69a425b3747c
+
+	measure 'Tit_nivel de riesgo' = "Nivel de seguridad"
+		lineageTag: 4e2aeab2-1e3d-4515-8293-695cf62e6f86
+
+	measure 'Tit_indicadores completados' = "Indicadores cumplidos"
+		lineageTag: 0e68fda9-0d27-4db7-9dc3-c346bef24806
+
+	measure Text_indicador = SELECTEDVALUE(dim_Indicador[Indicador], "Seleccione un indicador")
+		lineageTag: 6783f177-4fb9-4814-a480-93f84ecdff0f
+
+	measure Text_descricpcion = SELECTEDVALUE(dim_Indicador[Descripción], "-")
+		lineageTag: 84c9ef01-1595-4442-a81d-9255f3aaf382
+
+	measure Text_comentario = MAX(fact_Registro_indicadores_numericos[Comentario])
+		lineageTag: f1b185d7-f649-4083-a174-f8131d095b53
+
+	measure 'Text Prioridad:Selección' = ```
+			"Prioridad: " & [Prioridad] 
+			```
+		lineageTag: 911e0af9-bcf5-43ae-9be1-db5aed5ce303
+
+	measure '% Cumplimiento objetivo (N/A)' =
+			
+			VAR __textObjetivo = SELECTEDVALUE(dim_Indicador[Objetivo])
+			VAR __valor = [% Cumplimiento objetivo]
+			RETURN
+			IF(
+			    __textObjetivo = "N/A",
+			    "N/A",
+			    FORMAT(__valor, "percent")
+			)
+		lineageTag: 4ef7c4a7-9c99-4a11-b189-dd5f5e14c010
+
+	measure 'Valor objetivo (N/A)' =
+			
+			VAR __textObjetivo = SELECTEDVALUE(dim_Indicador[Objetivo])
+			VAR __valor = [Valor objetivo]
+			RETURN
+			IF(
+			    __textObjetivo = "N/A",
+			    "N/A",
+			    __valor
+			)
+		lineageTag: b90fe07f-0619-4ca3-8088-219b8c89d6dd
+
+		formatStringDefinition =
+				VAR __formato = SELECTEDVALUE(dim_Indicador[Formato])
+				RETURN
+				SWITCH(
+				    __formato,
+				    "Texto", "Text",
+				    "%", "0.00%;-0.00%","0%",
+				    "#,##0"
+				)
+
+	measure 'Color comparativa objetivo' =
+			
+			IF(
+			    [Indicador flag cumple objetivo] = 0,
+			    //No se cumple objetivo
+			    "#E57373",
+			    //Se cumple objetivo
+			    "#A8C66C"
+			)
+		lineageTag: 30f87bc8-6ba5-4259-8730-f0cb1a449deb
+
+	measure 'Mes año seleccionado' = SELECTEDVALUE(dim_Fecha[Month Year])
+		lineageTag: 50c7e02b-bc64-49a0-af03-a9d4064bc237
+
+	partition 'Medidas Formato' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Measures'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

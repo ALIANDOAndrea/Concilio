@@ -1,0 +1,48 @@
+table 'Medidas Visuals'
+	excludeFromModelRefresh
+	lineageTag: d720df8e-bdf5-4776-ba8a-bf469f235642
+
+	measure 'SVG Bullet' = ```
+			
+			VAR _colorFondo = "#E6E6E6"
+			VAR _colorObjetivo = "#083429"
+			VAR _cabecera = "data:image/svg+xml;utf8,"
+			
+			-- Dimensiones relativas del SVG
+			VAR _width = 400
+			VAR _height = 20
+			
+			-- Escalar datos al 100% del ancho. Redondeamos porque los decimales dan problemas al renderizar.
+			VAR _valor = ROUND([% Cumplimiento objetivo] * _width/2,0)
+			VAR _objetivo = _width/2
+			VAR valorAjustado = IF(_valor = 0 || ISBLANK(_valor), _valor+0.5, _valor)
+			-- Color dinámico según valor
+			VAR _colorValor = [Color comparativa objetivo]
+			VAR _svg =
+			"<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 " & _width & " " & _height & "' preserveAspectRatio='none'>
+			    <rect x='0' y='0' rx='3' ry='3' width='" & _width & "' height='" & _height & "' fill='" & _colorFondo & "' fill-opacity='0.5'/>
+			    
+			    <rect x='0' y='5' width='" & valorAjustado & "' height='10' rx='3' ry='3' fill='" & _colorValor & "'/>
+			    
+			    <rect x='" & _objetivo & "' y='0' width='1.5' height='" & _height & "' fill='" & _colorObjetivo & "'/>
+			</svg>"
+			
+			RETURN _cabecera & _svg
+			```
+		lineageTag: d97030b8-70ae-427f-9e5d-2f0612a9930b
+		dataCategory: ImageUrl
+
+	partition 'Medidas Visuals' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Measures'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

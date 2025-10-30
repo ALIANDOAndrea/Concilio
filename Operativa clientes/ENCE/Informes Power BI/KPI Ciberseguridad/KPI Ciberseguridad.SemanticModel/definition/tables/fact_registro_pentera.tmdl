@@ -1,0 +1,73 @@
+table fact_registro_pentera
+	lineageTag: 55939626-28aa-4f97-99f4-f6292420084f
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b91e238a-6443-47f3-ad8c-7e037b5f9563
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Auditorias realizadas'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e3b9103-41a6-4a30-b1b9-912e1cb2f1ce
+		summarizeBy: sum
+		sourceColumn: Auditorias realizadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vulnerabilidades con usuario hackeado'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f2e801e-c3cd-4c61-98c4-a6cc62a4e31c
+		summarizeBy: sum
+		sourceColumn: Vulnerabilidades con usuario hackeado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vulnerabilidades relevantes descubiertas'
+		dataType: int64
+		formatString: 0
+		lineageTag: e8f9cf38-98c1-4c73-8d78-e19d2e54aab4
+		summarizeBy: sum
+		sourceColumn: Vulnerabilidades relevantes descubiertas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pcte contraseñas débiles'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 8a8382d7-0a94-432b-9059-7200af68c016
+		summarizeBy: sum
+		sourceColumn: Pcte contraseñas débiles
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_registro_pentera = m
+		mode: import
+		queryGroup: 'Modelo de datos\Facts'
+		source =
+				let
+				    Source = src_sharepoint_site,
+				    #"Filas filtradas" = Table.SelectRows(Source, each ([Name] = "Pentera 2025.xlsx")),
+				    #"Pentera 2025 xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Pentera/" = #"Filas filtradas"{[Name="Pentera 2025.xlsx",#"Folder Path"="https://ence.sharepoint.com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Pentera/"]}[Content],
+				    #"Libro de Excel importado" = Excel.Workbook(#"Pentera 2025 xlsx_https://ence sharepoint com/teams/IT-CuadrosdeMando-CuadrodemandoCiber/Documentos compartidos/Cuadro de mando Ciber/CM Ciberseguridad/Pentera/"),
+				    Hoja1_Sheet = #"Libro de Excel importado"{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    #"Removed Blank Rows" = Table.SelectRows(Hoja1_Sheet, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Blank Rows", [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Promoted Headers",{"Fecha", "Número Penteras anual", "Críticas usuario hackeado", "Críticas Caja Negra", "Contraseña débil"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"Fecha", type date}, {"Número Penteras anual", Int64.Type}, {"Críticas usuario hackeado", Int64.Type}, {"Críticas Caja Negra", Int64.Type}, {"Contraseña débil", Currency.Type}}),
+				    #"Divided Column" = Table.TransformColumns(#"Changed Type", {{"Contraseña débil", each _ / 100, Currency.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Divided Column",{{"Número Penteras anual", "Auditorias realizadas"}, {"Críticas usuario hackeado", "Vulnerabilidades con usuario hackeado"}, {"Críticas Caja Negra", "Vulnerabilidades relevantes descubiertas"}, {"Contraseña débil", "Pcte contraseñas débiles"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
