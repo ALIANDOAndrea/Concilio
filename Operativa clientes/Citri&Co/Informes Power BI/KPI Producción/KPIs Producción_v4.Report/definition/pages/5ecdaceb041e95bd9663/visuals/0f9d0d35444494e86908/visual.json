@@ -1,0 +1,393 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "0f9d0d35444494e86908",
+  "position": {
+    "x": 4117.64705882353,
+    "y": 102.35294117647059,
+    "z": 8000,
+    "height": 457.64705882352945,
+    "width": 411.76470588235293,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas formato"
+                    }
+                  },
+                  "Property": "Título variable almacen"
+                }
+              },
+              "queryRef": "Medidas formato.Título variable almacen",
+              "nativeQueryRef": "Título variable almacen"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Coste Tonelada €/Tn"
+                }
+              },
+              "queryRef": "Medidas.Coste Tonelada €/Tn",
+              "nativeQueryRef": "Coste Tonelada €/Tn"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Coste Tonelada €/Tn LY"
+                }
+              },
+              "queryRef": "Medidas.Coste Tonelada €/Tn LY",
+              "nativeQueryRef": "Coste Tonelada €/Tn LY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas formato"
+                    }
+                  },
+                  "Property": "Coste Tonelada €/Tn Δ LY Flecha Indicador Txt"
+                }
+              },
+              "queryRef": "Medidas formato.Δ Coste Tonelada €/Tn LY flecha Indicador Txt",
+              "nativeQueryRef": "Coste Tonelada €/Tn Δ LY Flecha Indicador Txt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas formato"
+                    }
+                  },
+                  "Property": "Coste Tonelada €/Tn Δ LY % Flecha Indicador Txt"
+                }
+              },
+              "queryRef": "Medidas formato.Coste Tonelada €/Tn Δ LY % Flecha Indicador Txt",
+              "nativeQueryRef": "Coste Tonelada €/Tn Δ LY % Flecha Indicador Txt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas formato"
+                    }
+                  },
+                  "Property": "Color semaforo Coste Tonelada €/Tn Δ LY"
+                }
+              },
+              "queryRef": "Medidas formato.Color semaforo Coste Tonelada €/Tn Δ LY",
+              "nativeQueryRef": "Color semaforo Coste Tonelada €/Tn Δ LY"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas formato"
+                  }
+                },
+                "Property": "Título variable almacen"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "447.64705882352945D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "401.7647058823529D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    }\n  ],\n  \"signals\": [\n  ],\n  \"width\": 380,\n  \"height\": 400,\n  \"marks\": [\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 0 },\n          \"width\": { \"value\": 375 },\n          \"height\": { \"value\": 60 },\n          \"fill\": { \"value\": \"#1A5741\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 185 },\n          \"y\": { \"value\": 30 },\n          \"text\": { \"signal\": \"data(''dataset'')[0][''Título variable almacen'']\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"white\" },\n          \"fontSize\": { \"value\": 40 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 400 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 61 },\n          \"width\": { \"value\": 375 },\n          \"height\": { \"value\": 80 },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 },\n          \"fill\": { \"value\": \"#E6E6E6\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 185 },\n          \"y\": { \"value\": 82 },\n          \"text\": { \"value\": \"Actual\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"black\" },\n          \"fontSize\": { \"value\": 30 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 400 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 185 },\n          \"y\": { \"value\": 120 },\n          \"text\": {\n            \"signal\": \"format(data(''dataset'')[0][''Coste Tonelada €/Tn''], '',.2f'')\"\n          },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"black\" },\n          \"fontSize\": { \"value\": 30 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 140 },\n          \"width\": { \"value\": 375 },\n          \"height\": { \"value\": 80 },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 },\n          \"fill\": { \"value\": \"#E6E6E6\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 185 },\n          \"y\": { \"value\": 162 },\n          \"text\": { \"value\": \"Campaña pasada\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"black\" },\n          \"fontSize\": { \"value\": 30 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 400 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 185 },\n          \"y\": { \"value\": 200 },\n          \"text\": {\n            \"signal\": \"format(data(''dataset'')[0][''Coste Tonelada €/Tn LY''], '',.2f'')\"\n          },\n          \"fill\": { \"value\": \"black\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fontSize\": { \"value\": 30 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    },\n//Segunda tabla\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 240 },\n          \"width\": { \"value\": 185 },\n          \"height\": { \"value\": 50 },\n          \"fill\": { \"value\": \"#1A5741\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 92.5 },\n          \"y\": { \"value\": 265 },\n          \"text\": { \"value\": \"Δ €/Tn\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"white\" },\n          \"fontSize\": { \"value\": 22 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 600 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 185 },\n          \"y\": { \"value\": 240 },\n          \"width\": { \"value\": 190 },\n          \"height\": { \"value\": 50 },\n          \"fill\": { \"value\": \"#E6E6E6\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 280 },\n          \"y\": { \"value\": 265 },\n          \"text\": {\n            \"signal\": \"data(''dataset'')[0][''Coste Tonelada €/Tn Δ LY Flecha Indicador Txt'']\"\n          },\n          \"fill\": {\n            \"signal\": \"data(''dataset'')[0][''Color semaforo Coste Tonelada €/Tn Δ LY'']\"\n          },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fontSize\": { \"value\": 22 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 290 },\n          \"width\": { \"value\": 185 },\n          \"height\": { \"value\": 50 },\n          \"fill\": { \"value\": \"#1A5741\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 92.5 },\n          \"y\": { \"value\": 315 },\n          \"text\": { \"value\": \"Δ €/Tn %\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"white\" },\n          \"fontSize\": { \"value\": 22 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 600 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 185 },\n          \"y\": { \"value\": 290 },\n          \"width\": { \"value\": 190 },\n          \"height\": { \"value\": 50 },\n          \"fill\": { \"value\": \"#E6E6E6\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 280 },\n          \"y\": { \"value\": 315 },\n          \"text\": {\n            \"signal\": \"data(''dataset'')[0][''Coste Tonelada €/Tn Δ LY % Flecha Indicador Txt'']\"\n          },\n          \"fill\": {\n            \"signal\": \"data(''dataset'')[0][''Color semaforo Coste Tonelada €/Tn Δ LY'']\"\n          },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fontSize\": { \"value\": 22 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"contains\": \"padding\",\n    \"type\": \"fit\"\n  },\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"font\": \"Segoe UI\",\n  \"arc\": {},\n  \"area\": {\n    \"line\": true,\n    \"opacity\": 0.6\n  },\n  \"bar\": {},\n  \"line\": {\n    \"strokeWidth\": 3,\n    \"strokeCap\": \"round\",\n    \"strokeJoin\": \"round\"\n  },\n  \"point\": {\n    \"filled\": true,\n    \"size\": 75\n  },\n  \"rect\": {},\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12,\n    \"fill\": \"#666666\"\n  },\n  \"axis\": {\n    \"ticks\": false,\n    \"grid\": false,\n    \"domain\": false,\n    \"labelColor\": \"#666666\",\n    \"labelFontSize\": 12,\n    \"titleFont\": \"din\",\n    \"titleColor\": \"#070f25\",\n    \"titleFontSize\": 16,\n    \"titleFontWeight\": \"normal\"\n  },\n  \"axisQuantitative\": {\n    \"tickCount\": 3,\n    \"grid\": true,\n    \"gridColor\": \"#C8C8C8\",\n    \"gridDash\": [\n      1,\n      5\n    ],\n    \"labelFlush\": false\n  },\n  \"axisX\": {\n    \"labelPadding\": 5\n  },\n  \"axisY\": {\n    \"labelPadding\": 10\n  },\n  \"header\": {\n    \"titleFont\": \"din\",\n    \"titleFontSize\": 16,\n    \"titleColor\": \"#070f25\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#666666\"\n  },\n  \"legend\": {\n    \"titleFont\": \"Segoe UI\",\n    \"titleFontWeight\": \"bold\",\n    \"titleColor\": \"#666666\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#666666\",\n    \"symbolType\": \"circle\",\n    \"symbolSize\": 75\n  },\n  \"path\": {},\n  \"shape\": {},\n  \"symbol\": {\n    \"strokeWidth\": 1.5,\n    \"size\": 50\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5.30.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.7.2.1'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'N0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E6E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "848b35820a020149146e",
+        "ordinal": 0,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Productividad Fresco Kg/PH"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "40f4060f3ec068024051",
+        "ordinal": 1,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas formato"
+              }
+            },
+            "Property": "Δ Productividad % con flecha Txt"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "c61780ebe720e4600054",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas formato"
+              }
+            },
+            "Property": "Δ Peso mix % con flecha Txt"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "518db4ae5083d6d02d00",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas formato"
+              }
+            },
+            "Property": "Color fondo Δ Productivdad Kg/PH %"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "32a39d0093717a4b54c3",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Peso neto Fresco Tn"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "16092d70a4c373953e3c",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Horas conf + ind.conf"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "c2927ba1c4e2b353884c",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas formato"
+              }
+            },
+            "Property": "Título variable almacen"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "isHidden": true
+}

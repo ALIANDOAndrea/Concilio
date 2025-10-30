@@ -1,0 +1,73 @@
+table 'Periodo 2'
+	isHidden
+	lineageTag: fadbdcd8-9026-4d92-9f42-05ff8c6e9727
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 7e133d20-b30d-4d1f-b7d1-96c131d9ea1f
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variación
+			isDefault
+			relationship: e322c4ec-eaed-4b8e-afd7-d62dcc9ed10e
+			defaultHierarchy: LocalDateTable_c3669c87-8e28-47f2-97a2-9a5d004cde7b.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: string
+		isHidden
+		lineageTag: f4500dab-d953-4620-b521-92dcef99d5bb
+		summarizeBy: none
+		sourceColumn: Ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f604baf8-e323-4a87-ac2f-8b1b31f46f2e
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Short
+		dataType: string
+		isHidden
+		lineageTag: ea6ba442-519d-4213-bcc1-e96cb8b5f1c4
+		summarizeBy: none
+		sourceColumn: Month_Short
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Periodo 2' = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Origen = #"Periodo 1",
+				    #"Filas filtradas" = Table.SelectRows(Origen, each ([Ano] = "2024" or [Ano] = "2025"))
+				in
+				    #"Filas filtradas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

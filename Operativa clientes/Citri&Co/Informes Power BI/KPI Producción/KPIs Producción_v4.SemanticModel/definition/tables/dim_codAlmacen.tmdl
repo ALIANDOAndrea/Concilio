@@ -1,0 +1,33 @@
+table dim_codAlmacen
+	lineageTag: 656fc380-0dc9-4d73-aa41-6af2248df566
+
+	column CodAlmacen
+		dataType: int64
+		formatString: 0
+		lineageTag: ea6f9d5e-98ae-4f02-9f5b-6b24c0f7be05
+		summarizeBy: none
+		sourceColumn: CodAlmacen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Almacen
+		dataType: string
+		lineageTag: 364b6b2c-a4a1-4970-9a71-fc96e8673e1c
+		summarizeBy: none
+		sourceColumn: Almacen
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_codAlmacen = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = aux_codAlmacen
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Exception
+

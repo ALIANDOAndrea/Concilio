@@ -1,0 +1,50 @@
+table cg_campañas_actual_pasada
+	lineageTag: 4337fe76-d241-428a-b37f-91fe922a1660
+
+	calculationGroup
+		precedence: 1
+
+		calculationItem Actual = SELECTEDMEASURE()
+
+		calculationItem 'Campaña pasada' =
+				
+				VAR __num_sem =MAX(dim_Calendario[Spain_week_number])-100
+				VAR __semLY =
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    REMOVEFILTERS(dim_Calendario),
+				    'dim_Calendario'[Spain_week_number] = __num_sem
+				
+				)
+				VAR __normalLY=
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    DATEADD(dim_Calendario[Date],-1,YEAR)
+				    )
+				
+				RETURN
+				
+				IF(
+				    [Filtro semana] = TRUE()|| [Filtro dia] = TRUE(),
+				    __semLY,
+				    __normalLY
+				)
+
+	column 'Calculation group column'
+		dataType: string
+		lineageTag: 0507d5a9-1351-402b-aa09-96f1db97d5c0
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: a846f420-0053-44a1-a736-f91223f3431a
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

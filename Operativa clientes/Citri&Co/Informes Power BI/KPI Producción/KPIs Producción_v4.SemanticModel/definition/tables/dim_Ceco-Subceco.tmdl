@@ -1,0 +1,110 @@
+table dim_Ceco-Subceco
+	lineageTag: bd62098f-f184-4fe9-86a2-eba26224b0ed
+
+	column CeCo
+		dataType: string
+		lineageTag: b229679c-a276-43a2-80eb-0bf60562ed3f
+		summarizeBy: none
+		sourceColumn: CeCo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubCeCo
+		dataType: string
+		lineageTag: 79845012-7a93-4a9f-81da-f3406f8a75f6
+		summarizeBy: none
+		sourceColumn: SubCeCo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 1'
+		dataType: string
+		lineageTag: 1a8b7c86-0b8c-4992-bb54-2ca43320f87f
+		summarizeBy: none
+		sourceColumn: Nivel 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 2'
+		dataType: string
+		lineageTag: 250daa40-8200-4a56-9d70-a2ffbef6c50b
+		summarizeBy: none
+		sourceColumn: Nivel 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 3'
+		dataType: string
+		lineageTag: 14bee821-5aab-4b62-b02f-f5a73ad7b8bf
+		summarizeBy: none
+		sourceColumn: Nivel 3
+		sortByColumn: 'Orden N.3'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 4'
+		dataType: string
+		lineageTag: a5089fe5-ea07-4367-a38d-fb4a9d002362
+		summarizeBy: none
+		sourceColumn: Nivel 4
+		sortByColumn: 'Orden N.4'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_ceco
+		dataType: string
+		lineageTag: b1b041aa-3fbd-41df-bd18-79689ff7826b
+		summarizeBy: none
+		sourceColumn: id_ceco
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden N.4'
+		dataType: int64
+		formatString: 0
+		lineageTag: c8c80021-cb04-4f6d-8517-7f88f44a4278
+		summarizeBy: sum
+		sourceColumn: Orden N.4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden N.3'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b8c505a-b933-4c29-9b52-385112d618e3
+		summarizeBy: sum
+		sourceColumn: Orden N.3
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_Ceco_N4
+		dataType: string
+		lineageTag: b80139d2-774b-492c-9a81-e57c0de52cf5
+		summarizeBy: none
+		sourceColumn: id_Ceco_N4
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Ceco-Subceco = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_Excel_Maestros_dim_Ceco_Subceco,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Calcular id_Ceco" = Table.AddColumn(#"Encabezados promovidos", "id_ceco", each [CeCo]&"-"&[SubCeCo], type text),
+				    #"Calcular id_Ceco_N4" = Table.AddColumn(#"Calcular id_Ceco", "id_Ceco_N4", each [Nivel 3] & "-" & (if [Nivel 4] = null then "Sin asignar" else [Nivel 4]), type text),
+				    #"Calcular Orden N.4" = Table.AddColumn(#"Calcular id_Ceco_N4", "Orden N.4", each if [Nivel 4] = "MALLA" then 1 else if [Nivel 4] = "GRANEL" then 2 else if [Nivel 4] = "ENCAJADO" then 3 else if [Nivel 4] = "2ª CALIDAD" then 4 else if [Nivel 4] = "IND. CONF" then 5 else null, Int64.Type),
+				    #"Calcular Orden N3" = Table.AddColumn(#"Calcular Orden N.4", "Orden N.3", each if [Nivel 3] = "RECEPECIÓN" then 1 else if [Nivel 3] = "VOLC. + ENF. + LINEAS" then 2 else if [Nivel 3] = "TRÍA" then 3 else if [Nivel 3] = "CONFECCIÓN" then 4 else if [Nivel 3] = "EXPEDICIÓN" then 5 else if [Nivel 3] = "CALIDAD" then 6 else if [Nivel 3] = "AUX. PRODUCCIÓN" then 7 else if [Nivel 3] = "OTROS" then 8 else if [Nivel 3] = "OFICINAS" then 9 else if [Nivel 3] = "PRECALIBRADO" then 10 else null, Int64.Type),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Calcular Orden N3",{{"CeCo", type text}, {"SubCeCo", type text}, {"Nivel 1", type text}, {"Nivel 2", type text}, {"Nivel 3", type text}, {"Nivel 4", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,25 @@
+table dim_Tipo_Recurso
+	lineageTag: 9d5cc4cc-b1aa-4c40-b9ea-0787b99ef45a
+
+	column 'Tipo Recurso'
+		dataType: string
+		lineageTag: 5f094b48-6fff-4169-b939-b1681431c9a2
+		summarizeBy: none
+		sourceColumn: Tipo Recurso
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Tipo_Recurso = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Source = src_Excel_Maestros_dim_Horas_tipoRecursos,
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"TipoRecurso", "Tipo Recurso"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

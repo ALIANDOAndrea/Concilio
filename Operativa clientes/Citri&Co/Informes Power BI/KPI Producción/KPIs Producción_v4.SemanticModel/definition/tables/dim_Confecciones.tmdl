@@ -1,0 +1,54 @@
+table dim_Confecciones
+	lineageTag: f23f1d3c-6373-434b-b3da-a6d0acfdd5bc
+
+	column Zona
+		dataType: string
+		lineageTag: f439a6a9-ded0-4265-ae01-6f1668509e01
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Confección'
+		dataType: string
+		lineageTag: 7f8481df-7c52-4aef-b849-21e0b5b622fe
+		summarizeBy: none
+		sourceColumn: Tipo Confección
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Kg'
+		dataType: string
+		lineageTag: 7c1e6422-4fa4-4cd9-a994-427e64c9d8ad
+		summarizeBy: none
+		sourceColumn: Tipo Kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_zona
+		dataType: string
+		lineageTag: 42e344cd-e5f8-44be-b209-a710c01c5f77
+		summarizeBy: none
+		sourceColumn: id_zona
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Confecciones = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_Excel_Maestros_dim_Confecciones,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Zona", type text}, {"Tipo Confección", type text}, {"Tipo Kg", type text}}),
+				    #"Calcular id_Zona" = Table.AddColumn(#"Tipo cambiado", "id_zona", each [Zona]&"-"&[Tipo Confección], type text),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Calcular id_Zona","Ó","O",Replacer.ReplaceText,{"id_zona"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","Í","I",Replacer.ReplaceText,{"id_zona"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Valor reemplazado1", each ([id_zona] <> null))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Exception
+

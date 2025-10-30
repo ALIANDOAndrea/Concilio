@@ -1,0 +1,34 @@
+table dim_Tipo_Hora
+	lineageTag: 14f241d0-2e82-41cb-bfbe-2a882962f165
+
+	column 'Tipo Hora'
+		dataType: string
+		lineageTag: 59c8b869-28aa-43bf-abc2-51133d134fac
+		summarizeBy: none
+		sourceColumn: Tipo Hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bloque Hora'
+		dataType: string
+		lineageTag: bec4a193-9556-4a4a-adec-05ab03958529
+		summarizeBy: none
+		sourceColumn: Bloque Hora
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Tipo_Hora = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_Excel_Maestros_dim_Horas_tipoHora,
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Tipo Hora", type text}, {"Bloque Hora", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

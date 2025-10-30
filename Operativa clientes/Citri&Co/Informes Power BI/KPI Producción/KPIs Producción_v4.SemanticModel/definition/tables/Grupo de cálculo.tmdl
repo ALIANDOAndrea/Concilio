@@ -1,0 +1,104 @@
+table 'Grupo de cálculo'
+	lineageTag: d7058d17-565c-4e16-9f2d-b560f8876514
+
+	calculationGroup
+
+		calculationItem Actual =
+				
+				CONCATENATE(ROUND(SELECTEDMEASURE(),2)," €/Tn")
+
+		calculationItem 'Campaña pasada' =
+				
+				
+				VAR __LY=
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    SAMEPERIODLASTYEAR(dim_Calendario[Date])
+				)
+				VAR __round=ROUND(__LY,2)
+				VAR __prueba=LEFT(SELECTEDMEASURENAME(),5) = "Color"
+				RETURN
+				IF(__prueba,SELECTEDMEASURE(),CONCATENATE(__round," €/Tn"))
+
+		calculationItem 'Variación anual' = ```
+				
+				VAR __LY=
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    SAMEPERIODLASTYEAR(dim_Calendario[Date])
+				)
+				VAR __resta =SELECTEDMEASURE() - __LY
+				VAR __txt=CONCATENATE(ROUND(__resta,2)," €/Tn")
+				
+				RETURN
+				__txt
+				
+				```
+
+		calculationItem 'prueba flecha' = CONCATENATE([Flecha up],SELECTEDMEASURE())
+
+		calculationItem 'Variación anual Flecha' = ```
+				
+				VAR __LY=
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    SAMEPERIODLASTYEAR(dim_Calendario[Date])
+				)
+				VAR __resta =SELECTEDMEASURE() - __LY
+				VAR __txt=CONCATENATE(ROUND(__resta,2)," €/Tn")
+				
+				RETURN
+				SWITCH(
+				    TRUE(),
+				    __resta > 0, CONCATENATE([Flecha up]," "&__txt),
+				    __resta < 0, CONCATENATE([Flecha Down]," "&__txt),
+				    __resta = 0,__txt
+				)
+				
+				```
+
+		calculationItem 'Actual %' =
+				
+				VAR __sinFiltro=
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    REMOVEFILTERS(dim_Calendario[Date])
+				)
+				RETURN
+				
+				FORMAT(DIVIDE(SELECTEDMEASURE(),__sinFiltro,0),"PERCENT")
+
+		calculationItem 'Elemento de cálculo' = SELECTEDMEASURE()
+
+		calculationItem 'Campaña pasada %' =
+				
+				VAR __LY=
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    SAMEPERIODLASTYEAR(dim_Calendario[Date])
+				)
+				VAR __resta =SELECTEDMEASURE() - __LY
+				VAR __divi= FORMAT(ROUND(DIVIDE(__resta,__LY,0),2),"percent")
+				VAR __txt=CONCATENATE(__divi," €/Tn")
+				
+				RETURN
+				__txt
+
+	column 'Columna de grupo de cálculo'
+		dataType: string
+		lineageTag: f3270d75-0cda-4050-a34e-bab29f13606d
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 505deaaa-ed96-4dba-8d89-54015628a8cc
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

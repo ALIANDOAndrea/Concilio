@@ -1,0 +1,676 @@
+table 'Medidas formato'
+	excludeFromModelRefresh
+	lineageTag: 59e9ad2e-8134-4e9b-8c24-09d4fd55f4f2
+
+	measure 'Flecha up' = UNICHAR(129121)
+		displayFolder: Unicode
+		lineageTag: e26f000d-2ffd-4744-b14e-44db6d4bbc1e
+
+	measure 'Flecha Down' = UNICHAR(129123)
+		displayFolder: Unicode
+		lineageTag: ab861c48-0cde-417b-a553-71b224cd2f19
+
+	measure 'Color fondo Δ Campaña actual €/Tn' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Coste Tonelada €/Tn Δ LY]),"#E6E6E6",
+			    [Coste Tonelada €/Tn Δ LY]<0 && [Coste Tonelada €/Tn Δ LY]<-0.001  ,"#2D911F" ,
+			    [Coste Tonelada €/Tn Δ LY]>0,"#C00000"
+			   // [Δ Coste Tonelada €/Tn LY]<0.0001  ,"#FFFFFF"
+			)
+		displayFolder: Color fondo
+		lineageTag: 7957c2a8-bcdf-4a78-b2a4-116a5f48cfc8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Coste Tarifa KPI' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Tarifa Hora €/h]<0,"#2D911F",
+			    [Tarifa Hora €/h]>0,"#C00000",
+			    [Tarifa Hora €/h]=0,"000000"
+			)
+		displayFolder: Color fondo
+		lineageTag: 2be248e0-6715-4eb3-801d-0b4c34927d4e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Impacto tarifa Indicador con flecha Txt' =
+			
+			VAR __valor = [Impacto Tarifa]
+			VAR __valor_formateado = FORMAT(__valor,"+#0.0 €/Tn;-#0.0 €/Tn;#")
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __valor > 0, [Flecha up] & __valor_formateado,
+			    __valor < 0, [Flecha Down] & __valor_formateado,
+			    __valor = 0, __valor_formateado
+			)
+		displayFolder: Ratios costes\€/h
+		lineageTag: cdb33179-0aa1-4713-a934-b9fec614b00b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Txt' = FORMAT([Coste Tonelada €/Tn],"#0.0 €/Tn;#0.0 €/Tn;#")
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 327366f1-02ea-4ae8-9b74-36dc744689ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Δ LY TOTAL Indicador Txt' = FORMAT([Coste Tonelada €/Tn Δ LY TOTAL],"+#0.00 €/Tn;-#0.00 €/Tn;#")
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 967ba757-ed5e-439f-9388-0864d07916a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn LY Txt' = FORMAT([Coste Tonelada €/Tn LY],"#0.0 €/Tn;#0.0 €/Tn;#")
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 46f7b02c-ad69-482a-86a5-b84afca1c1a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Δ LY % Flecha Indicador Txt' =
+			
+			
+			VAR __valor = [Coste Tonelada €/Tn Δ LY %]
+			VAR __valor_formateado = FORMAT(__valor,"+#0.0 %;-#0.0 %;#")
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __valor > 0, [Flecha up]&__valor_formateado,
+			    __valor < 0, [Flecha Down]&__valor_formateado,
+			    __valor = 0, __valor_formateado
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: e66039bd-db66-41a9-bb45-f711e8c4bbda
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Δ LY Flecha Indicador Txt 2' =
+			
+			VAR __valor = [Coste Tonelada €/Tn Δ LY]
+			VAR __valor_formateado = FORMAT(__valor,"fixed")//ROUND([Peso neto Tn],2)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    [Coste Tonelada €/Tn Δ LY] > 0, CONCATENATE([Flecha up],"+"&__valor_formateado&" €/Tn "),
+			    [Coste Tonelada €/Tn Δ LY] < 0, CONCATENATE([Flecha Down],__valor_formateado&" €/Tn "),
+			    [Coste Tonelada €/Tn Δ LY] = 0, __valor_formateado
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 646fe880-414d-40b0-9dbf-0d4c07a1ee0e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Campaña actual %' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Coste Tonelada €/Tn Δ LY %]),"#E6E6E6",
+			    [Coste Tonelada €/Tn Δ LY %]<0,"#2D911F",
+			    [Coste Tonelada €/Tn Δ LY %]>0,"#C00000"
+			    //[Δ Coste Tonelada €/Tn periodo variable]=0,"000000"
+			    
+			)
+			```
+		displayFolder: Color fondo
+		lineageTag: 6e504eb8-a12d-4228-87cf-8497efe1d750
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color semaforo Coste Tonelada €/Tn Δ LY' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Coste Tonelada €/Tn Δ LY]),"#E6E6E6",
+			    [Coste Tonelada €/Tn Δ LY]<0,"#2D911F",
+			    [Coste Tonelada €/Tn Δ LY]>0,"#C00000" 
+			)
+			```
+		displayFolder: Color fondo
+		lineageTag: 5f5c2912-8409-43e7-96f8-a95b617c9132
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Título variable almacen' = SELECTEDVALUE(dim_codAlmacen[Almacen], "TOTAL")
+		displayFolder: Color fondo
+		lineageTag: 37512bac-2f12-4d0a-857a-ca2cdf6bbe2c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color txt Campaña LY' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Coste Tonelada €/Tn Δ LY]<0,"#2D911F",
+			    [Coste Tonelada €/Tn Δ LY]>0,"#C00000",
+			    [Coste Tonelada €/Tn Δ LY]=0,"000000"
+			)
+		displayFolder: Color fondo
+		lineageTag: bb34831d-11c3-403d-ab01-ffa518c6c39a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'KgVo/PH TxT' =
+			
+			VAR __valor_1 = [Productividad Volcado Kg/PH]
+			VAR __valor_1_format=FORMAT(__valor_1,"#")
+			VAR __valor_2 = [Δ Productividad Volcado LY %]
+			VAR __valor_2_format=FORMAT(__valor_2,"0.0")
+			VAR __txtPorcentaje=
+			SWITCH(
+			    TRUE(),
+			    __valor_2 > 0, CONCATENATE([Flecha up],"+"&__valor_2_format&"%"),
+			    __valor_2 < 0, CONCATENATE([Flecha Down],__valor_2_format&"%"),
+			    __valor_2 = 0, __valor_2_format
+			)
+			RETURN
+			__valor_1_format&" ("&__txtPorcentaje&")"
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: 3e15a280-3dd8-44da-b8b8-2fe0ea75d543
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'KgFr/PH TxT' =
+			
+			VAR __valor_1 = [Productividad Fresco Kg/PH]
+			VAR __valor_1_format=FORMAT(__valor_1,"#")
+			VAR __valor_2 = [Productividad Fresco Kg/PH Δ LY %]
+			VAR __valor_2_format=FORMAT(__valor_2,"0.0")
+			VAR __txtPorcentaje=
+			SWITCH(
+			    TRUE(),
+			    __valor_2 > 0, CONCATENATE([Flecha up],"+"&__valor_2_format&"%"),
+			    __valor_2 < 0, CONCATENATE([Flecha Down],__valor_2_format&"%"),
+			    __valor_2 = 0, __valor_2_format
+			)
+			RETURN
+			__valor_1_format&" ("&__txtPorcentaje&")"
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: 2421446d-27c7-4272-964d-6642e3ba9a81
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Δ LY (%) Txt' =
+			
+			VAR __valorAbsoluto = [Coste Tonelada €/Tn Δ LY]
+			VAR __valorPcte = [Coste Tonelada €/Tn Δ LY %]
+			VAR __formatAbsoluto = FORMAT(__valorAbsoluto,"+0.00 €/Tn;-0.00 €/Tn;#")
+			VAR __formatPcte = FORMAT(__valorPcte,"(+0.00%);(-0.00%);#")
+			RETURN __formatAbsoluto & " " & __formatPcte
+		formatString: 0
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 7b3d3b58-459a-4bc1-9105-2e4479a9e975
+
+	measure 'Color valor Δ KgFr/PH LY' = ```
+			
+			
+			SWITCH(
+			    TRUE(),
+			    [Productividad Fresco Kg/PH Δ LY]<0,"#C00000",
+			    [Productividad Fresco Kg/PH Δ LY]>0,"#2D911F",
+			    [Productividad Fresco Kg/PH Δ LY]=0,"000000"
+			)
+			
+			```
+		displayFolder: Color fondo
+		lineageTag: 15e3fd59-9709-4e29-8c32-bf5ff7330555
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color valor Δ KgVo/PH LY' =
+			
+			
+			SWITCH(
+			    TRUE(),
+			    [Δ Productividad Volcado LY]<0,"#C00000",
+			    [Δ Productividad Volcado LY]>0,"#2D911F",
+			    [Δ Productividad Volcado LY]=0,"000000"
+			)
+		displayFolder: Color fondo
+		lineageTag: a4d64ac0-069b-4936-9f42-ee7d29721656
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tarifa €/h (%)' =
+			
+			VAR __valor = FORMAT([Tarifa Hora €/h], "##.##")
+			VAR __valorPcte = FORMAT([Δ LY Tarifa Hora €/h %], "##.##%")
+			RETURN
+			CONCATENATE(__valor&" (",__valorPcte&")")
+		displayFolder: Ratios costes\€/h
+		lineageTag: 0c27b544-8fb4-4b28-97db-93a03a85dfcd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Productividad % con flecha Txt' =
+			
+			VAR __valor = [Productividad Fresco Kg/PH Δ LY %]
+			VAR __round = FORMAT(__valor,"#0.00%")
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __valor > 0, CONCATENATE([Flecha up],"+"&__round),
+			    __valor < 0, CONCATENATE([Flecha Down],__round),
+			    __valor = 0, __round
+			)
+		displayFolder: Productividad\Efecto Mix-Prod
+		lineageTag: 04fecd22-9e73-43f3-beb0-bb1f4c218cc4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Peso mix % con flecha Txt' =
+			
+			VAR __round = FORMAT([Peso neto Fresco contribución mix Δ LY %],"#0.##%")
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    [Peso neto Fresco contribución mix Δ LY %] > 0, CONCATENATE([Flecha up],"+"&__round),
+			    [Peso neto Fresco contribución mix Δ LY %] < 0, CONCATENATE([Flecha Down],__round),
+			    [Peso neto Fresco contribución mix Δ LY %] = 0, __round
+			)
+		displayFolder: Productividad\Efecto Mix-Prod
+		lineageTag: c9986009-59cd-4a07-860f-7a2524addf09
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Efecto prod. % con flecha Txt' =
+			
+			VAR __round = FORMAT([Δ Efecto Prod. %],"percent")//ROUND([Peso neto Tn],2)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    [Δ Efecto Prod. %] > 0, CONCATENATE([Flecha up],"+"&__round),
+			    [Δ Efecto Prod. %] < 0, CONCATENATE([Flecha Down],__round),
+			    [Δ Efecto Prod. %] = 0, __round
+			)
+		displayFolder: Productividad\Efecto Mix-Prod
+		lineageTag: 59817589-4b36-4bfe-b4c2-183c40698c51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Efecto prod. Kg/PH con flecha Txt' =
+			
+			VAR __round = FORMAT([Δ Efecto productividad],"fixed")//ROUND([Peso neto Tn],2)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    [Δ Efecto productividad] > 0, CONCATENATE([Flecha up],"+"&__round&" Kg/PH"),
+			    [Δ Efecto productividad] < 0, CONCATENATE([Flecha Down],__round&" Kg/PH"),
+			    [Δ Efecto productividad] = 0, __round
+			)
+		displayFolder: Productividad\Efecto Mix-Prod
+		lineageTag: 7c3d00c4-752d-4398-9cc1-4ef11fe41df1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Efecto Mix. Kg/PH con flecha Txt' =
+			
+			VAR __round = FORMAT([Δ Efecto Mix],"fixed")//ROUND([Peso neto Tn],2)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    [Δ Efecto Mix] > 0, CONCATENATE([Flecha up],"+"&__round&" Kg/PH"),
+			    [Δ Efecto Mix] < 0, CONCATENATE([Flecha Down],__round&" Kg/PH"),
+			    [Δ Efecto Mix] = 0, __round
+			)
+		displayFolder: Productividad\Efecto Mix-Prod
+		lineageTag: e0e98b1d-1ab1-4812-b410-98a1d04bc135
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ % Aprovechamiento con flecha Txt' =
+			
+			VAR __round = FORMAT([Δ % Aprovechamiento],"percent")//ROUND([Peso neto Tn],2)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    [Δ % Aprovechamiento] > 0, CONCATENATE([Flecha up],"+"&__round),
+			    [Δ % Aprovechamiento] < 0, CONCATENATE([Flecha Down],__round),
+			    [Δ % Aprovechamiento] = 0, __round
+			)
+		displayFolder: Producción\Aprovechamiento
+		lineageTag: 545eb00c-02d9-4bf8-a122-1bf5be9c465b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Campaña Actual' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Coste Tonelada €/Tn]),"#E6E6E6",
+			    [Coste Tonelada €/Tn]>0,"#2D911F",
+			    [Coste Tonelada €/Tn]<0,"#C00000",
+			    "#B00000"
+			    //[Δ Coste Tonelada €/Tn periodo variable]=0,"000000"
+			    
+			)
+			```
+		displayFolder: Color fondo
+		lineageTag: 3a4b63e5-6d3c-4af7-adc9-bb41b14ec1c6
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Color fondo Δ Efecto productividad' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Δ Efecto productividad]),"#E6E6E6",
+			    [Δ Efecto productividad]<0,"#C00000",
+			    [Δ Efecto productividad]>0,"#2D911F",
+			    "#B00000"
+			    //[Δ Coste Tonelada €/Tn periodo variable]=0,"000000"
+			    
+			)
+			```
+		displayFolder: Color fondo
+		lineageTag: 7794ef85-0234-43da-ac47-4dcc585e918f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color valor Δ Efecto Mix. Kg/PH' = ```
+			
+			VAR __round = FORMAT([Δ Efecto Mix],"fixed")//ROUND([Peso neto Tn],2)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    [Δ Efecto Mix] > 0,"#2D911F",
+			    [Δ Efecto Mix] < 0,"#C00000" 
+			
+			)
+			
+			
+			```
+		displayFolder: Color fondo
+		lineageTag: 181ae03c-7530-4a6c-b18d-ba0d9d720f24
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo ΔPeso Mix' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Δ Peso mix %]),"#E6E6E6",
+			    [Δ Peso mix %]<0,"#C00000",
+			    [Δ Peso mix %]>0,"#2D911F",
+			    "#B00000"
+			    //[Δ Coste Tonelada €/Tn periodo variable]=0,"000000"
+			    
+			)
+			
+			
+			
+				
+			
+			```
+		displayFolder: Color fondo
+		lineageTag: f2a1cce1-240f-47b3-b603-0de1e29a5ce3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Δ Efecto productividad %' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Δ Efecto Prod. %]) || [Δ Efecto Prod. %] = 0 ,"#000000",
+			    [Δ Efecto Prod. %]<0,"#C00000",
+			    [Δ Efecto Prod. %]>0,"#2D911F",
+			    "#B00000")
+			    //[Δ Coste Tonelada €/Tn periodo variable]=0,"000000"))
+		displayFolder: Color fondo
+		lineageTag: d4d37bcb-62d4-4631-af8a-addf7f541281
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Δ Productivdad Kg/PH %' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Δ Productivdad Kg/PH %]),"#E6E6E6",
+			    [Δ Productivdad Kg/PH %]<0,"#C00000",
+			    [Δ Productivdad Kg/PH %]>0,"#2D911F",
+			    "#B00000"
+			    //[Δ Coste Tonelada €/Tn periodo variable]=0,"000000"
+			    
+			)
+			```
+		displayFolder: Color fondo
+		lineageTag: e60932e1-9e2f-4202-b463-cd8d0106404e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Δ Peso mix %' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Δ Peso mix %]),"#E6E6E6",
+			    [Δ Peso mix %]<0,"#C00000",
+			    [Δ Peso mix %]>0,"#2D911F",
+			    "#B00000"
+			    //[Δ Coste Tonelada €/Tn periodo variable]=0,"000000"
+			    
+			)
+			```
+		displayFolder: Color fondo
+		lineageTag: 09b5a4f2-cf7f-4ed3-acc2-1a558c9f92ce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Acumulado con flecha Txt' = FORMAT([Coste Tonelada €/Tn YTD],"#0.0 €/Tn;#0.0 €/Tn;#")
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: f44f38b4-c725-41e3-9850-bb0465e1d6ce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Acumulado LY con flecha Txt' =
+			
+			VAR __round = FORMAT([Coste Tonelada €/Tn YTD LY],"Standard")//ROUND([Peso neto Tn],2)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    [Coste Tonelada €/Tn YTD LY] > 0, CONCATENATE([Flecha up],"+"&__round&" €/Tn "),
+			    [Coste Tonelada €/Tn YTD LY] < 0, CONCATENATE([Flecha Down],__round&" €/Tn "),
+			    [Coste Tonelada €/Tn YTD LY] = 0, __round
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: a0b4f770-5c2b-4b51-8a7e-ac4e31b6e119
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Acumulado con unidades y (%) Txt' = ```
+			
+			VAR __round = FORMAT([Coste Tonelada €/Tn YTD Δ LY %],"percent")
+			VAR __acum= FORMAT([Coste Tonelada €/Tn YTD],"#0.0 €/Tn;#0.0 €/Tn;#")
+			RETURN 
+			SWITCH(
+			    TRUE(),
+			    [Coste Tonelada €/Tn YTD Δ LY %] > 0, CONCATENATE(__acum," (+"&__round&")"),
+			    [Coste Tonelada €/Tn YTD Δ LY %] < 0, CONCATENATE(__acum," ("&__round&")"),
+			    [Coste Tonelada €/Tn YTD Δ LY %] = 0, __round
+			)
+			```
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 46a1fec9-58f0-422f-a2ad-dba0f3a503e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Coste Tonelada €/Tn YTD Δ LY' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Coste Tonelada €/Tn YTD Δ LY]),"#E6E6E6",
+			    
+			    [Coste Tonelada €/Tn YTD Δ LY]<0 && [Coste Tonelada €/Tn YTD Δ LY]<-0.001  ,"#2D911F" ,
+			    [Coste Tonelada €/Tn YTD Δ LY]>0,"#C00000"
+			   // [Δ Coste Tonelada €/Tn LY]<0.0001  ,"#FFFFFF"
+			   
+			)
+			```
+		displayFolder: Color fondo
+		lineageTag: b6f10454-591f-4b71-ac6d-fb86153d0126
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Acum. Txt' = ```
+			FORMAT([Coste Tonelada €/Tn YTD LY],"#0.0 €/Tn;-#0.0 €/Tn;#")
+			
+			
+			```
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: be56d0af-aa8a-4c0e-802b-f2063dc9fd58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Impacto productividad Indicador con flecha Txt' =
+			
+			VAR __valor = [Impacto Productividad]
+			VAR __valor_formateado = FORMAT(__valor,"+#0.0 €/Tn;-#0.0 €/Tn;#")
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __valor > 0, [Flecha up] & __valor_formateado,
+			    __valor < 0, [Flecha Down] & __valor_formateado,
+			    __valor = 0, __valor_formateado
+			)
+		displayFolder: Productividad\Efecto Mix-Prod
+		lineageTag: 241f3835-e8f6-42e9-a24b-e2ee4a10b767
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Δ Productividad' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Impacto productividad Indicador con flecha Txt]),"#E6E6E6",
+			    [Impacto productividad Indicador con flecha Txt]<0,"#2D911F",
+			    [Impacto productividad Indicador con flecha Txt]>0,"#C00000",
+			    "#B00000"
+			    //[Δ Coste Tonelada €/Tn periodo variable]=0,"000000"
+			    
+			)
+			```
+		formatString: 0
+		displayFolder: Color fondo
+		lineageTag: 9836da0d-d63d-4a22-8df5-4d0c8f9b5619
+
+	measure 'Δ Coste Tonelada €/Tn Acumulado con flecha Txt' =
+			
+			VAR __valorAbsoluto = [Coste Tonelada €/Tn YTD Δ LY]
+			VAR __valorPcte = [Coste Tonelada €/Tn YTD Δ LY %]
+			VAR __formatAbsoluto = FORMAT(__valorAbsoluto,"+0.00 €/Tn;-0.00 €/Tn;#")
+			VAR __formatPcte = FORMAT(__valorPcte,"(+0.00%);(-0.00%);#")
+			RETURN __formatAbsoluto & " " & __formatPcte
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: b4f641f3-437e-45da-aee0-da9215114f67
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Δ LY Flecha Indicador Txt' =
+			
+			VAR __valor = [Coste Tonelada €/Tn Δ LY]
+			VAR __valor_formateado = FORMAT(__valor,"+#0.0 €/Tn;-#0.0 €/Tn;#")
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __valor > 0, [Flecha up]&__valor_formateado,
+			    __valor < 0, [Flecha Down]&__valor_formateado,
+			    __valor = 0, __valor_formateado
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 8077ec9a-6dd7-4786-a4ac-bb10c705eada
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Uno = 1
+		lineageTag: 50643d4c-9d12-47ac-8c88-e47d1424dd0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Texto en blanco' = ""
+		lineageTag: b5b10d59-52ee-4b4f-9e99-5bbe9ec23fc6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color Arbol N1 Coste Hora' = "#DC5B57"
+		displayFolder: Árbol
+		lineageTag: 69695f7c-d9db-4947-8e8e-7432b87b63e9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Δ LY TOTAL Flecha Indicador Txt' =
+			
+			VAR __valor = [Coste Tonelada €/Tn Δ LY]
+			VAR __valor_formateado = FORMAT(__valor,"+#0.0 €/Tn;-#0.0 €/Tn;#")
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    __valor > 0, [Flecha up]&__valor_formateado,
+			    __valor < 0, [Flecha Down]&__valor_formateado,
+			    __valor = 0, __valor_formateado
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 90f2f65a-9804-4825-822b-eaeca66abc3f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Coste Tonelada €/Tn Δ LY TOTAL' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Coste Tonelada €/Tn Δ LY TOTAL]),"#E6E6E6",
+			    [Coste Tonelada €/Tn Δ LY TOTAL]<0 && [Coste Tonelada €/Tn Δ LY TOTAL]<-0.001  ,"#2D911F" ,
+			    [Coste Tonelada €/Tn Δ LY TOTAL]>0,"#C00000"
+			)
+		displayFolder: Color fondo
+		lineageTag: ae06ad65-7443-4804-b0da-b388490c2d2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Impacto Productividad' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Impacto Productividad]),"#E6E6E6",
+			    [Impacto Productividad]<0,"#2D911F",
+			    [Impacto Productividad]>0,"#C00000",
+			    "#B00000"
+			)
+		displayFolder: Color fondo
+		lineageTag: 4d63bedb-6932-434c-af73-e8148d9aefdb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color fondo Impacto Tarifa' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Impacto Tarifa]),"#E6E6E6",
+			    [Impacto Tarifa]<0,"#2D911F",
+			    [Impacto Tarifa]>0,"#C00000",
+			    "#B00000"
+			)
+		displayFolder: Color fondo
+		lineageTag: 11231a0c-209b-4b99-aec2-0d7f105bf1d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Medidas formato' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Medidas'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"." = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{".", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"."})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

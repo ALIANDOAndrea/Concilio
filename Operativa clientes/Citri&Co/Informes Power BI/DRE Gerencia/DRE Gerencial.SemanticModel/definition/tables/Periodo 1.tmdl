@@ -1,0 +1,78 @@
+table 'Periodo 1'
+	isHidden
+	lineageTag: fcd0695c-8556-4232-bca4-6674fbf60748
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 6ab8c2ca-d499-4b2a-a5bc-f9ee4eab44cb
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variación
+			isDefault
+			relationship: 2d62e79a-3904-4a48-ad7f-dc25adc5e0f1
+			defaultHierarchy: LocalDateTable_425029ce-6271-4b07-a659-aedcde31ed37.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: string
+		isHidden
+		lineageTag: 1b97ecc4-63ea-4063-ad1c-1a13e8292dc4
+		summarizeBy: none
+		sourceColumn: Ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 512408e7-a148-4192-b5e0-c3b7351e9eba
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Short
+		dataType: string
+		isHidden
+		lineageTag: 69734cc4-ce4e-4950-96f2-2e335d2bdc6d
+		summarizeBy: none
+		sourceColumn: Month_Short
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Periodo 1' = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Origen = PowerPlatform.Dataflows(null),
+				    Workspaces = Origen{[Id="Workspaces"]}[Data],
+				    #"23966316-6caa-4a41-b873-8e3209a0fe90" = Workspaces{[workspaceId="23966316-6caa-4a41-b873-8e3209a0fe90"]}[Data],
+				    #"83b3aea6-6a7c-4608-bd2a-4842ee9f6e34" = #"23966316-6caa-4a41-b873-8e3209a0fe90"{[dataflowId="83b3aea6-6a7c-4608-bd2a-4842ee9f6e34"]}[Data],
+				    Calendariobra_ = #"83b3aea6-6a7c-4608-bd2a-4842ee9f6e34"{[entity="Calendariobra",version=""]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(Calendariobra_,{"Data", "Ano", "Mes", "Month_Short"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Otras columnas quitadas", each ([Ano] = "2024" or [Ano] = "2025"))
+				in
+				    #"Filas filtradas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

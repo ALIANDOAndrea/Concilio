@@ -1,0 +1,62 @@
+table Medidas
+	lineageTag: 7a232715-3196-49aa-9c60-72cc5d06a7e0
+
+	measure 'Periodo 1 BRL' = ```
+			
+			COALESCE(
+			    CALCULATE(
+			        SUM('Base OPEX'[Importe BRL]),
+			        USERELATIONSHIP('Base OPEX'[Fecha cont], 'Periodo 1'[Data])
+			    ),
+			    0
+			)
+			
+			```
+		lineageTag: 5cbddca5-c223-481f-90e3-60ba5a24eec1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Periodo 2 BRL' =
+			
+			COALESCE(
+			    CALCULATE(
+			        SUM('Base OPEX'[Importe BRL]),
+			        USERELATIONSHIP('Base OPEX'[Fecha cont], 'Periodo 2'[Data])
+			    ),
+			    0
+			)
+		lineageTag: 935c1c41-4094-4b44-bfc8-a5d3006aef22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Var BRL' = [Periodo 2 BRL]-[Periodo 1 BRL]
+		lineageTag: 79346757-21d6-4a81-acb8-83c2015e6a49
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Var %' = DIVIDE([Var BRL],[Periodo 1 BRL],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 1509517f-1819-4107-8d15-38654d5c3bc4
+
+	measure 'Periodo seleccionado' = ```
+			
+			 VAR _P1 = SELECTEDVALUE('Periodo 1'[Month_Short])& " " &SELECTEDVALUE('Periodo 1'[Ano])
+			 VAR _P2 = SELECTEDVALUE('Periodo 2'[Month_Short])& " " &SELECTEDVALUE('Periodo 2'[Ano])
+			
+			 RETURN
+			_P1 & " VS " & _P2
+			```
+		lineageTag: 3b3663bc-bdb3-4533-b99a-a08119b062d8
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

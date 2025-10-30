@@ -1,0 +1,1273 @@
+table Medidas
+	excludeFromModelRefresh
+	lineageTag: 6bc896d8-e602-4ee4-84db-8c4a4817f14d
+
+	measure '#Coste Horas €' = SUM(fact_Costes_Tarifa[Coste])
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Coste\Importe
+		lineageTag: 90a81d24-85dd-4f0b-a1bf-f02216c3fa32
+
+	measure 'Coste Tonelada €/Tn' =
+			
+			DIVIDE(
+			    [#Coste Horas €],
+			    [Peso neto Fresco Tn]
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 6f786bd6-c470-4f77-a9c8-4388c8667120
+
+		formatStringDefinition = "#,0.0 €/Tn"
+
+	measure '#Peso neto' =
+			
+			//Solo se producen kilos en el nivel 3 Confección, que es el único que llega al nivel 4. Por ello, para este nivel se sumarán su producción mientras que para todos los demas, se contabilizarán el total. El valor de "IND. CONF" del nivel 4 tampoco tiene producción, por lo que se aplicará la misma lógica que el resto.
+			 IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]),
+			    SUM(fact_Kilos_Producidos[Peso Neto]),
+			    CALCULATE(
+			        SUM(fact_Kilos_Producidos[Peso Neto]),
+			        REMOVEFILTERS('dim_Ceco-Subceco')
+			    )
+			 )
+		displayFolder: Producción\Peso neto\Kilos
+		lineageTag: dfabcf49-cab1-408d-ad2e-6b35eb8fc314
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Δ LY %' =
+			
+			DIVIDE(
+			    [Coste Tonelada €/Tn Δ LY],
+			    [Coste Tonelada €/Tn LY]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 039fbf57-780e-4060-805d-91d044339f5a
+
+	measure 'Tarifa Hora €/h LY' =
+			
+			DIVIDE(
+			    [Coste Horas € LY],
+			    [Horas LY]
+			)
+		displayFolder: Ratios costes\€/h
+		lineageTag: e43df1fa-d3c3-4991-aca8-c8013f14ea7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Tn' = [#Peso neto]/1000
+		displayFolder: Producción\Peso neto\Toneladas
+		lineageTag: a5ae9c57-1261-44a7-be11-3601d8aa6cde
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tarifa Hora €/h' =
+			
+			DIVIDE(
+			    [#Coste Horas €],
+			    [#Horas]
+			)
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Ratios costes\€/h
+		lineageTag: 749b16ad-05d6-4970-8246-e6e8464fd5b0
+
+	measure 'Coste Tonelada €/Tn LY' =
+			
+			DIVIDE(
+			    [Coste Horas € LY],
+			    [Peso neto Fresco Tn LY]
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 9e619e1c-5058-4a82-941a-cc48caf83123
+
+		formatStringDefinition = "#,0.0 €/Tn"
+
+	measure 'Coste Tonelada €/Tn Δ LY' = [Coste Tonelada €/Tn]-[Coste Tonelada €/Tn LY]
+		formatString: 0.0
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 58d33304-dec6-487f-87d0-2cf2314d0de3
+
+	measure #Horas = SUM(fact_Costes_Tarifa[Horas])
+		displayFolder: Coste\Horas
+		lineageTag: 11b5a083-823c-4795-be8f-0dc6caf81748
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Productividad Volcado Kg/PH' =
+			
+			DIVIDE(
+			    [#Peso neto],
+			    [#Horas]
+			)
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: 45e17674-3714-4a89-a261-ab4423dd7d0e
+
+		formatStringDefinition = "0.00 Kg/P·H"
+
+	measure 'Peso neto Fresco' =
+			
+			CALCULATE(
+			    [#Peso neto],
+			    KEEPFILTERS(fact_Kilos_Producidos[Calidad] in {"A", "B", "C", "D"})
+			)
+		displayFolder: Producción\Fresco\Kilos
+		lineageTag: 89c93380-8d40-45b9-a4dd-8350acbc8cb1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Productividad Fresco Kg/PH' =
+			
+			DIVIDE(
+			    [Peso neto Fresco],
+			    [Horas conf + ind.conf]
+			)
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: 49d67245-4244-4118-a7df-472344688930
+
+		formatStringDefinition = "0.00 Kg/P·H"
+
+	measure 'Productividad Fresco Kg/PH LY' =
+			
+			DIVIDE(
+			    [Peso neto Fresco LY],
+			    [Horas conf + ind.conf LY]
+			)
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: d3efb9f5-983c-446a-a63d-f6195245f233
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Productividad Volcado LY' = [Productividad Volcado Kg/PH]-[Productividad Volcado Kg/PH LY]
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: db5e0fc4-308f-40cc-ac7b-4ba97d2b5858
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Productividad Fresco Kg/PH Δ LY' = [Productividad Fresco Kg/PH]-[Productividad Fresco Kg/PH LY]
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: d11e6dc8-5ee2-4fff-8d28-5c5cfbac09c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Horas contribución mix %' =
+			
+			//Calculamos el mix de horas para los niveles de confección de kilos. Como para el resto no tiene sentido el cálculo, devolveremos blanco.
+			VAR __totalConfN4 =
+			CALCULATE(
+			    [#Horas],
+			    REMOVEFILTERS('dim_Ceco-Subceco'),
+			    'dim_Ceco-Subceco'[Nivel 4] in {"MALLA", "GRANEL", "ENCAJADO", "2ª CALIDAD"}
+			)
+			return
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" IN VALUES('dim_Ceco-Subceco'[Nivel 4]),
+			    DIVIDE([#Horas],__totalConfN4)
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Coste\Horas
+		lineageTag: 1320f792-ad5f-4aad-98dd-fc772328f1f8
+
+	measure 'Δ LY Tarifa Hora €/h' = [Tarifa Hora €/h]-[Tarifa Hora €/h LY]
+		displayFolder: Ratios costes\€/h
+		lineageTag: 25ef69fc-befb-423f-950c-13c126a672ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ LY Tarifa Hora €/h %' =
+			
+			DIVIDE(
+			    [Δ LY Tarifa Hora €/h],
+			    [Tarifa Hora €/h LY]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Ratios costes\€/h
+		lineageTag: 6e3dc9b3-cd73-4edf-a52a-afce4f879600
+
+	measure 'Horas LY' =
+			
+			//Detectamos cuando se está filtrando por semana o dia para calcular el mismo número de semana que el año anterior (no hay función DAX para ello). En el resto de casos cálculamos el mismo periodo del año anterior de manera convencional.
+			VAR __num_sem =MAX(dim_Calendario[Spain_week_number])-100
+			VAR __semLY =
+			CALCULATE(
+			    [#Horas],
+			    REMOVEFILTERS(dim_Calendario),
+			    'dim_Calendario'[Spain_week_number] = __num_sem
+			
+			)
+			VAR __normalLY=
+			CALCULATE(
+			    [#Horas],
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			    )
+			
+			RETURN
+			
+			IF(
+			    [Filtro semana] = TRUE()|| [Filtro dia] = TRUE(),
+			    __semLY,
+			    __normalLY
+			)
+		displayFolder: Coste\Horas
+		lineageTag: 2edc5635-7620-4ced-96da-dbc72026c4d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco contribución mix %' =
+			
+			//Calculamos el mix de horas para los niveles de confección de kilos. Como para el resto no tiene sentido el cálculo, devolveremos blanco.
+			VAR __totalConfN4 =
+			CALCULATE(
+			    [Peso neto Fresco],
+			    REMOVEFILTERS('dim_Ceco-Subceco'),
+			    'dim_Ceco-Subceco'[Nivel 4] in {"MALLA", "GRANEL", "ENCAJADO", "2ª CALIDAD"}
+			)
+			return
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" IN VALUES('dim_Ceco-Subceco'[Nivel 4]),
+			    DIVIDE([Peso neto Fresco],__totalConfN4)
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Producción\Fresco\Kilos
+		lineageTag: 9c966f62-52dd-475d-b9b3-7b4fa20d7d7c
+
+	measure 'Peso neto Tn LY' = [Peso neto LY]/1000
+		displayFolder: Producción\Peso neto\Toneladas
+		lineageTag: f6a433c8-8109-4460-bfcf-7631f9ce4ee3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco contribución mix % LY' =
+			
+			VAR __totalConfN4 =
+			CALCULATE(
+			    [Peso neto Fresco LY],
+			    REMOVEFILTERS('dim_Ceco-Subceco'),
+			    'dim_Ceco-Subceco'[Nivel 4] in {"MALLA", "GRANEL", "ENCAJADO", "2ª CALIDAD"}
+			)
+			return
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" IN VALUES('dim_Ceco-Subceco'[Nivel 4]),
+			    DIVIDE([Peso neto Fresco LY],__totalConfN4)
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Producción\Fresco\Kilos
+		lineageTag: 692a228a-702c-40aa-a540-fe600f339fd2
+
+	measure 'Efecto Mix' = ```
+			[Efecto Mix Kg/PH contribución mix horas teorica] - [Productividad Fresco Kg/PH LY] 
+			```
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Mix
+		lineageTag: f17b1437-1cab-45ec-bb80-b03d0a44addf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto Mix LY' =
+			
+			VAR __sem=MAX(dim_Calendario[Spain_week_number])-100
+			VAR __filtroSem=
+			CALCULATE(
+			    [Efecto Mix],
+			    REMOVEFILTERS(dim_Calendario[Date]),
+			    'dim_Calendario'[Spain_week_number] = __sem
+			
+			)
+			
+			VAR __mes=
+			CALCULATE(
+			    [Efecto Mix],
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			)
+			RETURN
+			
+			IF([Filtro semana] = TRUE() || [Filtro dia] = TRUE(),__sem,__mes)
+		displayFolder: _Revisar
+		lineageTag: 21f559e7-9654-4afc-8374-e3a310a66f9e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Efecto Mix %' = DIVIDE([Efecto Mix]-[Efecto Mix LY],[Efecto Mix LY])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: _Revisar
+		lineageTag: 29066c4b-61ba-43a8-8dcc-71a4c8f005f3
+
+	measure 'Peso Mix' = [Productividad Fresco Kg/PH] * [Horas contribución mix %]
+		displayFolder: _Revisar
+		lineageTag: beda9139-964e-49e8-a2e1-b04d30e0c024
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso mix LY' =
+			
+			VAR __sem = MAX(dim_Calendario[Spain_week_number])-100
+			VAR __filtroSem=
+			CALCULATE(
+			    [Peso Mix],
+			    REMOVEFILTERS(dim_Calendario[Date]),
+			    'dim_Calendario'[Spain_week_number] = __sem
+			
+			)
+			
+			VAR __mes=
+			CALCULATE(
+			    [Peso Mix],
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			)
+			RETURN
+			
+			IF([Filtro semana] = TRUE() || [Filtro dia] = TRUE(),__sem,__mes)
+		displayFolder: _Revisar
+		lineageTag: 220ed663-9c1c-4c6c-a63c-6fe9a69a6439
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Peso mix %' = DIVIDE([Peso Mix]-[Peso mix LY],[Peso mix LY])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: _Revisar
+		lineageTag: 59a935cc-3e0d-4a90-8b14-8fa47827f69f
+
+	measure 'Peso neto LY' =
+			
+			VAR __num_sem =MAX(dim_Calendario[Spain_week_number])-100
+			VAR __semLY =
+			CALCULATE(
+			    [#Peso neto],
+			    REMOVEFILTERS(dim_Calendario),
+			    'dim_Calendario'[Spain_week_number] = __num_sem
+			
+			)
+			VAR __normalLY=
+			CALCULATE(
+			    [#Peso neto],
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			    )
+			
+			RETURN
+			
+			IF(
+			    [Filtro semana] = TRUE()|| [Filtro dia] = TRUE(),
+			    __semLY,
+			    __normalLY
+			)
+		displayFolder: Producción\Peso neto\Kilos
+		lineageTag: ee3c3fe3-7d3d-488b-9650-377081abbfab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Productivdad Kg/PH %' = DIVIDE([Productividad Fresco Kg/PH]-[Productividad Fresco Kg/PH LY],[Productividad Fresco Kg/PH LY])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: _Revisar
+		lineageTag: aa81dfe3-c512-4a0e-a967-a7cfd94e76fe
+
+	measure 'Efecto Productividad' = [Efecto Productividad Kg/PH contribución mix horas teorica] - [Productividad Fresco Kg/PH LY]
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Productividad
+		lineageTag: 34924a32-a2b3-4d78-a261-765c7836dcad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto productividad LY' = ```
+			
+			VAR __sem=MAX(dim_Calendario[Spain_week_number])-100
+			VAR __filtroSem=
+			CALCULATE(
+			    [Efecto Productividad],
+			    REMOVEFILTERS(dim_Calendario[Date]),
+			    'dim_Calendario'[Spain_week_number] = __sem
+			
+			)
+			VAR __mes=
+			CALCULATE(
+			    [Efecto Productividad],
+			    DATEADD(dim_Calendario[Date],-1,YEAR))
+			
+			    
+			RETURN
+			
+			IF([Filtro semana] = TRUE() || [Filtro dia] = TRUE(),__sem,__mes)
+			```
+		displayFolder: _Revisar
+		lineageTag: 68e56e62-d75e-4fa5-8d3a-346fab4adb35
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Efecto productividad' = [Efecto Productividad]-[Efecto productividad LY]
+		displayFolder: _Revisar
+		lineageTag: b559191d-6f8e-4830-ac0f-f830abe064ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Efecto Prod. %' = DIVIDE([Efecto Productividad]-[Efecto productividad LY],[Efecto productividad LY])+0
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: _Revisar
+		lineageTag: 84d816bd-1adf-45cd-af97-b531cbbf6570
+
+	measure 'Δ Efecto Mix' = [Efecto Mix]-[Efecto Mix LY]
+		displayFolder: _Revisar
+		lineageTag: aac9144c-5a36-46cb-bb75-39159e2604f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Filtro semana' = ISFILTERED(dim_Calendario[Week of Year]) || ISFILTERED(dim_Calendario[Spain_week_number]) || ISFILTERED(dim_Calendario[Spain_week]) || HASONEVALUE(dim_Calendario[Spain_week_number]) || NOT ISBLANK(SELECTEDVALUE(dim_Calendario[Spain_week_number]))
+		displayFolder: Filtros Fecha
+		lineageTag: b4bbe25f-6c14-47c6-a245-b621564e5243
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Filtro mes' = ISFILTERED(dim_Calendario[Month Name])
+		displayFolder: Filtros Fecha
+		lineageTag: 014ebc65-d2f1-47f1-86c0-4676cf835720
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Filtro dia' = ISFILTERED(dim_Calendario[Day]) || ISFILTERED(dim_Calendario[Date]) && HASONEVALUE(dim_Calendario[Date]) || NOT ISBLANK(SELECTEDVALUE(dim_Calendario[Date]))
+		displayFolder: Filtros Fecha
+		lineageTag: b0c4e056-7c18-4737-9bc9-65b7fb6eb215
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Filtro Campaña' = ISFILTERED(dim_Calendario[FY])
+		displayFolder: Filtros Fecha
+		lineageTag: 3a9ea326-7e24-4cf7-9c14-bcc1beeefb47
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Calculo semana LY' = MAX(dim_Calendario[Spain_week_number])-100
+		displayFolder: Filtros Fecha
+		lineageTag: e3069010-a267-47c0-9bfa-a15e2ac5b807
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Aprovechamiento' =
+			
+			DIVIDE(
+			    [Peso neto Fresco],
+			    [Peso neto Aprovechamiento]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Producción\Aprovechamiento
+		lineageTag: eb8d432b-bd4a-4671-b95d-0cc19c6a3ab2
+
+	measure '% Aprovechamiento LY' =
+			
+			DIVIDE(
+			    [Peso neto Fresco LY],
+			    [Peso neto Aprovechamiento LY]
+			)
+		displayFolder: Producción\Aprovechamiento
+		lineageTag: 5c71b388-d452-4501-8a1d-ce46aa83652f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ % Aprovechamiento' =
+			
+			DIVIDE(
+			    [% Aprovechamiento]-[% Aprovechamiento LY],
+			    [% Aprovechamiento LY]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Producción\Aprovechamiento
+		lineageTag: fea5cd49-fc6c-42d1-898c-8779ffb80cb3
+
+	measure 'Δ Productivdad Kg/PH' = [Productividad Fresco Kg/PH] - [Productividad Fresco Kg/PH LY]
+		displayFolder: _Revisar
+		lineageTag: f01f4fb2-e11c-406a-864b-b091dc6c5534
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn YTD' =
+			
+			CALCULATE(
+			    [Coste Tonelada €/Tn],
+			    DATESYTD(dim_Calendario[Date], "31-08")
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 7d150cfb-e178-46bc-a418-978d3fdb5e12
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn YTD LY' =
+			
+			CALCULATE(
+			    [Coste Tonelada €/Tn LY],
+			    DATESYTD(dim_Calendario[Date], "31-08")
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: a0434ced-c778-4613-9b2f-c5e148ecab67
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Filtro Almacen' = ISFILTERED(dim_codAlmacen[Almacen])
+		displayFolder: Filtros Fecha
+		lineageTag: 9356bc7a-d9b9-4aaf-96c4-e7edd368da33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn YTD Δ LY' = [Coste Tonelada €/Tn YTD]-[Coste Tonelada €/Tn YTD LY]
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 8f323c09-ebba-4a7b-92a8-a0ad78713822
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn YTD Δ LY %' = ```
+			
+			DIVIDE(
+			    [Coste Tonelada €/Tn YTD Δ LY], 
+			    [Coste Tonelada €/Tn YTD LY]
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: f78b7a74-4889-4214-b0be-34386a54990f
+
+	measure 'Horas Ind.Conf' =
+			
+			CALCULATE(
+			    [#Horas],
+			    REMOVEFILTERS('dim_Ceco-Subceco'),
+			    'dim_Ceco-Subceco'[Nivel 4] = "IND. CONF"
+			)
+		displayFolder: Coste\Horas
+		lineageTag: d039b6b5-bd7a-4b25-98a5-81a5a07d78f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Horas conf + ind.conf' =
+			
+			// Cuando este filtrado uno de los niveles 4 que no sean IND. CONF, repartiremos las horas de esta categoria entre el resto en base a su % de horas dentro del mix. Para el resto de casos, devolveremos las horas normales.
+			VAR __horas = [#Horas]
+			VAR __horasINDCONF = [Horas Ind.Conf]
+			VAR __ratioHorasConf = [Horas contribución mix %]
+			RETURN
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" in VALUES('dim_Ceco-Subceco'[Nivel 4]) ,
+			    __horas + __horasINDCONF*__ratioHorasConf,
+			    __horas
+			)
+		displayFolder: Coste\Horas
+		lineageTag: 57b1f57b-2d52-4a91-9127-9faa79dc7ba7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Productividad Fresco Kg/PH contribución mix horas' =
+			
+			// Cálcula la parte proporcional a la productividad general para cada tipo de confección, para ello pondera con el % del mix de horas de confección. Para el resto de casos hace el cálculo normal.
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" IN VALUES('dim_Ceco-Subceco'[Nivel 4]),
+			    [Productividad Fresco Kg/PH] * [Horas contribución mix %],
+			    [Productividad Fresco Kg/PH]
+			)
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: 70f724b4-6472-4c03-91eb-8c98732d8970
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco Δ LY %' =
+			
+			VAR __valorActual = [Peso neto Fresco]
+			VAR __valorLY = [Peso neto Fresco LY]
+			RETURN
+			DIVIDE(
+			    __valorActual - __valorLY,
+			    __valorLY
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Producción\Fresco\Kilos
+		lineageTag: 2920d47e-5e7b-4fa6-ad2f-eea20af78b2b
+
+	measure 'Peso neto Fresco LY' =
+			
+			CALCULATE(
+			    [Peso neto LY],
+			    KEEPFILTERS(fact_Kilos_Producidos[Calidad] in {"A", "B", "C", "D"})
+			)
+		displayFolder: Producción\Fresco\Kilos
+		lineageTag: cac4b0ef-a8cc-4d11-a5a4-e41960bcd51a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Volcado' = [#Peso neto]
+		displayFolder: Producción\Volcado\Kilos
+		lineageTag: 8e76a735-3047-4b41-bef2-cdd446e06d56
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Interacción =
+			[Productividad Fresco Kg/PH Δ LY] - ([Efecto Mix] + [Efecto Productividad])
+			//Si sumamos el efecto de la productividad y del mix, no coincide con la ganancia o pérdida de Kg/P·H que tenemos respecto al año pasado. Esto se debe al efecto de Interacción.
+		displayFolder: Productividad\Efecto Mix-Prod\Global
+		lineageTag: 4d1602f6-0bc3-408c-a2ed-ba9b902e5c0e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Horas contribución mix % LY' =
+			
+			//Calculamos el mix de horas para los niveles de confección de kilos. Como para el resto no tiene sentido el cálculo, devolveremos blanco.
+			VAR __totalConfN4 =
+			CALCULATE(
+			    [Horas LY],
+			    REMOVEFILTERS('dim_Ceco-Subceco'),
+			    'dim_Ceco-Subceco'[Nivel 4] in {"MALLA", "GRANEL", "ENCAJADO", "2ª CALIDAD"}
+			)
+			return
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" IN VALUES('dim_Ceco-Subceco'[Nivel 4]),
+			    DIVIDE([Horas LY],__totalConfN4)
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Coste\Horas
+		lineageTag: 1c39767b-030f-4d50-ad5b-86dc1645e94b
+
+	measure 'Horas Ind.Conf LY' =
+			
+			CALCULATE(
+			    [Horas LY],
+			    REMOVEFILTERS('dim_Ceco-Subceco'),
+			    'dim_Ceco-Subceco'[Nivel 4] = "IND. CONF"
+			)
+		displayFolder: Coste\Horas
+		lineageTag: 69a40c1a-dea2-4a6d-9bc3-d5fba319063c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Horas conf + ind.conf LY' =
+			
+			VAR __horas = [Horas LY]
+			VAR __horasINDCONF = [Horas Ind.Conf LY]
+			VAR __ratioHorasConf = [Horas contribución mix % LY]
+			RETURN
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" in VALUES('dim_Ceco-Subceco'[Nivel 4]) ,
+			    __horas + __horasINDCONF*__ratioHorasConf,
+			    __horas
+			)
+		displayFolder: Coste\Horas
+		lineageTag: 0bf4ae48-604b-43ad-a4c6-c5d89725e136
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Productividad Volcado Kg/PH LY' =
+			
+			DIVIDE(
+			    [Peso neto Volcado LY],
+			    [Horas LY]
+			)
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: eac4cc13-6530-4a02-b388-2db6606ef9ad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto Productividad Horas teoricas' =
+			
+			//Calculamos las horas teoricas que se necesitarian para producir los mismos kilos del año pasado con la producción del año actual. Usamos SUMX para calcular correctamente el total.
+			VAR __confecciones =
+			CALCULATETABLE(
+			    VALUES('dim_Ceco-Subceco'[Nivel 4]),
+			    'dim_Ceco-Subceco'[Nivel 4] in {"MALLA", "GRANEL", "ENCAJADO", "2ª CALIDAD"}
+			)
+			RETURN
+			SUMX(
+			    __confecciones,
+			    DIVIDE([Peso neto Fresco LY],[Productividad Fresco Kg/PH])
+			)
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Productividad
+		lineageTag: b84effcd-4370-4348-be21-67eab81b18be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Semana LY' = MAX(dim_Calendario[Spain_week_number])-100
+		displayFolder: _debug
+		lineageTag: 50cbe2d6-daed-462c-8301-178fa67e85fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Conteo dias LY' =
+			
+			VAR __num_sem =MAX(dim_Calendario[Spain_week_number])-100
+			VAR __semLY =
+			CALCULATE(
+			    COUNTROWS(dim_Calendario),
+			    REMOVEFILTERS(dim_Calendario),
+			    'dim_Calendario'[Spain_week_number] = __num_sem
+			
+			)
+			VAR __normalLY=
+			CALCULATE(
+			    COUNTROWS(dim_Calendario),
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			    )
+			
+			RETURN
+			
+			IF(
+			    [Filtro semana] = TRUE()|| [Filtro dia] = TRUE(),
+			    __semLY,
+			    __normalLY
+			)
+		displayFolder: _debug
+		lineageTag: ff5626a5-b205-468a-a5df-107c7ed7924a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto Productividad Interacción' =
+			
+			// Asignamos al efecto de Productividad su porcentaje de la interacción en base al porcentaje que representa en el total del efecto.
+			DIVIDE(
+			    [Efecto Productividad],
+			    [Efecto Productividad] + [Efecto Mix]
+			)* [Interacción]
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Productividad
+		lineageTag: faab79f8-0e89-4317-88ac-2fbd9643d1eb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto Mix Interacción' =
+			
+			// Asignamos al efecto de mix su porcentaje de la interacción en base al porcentaje que representa en el total del efecto.
+			DIVIDE(
+			    [Efecto mix],
+			    [Efecto Productividad] + [Efecto Mix]
+			)* [Interacción]
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Mix
+		lineageTag: 97828796-4276-4650-b338-d99d474a773f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Productividad Fresco Kg/PH Δ LY %' =
+			
+			DIVIDE(
+			    [Productividad Fresco Kg/PH Δ LY],
+			    [Productividad Fresco Kg/PH LY]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: 51140ddb-ca33-4212-924a-ffa93c8aee98
+
+	measure 'Δ Productividad Volcado LY %' =
+			
+			DIVIDE(
+			    [Δ Productividad Volcado LY],
+			    [Productividad Volcado Kg/PH LY]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Productividad\_Kg/PH
+		lineageTag: eb47cd74-22d0-4d59-8f13-cd852f47689e
+
+	measure 'Efecto Productividad Horas teoricas %' = ```
+			
+			//Calculamos el % del total de horas teoricas sobre el total.
+			VAR __totalConf = 
+			CALCULATE(
+			    [Efecto Productividad Horas teoricas],
+			    REMOVEFILTERS('dim_Ceco-Subceco'),
+			    'dim_Ceco-Subceco'[Nivel 4] in {"MALLA", "GRANEL", "ENCAJADO", "2ª CALIDAD"}
+			)
+			RETURN
+			DIVIDE(
+			    [Efecto Productividad Horas teoricas],
+			    __totalConf
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Productividad
+		lineageTag: 2ba8cf0f-96a1-44f4-b42d-10f6834e4a8e
+
+	measure 'Efecto Productividad Kg/PH contribución mix horas teorica' =
+			
+			// Cálcula la parte proporcional a la productividad teorica para cada tipo de confección utilizando el % de horas teorico y para el total las horas teoricas.
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" IN VALUES('dim_Ceco-Subceco'[Nivel 4]) && HASONEVALUE('dim_Ceco-Subceco'[Nivel 4]),
+			    [Productividad Fresco Kg/PH] * [Efecto Productividad Horas teoricas %],
+			    DIVIDE([Peso neto Fresco LY], [Efecto Productividad Horas teoricas])
+			)
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Productividad
+		lineageTag: 35e7eafd-211d-4a21-bd32-9d91b46310e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto Mix Horas teoricas' =
+			
+			//Calculamos las horas teoricas que se necesitarian para producir los mismos kilos del año actual con la producción del año anterior. Usamos SUMX para calcular correctamente el total.
+			VAR __confecciones =
+			CALCULATETABLE(
+			    VALUES('dim_Ceco-Subceco'[Nivel 4]),
+			    'dim_Ceco-Subceco'[Nivel 4] in {"MALLA", "GRANEL", "ENCAJADO", "2ª CALIDAD"}
+			)
+			RETURN
+			SUMX(
+			    __confecciones,
+			    DIVIDE([Peso neto Fresco],[Productividad Fresco Kg/PH LY])
+			)
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Mix
+		lineageTag: d56e6c4b-0c6e-49e7-96ab-ace84dee9348
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto Mix Horas teoricas %' = ```
+			
+			//Calculamos el % del total de horas teoricas sobre el total.
+			VAR __totalConf = 
+			CALCULATE(
+			    [Efecto Mix Horas teoricas],
+			    REMOVEFILTERS('dim_Ceco-Subceco'),
+			    'dim_Ceco-Subceco'[Nivel 4] in {"MALLA", "GRANEL", "ENCAJADO", "2ª CALIDAD"}
+			)
+			RETURN
+			DIVIDE(
+			    [Efecto Mix Horas teoricas],
+			    __totalConf
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Mix
+		lineageTag: 927ae1d1-8675-4e6a-bbf6-599229d8040b
+
+	measure 'Efecto Mix Kg/PH contribución mix horas teorica' =
+			
+			// Cálcula la parte proporcional a la productividad teorica para cada tipo de confección utilizando el % de horas teorico y para el total las horas teoricas.
+			IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 4]) && NOT "IND. CONF" IN VALUES('dim_Ceco-Subceco'[Nivel 4]) && HASONEVALUE('dim_Ceco-Subceco'[Nivel 4]),
+			    [Productividad Fresco Kg/PH LY] * [Efecto Mix Horas teoricas %],
+			    DIVIDE([Peso neto Fresco], [Efecto Mix Horas teoricas])
+			)
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Mix
+		lineageTag: ec3249c5-bb20-4cfc-a5e5-9fa6d1a8e6b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto Mix %' =
+			
+			DIVIDE(
+			    [Efecto Mix],
+			    [Productividad Fresco Kg/PH LY]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Mix
+		lineageTag: 7ba0c159-9383-439f-ad42-f3ee7b2ef85f
+
+	measure 'Efecto Productividad %' =
+			
+			DIVIDE(
+			    [Efecto Productividad],
+			    [Productividad Fresco Kg/PH LY]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Productividad\Efecto Mix-Prod\Efecto Productividad
+		lineageTag: 261cbede-4ee8-4395-aa2e-7a511cb57010
+
+	measure 'Interacción %' =
+			
+			DIVIDE(
+			    [Interacción],
+			    [Productividad Fresco Kg/PH LY]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Productividad\Efecto Mix-Prod\Global
+		lineageTag: 91c75e5f-f94b-4b10-a52c-74f0ae9fd81a
+
+	measure 'Coste Horas € LY' = ```
+			
+			 //Detectamos cuando se está filtrando por semana o dia para calcular el mismo número de semana que el año anterior (no hay función DAX para ello). En el resto de casos cálculamos el mismo periodo del año anterior de manera convencional.
+			VAR __num_sem =MAX(dim_Calendario[Spain_week_number])-100
+			VAR __semLY =
+			CALCULATE(
+			    [#Coste Horas €],
+			    REMOVEFILTERS(dim_Calendario),
+			    'dim_Calendario'[Spain_week_number] = __num_sem
+			
+			)
+			VAR __normalLY=
+			CALCULATE(
+			    [#Coste Horas €],
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			    )
+			
+			RETURN
+			
+			IF(
+			    [Filtro semana] = TRUE()|| [Filtro dia] = TRUE(),
+			    __semLY,
+			    __normalLY
+			)
+			```
+		displayFolder: Coste\Importe
+		lineageTag: d07842d0-3be1-4cda-acf2-06114e9afac5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco Tn' = [Peso neto Fresco]/1000
+		displayFolder: Producción\Fresco\Toneladas
+		lineageTag: edfdbc20-5f03-44e7-8770-2d7a4b5442b0
+
+		formatStringDefinition = "0,# Tn"
+
+	measure 'Peso neto Fresco Tn LY' = [Peso neto Fresco LY]/1000
+		displayFolder: Producción\Fresco\Toneladas
+		lineageTag: fe69494e-d244-4581-bbab-c553abd307e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco contribución mix Δ LY %' = ```
+			[Peso neto Fresco contribución mix %] - [Peso neto Fresco contribución mix % LY] 
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Producción\Fresco\Kilos
+		lineageTag: bcf6e922-c71b-43d1-a24a-8bcd14edaba8
+
+	measure 'Efecto Mix + Interacción' = [Efecto Mix] + [Efecto Mix Interacción]
+		displayFolder: Productividad\Efecto Mix-Prod\Global
+		lineageTag: 8e0c7dd0-2b0f-4eca-a56a-d421bf0bacd1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efecto Productividad + Interacción' = [Efecto Productividad] + [Efecto Productividad Interacción]
+		displayFolder: Productividad\Efecto Mix-Prod\Global
+		lineageTag: b195ffbe-2793-4b11-a789-66102d04b3fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coef. Tarifa' =
+			
+			/*Medida creada para calcular el efecto de la tarifa en el coste de la campaña actual*/
+			DIVIDE(
+			    [Tarifa Hora €/h LY],
+			    [Tarifa Hora €/h]
+			)
+		displayFolder: Ratios costes\€/h
+		lineageTag: 97526a3e-5859-4476-9b91-5bfd9e5ecffc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coef. Tarifa TOTAL' =
+			
+			/*Medida creada para calcular el efecto de la tarifa en el coste de la campaña actual*/
+			DIVIDE(
+			    [Tarifa Hora €/h LY TOTAL],
+			    [Tarifa Hora €/h TOTAL]
+			)
+		displayFolder: Ratios costes\€/h
+		lineageTag: e7a9a53a-bc60-41b0-8c85-924aa3a18dc0
+
+	measure '#Horas TOTAL' = ```
+			
+			 IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 1]),
+			    SUM(fact_Costes_Tarifa[Horas]),
+			    CALCULATE(
+			        SUM(fact_Costes_Tarifa[Horas]),
+			        REMOVEFILTERS('dim_Ceco-Subceco')
+			    )
+			 )
+			```
+		displayFolder: Coste\Horas
+		lineageTag: 53ce6e81-92b9-43eb-af76-2cb51de71512
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '#Coste Horas € TOTAL' = ```
+			
+			 IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 1]),
+			    SUM(fact_Costes_Tarifa[Coste]),
+			    CALCULATE(
+			        SUM(fact_Costes_Tarifa[Coste]),
+			        REMOVEFILTERS('dim_Ceco-Subceco')
+			    )
+			 )
+			```
+		displayFolder: Coste\Importe
+		lineageTag: d5eac0f4-0ff4-4912-b78c-5d777b47592c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Horas € LY TOTAL' = ```
+			
+			 //Detectamos cuando se está filtrando por semana o dia para calcular el mismo número de semana que el año anterior (no hay función DAX para ello). En el resto de casos cálculamos el mismo periodo del año anterior de manera convencional.
+			VAR __num_sem =MAX(dim_Calendario[Spain_week_number])-100
+			VAR __semLY =
+			CALCULATE(
+			    [#Coste Horas € TOTAL],
+			    REMOVEFILTERS(dim_Calendario),
+			    'dim_Calendario'[Spain_week_number] = __num_sem
+			
+			)
+			VAR __normalLY=
+			CALCULATE(
+			    [#Coste Horas € TOTAL],
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			    )
+			
+			RETURN
+			
+			IF(
+			    [Filtro semana] = TRUE()|| [Filtro dia] = TRUE(),
+			    __semLY,
+			    __normalLY
+			)
+			```
+		displayFolder: Coste\Importe
+		lineageTag: 771f27aa-989e-4016-b911-91fc4d51c66c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Horas LY TOTAL' =
+			
+			//Detectamos cuando se está filtrando por semana o dia para calcular el mismo número de semana que el año anterior (no hay función DAX para ello). En el resto de casos cálculamos el mismo periodo del año anterior de manera convencional.
+			VAR __num_sem =MAX(dim_Calendario[Spain_week_number])-100
+			VAR __semLY =
+			CALCULATE(
+			    [#Horas TOTAL],
+			    REMOVEFILTERS(dim_Calendario),
+			    'dim_Calendario'[Spain_week_number] = __num_sem
+			
+			)
+			VAR __normalLY=
+			CALCULATE(
+			    [#Horas TOTAL],
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			    )
+			
+			RETURN
+			
+			IF(
+			    [Filtro semana] = TRUE()|| [Filtro dia] = TRUE(),
+			    __semLY,
+			    __normalLY
+			)
+		displayFolder: Coste\Horas
+		lineageTag: 40d3ac59-76a1-488c-867f-ae10e36679c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tarifa Hora €/h TOTAL' =
+			
+			DIVIDE(
+			    [#Coste Horas € TOTAL],
+			    [#Horas TOTAL]
+			)
+		displayFolder: Ratios costes\€/h
+		lineageTag: 65afc387-7d38-4554-9161-fd7b902f8ca3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tarifa Hora €/h LY TOTAL' =
+			
+			DIVIDE(
+			    [Coste Horas € LY TOTAL],
+			    [Horas LY TOTAL]
+			)
+		displayFolder: Ratios costes\€/h
+		lineageTag: 165d1051-dc72-41e9-948e-2bd86c1f7e02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto TOTAL' = ```
+			
+			 IF(
+			    ISFILTERED('dim_Ceco-Subceco'[Nivel 1]),
+			    SUM(fact_Kilos_Producidos[Peso Neto]),
+			    CALCULATE(
+			        SUM(fact_Kilos_Producidos[Peso Neto]),
+			        REMOVEFILTERS('dim_Ceco-Subceco')
+			    )
+			 )
+			```
+		displayFolder: Producción\Peso neto\Kilos
+		lineageTag: 41ec6b3e-4eed-4f59-af6b-2a9710e60c14
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto LY TOTAL' =
+			
+			VAR __num_sem =MAX(dim_Calendario[Spain_week_number])-100
+			VAR __semLY =
+			CALCULATE(
+			    [Peso neto TOTAL],
+			    REMOVEFILTERS(dim_Calendario),
+			    'dim_Calendario'[Spain_week_number] = __num_sem
+			
+			)
+			VAR __normalLY=
+			CALCULATE(
+			    [Peso neto TOTAL],
+			    DATEADD(dim_Calendario[Date],-1,YEAR)
+			    )
+			
+			RETURN
+			
+			IF(
+			    [Filtro semana] = TRUE()|| [Filtro dia] = TRUE(),
+			    __semLY,
+			    __normalLY
+			)
+		displayFolder: Producción\Peso neto\Kilos
+		lineageTag: ca67dd1f-7bd4-4699-aa7c-e0b8d38d09de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco TOTAL' =
+			
+			CALCULATE(
+			    [Peso neto TOTAL],
+			    fact_Kilos_Producidos[Calidad] in {"A", "B", "C", "D"}
+			)
+		displayFolder: Producción\Fresco\Kilos
+		lineageTag: 16b70641-e935-4382-be4f-3e63ed8a5997
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco LY TOTAL' =
+			
+			CALCULATE(
+			    [Peso neto LY TOTAL],
+			    KEEPFILTERS(fact_Kilos_Producidos[Calidad] in {"A", "B", "C", "D"})
+			)
+		displayFolder: Producción\Fresco\Kilos
+		lineageTag: a9c2629d-8add-4cf4-bb77-02fa73c89597
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco Tn LY TOTAL' = [Peso neto Fresco LY TOTAL]/1000
+		displayFolder: Producción\Fresco\Toneladas
+		lineageTag: 6db4376f-98e5-447d-8419-a22b347f3cd0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Fresco Tn TOTAL' = [Peso neto Fresco TOTAL]/1000
+		displayFolder: Producción\Fresco\Toneladas
+		lineageTag: 25b99eea-c2f5-475a-8e49-5790302ac24a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn TOTAL' =
+			
+			DIVIDE(
+			    [#Coste Horas €]*[Coef. Tarifa TOTAL],
+			    [Peso neto Fresco Tn TOTAL]
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 9632d59f-7740-47a2-af29-0bb7bf23d94d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Δ LY TOTAL' = [Coste Tonelada €/Tn TOTAL]-[Coste Tonelada €/Tn LY TOTAL]
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 3ca0506e-819e-4207-8ab7-bced32a81fbb
+
+	measure 'Coste Tonelada €/Tn LY TOTAL' =
+			
+			DIVIDE(
+			    [Coste Horas € LY],
+			    [Peso neto Fresco Tn LY TOTAL]
+			)
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 8b720256-6201-4b48-b34d-ef7554ee974a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coste Tonelada €/Tn Teórico' =
+			
+			//€/Tn actual por el ratio entre la tarifa actual y la tarifa del año anterior.
+			[Coef. Tarifa]*[Coste Tonelada €/Tn]
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 98253bf2-4461-4dcc-a4c3-99a6c331aef2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Impacto Productividad' = [Coste Tonelada €/Tn Teórico]-[Coste Tonelada €/Tn LY]
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 86606d47-b647-44bd-9a13-5c287f4e19ce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Impacto Tarifa' =
+			
+			// Diferencia entre el €/Tn real y el €/Tn teorico.
+			[Coste Tonelada €/Tn]-[Coste Tonelada €/Tn Teórico]
+		displayFolder: Ratios costes\€/Tn
+		lineageTag: 8c2684ce-e9a1-4d73-a83a-9295591619bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Registros horas' = COUNTROWS(fact_Costes_Tarifa)
+		displayFolder: _debug
+		lineageTag: 3c872faf-991d-4f17-a966-5152ce6cb27a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Registros kilos' = COUNTROWS(fact_Kilos_Producidos)
+		displayFolder: _debug
+		lineageTag: c45890ce-e966-4db8-8b2d-fa915c4932ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Volcado LY' = [Peso neto LY]
+		displayFolder: Producción\Volcado\Kilos
+		lineageTag: 15a0066c-fe82-4928-8671-8053edaaecf9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Volcado Tn' = [Peso neto Volcado]/1000
+		displayFolder: Producción\Volcado\Toneladas
+		lineageTag: 0050bf59-0555-44f9-a21f-9f54a4534ffe
+
+		formatStringDefinition = "0,# Tn"
+
+	measure 'Peso neto Aprovechamiento Tn' = [Peso neto Aprovechamiento]/1000
+		displayFolder: Producción\Volcado\Toneladas
+		lineageTag: 4d467a9a-f99e-480d-96ec-8784cbf2aafe
+
+		formatStringDefinition = "0,# Tn"
+
+	measure 'Horas sobre Total Productividad %' = ```
+			
+			VAR __horasTotal = 
+			CALCULATE(
+			    [#Horas],
+			    REMOVEFILTERS('dim_Ceco-Subceco')
+			)
+			RETURN
+			DIVIDE(
+			    [#Horas],
+			    __horasTotal
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Coste\Horas
+		lineageTag: c9ba7453-0b3c-4f07-b6a2-931c505b3022
+
+	measure 'Peso neto Aprovechamiento' =
+			
+			CALCULATE(
+			    [#Peso neto],
+			    KEEPFILTERS(fact_Kilos_Producidos[Calidad] <> {"PRE"})
+			)
+		displayFolder: Producción\Volcado\Kilos
+		lineageTag: 1667e08c-28d3-4eb1-b41c-f166053e9fbb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso neto Aprovechamiento LY' =
+			
+			CALCULATE(
+			    [Peso neto LY],
+			    KEEPFILTERS(fact_Kilos_Producidos[Calidad] <> {"PRE"})
+			)
+		displayFolder: Producción\Volcado\Kilos
+		lineageTag: 1c4e66ea-1246-4dcd-8366-353221e72d33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		queryGroup: 'Modelo de datos\Medidas'
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"-" = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"-", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"-"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "46990870e280564435ae",
+  "position": {
+    "x": 801.78438661710038,
+    "y": 217.69516728624535,
+    "z": 2000,
+    "height": 155.8364312267658,
+    "width": 427.06319702602235,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Ceco-Subceco"
+                    }
+                  },
+                  "Property": "Nivel 4"
+                }
+              },
+              "queryRef": "dim_Ceco-Subceco.Nivel 4",
+              "nativeQueryRef": "Nivel 4",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Peso neto Fresco"
+                }
+              },
+              "queryRef": "Medidas.Kilos Frescos",
+              "nativeQueryRef": "KG",
+              "displayName": "KG"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productividad Fresco Kg/PH LY"
+                }
+              },
+              "queryRef": "Medidas.Productividad Fresco Kg/PH LY",
+              "nativeQueryRef": "Kg/PH LY",
+              "displayName": "Kg/PH LY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Efecto Mix Horas teoricas"
+                }
+              },
+              "queryRef": "Medidas.Efecto mix Horas teoricas",
+              "nativeQueryRef": "Horas teoricas1",
+              "displayName": "Horas teoricas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Efecto Mix Horas teoricas %"
+                }
+              },
+              "queryRef": "Medidas.Efecto mix Horas teoricas %",
+              "nativeQueryRef": "% Horas teoricas",
+              "displayName": "% Horas teoricas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Efecto Mix Kg/PH contribución mix horas teorica"
+                }
+              },
+              "queryRef": "Medidas.Efecto Mix Kg/PH contribución mix horas teorica",
+              "nativeQueryRef": "Kg/PH teórico",
+              "displayName": "Kg/PH teórico"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "valuesOnRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'EFECTO MIX'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

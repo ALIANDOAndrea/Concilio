@@ -1,0 +1,374 @@
+table dim_Calendario
+	lineageTag: 117920ee-9efd-4b1c-80f4-c6e96a6c2dd3
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: ba325d93-7e74-47e7-aa64-105269bda684
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 157a2f04-dee4-4305-ac93-4147afa246d7
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Year'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 588e615f-a479-473c-aae9-8a610b4e41db
+		summarizeBy: none
+		sourceColumn: Start of Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Year'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a01f1e7-00ee-47ac-8c21-b8607582a723
+		summarizeBy: none
+		sourceColumn: End of Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 4957ec7a-fa17-4100-b8c4-c1321ac16097
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8eb58f61-7d5d-401d-8f55-9266781dd381
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 74c34bc8-3250-43d8-834c-fe2227f41684
+		summarizeBy: none
+		sourceColumn: End of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Days in Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 626ad356-626c-420f-96a6-7302de4b7334
+		summarizeBy: sum
+		sourceColumn: Days in Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: e80b99e4-407c-4f94-aa97-81bc019618d1
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 95240136-e06a-4f3a-8347-0eea8cf263a7
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9801ce47-bfba-4a9b-8b2c-02660f9f6d74
+		summarizeBy: sum
+		sourceColumn: Day of Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: cfe023c4-7fb9-4efa-8466-e0b5380efbe3
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month short'
+		dataType: string
+		lineageTag: a28bb566-f9bc-4dee-afe2-fc204f166bab
+		summarizeBy: none
+		sourceColumn: Month short
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		dataType: string
+		lineageTag: 589568a3-5078-4646-b562-1c996a8c7bfd
+		summarizeBy: none
+		sourceColumn: Month Year
+		sortByColumn: 'Month year order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month year order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 44eeedfe-3222-4a2d-bea2-e9f5a0a42883
+		summarizeBy: sum
+		sourceColumn: Month year order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a82ddb7-3aee-4da3-b265-8723ed4639f0
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Quarter'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c0c0e81a-cb98-42dd-9d91-b9003f19be9d
+		summarizeBy: none
+		sourceColumn: Start of Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Quarter'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c413f8ab-ef45-4e88-ba1a-fa19d84f1ef0
+		summarizeBy: none
+		sourceColumn: End of Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Week of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5afb51c3-64ee-478f-87d7-e40b474ce86d
+		summarizeBy: sum
+		sourceColumn: Week of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 61bd2ee4-5ace-40ed-8fe0-6911fa0442d8
+		summarizeBy: sum
+		sourceColumn: Week of Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Week'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6230a0b5-b23d-4772-a2a2-f61a2f293b70
+		summarizeBy: none
+		sourceColumn: Start of Week
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Week'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b0895986-b6f3-42f8-b897-cd6047954253
+		summarizeBy: none
+		sourceColumn: End of Week
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Nombre mes actualización'
+		dataType: string
+		lineageTag: b83b9a6d-a6c8-4d3a-be81-c664e4b54be8
+		summarizeBy: none
+		sourceColumn: Nombre mes actualización
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 62a2e926-45df-4cbd-88b3-a3af934b4222
+		summarizeBy: sum
+		sourceColumn: Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre_text
+		dataType: string
+		lineageTag: 4de4b8b9-e641-4bdb-a799-cc45edebac3f
+		summarizeBy: none
+		sourceColumn: Semestre_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayMonth
+		dataType: string
+		lineageTag: a04f85d5-0f66-4400-86e2-5c84cb7d9929
+		summarizeBy: none
+		sourceColumn: DayMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Of Year ISO'
+		dataType: int64
+		formatString: 0
+		lineageTag: 291eaf2e-6be3-4a80-8224-1b57fe9c211b
+		summarizeBy: sum
+		sourceColumn: Week Of Year ISO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week order year'
+		dataType: string
+		lineageTag: 1f10a3c1-3f00-4e9e-b71c-f34a53a0a257
+		summarizeBy: none
+		sourceColumn: Week order year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden semana'
+		dataType: int64
+		formatString: 0
+		lineageTag: 404161e7-374e-4365-b7e6-846600310e50
+		summarizeBy: sum
+		sourceColumn: Orden semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column FY
+		dataType: string
+		lineageTag: c806a9ff-27a9-44dc-8c80-721b95bfd749
+		summarizeBy: none
+		sourceColumn: FY
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spain_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 87967d3c-7646-4d2c-8105-c19c822cf211
+		summarizeBy: sum
+		sourceColumn: Spain_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spain_week
+		dataType: int64
+		formatString: 0
+		lineageTag: fbb674a3-9540-4887-9db2-e9b179ecab6f
+		summarizeBy: sum
+		sourceColumn: Spain_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Offset'
+		dataType: int64
+		formatString: 0
+		lineageTag: 64a26d0d-c6cd-4465-85e7-be7867caa05d
+		summarizeBy: sum
+		sourceColumn: Day Offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateInt
+		dataType: int64
+		formatString: 0
+		lineageTag: 1aac3d42-d8a5-4aac-90c2-fc070976a757
+		summarizeBy: sum
+		sourceColumn: DateInt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Offset'
+		dataType: int64
+		formatString: 0
+		lineageTag: 391a4e17-3a4d-40b5-90f7-675fdbcaa399
+		summarizeBy: sum
+		sourceColumn: Month Offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Offset'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b7f79c4-1a70-40eb-8add-3834ce74d7b2
+		summarizeBy: sum
+		sourceColumn: Year Offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Offset'
+		dataType: int64
+		formatString: 0
+		lineageTag: 55c5df71-3ab9-4eb1-b729-c30c7864e5a9
+		summarizeBy: sum
+		sourceColumn: Quarter Offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: 2d74791b-3e5b-4a30-98a3-d806d3cb341c
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Calendario = m
+		mode: import
+		queryGroup: 'Modelo de datos\Dimensiones'
+		source =
+				let
+				    Origen = src_powerplatform_dim_Calendario,
+				    #"Filtro Date" = Table.SelectRows(Origen, each [Date] > #date(2023, 8, 31)),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filtro Date",{{"Week of Year", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Tipo cambiado",{{"Spain_week_number", "Spain_week_number"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,37 @@
+relationship 3fa8c217-3202-881f-398c-ad8b6bb677e1
+	fromColumn: fact_Costes_Tarifa.Fecha
+	toColumn: dim_Calendario.Date
+
+relationship AutoDetected_790c1c2b-4b40-4e33-b1b6-67a871ccae68
+	fromColumn: fact_Costes_Tarifa.TipoHora
+	toColumn: dim_Tipo_Hora.'Tipo Hora'
+
+relationship 7001498d-b2d2-ea1f-0883-faf8b6d53e0e
+	fromColumn: fact_Kilos_Producidos.FechaProd
+	toColumn: dim_Calendario.Date
+
+relationship AutoDetected_3edafaab-e12d-4db2-a9e5-3d35233d12c7
+	fromColumn: fact_Costes_Tarifa.id_ceco
+	toColumn: dim_Ceco-Subceco.id_ceco
+
+relationship AutoDetected_3fc8e2a3-8a4e-4f09-a4b0-9f7f57e7f1cb
+	fromColumn: fact_Costes_Tarifa.CodAlmacen
+	toColumn: dim_codAlmacen.CodAlmacen
+
+relationship AutoDetected_fb6718c2-cff7-4955-a287-ace4e55cbcf3
+	fromColumn: fact_Kilos_Producidos.CodAlmacen
+	toColumn: dim_codAlmacen.CodAlmacen
+
+relationship bd2a22b5-48e7-820f-c696-df6264fa04ca
+	fromColumn: fact_Kilos_Producidos.id_zona
+	toColumn: dim_Confecciones.id_zona
+
+relationship 0514da27-3e8e-3fc9-7ab3-5a5082e107fc
+	toCardinality: many
+	fromColumn: fact_Kilos_Producidos.id_Ceco_N4
+	toColumn: dim_Ceco-Subceco.id_Ceco_N4
+
+relationship AutoDetected_9b31f816-0348-4a8c-80f8-4bab9ec931e3
+	fromColumn: fact_Costes_Tarifa.TipoRecurso
+	toColumn: dim_Tipo_Recurso.'Tipo Recurso'
+

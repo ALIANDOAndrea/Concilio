@@ -1,0 +1,596 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "d03b0b911a478d4a796a",
+  "position": {
+    "x": 26.719681908548708,
+    "y": 13.996023856858848,
+    "z": 0,
+    "height": 165.4075546719682,
+    "width": 1185.8449304174951,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Calendario"
+                    }
+                  },
+                  "Property": "Spain_week_number"
+                }
+              },
+              "queryRef": "dim_Calendario.Spain_week_number",
+              "nativeQueryRef": "Semana",
+              "displayName": "Semana"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Ceco-Subceco"
+                    }
+                  },
+                  "Property": "Nivel 4"
+                }
+              },
+              "queryRef": "dim_Ceco-Subceco.Nivel 4",
+              "nativeQueryRef": "Nivel 4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Horas conf + ind.conf"
+                }
+              },
+              "queryRef": "Medidas.Horas conf + ind.conf",
+              "nativeQueryRef": "Horas",
+              "displayName": "Horas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Horas contribución mix %"
+                }
+              },
+              "queryRef": "Medidas.Mix horas",
+              "nativeQueryRef": "%Horas",
+              "displayName": "%Horas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Peso neto Fresco"
+                }
+              },
+              "queryRef": "Medidas.Peso neto Kg Frescos",
+              "nativeQueryRef": "KG",
+              "displayName": "KG"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Peso neto Fresco contribución mix %"
+                }
+              },
+              "queryRef": "Medidas.Mix Kilos",
+              "nativeQueryRef": "% KG",
+              "displayName": "% KG"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productividad Fresco Kg/PH"
+                }
+              },
+              "queryRef": "Medidas.Productividad Kg/PH",
+              "nativeQueryRef": "Kg/PH",
+              "displayName": "Kg/PH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productividad Fresco Kg/PH contribución mix horas"
+                }
+              },
+              "queryRef": "Medidas.Peso Conf.",
+              "nativeQueryRef": "Kg/PH Conf",
+              "displayName": "Kg/PH Conf"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas formato"
+                    }
+                  },
+                  "Property": "Texto en blanco"
+                }
+              },
+              "queryRef": "Medidas formato.Texto en blanco",
+              "nativeQueryRef": " ",
+              "displayName": " "
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Horas conf + ind.conf LY"
+                }
+              },
+              "queryRef": "Medidas.Horas conf + ind.conf LY",
+              "nativeQueryRef": "Horas LY",
+              "displayName": "Horas LY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Horas contribución mix % LY"
+                }
+              },
+              "queryRef": "Medidas.% Horas confección LY",
+              "nativeQueryRef": "% Horas LY",
+              "displayName": "% Horas LY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Peso neto Fresco LY"
+                }
+              },
+              "queryRef": "Medidas.Kilos Frescos LY",
+              "nativeQueryRef": "Kilos Frescos LY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Peso neto Fresco Δ LY %"
+                }
+              },
+              "queryRef": "Medidas.Δ Kilos frescos",
+              "nativeQueryRef": "Δ Kilos frescos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productividad Fresco Kg/PH LY"
+                }
+              },
+              "queryRef": "Medidas.Productividad Fresco Kg/PH LY",
+              "nativeQueryRef": "Kg/PH LY",
+              "displayName": "Kg/PH LY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productividad Fresco Kg/PH Δ LY"
+                }
+              },
+              "queryRef": "Medidas.Δ Productividad Fresco Kg/PH",
+              "nativeQueryRef": "Δ LY Kg/PH",
+              "displayName": "Δ LY Kg/PH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productividad Fresco Kg/PH Δ LY %"
+                }
+              },
+              "queryRef": "Medidas.Productividad Fresco Kg/PH Δ LY %",
+              "nativeQueryRef": "Δ LY %",
+              "displayName": "Δ LY %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "189.82012330799057D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas formato.Texto en blanco"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CAMPAÑAS'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "10eb889d7138035c945c",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Ceco-Subceco"
+              }
+            },
+            "Property": "Nivel 4"
+          }
+        },
+        "type": "Categorical",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "f469e89651409782e097",
+        "ordinal": 1,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "#Horas"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "2b5748867039b537203b",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "#Peso neto"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "3a0058c5b065098e0d90",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Calendario"
+              }
+            },
+            "Property": "Spain_week_number"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6abcff54a8dd49eae31a",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Productividad Fresco Kg/PH"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dccd78a4ba6a21b2090d",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Peso neto Fresco"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d263dee28151eb2d17b8",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Horas contribución mix %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b49e30e7b1080dc0b129",
+        "ordinal": 7,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Horas conf + ind.conf"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "70a8b9e33193202a604e",
+        "ordinal": 8,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Peso neto Fresco contribución mix %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e9050f60c3631ed5333e",
+        "ordinal": 9,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Productividad Fresco Kg/PH contribución mix horas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "912c3349c71c07d00749",
+        "ordinal": 10,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas formato"
+              }
+            },
+            "Property": "Texto en blanco"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5acd95333c581635a401",
+        "ordinal": 11,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Horas contribución mix % LY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cefd112f6e61a1275971",
+        "ordinal": 12,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Horas conf + ind.conf LY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f781b60d7024b2318901",
+        "ordinal": 13,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Peso neto Fresco LY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "44c8fda62c9aded08ad4",
+        "ordinal": 14,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Productividad Fresco Kg/PH LY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "040471f08a10dc107eec",
+        "ordinal": 15,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Peso neto Fresco Δ LY %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "64d7e001552e2add0d61",
+        "ordinal": 16,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Productividad Fresco Kg/PH Δ LY"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

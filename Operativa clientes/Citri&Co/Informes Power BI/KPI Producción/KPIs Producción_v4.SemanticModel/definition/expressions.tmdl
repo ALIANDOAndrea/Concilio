@@ -1,0 +1,136 @@
+expression src_Excel_Maestros =
+		let
+		    Origen = SharePoint.Contents("https://ebransar.sharepoint.com/sites/EQUIPO_BI_CG", [ApiVersion = 15]),
+		    #"Documentos compartidos" = Origen{[Name="Documentos compartidos"]}[Content],
+		    #"Datos Externos" = #"Documentos compartidos"{[Name="Datos Externos"]}[Content],
+		    #"Costes Produccion" = #"Datos Externos"{[Name="Costes Produccion"]}[Content],
+		    #"Filas filtradas" = Table.SelectRows(#"Costes Produccion", each ([Name] = "Maestro Datos.xlsx")),
+		    #"Maestro Datos xlsx" = #"Filas filtradas"{[Name="Maestro Datos.xlsx"]}[Content],
+		    #"Libro de Excel importado" = Excel.Workbook(#"Maestro Datos xlsx")
+		in
+		    #"Libro de Excel importado"
+	lineageTag: 41830fe0-8245-4728-9835-4502795399fa
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_powerplatform_dim_Calendario =
+		let
+		    Origen = PowerPlatform.Dataflows(null),
+		    Workspaces = Origen{[Id="Workspaces"]}[Data],
+		    #"6db887e5-11e7-44fe-81ec-6f3cb87a9d10" = Workspaces{[workspaceId="6db887e5-11e7-44fe-81ec-6f3cb87a9d10"]}[Data],
+		    #"227d7db7-e497-421f-8c25-4c57efc52ab0" = #"6db887e5-11e7-44fe-81ec-6f3cb87a9d10"{[dataflowId="227d7db7-e497-421f-8c25-4c57efc52ab0"]}[Data],
+		    Calendario_ = #"227d7db7-e497-421f-8c25-4c57efc52ab0"{[entity="Calendario",version=""]}[Data]
+		in
+		    Calendario_
+	lineageTag: be985b22-b076-47fb-b457-7b6165534d5a
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_Excel_Maestros_dim_Horas_tipoHora =
+		let
+		    Origen = src_Excel_Maestros,
+		    Horas_Sheet = Origen{[Item="Horas",Kind="Sheet"]}[Data],
+		    #"Removed Other Columns" = Table.SelectColumns(Horas_Sheet,{"Column1", "Column2"})
+		in
+		    #"Removed Other Columns"
+	lineageTag: abe6c36c-5d65-4588-a988-518491b5aa23
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_Excel_Maestros_dim_Ceco_Subceco =
+		let
+		    Origen = src_Excel_Maestros,
+		    #"Ceco-SubCeCo_Sheet" = Origen{[Item="Ceco-SubCeCo",Kind="Sheet"]}[Data]
+		in
+		    #"Ceco-SubCeCo_Sheet"
+	lineageTag: 45a8991c-a2e5-4742-a952-2f2313601390
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_Excel_Maestros_dim_Confecciones =
+		let
+		    Origen = src_Excel_Maestros,
+		    Confecciones_Sheet = Origen{[Item="Confecciones",Kind="Sheet"]}[Data]
+		in
+		    Confecciones_Sheet
+	lineageTag: 7ba40b56-a071-4c7f-815b-2629157fa05f
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_powerplatform_fact_Costes_Tarifa =
+		let
+		    Origen = PowerPlatform.Dataflows(null),
+		    Workspaces = Origen{[Id="Workspaces"]}[Data],
+		    #"6db887e5-11e7-44fe-81ec-6f3cb87a9d10" = Workspaces{[workspaceId="6db887e5-11e7-44fe-81ec-6f3cb87a9d10"]}[Data],
+		    #"29eeeb3c-ea5c-42e0-a87f-26138c1b49fb" = #"6db887e5-11e7-44fe-81ec-6f3cb87a9d10"{[dataflowId="29eeeb3c-ea5c-42e0-a87f-26138c1b49fb"]}[Data],
+		    Costes_Tarifa_ = #"29eeeb3c-ea5c-42e0-a87f-26138c1b49fb"{[entity="Costes_Tarifa",version=""]}[Data]
+		in
+		    Costes_Tarifa_
+	lineageTag: 2f28c636-2f4c-4793-847c-dbc4a8d167a5
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_powerplatform_fact_Kilos_Producidos =
+		let
+		    Origen = PowerPlatform.Dataflows(null),
+		    Workspaces = Origen{[Id="Workspaces"]}[Data],
+		    #"6db887e5-11e7-44fe-81ec-6f3cb87a9d10" = Workspaces{[workspaceId="6db887e5-11e7-44fe-81ec-6f3cb87a9d10"]}[Data],
+		    #"29eeeb3c-ea5c-42e0-a87f-26138c1b49fb" = #"6db887e5-11e7-44fe-81ec-6f3cb87a9d10"{[dataflowId="29eeeb3c-ea5c-42e0-a87f-26138c1b49fb"]}[Data],
+		    Kilos_Producidos_ = #"29eeeb3c-ea5c-42e0-a87f-26138c1b49fb"{[entity="Kilos_Producidos",version=""]}[Data]
+		in
+		    Kilos_Producidos_
+	lineageTag: 6dec65f4-4636-4773-bbd5-e853575a2a63
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression aux_codAlmacen =
+		let
+		    Origen = src_powerplatform_fact_Costes_Tarifa,
+		    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"CodAlmacen", "Almacen"}),
+		    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas", {"Almacen"})
+		in
+		    #"Duplicados quitados"
+	lineageTag: 3b2f31f7-a03f-4a56-b218-179605aa75e1
+	queryGroup: AUX
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression src_Excel_Maestros_dim_Horas_tipoRecursos =
+		let
+		    Origen = src_Excel_Maestros,
+		    Horas_Sheet = Origen{[Item="Horas",Kind="Sheet"]}[Data],
+		    #"Removed Other Columns" = Table.SelectColumns(Horas_Sheet,{"Column4"}),
+		    #"Removed Blank Rows" = Table.SelectRows(#"Removed Other Columns", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Blank Rows", [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 4f41759d-750b-4337-b95c-37f37ce9898c
+	queryGroup: SRC
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

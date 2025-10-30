@@ -1,0 +1,451 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "438c7ac90258d339c0bd",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 5500,
+    "height": 408.23529411764707,
+    "width": 320
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Horas conf + ind.conf"
+                }
+              },
+              "queryRef": "Medidas.Horas conf + ind.conf",
+              "nativeQueryRef": "Horas",
+              "displayName": "Horas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productividad Fresco Kg/PH"
+                }
+              },
+              "queryRef": "Medidas.Productivdad Kg/PH",
+              "nativeQueryRef": "Productividad Kg/PH",
+              "displayName": "Productividad Kg/PH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Peso neto Tn"
+                }
+              },
+              "queryRef": "Medidas.Peso neto Tn",
+              "nativeQueryRef": "Peso neto Tn"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas formato"
+                    }
+                  },
+                  "Property": "Δ Productividad % con flecha Txt"
+                }
+              },
+              "queryRef": "Medidas formato.Δ Productividad % con flecha Txt",
+              "nativeQueryRef": "Δ Productividad % con flecha Txt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas formato"
+                    }
+                  },
+                  "Property": "Δ Peso mix % con flecha Txt"
+                }
+              },
+              "queryRef": "Medidas formato.Δ Peso mix % con flecha Txt",
+              "nativeQueryRef": "Δ Peso mix % con flecha Txt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas formato"
+                    }
+                  },
+                  "Property": "Color fondo Δ Productivdad Kg/PH %"
+                }
+              },
+              "queryRef": "Medidas formato.Color fondo Δ Productivdad Kg/PH %",
+              "nativeQueryRef": "Color fondo Δ Productivdad Kg/PH %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Horas sobre Total Productividad %"
+                }
+              },
+              "queryRef": "Medidas.Horas sobre Total Productividad %",
+              "nativeQueryRef": "Horas sobre Total Productividad %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Horas conf + ind.conf"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "398.2352941176471D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "310D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    }\n  ],\n  \"width\": 304,\n  \"height\": 380,\n  \"signals\": [\n    {\n      \"name\": \"colorNivel\",\n      \"value\": \"#E412FF\"\n    },\n    {\n      \"name\": \"colorFondo\",\n      \"value\": \"#E6E6E6\"\n    },\n    {\n      \"name\": \"valorQueso\",\n      \"update\": \"data(''dataset'')[0][''Horas sobre Total Productividad %'']\"\n    },\n    {\n      \"name\": \"valorQueso_formatted\",\n      \"update\": \"data(''dataset'')[0][''Horas sobre Total Productividad %__formatted'']\"\n    }\n  ],\n  \"marks\": [\n    // DONUT\n    {\n      \"type\": \"arc\",  // ARCO FONDO\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"signal\": \"150\" },\n          \"y\": { \"signal\": \"50\" },\n          \"startAngle\": { \"value\": 0 },\n          \"endAngle\": { \"value\": 6.29 },\n          \"outerRadius\": { \"value\": 40 },\n          \"innerRadius\": { \"value\": 30 },\n          \"fill\": { \"signal\": \"colorFondo\" }\n        }\n      }\n    },\n    {\n      \"type\": \"arc\",  // ARCO COLOR\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"signal\": \"150\" },\n          \"y\": { \"signal\": \"50\" },\n          \"startAngle\": { \"value\": 0 },\n          \"endAngle\": {\n            \"signal\": \"(valorQueso * 6.29)\"\n          },\n          \"outerRadius\": { \"value\": 40 },\n          \"innerRadius\": { \"value\": 30 },\n          \"fill\": { \"signal\": \"colorNivel\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",  // TEXTO % EN GRANDE\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"signal\": \"150\"},\n          \"y\": { \"signal\": \"50\" },\n          \"text\": {\n            \"signal\": \"valorQueso_formatted\"\n          },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"black\" },\n          \"fontSize\": { \"value\": 20 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 600 }\n        }\n      }\n    },\n// Tabla KPIS\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 100 },\n          \"width\": { \"value\": 302 },\n          \"height\": { \"value\": 52 },\n          \"fill\": { \"signal\": \"colorNivel\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 151 },\n          \"y\": { \"value\": 126 },\n          \"text\": { \"value\": \"MALLA\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"white\" },\n          \"fontSize\": { \"value\": 27 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 400 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 152 },\n          \"width\": { \"value\": 302 },\n          \"height\": { \"value\": 60 },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 },\n          \"fill\": { \"value\": \"#E6E6E6\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 151 },\n          \"y\": { \"value\": 167 },\n          \"text\": { \"value\": \"Horas\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"black\" },\n          \"fontSize\": { \"value\": 22 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 400 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 151 },\n          \"y\": { \"value\": 197 },\n          \"text\": {\n            \"signal\": \"format(data(''dataset'')[0][''Horas''], '',.2f'')\"\n          },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"black\" },\n          \"fontSize\": { \"value\": 20 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 212 },\n          \"width\": { \"value\": 151 },\n          \"height\": { \"value\": 60 },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 },\n          \"fill\": { \"value\": \"#E6E6E6\" }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 151 },\n          \"y\": { \"value\": 212 },\n          \"width\": { \"value\": 151 },\n          \"height\": { \"value\": 60 },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 },\n          \"fill\": { \"value\": \"#E6E6E6\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 75.5 },\n          \"y\": { \"value\": 227 },\n          \"text\": { \"value\": \"Tn Malla\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"black\" },\n          \"fontSize\": { \"value\": 16 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 400 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 75.5 },\n          \"y\": { \"value\": 257 },\n          \"text\": {\n            \"signal\": \"format(data(''dataset'')[0][''Peso neto Tn''], '',.2f'')\"\n          },\n          \"fill\": { \"value\": \"black\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fontSize\": { \"value\": 18 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 226.5 },\n          \"y\": { \"value\": 227 },\n          \"text\": { \"value\": \"Kg Malla / PH\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"black\" },\n          \"fontSize\": { \"value\": 16 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 400 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 226.5 },\n          \"y\": { \"value\": 257 },\n          \"text\": {\n            \"signal\": \"format(data(''dataset'')[0][''Productividad Kg/PH''], '',.2f'')\"\n          },\n          \"fill\": {\"value\": \"black\"},\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fontSize\": { \"value\": 18 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 290 },\n          \"width\": { \"value\": 151 },\n          \"height\": { \"value\": 41 },\n          \"fill\": { \"signal\": \"colorNivel\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 75.5 },\n          \"y\": { \"value\": 310 },\n          \"text\": { \"value\": \"Δ Kg/PH\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"white\" },\n          \"fontSize\": { \"value\": 14 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 600 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 151 },\n          \"y\": { \"value\": 290 },\n          \"width\": { \"value\": 151 },\n          \"height\": { \"value\": 41 },\n          \"fill\": { \"value\": \"#E6E6E6\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 226.5 },\n          \"y\": { \"value\": 310 },\n          \"text\": {\n            \"signal\": \"data(''dataset'')[0][''Δ Productividad % con flecha Txt'']\"\n          },\n          \"fill\": {\n            \"signal\": \"data(''dataset'')[0][''Color fondo Δ Productivdad Kg/PH %'']\"\n          },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fontSize\": { \"value\": 14 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 331 },\n          \"width\": { \"value\": 151 },\n          \"height\": { \"value\": 41 },\n          \"fill\": { \"signal\": \"colorNivel\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 75.5 },\n          \"y\": { \"value\": 351 },\n          \"text\": { \"value\": \"Δ Peso Mix\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fill\": { \"value\": \"white\" },\n          \"fontSize\": { \"value\": 14 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 600 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 151 },\n          \"y\": { \"value\": 331 },\n          \"width\": { \"value\": 151 },\n          \"height\": { \"value\": 41 },\n          \"fill\": { \"value\": \"#E6E6E6\" },\n          \"stroke\": { \"value\": \"black\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"enter\": {\n          \"x\": { \"value\": 226.5 },\n          \"y\": { \"value\": 351 },\n          \"text\": {\n            \"signal\": \"data(''dataset'')[0][''Δ Peso mix % con flecha Txt'']\"\n          },\n          \"fill\": {\n            \"signal\": \"data(''dataset'')[0][''Color fondo Δ Productivdad Kg/PH %'']\"\n          },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"fontSize\": { \"value\": 14 },\n          \"font\": { \"value\": \"Segoe UI\" },\n          \"fontWeight\": { \"value\": 300 }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"contains\": \"padding\",\n    \"type\": \"fit\"\n  },\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"font\": \"Segoe UI\",\n  \"arc\": {},\n  \"area\": {\n    \"line\": true,\n    \"opacity\": 0.6\n  },\n  \"bar\": {},\n  \"line\": {\n    \"strokeWidth\": 3,\n    \"strokeCap\": \"round\",\n    \"strokeJoin\": \"round\"\n  },\n  \"point\": {\n    \"filled\": true,\n    \"size\": 75\n  },\n  \"rect\": {},\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12,\n    \"fill\": \"#666666\"\n  },\n  \"axis\": {\n    \"ticks\": false,\n    \"grid\": false,\n    \"domain\": false,\n    \"labelColor\": \"#666666\",\n    \"labelFontSize\": 12,\n    \"titleFont\": \"din\",\n    \"titleColor\": \"#070f25\",\n    \"titleFontSize\": 16,\n    \"titleFontWeight\": \"normal\"\n  },\n  \"axisQuantitative\": {\n    \"tickCount\": 3,\n    \"grid\": true,\n    \"gridColor\": \"#C8C8C8\",\n    \"gridDash\": [\n      1,\n      5\n    ],\n    \"labelFlush\": false\n  },\n  \"axisX\": {\n    \"labelPadding\": 5\n  },\n  \"axisY\": {\n    \"labelPadding\": 10\n  },\n  \"header\": {\n    \"titleFont\": \"din\",\n    \"titleFontSize\": 16,\n    \"titleColor\": \"#070f25\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#666666\"\n  },\n  \"legend\": {\n    \"titleFont\": \"Segoe UI\",\n    \"titleFontWeight\": \"bold\",\n    \"titleColor\": \"#666666\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#666666\",\n    \"symbolType\": \"circle\",\n    \"symbolSize\": 75\n  },\n  \"path\": {},\n  \"shape\": {},\n  \"symbol\": {\n    \"strokeWidth\": 1.5,\n    \"size\": 50\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.2.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.2.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Malla'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "f2d1bf6538c883415928",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "60ffaf58575b58db44cb",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Ceco-Subceco"
+              }
+            },
+            "Property": "Nivel 4"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "dim_Ceco-Subceco",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Nivel 4"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'MALLA'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "1d1956901a9904248008",
+        "ordinal": 1,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "#Horas"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "848b35820a020149146e",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Productividad Fresco Kg/PH"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "485af3a31dab5c70b82d",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Peso neto Tn"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3a9a8e0e2029414272b1",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas formato"
+              }
+            },
+            "Property": "Δ Productividad % con flecha Txt"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7d5a7020b14e00b649e8",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas formato"
+              }
+            },
+            "Property": "Δ Peso mix % con flecha Txt"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "272c6bcf40b51cc0ac27",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas formato"
+              }
+            },
+            "Property": "Color fondo Δ Productivdad Kg/PH %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

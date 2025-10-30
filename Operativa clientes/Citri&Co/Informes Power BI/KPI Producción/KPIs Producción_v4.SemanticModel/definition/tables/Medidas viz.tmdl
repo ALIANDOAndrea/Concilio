@@ -1,0 +1,146 @@
+table 'Medidas viz'
+	excludeFromModelRefresh
+	lineageTag: aef55db7-3959-41f0-95de-bd78be2a80e3
+
+	measure 'Tablas almacen SVG' = ```
+			
+			
+			VAR _cabecera = "data:image/svg+xml;utf8,"
+			VAR _font = "Segoe UI"
+			VAR _color1 = "#FFFFFF"
+			VAR _color2 = "#000000"
+			VAR _color3 = "#FF0000"
+			VAR __almacen=MAX(fact_Kilos_Producidos[Almacen])
+			VAR __campanAct= ROUND([Coste Tonelada €/Tn],2)
+			VAR _item =
+			"<svg width='600' xmlns='http://www.w3.org/2000/svg' height='600'  style='margin: 0; padding: 0;' viewBox='1896 4 252 80' xmlns:xlink='http://www.w3.org/1999/xlink' fill='none' version='1.1'>
+			
+			         
+			             
+			                <g class='fills' id='FondoCabecera'>
+			                <rect rx='0' ry='0' x='1896' y='4' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='252' height='32' style='fill:" & _color2 & ";fill-opacity:1'>
+			                </rect>
+			                </g>
+			 
+			                <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611b448bcaa'>
+			                  <rect rx='0' ry='0' x='1896' y='36' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='84' height='23' style='fill:" & _color2 & ";fill-opacity:1'>
+			                  </rect>
+			                </g>
+			 
+			 
+			                <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611ba09c127'>
+			                  <rect rx='0' ry='0' x='1980' y='36.00000000000003' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='84' height='22.99999999999997' style='fill:"& _color1 & ";fill-opacity:1'>
+			                  </rect>
+			                </g>
+			 
+			 
+			                <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611bc3cc8f1'>
+			                  <rect rx='0' ry='0' x='2064' y='35.999999999999986' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='84' height='23.000000000000014' style='fill:" & _color1 & ";fill-opacity:1'>
+			                  </rect>
+			                </g>
+			 
+			 
+			                <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611d7702592'>
+			                  <rect rx='0' ry='0' x='1896' y='59' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='84' height='23' style='fill:" & _color1 & ";fill-opacity:1'>
+			                  </rect>
+			                </g>
+			 
+			 
+			                <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611d7707a71'>
+			                  <rect rx='0' ry='0' x='1980' y='59.00000000000003' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='84' height='22.99999999999997' style='fill:" & _color1 & ";fill-opacity:1'>
+			                  </rect>
+			 
+			 
+			              <g id='shape-8b59b75b-cd91-801a-8005-d611d7707a72'>
+			                <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611d7707a72'>
+			                  <rect rx='0' ry='0' x='2064' y='59' transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' width='84' height='23' style='fill:" & _color3 & "5;fill-opacity:1'>
+			                  </rect>
+			                </g>
+			              </g>
+			              <g id='shape-8b59b75b-cd91-801a-8005-d611df1e5111'>
+			                <g transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' class='text-container' x='1961' y='10' width='110' height='16' rx='0' ry='0'>
+			                
+			                  <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611df1e5111'>
+			                    <text x='1982.3368091583252' y='26.666667938232422' dominant-baseline='ideographic' style='font-family:&quot;"& _font & "&quot;font-size:14px;direction:ltr;fill:" & _color1 & ";fill-opacity:1'>"&__almacen&"</text>
+			                  </g>
+			                </g>
+			              </g>
+			              <g id='shape-8b59b75b-cd91-801a-8005-d611ec868ced'>
+			                <g transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' class='text-container' x='1907' y='40' width='63' height='8' rx='0' ry='0'>
+			                
+			                //DATO ACTUAL
+			                  <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611ec868ced'>
+			                    <text x='1907' y='56.66666793823242' dominant-baseline='ideographic' textLength='54.20139694213867' lengthAdjust='spacingAndGlyphs' style='text-transform:none;font-family:&quot;Work Sans&quot;;letter-spacing:normal;font-style:normal;font-weight:400;white-space:pre;font-size:14px;text-decoration:none solid rgb(0, 0, 0);direction:ltr;fill:"&_color1&";fill-opacity:1'>ACTUAL</text>
+			                  </g>
+			                </g>
+			              </g>
+			              <g id='shape-8b59b75b-cd91-801a-8005-d611f25ec8fc'>
+			                <g transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' class='text-container' x='1900' y='66' width='109' height='18' rx='0' ry='0'>
+			            
+			                  <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d611f25ec8fc'>
+			                    <text x='1900' y='74.88888883590698' dominant-baseline='ideographic' textLength='71.8576431274414' lengthAdjust='spacingAndGlyphs' style='text-transform:none;font-family:&quot;Work Sans&quot;;letter-spacing:normal;font-style:normal;font-weight:400;white-space:pre;font-size:8px;text-decoration:none solid rgb(0, 0, 0);direction:ltr;fill:#000000;fill-opacity:1'>CAMPAÑA PASADA</text>
+			                  </g>
+			                </g>
+			              </g>
+			              <g id='shape-8b59b75b-cd91-801a-8005-d6121330b9ca'>
+			                <g transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' class='text-container' x='1995' y='39' width='58' height='16' rx='0' ry='0'>
+			           
+			                  <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d6121330b9ca'>
+			                    <text x='1995' y='47.88888883590698' dominant-baseline='ideographic' textLength='25' lengthAdjust='spacingAndGlyphs' style='text-transform:none;font-family:&quot;Work Sans&quot;;letter-spacing:normal;font-style:normal;font-weight:400;white-space:pre;font-size:8px;text-decoration:none solid rgb(0, 0, 0);direction:ltr;fill:#000000;fill-opacity:1'>"&__campanAct&"</text>
+			                  </g>
+			                </g>
+			              </g>
+			              <g id='shape-8b59b75b-cd91-801a-8005-d6121afa59d1'>
+			                <g transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' class='text-container' x='1994' y='40' width='58' height='16' rx='0' ry='0'>
+			               
+			                  <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d6121afa59d1'>
+			                    <text x='1994' y='72.88888883590698' dominant-baseline='ideographic' textLength='25' lengthAdjust='spacingAndGlyphs' style='text-transform:none;font-family:&quot;Work Sans&quot;;letter-spacing:normal;font-style:normal;font-weight:400;white-space:pre;font-size:8px;text-decoration:none solid rgb(0, 0, 0);direction:ltr;fill:" & _color2 & ";fill-opacity:1'>"&__campanAct&"</text>
+			                  </g>
+			                </g>
+			              </g>
+			              <g id='shape-8b59b75b-cd91-801a-8005-d6121f5be2a2'>
+			                <g transform='matrix(3.000000, 0.000000, 0.000000, 3.000000, 0.000000, 0.000000)' class='text-container' x='2084' y='40' width='58' height='16' rx='0' ry='0'>
+			                
+			
+			                  //DATO1
+			                  <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d6121f5be2a2'>
+			                    <text x='2084' y='48.88888883590698' dominant-baseline='ideographic' textLength='23.923612594604492' lengthAdjust='spacingAndGlyphs' style='text-transform:none;font-family:&quot;Work Sans&quot;;letter-spacing:normal;font-style:normal;font-weight:400;white-space:pre;font-size:8px;text-decoration:none solid rgb(0, 0, 0);direction:ltr;fill:#000000;fill-opacity:1'>DATO1</text>
+			                  </g>
+			                </g>
+			              </g>
+			              <g id='shape-8b59b75b-cd91-801a-8005-d61222213298'>
+			                <g transform='matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)' class='text-container' x='2085' y='64' width='58' height='16' rx='0' ry='0'>
+			                 
+			
+			                  //DATO2
+			                  <g class='fills' id='fills-8b59b75b-cd91-801a-8005-d61222213298'>
+			                    <text x='2085' y='72.88888883590698' dominant-baseline='ideographic' textLength='25.468753814697266' lengthAdjust='spacingAndGlyphs' style='text-transform:none;font-family:&quot;Work Sans&quot;;letter-spacing:normal;font-style:normal;font-weight:400;white-space:pre;font-size:8px;text-decoration:none solid rgb(0, 0, 0);direction:ltr;fill:"&_color3&";fill-opacity:1'>DATO2</text>
+			                  </g>
+			                </g>
+			              </g>
+			            </g>
+			 
+			 
+			</svg>"
+			 
+			RETURN _cabecera & _item
+			```
+		displayFolder: SVG
+		lineageTag: bf4020dd-753f-434a-bfdf-118df3c3c551
+		dataCategory: ImageUrl
+
+	partition 'Medidas viz' = m
+		mode: import
+		queryGroup: 'Modelo de datos\Medidas'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

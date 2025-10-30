@@ -1,0 +1,111 @@
+table fact_Kilos_Producidos
+	lineageTag: ad46848c-7965-48ac-9a07-e619093da07c
+
+	column Empresa
+		dataType: string
+		lineageTag: 9c34dcf6-f488-4edf-acbc-02c1591ec93a
+		summarizeBy: none
+		sourceColumn: Empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaProd
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ec17f6ed-f7e7-4fe5-a206-41b422c95950
+		summarizeBy: none
+		sourceColumn: FechaProd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Zona
+		dataType: string
+		lineageTag: 6415c332-1bcd-4089-acb2-8c4641851a9c
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto
+		dataType: string
+		lineageTag: e9c90032-ef12-43ff-9b06-856e18251b17
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Calidad
+		dataType: string
+		lineageTag: 01b2b5cb-2cdf-4b1d-bec4-05286ee64902
+		summarizeBy: none
+		sourceColumn: Calidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Peso Neto'
+		dataType: double
+		lineageTag: 6038c292-afca-4dda-899b-a743c0c5a527
+		summarizeBy: sum
+		sourceColumn: Peso Neto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_zona
+		dataType: string
+		lineageTag: d88062a4-397b-418e-adfe-c7bda02306ec
+		summarizeBy: none
+		sourceColumn: id_zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodAlmacen
+		dataType: double
+		formatString: 0
+		lineageTag: 93b96129-4472-40db-936a-74c42d52fe2c
+		summarizeBy: none
+		sourceColumn: CodAlmacen
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Kg'
+		dataType: string
+		lineageTag: 7062eb8c-d80d-465c-8254-0be15baeb409
+		summarizeBy: none
+		sourceColumn: Tipo Kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_Ceco_N4
+		dataType: string
+		lineageTag: 8f1033a0-e58f-4b04-aff7-f7f65af79cc9
+		summarizeBy: none
+		sourceColumn: id_Ceco_N4
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Kilos_Producidos = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_powerplatform_fact_Kilos_Producidos,
+				    #"Texto en mayúsculas" = Table.TransformColumns(Origen,{{"Producto", Text.Upper, type text}}),
+				    #"Calcular id_zona" = Table.AddColumn(#"Texto en mayúsculas", "id_zona", each [Zona]&"-"&[Producto], type text),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Calcular id_zona", {"Almacen"}, dim_codAlmacen, {"Almacen"}, "dim_codAlmacen", JoinKind.LeftOuter),
+				    #"Se expandió dim_codAlmacen" = Table.ExpandTableColumn(#"Consultas combinadas", "dim_codAlmacen", {"CodAlmacen"}, {"CodAlmacen"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Se expandió dim_codAlmacen",6,14,Replacer.ReplaceValue,{"CodAlmacen"}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Replaced Value",{"Almacen"}),
+				    #"Consultas combinadas1" = Table.NestedJoin(#"Columnas quitadas", {"id_zona"}, dim_Confecciones, {"id_zona"}, "dim_Confecciones", JoinKind.LeftOuter),
+				    #"Se expandió dim_Confecciones" = Table.ExpandTableColumn(#"Consultas combinadas1", "dim_Confecciones", {"Tipo Kg"}, {"Tipo Kg"}),
+				    #"Calcular id_Ceco_N4" = Table.AddColumn(#"Se expandió dim_Confecciones", "id_Ceco_N4", each "CONFECCIÓN-"&[Tipo Kg], type text)
+				in
+				    #"Calcular id_Ceco_N4"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,109 @@
+table fact_Costes_Tarifa
+	lineageTag: 246fba3e-2573-4b35-adf2-4264481573d9
+
+	column Empresa
+		dataType: string
+		lineageTag: 1f08c48c-4a2a-4e78-954f-2dc05fce2d6a
+		summarizeBy: none
+		sourceColumn: Empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodAlmacen
+		dataType: int64
+		formatString: 0
+		lineageTag: da370187-ee04-4379-bd01-5bd647a0243f
+		summarizeBy: none
+		sourceColumn: CodAlmacen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 38ed0cac-4e43-48ea-bbb0-309975efa45e
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TipoRecurso
+		dataType: string
+		lineageTag: b93bcfc7-8824-4d6e-b3dd-17adbf320a93
+		summarizeBy: none
+		sourceColumn: TipoRecurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoHora
+		dataType: string
+		lineageTag: eeb21a39-46c9-425e-b152-d3d880287b75
+		summarizeBy: none
+		sourceColumn: TipoHora
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodOperacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 26263e03-f6a5-43b0-808a-8eb66de2ca75
+		summarizeBy: sum
+		sourceColumn: CodOperacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operacion
+		dataType: string
+		lineageTag: 4cbb116d-9679-4a2e-b751-89efc2383b07
+		summarizeBy: none
+		sourceColumn: Operacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horas
+		dataType: double
+		lineageTag: f05f74ac-8b12-4bab-9b78-854a6e4d1b98
+		summarizeBy: sum
+		sourceColumn: Horas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coste
+		dataType: double
+		lineageTag: 3473e833-c743-4b12-950e-285fee982e64
+		summarizeBy: sum
+		sourceColumn: Coste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_ceco
+		dataType: string
+		lineageTag: cbfcaa99-4073-4075-9841-98d454cb8875
+		summarizeBy: none
+		sourceColumn: id_ceco
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Costes_Tarifa = m
+		mode: import
+		queryGroup: 'Modelo de datos\Hechos'
+		source =
+				let
+				    Origen = src_powerplatform_fact_Costes_Tarifa,
+				    #"Replaced Value" = Table.ReplaceValue(Origen,6,14,Replacer.ReplaceValue,{"CodAlmacen"}),
+				    #"Columnas combinadas" = Table.CombineColumns(#"Replaced Value",{"CentroCoste", "SubCentroCoste"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"id_ceco"),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas combinadas",{"Almacen"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas quitadas",{{"Fecha", type date}, {"CodAlmacen", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

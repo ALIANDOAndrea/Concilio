@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "0435cf29096548e588ce",
+  "position": {
+    "x": 40.446096654275095,
+    "y": 217.69516728624535,
+    "z": 1000,
+    "height": 155.8364312267658,
+    "width": 427.06319702602235
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Ceco-Subceco"
+                    }
+                  },
+                  "Property": "Nivel 4"
+                }
+              },
+              "queryRef": "dim_Ceco-Subceco.Nivel 4",
+              "nativeQueryRef": "Nivel 4",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Peso neto Fresco LY"
+                }
+              },
+              "queryRef": "Medidas.Kilos Frescos LY",
+              "nativeQueryRef": "KG LY",
+              "displayName": "KG LY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productividad Fresco Kg/PH"
+                }
+              },
+              "queryRef": "Medidas.Productividad Fresco Kg/PH",
+              "nativeQueryRef": "Kg/PH",
+              "displayName": "Kg/PH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Efecto Productividad Horas teoricas"
+                }
+              },
+              "queryRef": "Medidas.Efecto productividad Horas teoricas",
+              "nativeQueryRef": "Horas teoricas",
+              "displayName": "Horas teoricas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Efecto Productividad Horas teoricas %"
+                }
+              },
+              "queryRef": "Medidas.Efecto productividad Horas teoricas %",
+              "nativeQueryRef": "% Horas teoricas",
+              "displayName": "% Horas teoricas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Efecto Productividad Kg/PH contribución mix horas teorica"
+                }
+              },
+              "queryRef": "Medidas.Efecto productividad Producción Fresco Kg/PH mix horas teorica",
+              "nativeQueryRef": "Kg/PH teórico",
+              "displayName": "Kg/PH teórico"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "valuesOnRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'EFECTO PRODUCTIVIDAD'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
