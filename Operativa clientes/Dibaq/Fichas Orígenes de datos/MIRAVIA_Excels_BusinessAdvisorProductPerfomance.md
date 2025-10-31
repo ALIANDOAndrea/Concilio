@@ -14,71 +14,57 @@
 
 ## Introducción
 
-Estos datos se obtienen API REST de Havas. Los datos se obtienen en formato json. Tratan sobre la asistencia a los diferentes eventos en diferentes ubicaciones en la ciudad de Valencia. La documentación proporcionada por la fuente de datos se puede leer desde [aqui](#20250716_api_sit_afluencia.pdf)
+Estos datos tratan sobre los ingresos y ventas de la empresa DIBAQ en la plataforma MIRAVIA, con información relacionada sobre el producto y los compradores.
 
 ## Información de conexión
 
-Estos datos se obtienen API REST de Havas. Los datos se obtienen en formato json.
+Los datos son proporcionados directamente desde Dibaq en formato .xls (hoja de Excel).
 
 ### Datos de conexiones
 
-- URL de conexión: https://asociados.visitvalencia.com/ws/sit/afluencia
-- Autenticación: Este servicio utiliza autenticación mediante Bearer Token
-- Método: POST
-- Encabezados requeridos:
-  - Content-Type: application/json
-  - Authorization: Bearer #####TOKEN#####
-    > Nota: *El TOKEN lo guardamos en Keeper*
-- Cuerpo de la petición (Body) : <br>
-    { <br>
-      &nbsp;&nbsp;&nbsp;&nbsp;"fecha_inicio": "2025-07-01",<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;"fecha_fin": "2025-07-10"<br>
-    }
-    > Nota: *Si no se envían fecha_inicio y fecha_fin, la API devolverá los datos por defecto según la configuración del servicio.*
+Si se intenta cargar los datos directamente en Power BI del archivo .xls que nos pasa DIBAQ, da error. Posibles causas:
+
+Problema con el formato de la tabla de Excel original, tiene 5 filas extra antes de la tabla de datos. Se recomienda simplemente borrarlas, ya que la información que aparece no es relevante (podemos encontrarla fácilmente).
+
+Problema con el tipo de archivo. Cambiar a .xlsx
 
 ## Catálogo de datos:
 
-Formato de respuesta exitosa:
 
-```json
-{
-  "ok": true,
-  "items": [
-    {
-      "uuid": "027a1a96-9738-4429-b919-23ab747d7585",
-      "titulo": "Trofeo SM La Reina y OWN Festival",
-      "ubicacion": "RCNV y Feria VLC",
-      "asistentes": "1000",
-      "fecha_inicio": "2025-07-03 00:00:00",
-      "fecha_fin": "2025-07-06 00:00:00",
-      "categoria": "Eventos"
-    }
- // ...
-  ]
-}
-```
-> Nota: *Si ok es false, la respuesta incluirá detalles del error*
+| Campo                           | Tipo           | Descripción | 
+|---------------------------------|----------------|-------------|
+| Nombre de producto              | String         | Nombre del producto. |
+| ID producto                     | String         | Identificador único del producto. |
+| Enlace                          | String         | URL Web del producto |
+| Seller SKU                      | String         | Identificador único del vendedor?? (Es raro que sea único para cada producto). |
+| SKU ID                          | String         | Identificador único adicional del producto. |
+| Visitas a producto              | Número entero  | Nº de visitas que se han realizado al producto. |
+| Visitas a página de producto    | Número entero  | Nº de visitas que se han realizado a la página donde se encuentra el producto. |
+| Valor medio por comprador       | Número decimal | Importe medio que cada comprador ha gastado en el producto. |
+| Usuarios con productos en cesta | Número entero  | Nº de usuarios que han tenido este producto en la cesta a lo largo del mes. |
+| Unidades añadidas a la cesta    | Número entero  | Nº de unidades de este producto añadidas a la cesta a lo largo del mes. |
+| Ratio de conversión de la cesta | Porcentaje     | Nº de unidades vendidas en comparación con el nº de unidades añadidas a la cesta. |
+| 'Mis Favoritos'                 | Número entero  | Nº de unidades añadidas a favoritos. |
+| Mis favoritos                   | Número entero  | (No sé la diferencia con el de arriba). | 
+| Compradores                     | Número entero  | Nº de usuarios diferentes que han comprado el producto. | 
+| Pedidos                         | Número entero  | Nº de pedidos diferentes en los que se encontraba este producto. | 
+| Unidades vendidas               | Número entero  | Nº de unidades totales vendidas del producto en un mes. |
+| Ingresos (Revenue)                       | Número decimal | Importe total que se ha recibido con las ventas de este producto. |
+| Ratio de conversión             | Porcentaje     | Creo que es el número de productos vendidos en comparación con las visitas. |
+| Valor por comprador medio       | Número decimal | Ingresos/Compradores. Importe medio recibido por cada comprador. |
+| Media de ingresos               | Porcentaje     | Ingresos que ha generado el producto en comparación con el total (mensual). |
 
-| Campo         | Tipo   | Descripción                                         |
-|---------------|--------|---------------------------------------------|
-| uuid          | string | Identificador único del evento                      |
-| titulo        | string | Nombre del evento |
-| ubicacion     | string | Ubicación del evento (puede ser null) |
-| asistentes    | string | Número de asistentes estimados |
-| fecha_inicio  | string | Fecha de inicio en formato YYYY-MM-DD HH:MM:SS |
-| fecha_fin     | string | Fecha de fin en formato YYYY-MM-DD HH:MM:SS |
-| categoria     | string | Categoría del evento |
-
+Si nos fijamos en la estructura de la tabla, hay dos filas por cada producto. Una de estas está referida al SKU y la otra para el resto de campos.
 
 ## Metainformación
 
 ### Frecuencia de actualización 
 
-Todavía no tenemos información
+Todos los meses se recibirá un nuevo archivo .xls con los datos de ventas del mes.
 
 ### Se modifican registros a pasado
 
-Todavía no tenemos información
+Todavía no tenemos información.
 
 ### Se necesita tener registro de todos los cambios
 
@@ -86,4 +72,4 @@ No, no es necesario guardar el registro de todos los cambios, se dará por bueno
 
 ### Volumen de datos
 
-Todavía no tenemos información
+Todavía no tenemos información.
